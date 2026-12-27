@@ -1,0 +1,20 @@
+# Flyhy V11 — integrated swarm release candidate
+
+## Flight and game world
+- Jet J-12 is the default aircraft at new session start. High-wing civilian prop remains selectable. Jet cruise departure is at 6.85 km; two independent earth-fixed, condition-gated contrails (cold air + thrust/speed; no smoke or contrails on parked runway). Both aircraft retain arcade flight controls and tested takeoff/landing/brake behavior; geometry-derived contact checks.
+- Actual mapped DEM, satellite color, and OSM/N50 scenery retained. Coarse whole-map coverage, 1,295 tile domain / 422 land tiles / 63 batched sectors, preemptible padded view priority, interior LOD morphs, exact shared borders. Adaptive islets preserve small relief.
+- Water: real gameplay planar reflection for High/Ultra, cached bounded cadence; Low analytic fallback. Optional Classic/Gerstner/64² spectral IFFT normal fields and flow-map advection. Fixed ocean geometry protects real shorelines.
+- World-bound 3D mist, smooth height and ground/water clipping, day/dusk/night exposure adaptation; Low 12, Medium 18, High 26 slices or adaptive quarter-resolution depth-aware 28-step volume. Verified artifact correction, not a camera cut. Real catalog stars (5,023) and Moon geometry; 73 opt-in constellation guide links.
+- Optional actual apron briefing: approved bodies and CMU motion preserved; added blink/gaze and mapped ground contact. Lazy, no flight frame overhead when inactive. 
+- High-cost experimental Ultra path: local actual 2048² PCF/variance shadow maps and fading borders; TAA with depth-history rejection, screen-space local AO/bounce approximation, depth-of-field with bokeh, source-gated lens ghosts/streaks, camera motion blur and grading LUT. Photo export optional oil/ink/fringe. Aircraft-local effects are bounded particles; heat plume is not true background refraction.
+
+## Independent verification (component and integrated)
+- Both aircraft takeoff and landing/braking pass; takeoff measured 15.27 seconds (jet) / 22.38 seconds (prop), controlled coordinated turns and stable neutral.
+- Independent terrain: 181/181 land rays hit rendered geometry across 24 orientations; shared-edge max difference 0.023 millimetres, no tested missing ground. 1.5 km move pending requests fell from 53 to 10, independent view scheduling improved. These are tested poses, not proof of perfection in every pose.
+- Mist artifact: Low same-pose horizontal water luminance jump 0.06494 → 0.00384 (94.1% reduction); four Low headings visual and seam checks passed. Ultra actual planar reflection and quarter-depth march active simultaneously. Golden coast previous far-right rectangular fog artifacts eliminated after bilateral correction. 
+- In-game jet cruise had 26 wake points, simulated air temperature −41.525°C; no runway contrails and extended wheels. Clean model surfaces, no prior wing stippling. 
+- Actual WebGL2 shader checks: PCF & variance, Classic/Gerstner/FFT water alternatives, true sky guide toggle, Ultra temporal history and source-gated lens effects. All tested without shader/page errors; physical mobile hardware FPS cannot be measured in this software browser.
+- Optional briefing actual desktop and mobile UI tested: lazy loading, all three shots, advance, skip and flight start. 
+- See all 413 entries in the CSV. Status I means active or opt-in materially corresponding technique; P means partial/approximate, C conditional/alternative or not implemented, H heavier still unimplemented, X unsuitable original technique (not flight), N unavailable in baseline WebGL2. **This is not a claim that all 413 effects are literally implemented.** Alternatives requiring a different renderer or unrelated walking/motorcycle/street scenarios are not silently counted. 
+
+Final reconciliation: 191 active/opt-in correspondences, 97 partial, 104 conditional or alternatives, 9 heavier unimplemented, 7 unsuitable original techniques and 5 baseline-unavailable. Desktop/compact mobile browser-entry smoke tested via software WebGL/Canvas fallback; hardware speed remains a separate question.
