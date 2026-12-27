@@ -1,0 +1,227 @@
+{
+  "revision": "20261220_080001_pt",
+  "bbox": [
+    67.88,
+    13.0,
+    68.3,
+    14.75
+  ],
+  "tiles": [
+    {
+      "z": 10,
+      "x": 548,
+      "y": 242,
+      "status": "ok",
+      "bytes": 241,
+      "sha256": "003e4570c2cb9f4d97f8c07f78189852dfa86020f97980aecb07ca929c08a307",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/548/242.pbf"
+    },
+    {
+      "z": 10,
+      "x": 548,
+      "y": 243,
+      "status": "ok",
+      "bytes": 619,
+      "sha256": "5e15785769ffc822ad6679eab67c5c3be2b3a30697ca470717beb1d5285b48a6",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/548/243.pbf"
+    },
+    {
+      "z": 10,
+      "x": 548,
+      "y": 244,
+      "status": "ok",
+      "bytes": 5279,
+      "sha256": "8754280b5dd2f1a96c5c8e9c9db9efac75813c1d23c568cd239a32928dd26e01",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/548/244.pbf"
+    },
+    {
+      "z": 10,
+      "x": 548,
+      "y": 245,
+      "status": "ok",
+      "bytes": 14022,
+      "sha256": "3d73ed786a9aac9d57e72c54e8df7a10a149da63d0e98155c40b93f31f036e8b",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/548/245.pbf"
+    },
+    {
+      "z": 10,
+      "x": 549,
+      "y": 242,
+      "status": "ok",
+      "bytes": 719,
+      "sha256": "566331176abdb9aa18ee14eb976274c77e459380c1c0511b0d64ae0a0b9c16bc",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/549/242.pbf"
+    },
+    {
+      "z": 10,
+      "x": 549,
+      "y": 243,
+      "status": "ok",
+      "bytes": 3706,
+      "sha256": "2eb50f3e5b113d232ce996ac1e1ef3f1138e7e0a1c077b4d153327ce032a9d87",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/549/243.pbf"
+    },
+    {
+      "z": 10,
+      "x": 549,
+      "y": 244,
+      "status": "ok",
+      "bytes": 25875,
+      "sha256": "62af68176afd9d74811a375f30fbb8b4228b145d6eb51348119d532f492e89f6",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/549/244.pbf"
+    },
+    {
+      "z": 10,
+      "x": 549,
+      "y": 245,
+      "status": "ok",
+      "bytes": 17159,
+      "sha256": "d685eea08ebd9f33f4b7f13b869503b7ceedb887389555141c4810e8e5260dc6",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/549/245.pbf"
+    },
+    {
+      "z": 10,
+      "x": 550,
+      "y": 242,
+      "status": "ok",
+      "bytes": 4192,
+      "sha256": "684a52baafa6f4c606004b6fac9f030091dd85482532b470d45bdb832dc32807",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/550/242.pbf"
+    },
+    {
+      "z": 10,
+      "x": 550,
+      "y": 243,
+      "status": "ok",
+      "bytes": 33916,
+      "sha256": "3ed11835ade3dd563b9aef43c8230919a7e8dc2035bb8c67b4bde6b7a9e53c68",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/550/243.pbf"
+    },
+    {
+      "z": 10,
+      "x": 550,
+      "y": 244,
+      "status": "ok",
+      "bytes": 27863,
+      "sha256": "7b44425dacafcfb59837e7dcd4cce33fb058b8ae22007a36b9162fb291c7c939",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/550/244.pbf"
+    },
+    {
+      "z": 10,
+      "x": 550,
+      "y": 245,
+      "status": "ok",
+      "bytes": 3545,
+      "sha256": "e11b92dd6976b666c6bdbd68cf3a67d1adb8377cdd47083e27c9c9a987d77268",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/550/245.pbf"
+    },
+    {
+      "z": 10,
+      "x": 551,
+      "y": 242,
+      "status": "ok",
+      "bytes": 24497,
+      "sha256": "87d86827f39e82f22ae479b6a213bd6083b5b94dffaca8241dfbad6e0af10d43",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/551/242.pbf"
+    },
+    {
+      "z": 10,
+      "x": 551,
+      "y": 243,
+      "status": "ok",
+      "bytes": 42414,
+      "sha256": "e89743a6996694c4608b63f7b2cdbf0594b44e3a313992c73b35edb326f85370",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/551/243.pbf"
+    },
+    {
+      "z": 10,
+      "x": 551,
+      "y": 244,
+      "status": "ok",
+      "bytes": 11306,
+      "sha256": "18ace6c0c27e4097f6f15e9c07b3d30988bcab838a20d9c8bf4a247ed45fe9f5",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/551/244.pbf"
+    },
+    {
+      "z": 10,
+      "x": 551,
+      "y": 245,
+      "status": "ok",
+      "bytes": 1681,
+      "sha256": "1e67ed8955e5b1032a172904d86511630a42ccd0bc250385fe18638d3c402ae4",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/551/245.pbf"
+    },
+    {
+      "z": 10,
+      "x": 552,
+      "y": 242,
+      "status": "ok",
+      "bytes": 29903,
+      "sha256": "6aedf825e5d16d88bff586043a137f69aa45944afa037e7ff3e6dc2099125dff",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/552/242.pbf"
+    },
+    {
+      "z": 10,
+      "x": 552,
+      "y": 243,
+      "status": "ok",
+      "bytes": 31369,
+      "sha256": "da98b31acc165e89fa61e0c193d7a83227391840d25e9948aa6a3390a6f20e91",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/552/243.pbf"
+    },
+    {
+      "z": 10,
+      "x": 552,
+      "y": 244,
+      "status": "ok",
+      "bytes": 2344,
+      "sha256": "211e849c2c5b0637194ce49e77211dfd7b2cbec1329dfc630dfac091d742c32f",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/552/244.pbf"
+    },
+    {
+      "z": 10,
+      "x": 552,
+      "y": 245,
+      "status": "ok",
+      "bytes": 1119,
+      "sha256": "2364fd3c03c373685d6c29ec02441687fe48418950e1e845e7f535dd37e9a3e4",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/552/245.pbf"
+    },
+    {
+      "z": 10,
+      "x": 553,
+      "y": 242,
+      "status": "ok",
+      "bytes": 45925,
+      "sha256": "d4faff2edd811fbe0986042381eadcc4670ac3a5f2b9baf0d6522c26fbaa22cf",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/553/242.pbf"
+    },
+    {
+      "z": 10,
+      "x": 553,
+      "y": 243,
+      "status": "ok",
+      "bytes": 27487,
+      "sha256": "9b7b340267e143ba42a0c117a2925ec5818435698756addd35ec5fd04bd0ca03",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/553/243.pbf"
+    },
+    {
+      "z": 10,
+      "x": 553,
+      "y": 244,
+      "status": "ok",
+      "bytes": 2879,
+      "sha256": "9b0ce43f8b58d147b8065fe7f94625030d6415f0a4e7565bdccfc8649959efe2",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/553/244.pbf"
+    },
+    {
+      "z": 10,
+      "x": 553,
+      "y": 245,
+      "status": "ok",
+      "bytes": 2801,
+      "sha256": "10224477ffcf895b405e29bc48a8b1a66ee0d0d62c70fd98aca757ce5d70222f",
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/10/553/245.pbf"
+    }
+  ]
+}

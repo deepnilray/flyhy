@@ -1,0 +1,1581 @@
+{
+  "revision": "20261220_080001_pt",
+  "bbox": [
+    67.88,
+    13.0,
+    68.3,
+    14.75
+  ],
+  "focus": {
+    "Leknes and airport": [
+      68.12,
+      13.51,
+      68.185,
+      13.66
+    ],
+    "Reine": [
+      67.923,
+      13.047,
+      67.958,
+      13.127
+    ],
+    "Hamnoy Sakrisoy": [
+      67.943,
+      13.1,
+      67.976,
+      13.166
+    ],
+    "Gravdal": [
+      68.105,
+      13.48,
+      68.142,
+      13.56
+    ]
+  },
+  "tiles": [
+    {
+      "z": 14,
+      "x": 8806,
+      "y": 3898,
+      "status": "ok",
+      "bytes": 1010,
+      "sha256": "d9a18402679ac2684b103457d769923ba4df0063bed018f3d9b3bd03d02c2232",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8806/3898.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8806,
+      "y": 3899,
+      "status": "ok",
+      "bytes": 3060,
+      "sha256": "a68de6c7ea6c26964d7b4ce7e7661d714d8b597def82cc152ccd70a0f446709f",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8806/3899.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8806,
+      "y": 3900,
+      "status": "ok",
+      "bytes": 1298,
+      "sha256": "bfc3b4054563c720115b27866637fe4eaa15aa236a13faf8254482854020805a",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8806/3900.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8806,
+      "y": 3901,
+      "status": "ok",
+      "bytes": 2788,
+      "sha256": "fef06af527354db30f7d16bdf21688be67e43dd9cd95f63d5abb542e70b119d5",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8806/3901.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8806,
+      "y": 3902,
+      "status": "ok",
+      "bytes": 7463,
+      "sha256": "267361d199b1b3e1f3686f0e7ab9a975b59040812538e8000faa4c172f00d786",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8806/3902.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8806,
+      "y": 3903,
+      "status": "ok",
+      "bytes": 765,
+      "sha256": "3baf0f5082a527f74f702430753953318bb67ace1b9d3ab16c436429a2bb2c9a",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8806/3903.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8806,
+      "y": 3904,
+      "status": "ok",
+      "bytes": 3010,
+      "sha256": "10243734643c5e1729f2b16dc03730eb32d323647f67de65e56fcef65fe2c8c0",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8806/3904.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8806,
+      "y": 3905,
+      "status": "ok",
+      "bytes": 3281,
+      "sha256": "69d180b08ef83fcb30df3990079c03d475a808056386ed0601edc4c234883cf4",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8806/3905.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8806,
+      "y": 3906,
+      "status": "ok",
+      "bytes": 4440,
+      "sha256": "8feccc23a87d069d0ab1207d00529f8202221eb1d4132f458f977abc19031dd1",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8806/3906.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8807,
+      "y": 3898,
+      "status": "ok",
+      "bytes": 5116,
+      "sha256": "a7bb9d6281e5b54d0c99d54ca4dd155b465722c1be272fc60a3a7b5b93b03f5f",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8807/3898.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8807,
+      "y": 3899,
+      "status": "ok",
+      "bytes": 4037,
+      "sha256": "a7d99f521c7a7663bd311dc7f9dc7ce5a42056a69e68e4a4b8f4ff620db5ffcb",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8807/3899.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8807,
+      "y": 3900,
+      "status": "ok",
+      "bytes": 2610,
+      "sha256": "05a1b31ba5fb42d8a4938210090833436da1c4ef5afd9841987a5534fe8dbb1c",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8807/3900.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8807,
+      "y": 3901,
+      "status": "ok",
+      "bytes": 4800,
+      "sha256": "2ff47b94cf51caf3d30be64d4c8fd2dab2313735e8447a1e5664b1f387f54fff",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8807/3901.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8807,
+      "y": 3902,
+      "status": "ok",
+      "bytes": 5176,
+      "sha256": "9ff60ef3dcce2883b309cc934d6c78fe17fd819a635f3bc9d10d1dc16eab0833",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8807/3902.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8807,
+      "y": 3903,
+      "status": "ok",
+      "bytes": 4399,
+      "sha256": "194b3986d6aad059be2ad203a8e9178a57d859869f22ae7bb236d4128a0d2d9e",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8807/3903.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8807,
+      "y": 3904,
+      "status": "ok",
+      "bytes": 6648,
+      "sha256": "fe70749b3074a89156bd4d050055a3c12e0605d5b4593d0854e8b2839c22465f",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8807/3904.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8807,
+      "y": 3905,
+      "status": "ok",
+      "bytes": 9453,
+      "sha256": "fc3168ab0785c47b8611f4e968da922c8b8d1d79d5785d5412627d67911e7dff",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8807/3905.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8807,
+      "y": 3906,
+      "status": "ok",
+      "bytes": 12931,
+      "sha256": "a7f952095e6d4c5127e3a248c57330ded9fe9a81ef12e41dc22fecae045e1c73",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8807/3906.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8808,
+      "y": 3898,
+      "status": "ok",
+      "bytes": 2743,
+      "sha256": "32b28fb426154b19b76ec133c4cf825e96b379295959b33ceec17395be999892",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8808/3898.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8808,
+      "y": 3899,
+      "status": "ok",
+      "bytes": 4445,
+      "sha256": "09de2d79cc5e060c49591c576f346f10196f9e085a4fe77eed870a4f2846bf59",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8808/3899.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8808,
+      "y": 3900,
+      "status": "ok",
+      "bytes": 4545,
+      "sha256": "d30d31d698d30456bb7b844081476f0c2ca7874f486797dce81180e9084bbf8f",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8808/3900.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8808,
+      "y": 3901,
+      "status": "ok",
+      "bytes": 4755,
+      "sha256": "fa20fb663a43f2d9dfe6ffd0db8b2861324af8a7e56bd727274479ef9777ac34",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8808/3901.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8808,
+      "y": 3902,
+      "status": "ok",
+      "bytes": 5043,
+      "sha256": "daea72fc9de6e1a60edd2d1cf0328664a6d464fc7acac66a53969e97f07d9768",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8808/3902.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8808,
+      "y": 3903,
+      "status": "ok",
+      "bytes": 6280,
+      "sha256": "c89cad960c890803355fea94831782297fd13e349180a15d4266336618cdd4ab",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8808/3903.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8808,
+      "y": 3904,
+      "status": "ok",
+      "bytes": 9234,
+      "sha256": "558e89715df0b84e1512944cc03aa7a03ef8aaafe02faab6ebdd10925782ccfc",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8808/3904.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8808,
+      "y": 3905,
+      "status": "ok",
+      "bytes": 19410,
+      "sha256": "448714963e777d0e676183537f973161945bddd9b5cb4de66aab9dd3d9d1235b",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8808/3905.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8808,
+      "y": 3906,
+      "status": "ok",
+      "bytes": 27332,
+      "sha256": "334c392b6705a615ad21c0abcebdc9409f0735ef7bcf050577f8c98a1a37baa8",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8808/3906.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8809,
+      "y": 3898,
+      "status": "ok",
+      "bytes": 2295,
+      "sha256": "32a77aa69710cd09b9b50ebb0dd39c3c76f706a28343e96457da11647a72ba65",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8809/3898.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8809,
+      "y": 3899,
+      "status": "ok",
+      "bytes": 4738,
+      "sha256": "5e215a2250fcadb587a64bf7c0fa2a79f7023e914ce3a3ee3e87e3c77ab31d60",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8809/3899.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8809,
+      "y": 3900,
+      "status": "ok",
+      "bytes": 3643,
+      "sha256": "b2eafbd5e836a6ea78878f7c9ce9c34fbb18f91e1c7157ee3280ca36bf180085",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8809/3900.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8809,
+      "y": 3901,
+      "status": "ok",
+      "bytes": 3247,
+      "sha256": "00f0cdcf8779ee170c39764f6f758ef4347c25eb785eabe7f3ddd70a68902edf",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8809/3901.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8809,
+      "y": 3902,
+      "status": "ok",
+      "bytes": 3172,
+      "sha256": "e32922021203dcd6ff75f294e55fb16f2dea0fcb00456158273ef6468fb7e3ce",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8809/3902.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8809,
+      "y": 3903,
+      "status": "ok",
+      "bytes": 4374,
+      "sha256": "d38dce0e67e535d11ace26f470761e6edc40edf4b9d843de9910efd565618a55",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8809/3903.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8809,
+      "y": 3904,
+      "status": "ok",
+      "bytes": 11706,
+      "sha256": "255d611103c05fef32ebc9ed80c0287f4d5bf596a0bf959f427e95e4969d43f0",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8809/3904.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8809,
+      "y": 3905,
+      "status": "ok",
+      "bytes": 5939,
+      "sha256": "d77d56e2cbc943653dcf5782caba80376ecf1c7f1633c0310f19d14cd820b0a6",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8809/3905.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8809,
+      "y": 3906,
+      "status": "ok",
+      "bytes": 18048,
+      "sha256": "7edb56c99ca399b05a6d9912b41fff4531c2298914d51688175b1c8fdab97bdc",
+      "districts": [
+        "Leknes and airport",
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8809/3906.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8810,
+      "y": 3898,
+      "status": "ok",
+      "bytes": 4151,
+      "sha256": "8f5b6e74d5359e1999c287157775854431d80321df8c03e72691efcd7b20f921",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8810/3898.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8810,
+      "y": 3899,
+      "status": "ok",
+      "bytes": 4278,
+      "sha256": "af9fa44bbc011a4f15082a75dc1296727fb3d0486359d9193c29e20cbdabbc64",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8810/3899.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8810,
+      "y": 3900,
+      "status": "ok",
+      "bytes": 4245,
+      "sha256": "6904301acf24a67824fbddc969fab85e8691d2c45570fdd5d7e1f58825612945",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8810/3900.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8810,
+      "y": 3901,
+      "status": "ok",
+      "bytes": 5299,
+      "sha256": "a595d3b7c13abde657c7927ffdcf6d4a2f99a7384090bb05d015442f3b8ca73e",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8810/3901.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8810,
+      "y": 3902,
+      "status": "ok",
+      "bytes": 5508,
+      "sha256": "cd93ee7ebb59e09d0d632a0ee3f41781c4c76993ed7b7256a19d1646ea0237f8",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8810/3902.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8810,
+      "y": 3903,
+      "status": "ok",
+      "bytes": 17075,
+      "sha256": "0fa7ac337192be2a1c1c01bcb51964318956c2b689ba6eee3b2d5158e2ca85c1",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8810/3903.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8810,
+      "y": 3904,
+      "status": "ok",
+      "bytes": 12673,
+      "sha256": "a30c4bec9d2e6efb14f24cce5404bf4979ebd51424ad350f94f3d7bc14a4e06b",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8810/3904.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8810,
+      "y": 3905,
+      "status": "ok",
+      "bytes": 3003,
+      "sha256": "402a04064e4d7abdcd46b414a7eb3eb22c53ce4dbf413b9f9b8c555c09e77d12",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8810/3905.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8810,
+      "y": 3906,
+      "status": "ok",
+      "bytes": 1994,
+      "sha256": "7c8fe8663f4c4ddfbd4d32616ae127cf870df6caf7cdf48fc15adb0e69a7eb18",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8810/3906.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8811,
+      "y": 3898,
+      "status": "ok",
+      "bytes": 5207,
+      "sha256": "861ec3a139d9ac26eea301d5ac7e31510e79f799bc5f8f3b507902c6a43bed80",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8811/3898.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8811,
+      "y": 3899,
+      "status": "ok",
+      "bytes": 4517,
+      "sha256": "db61fe616a26b0a2ecfaf8ca53070753e2c532ebd31bc13868ede8edb147b3f4",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8811/3899.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8811,
+      "y": 3900,
+      "status": "ok",
+      "bytes": 3744,
+      "sha256": "a8b75720af0b89924e13ff4ca7229dc7167cb21c7bf7394060e39679243c4fe2",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8811/3900.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8811,
+      "y": 3901,
+      "status": "ok",
+      "bytes": 7244,
+      "sha256": "10181c27787f0771850d07f1e385b668920f0e59e9b9caaa0470a9f853d18958",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8811/3901.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8811,
+      "y": 3902,
+      "status": "ok",
+      "bytes": 34796,
+      "sha256": "09393b49dffd4d4ba61fa494c5aa2f5541e8ab7c72f1b42b2248abce092ba062",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8811/3902.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8811,
+      "y": 3903,
+      "status": "ok",
+      "bytes": 40196,
+      "sha256": "44507a7da303c2690f3d8525ce3e671fe21a471d56913a79c81bb84f01addb3a",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8811/3903.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8811,
+      "y": 3904,
+      "status": "ok",
+      "bytes": 12146,
+      "sha256": "b0e47573a3bceb2a307b27b96b54a48d7b6f2cddff5a770f7de194b51a9ba5a9",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8811/3904.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8811,
+      "y": 3905,
+      "status": "ok",
+      "bytes": 2936,
+      "sha256": "c7fd2d833d4c520213119efa98e1bc2d92ccf2636fb09d6c4a1f11fcea82a22a",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8811/3905.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8811,
+      "y": 3906,
+      "status": "ok",
+      "bytes": 1241,
+      "sha256": "128e769fd689e3e404eaefc1d7dbeb8ae6d11a210fb9730a0bda15560b02038c",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8811/3906.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8812,
+      "y": 3898,
+      "status": "ok",
+      "bytes": 5260,
+      "sha256": "d6159e93dd71a556876091c490f571f302cd00a0c5b3546863e715fd50e90b38",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8812/3898.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8812,
+      "y": 3899,
+      "status": "ok",
+      "bytes": 6549,
+      "sha256": "625d0b123f28eb96949a79a0fddf8090ece04e034c29a255b69ed38801d9701d",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8812/3899.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8812,
+      "y": 3900,
+      "status": "ok",
+      "bytes": 5769,
+      "sha256": "c290bec5ed970ccbfb35795b6751a109c32cc6b06ab53324a7529734f47bc552",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8812/3900.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8812,
+      "y": 3901,
+      "status": "ok",
+      "bytes": 15294,
+      "sha256": "f141898b5cd5da7f2104c6c173674b060040c2cccc253d6a6d62cff6ecc92495",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8812/3901.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8812,
+      "y": 3902,
+      "status": "ok",
+      "bytes": 30242,
+      "sha256": "003f922890c02d6b0f2ca29673c77eda4fbc21879679a67f895bf768050de1e6",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8812/3902.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8812,
+      "y": 3903,
+      "status": "ok",
+      "bytes": 21242,
+      "sha256": "f5612d158ab23dfde642f1a53644d6e0056eb4d45cbbb3bc672d2d3efdf8c487",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8812/3903.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8812,
+      "y": 3904,
+      "status": "ok",
+      "bytes": 5188,
+      "sha256": "7b9d21e8f628eb750cc31acff9920ffdd2c656571d1518786e14a98af2c08b20",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8812/3904.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8812,
+      "y": 3905,
+      "status": "ok",
+      "bytes": 6931,
+      "sha256": "2517ef24ae5d9e8ff08b071d74247540257b1f94f08b7b48f1c287a68aac0eca",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8812/3905.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8812,
+      "y": 3906,
+      "status": "ok",
+      "bytes": 4551,
+      "sha256": "376d1c3934da199b73ddcb8150802a860eb79f7604788eb2f0d275bcdf69003c",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8812/3906.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8813,
+      "y": 3898,
+      "status": "ok",
+      "bytes": 5321,
+      "sha256": "61beedd36d302ef6707aa74319a3b41b9c0ad853cb55eff472b7cb869f37e899",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8813/3898.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8813,
+      "y": 3899,
+      "status": "ok",
+      "bytes": 3102,
+      "sha256": "38d5160ed69358184ab9c64165594bdb722de046f7b61e6759b4a01866b17753",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8813/3899.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8813,
+      "y": 3900,
+      "status": "ok",
+      "bytes": 3457,
+      "sha256": "5351f85564a0419251344b7fa44bf5ff2538e2e4eea678bbb9f95ddef6595088",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8813/3900.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8813,
+      "y": 3901,
+      "status": "ok",
+      "bytes": 3642,
+      "sha256": "04f24b329f9b89be9b4741d95827456df57a0225ce6725981b3aadcf0675e863",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8813/3901.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8813,
+      "y": 3902,
+      "status": "ok",
+      "bytes": 9966,
+      "sha256": "ee90d56343cec615da6ff7f213460d2bd0e7c5c014d5c1478c64c4a863d38100",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8813/3902.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8813,
+      "y": 3903,
+      "status": "ok",
+      "bytes": 12425,
+      "sha256": "0baea164c0d5f91db523546ba0180f3fe65384049969d392748a283acf51d4a0",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8813/3903.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8813,
+      "y": 3904,
+      "status": "ok",
+      "bytes": 7384,
+      "sha256": "01b870f1bd1ef19075e71d666dba30808a4f193ce226b51f42a458334745f03f",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8813/3904.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8813,
+      "y": 3905,
+      "status": "ok",
+      "bytes": 3596,
+      "sha256": "bea849d43a3366f9f5f66fb3b0083f5dda23e090c55db8c68ee40f1b8d781404",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8813/3905.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8813,
+      "y": 3906,
+      "status": "ok",
+      "bytes": 6074,
+      "sha256": "7e1fcccedd48e3de111a38733abe5449dd07f9c7b2e8469e5b2d5f50f09d9173",
+      "districts": [
+        "Leknes and airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8813/3906.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8785,
+      "y": 3926,
+      "status": "ok",
+      "bytes": 275,
+      "sha256": "ec61fcefe0fa571263c4419d5344eb074f9f0fabed8fa391ed3d6a2b8f115701",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8785/3926.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8785,
+      "y": 3927,
+      "status": "ok",
+      "bytes": 692,
+      "sha256": "9f84113c639cb07d3ef953b095094e76a8d8387cd5a6cec20256d7ce9f519462",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8785/3927.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8785,
+      "y": 3928,
+      "status": "ok",
+      "bytes": 1937,
+      "sha256": "c8dd9bc2a3f746aa3c55655fad939d59b54fd706e8ef24200c93cbdfc3cad12b",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8785/3928.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8785,
+      "y": 3929,
+      "status": "ok",
+      "bytes": 2105,
+      "sha256": "df2790aee4ebd44ceadf1c198af822f7b3141316fa7a5032e13e1ae19eead556",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8785/3929.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8785,
+      "y": 3930,
+      "status": "ok",
+      "bytes": 2430,
+      "sha256": "0acfb113c1d3145b5716885122bc72910c3386f492b6314012f3ab72e1917d70",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8785/3930.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8786,
+      "y": 3926,
+      "status": "ok",
+      "bytes": 932,
+      "sha256": "548f494c1a72a1584275cd1591ec40119c12c9c9603261c5d684772794fd96d4",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8786/3926.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8786,
+      "y": 3927,
+      "status": "ok",
+      "bytes": 455,
+      "sha256": "1f85084bae4c6e51bf935380da760f3e1e49df0b325f17b7d088346315f075d1",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8786/3927.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8786,
+      "y": 3928,
+      "status": "ok",
+      "bytes": 6304,
+      "sha256": "3cbbe9b9befefce214f86e5e8ee6ca3972b453438b3e928de5f9300f53b097a7",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8786/3928.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8786,
+      "y": 3929,
+      "status": "ok",
+      "bytes": 4836,
+      "sha256": "f98da70b8df4f52c0209df6c1f64bf5b9d4a581b546de716e5c4bad66511e44b",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8786/3929.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8786,
+      "y": 3930,
+      "status": "ok",
+      "bytes": 3313,
+      "sha256": "51f052c7524ec3e58a5045f44894b35bcbaaf3d9978293e215f1407e7e661752",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8786/3930.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8787,
+      "y": 3926,
+      "status": "ok",
+      "bytes": 922,
+      "sha256": "6629fc640b79eb506bb6fe044c502ac8e61888033124bd2b9c4336b565dd8547",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8787/3926.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8787,
+      "y": 3927,
+      "status": "ok",
+      "bytes": 2650,
+      "sha256": "3cdcee3a5fa6ea9cd9e48122fa9cca1a31233c092d0fb03d7bccca86a0d89709",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8787/3927.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8787,
+      "y": 3928,
+      "status": "ok",
+      "bytes": 22895,
+      "sha256": "56f90b4213818a1ce2ca7718623a661e8ffab5be0d2f17c53788e428bfe0db88",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8787/3928.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8787,
+      "y": 3929,
+      "status": "ok",
+      "bytes": 17564,
+      "sha256": "ead021c28be2666baacf6a290fc3e63b9bc4e9c11b31b9be9687d124bc1299f9",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8787/3929.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8787,
+      "y": 3930,
+      "status": "ok",
+      "bytes": 4207,
+      "sha256": "4b38638c1f88d48bd3d8915040526cffec70b83b338de881cdeaaccc5e73a687",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8787/3930.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8788,
+      "y": 3926,
+      "status": "ok",
+      "bytes": 671,
+      "sha256": "f7e6b9e89fefcb1d95a05fa9b029ed6afed2105166cb1beb1934342b9e7f2a52",
+      "districts": [
+        "Reine",
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8788/3926.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8788,
+      "y": 3927,
+      "status": "ok",
+      "bytes": 6011,
+      "sha256": "8f0d02c8185c4accaa2ced38691fc15ccd86fc02f719cba2dca235aba049f747",
+      "districts": [
+        "Reine",
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8788/3927.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8788,
+      "y": 3928,
+      "status": "ok",
+      "bytes": 8384,
+      "sha256": "b4720b40bf87bc093edf0e45d6b363873fbdf65b15e73ea2aae45806f274ae4e",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8788/3928.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8788,
+      "y": 3929,
+      "status": "ok",
+      "bytes": 2333,
+      "sha256": "f059a370e03fb3218ef733c9f980dbabfceb942fae74bf254271c71489a3b37a",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8788/3929.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8788,
+      "y": 3930,
+      "status": "ok",
+      "bytes": 925,
+      "sha256": "ffbfb9f659b6325471fb8a730fce6aafc6a69850c24f094fb5dc21ae993e341b",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8788/3930.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8789,
+      "y": 3926,
+      "status": "ok",
+      "bytes": 3847,
+      "sha256": "6b85237ec1eaa317d2c350c684c6e9ec7b6688f5a43271338b646da3ace97b1d",
+      "districts": [
+        "Reine",
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8789/3926.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8789,
+      "y": 3927,
+      "status": "ok",
+      "bytes": 9837,
+      "sha256": "67b42ab7f020ae55785f493d62ad398c6ce8b9c9ca00586b5ddb6656652b5e43",
+      "districts": [
+        "Reine",
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8789/3927.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8789,
+      "y": 3928,
+      "status": "ok",
+      "bytes": 2501,
+      "sha256": "65a1382cad47c2334cd95f17ab12aa8e5cd6efbc43bf03630f640562debbf799",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8789/3928.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8789,
+      "y": 3929,
+      "status": "ok",
+      "bytes": 167,
+      "sha256": "281f9922a92f8cc994b29a3650f841d000caf0e9a03bd56354e599cc426ff1ea",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8789/3929.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8789,
+      "y": 3930,
+      "status": "ok",
+      "bytes": 64,
+      "sha256": "6958105c701f81cf2d4221a7728f3c52ea5f0ee445515ad736bda8a7cdefb8fe",
+      "districts": [
+        "Reine"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8789/3930.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8788,
+      "y": 3923,
+      "status": "ok",
+      "bytes": 1570,
+      "sha256": "d0889b95eed785ae02578b8a0cb30966510dd2b7d7db4b7f80db075ad344713b",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8788/3923.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8788,
+      "y": 3924,
+      "status": "ok",
+      "bytes": 2007,
+      "sha256": "c5e29f880042cdfcdc399671b31ded44dff9c96bbee02364ff2f3a668a079539",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8788/3924.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8788,
+      "y": 3925,
+      "status": "ok",
+      "bytes": 1163,
+      "sha256": "80b181ddbe9d6e5e5994a5a7d41560664eb4a04d7e1d3d56688155fcc39c4144",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8788/3925.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8789,
+      "y": 3923,
+      "status": "ok",
+      "bytes": 1182,
+      "sha256": "712f0a140ec8349011032594c684a512552c30d9d4ed1fbd8427dc9033901f05",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8789/3923.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8789,
+      "y": 3924,
+      "status": "ok",
+      "bytes": 1354,
+      "sha256": "868117fa4f49a6eef09d55b51b335d7b71aaba426adae3999e61428de21eb251",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8789/3924.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8789,
+      "y": 3925,
+      "status": "ok",
+      "bytes": 1774,
+      "sha256": "fe176168a7e36ae65db2839d97ba384276761c1461c5457bf7aaab04a453c306",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8789/3925.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8790,
+      "y": 3923,
+      "status": "ok",
+      "bytes": 859,
+      "sha256": "80954d0ccfad80763f6e49abe35871e3ab1e57b11c5d21712ed9663b0babe4f8",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8790/3923.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8790,
+      "y": 3924,
+      "status": "ok",
+      "bytes": 955,
+      "sha256": "6278ee0b09b2630af981c0cfe7125a0c50157a8574d8a504a2257ba7db342ff5",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8790/3924.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8790,
+      "y": 3925,
+      "status": "ok",
+      "bytes": 3425,
+      "sha256": "0b24b8e730f6232d01f50c1f5198c12a697bd9cd30277ea64f857f37719ede85",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8790/3925.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8790,
+      "y": 3926,
+      "status": "ok",
+      "bytes": 1754,
+      "sha256": "638a732977a5660afd6b319efe350b6398cd9fb647fd1f36d55ad3a1909a68dc",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8790/3926.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8790,
+      "y": 3927,
+      "status": "ok",
+      "bytes": 1149,
+      "sha256": "d63b1550047dddba2be5f72a154a4c39698d456718a7abcf728c57139070e955",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8790/3927.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8791,
+      "y": 3923,
+      "status": "ok",
+      "bytes": 1306,
+      "sha256": "934f706cdb0ffb6e7d4bd2cb9a2b7cb3646586af71fa0e58fa9f46f67e7587ba",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8791/3923.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8791,
+      "y": 3924,
+      "status": "ok",
+      "bytes": 2119,
+      "sha256": "af33f090a06cf64c4e47e46f9409f6a94dfc5ca58ea9afb5a54ca7765d411b79",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8791/3924.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8791,
+      "y": 3925,
+      "status": "ok",
+      "bytes": 1687,
+      "sha256": "111ce817b4a215afed1f4e6a4b9ebb20bb98b11a0a04a747f10ba8b3e7809f53",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8791/3925.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8791,
+      "y": 3926,
+      "status": "ok",
+      "bytes": 366,
+      "sha256": "88c109c0c5f17d7fe50d75e2df2877996d568251ddd66bef145700dc0e450915",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8791/3926.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8791,
+      "y": 3927,
+      "status": "ok",
+      "bytes": 64,
+      "sha256": "6958105c701f81cf2d4221a7728f3c52ea5f0ee445515ad736bda8a7cdefb8fe",
+      "districts": [
+        "Hamnoy Sakrisoy"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8791/3927.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8805,
+      "y": 3903,
+      "status": "ok",
+      "bytes": 1585,
+      "sha256": "47022cb871c0140947620b57d23dbfb9e735c878d20c2263119b63a2410f8142",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8805/3903.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8805,
+      "y": 3904,
+      "status": "ok",
+      "bytes": 372,
+      "sha256": "b644c8b05767e023f18766be6819061b61b023af99671616677e38273c719f2c",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8805/3904.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8805,
+      "y": 3905,
+      "status": "ok",
+      "bytes": 2910,
+      "sha256": "c0f3a8677f4c4846717e8c0b18ed089d3e967c931b3097efb1fc4de8644a6ebc",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8805/3905.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8805,
+      "y": 3906,
+      "status": "ok",
+      "bytes": 4742,
+      "sha256": "9cf2f0ccccf6c22578ca53d188906a75c720751ea223d233d91561cc5a96b313",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8805/3906.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8805,
+      "y": 3907,
+      "status": "ok",
+      "bytes": 4491,
+      "sha256": "1adf6d9c7a44c06d6cd8baf288edf63971b59e543bd4f31227575068f678c103",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8805/3907.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8805,
+      "y": 3908,
+      "status": "ok",
+      "bytes": 3321,
+      "sha256": "7ad5ec6fcd63d86e508515f98d1df6ccfb45256f78df8af03e443f0b08d238d0",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8805/3908.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8806,
+      "y": 3907,
+      "status": "ok",
+      "bytes": 2180,
+      "sha256": "aebecca3a89ea68b6f1919e51fa1ff18df9be1d6504de3ddd2941405cb43de1f",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8806/3907.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8806,
+      "y": 3908,
+      "status": "ok",
+      "bytes": 1275,
+      "sha256": "7a34dc102aded1385cdfcd4c0095eb70e5700f0edc5079314d185c2fda578dc5",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8806/3908.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8807,
+      "y": 3907,
+      "status": "ok",
+      "bytes": 2085,
+      "sha256": "33034a460b76f486da6a9f2602c59bdcf18d782bcef3336b514ae23c15477009",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8807/3907.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8807,
+      "y": 3908,
+      "status": "ok",
+      "bytes": 1800,
+      "sha256": "4683cc63b4029fc3966662d3baeee43e9675bb0121b0c0ca5d32d14ad5e7942b",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8807/3908.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8808,
+      "y": 3907,
+      "status": "ok",
+      "bytes": 11510,
+      "sha256": "3ea94e83da197f0315bb73bc41956aca3a098af81f5a2cb5da141d4dec4f9392",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8808/3907.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8808,
+      "y": 3908,
+      "status": "ok",
+      "bytes": 9113,
+      "sha256": "9812b519d0b67b977f650a0260b176f5b9e94a40b412f47fdb9345243a60dcc5",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8808/3908.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8809,
+      "y": 3907,
+      "status": "ok",
+      "bytes": 7421,
+      "sha256": "ec1167ce2f2b8cf4036c41b16714d358a15a6d7a0df49861b89662c82da0db08",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8809/3907.pbf"
+    },
+    {
+      "z": 14,
+      "x": 8809,
+      "y": 3908,
+      "status": "ok",
+      "bytes": 5894,
+      "sha256": "8e8819ba702c6d7293dc6b5be24dbd52d17ff2a01ebde19c3bb936095064a7c8",
+      "districts": [
+        "Gravdal"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8809/3908.pbf"
+    }
+  ]
+}
