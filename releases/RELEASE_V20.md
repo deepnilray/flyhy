@@ -14,7 +14,7 @@ A civilian browser flight simulation and fictional seven-day island narrative. I
 - Cross-chunk Poisson-hard-core grass, real road-width exclusion, near contact protection. Coastal civilian bird flock deterministic separation/alignment/cohesion, one instanced draw.
 - Four adapted licensed Rocketbox briefing models + five story role figures (one shared); lazy-load cast, actual feet contact and verified mapped paved aprons. License and provenance in assets/characters and source docs.
 ## Story and interface
-- Aster Coast: The Last Light: seven days, eight sorties, recurring fictional island characters, actual airport start/takeoff/destination touchdown/full stop. Relevant choices and optional checkpoint branches persist. JARVIS radio is a fictional character; optional device speech, captions always available. Actual in-engine skippable camera/actor handovers (not a prerendered video).
+- Aster Coast: The Last Light: fictional pilot Trygve Solheim; seven days, eight sorties, recurring fictional island characters, actual airport start/takeoff/destination touchdown/full stop. Relevant choices and optional checkpoint branches persist. JARVIS radio is a fictional character; optional device speech, captions always available. Actual in-engine skippable camera/actor handovers (not a prerendered video).
 - Tektur variable display typography, bespoke asymmetric dispatch menu with visible free-flight and campaign actions, mobile landscape-first UI, responsive controls and preserved free-flight mode.
 - Original WebAudio flight sounds and 21 named mechanical control cues (19 distinct waveforms), event-based (no external recordings, no frame-repeat).
 ## Verification and limits
