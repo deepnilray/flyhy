@@ -1,0 +1,157 @@
+[
+  {
+    "name": "svolvaer",
+    "dimensions": [
+      600,
+      600
+    ],
+    "cells": 360000,
+    "area_km2": 36.0,
+    "raw_source_valid": 352256,
+    "void_tiles": 1,
+    "mapped_land": 238802,
+    "active_90pct": 143685,
+    "changed_cells": 187367,
+    "changed_area_km2": 18.7367,
+    "source_range": [
+      -0.10718430578708649,
+      667.9767456054688
+    ],
+    "delta_range": [
+      -29.245791965058118,
+      51.57794189453125
+    ],
+    "abs_change_p50_p95": [
+      1.750311957465783,
+      7.401479085286492
+    ],
+    "gzip_bytes": 166329,
+    "max_encoded_edge": 0,
+    "water_change": 0,
+    "lowland_change": 0
+  },
+  {
+    "name": "henningsvaer",
+    "dimensions": [
+      600,
+      600
+    ],
+    "cells": 360000,
+    "area_km2": 36.0,
+    "raw_source_valid": 266816,
+    "void_tiles": 6,
+    "mapped_land": 71082,
+    "active_90pct": 41627,
+    "changed_cells": 53081,
+    "changed_area_km2": 5.3081,
+    "source_range": [
+      -0.30182117223739624,
+      817.2157592773438
+    ],
+    "delta_range": [
+      -41.054750230574626,
+      37.90833536783475
+    ],
+    "abs_change_p50_p95": [
+      3.066962328303148,
+      13.686834716796556
+    ],
+    "gzip_bytes": 60425,
+    "max_encoded_edge": 0,
+    "water_change": 0,
+    "lowland_change": 0
+  },
+  {
+    "name": "reine",
+    "dimensions": [
+      700,
+      700
+    ],
+    "cells": 490000,
+    "area_km2": 49.0,
+    "raw_source_valid": 391168,
+    "void_tiles": 10,
+    "mapped_land": 186519,
+    "active_90pct": 119214,
+    "changed_cells": 153402,
+    "changed_area_km2": 15.3402,
+    "source_range": [
+      -0.031085696071386337,
+      788.0789184570312
+    ],
+    "delta_range": [
+      -71.45907931858414,
+      57.72960069444275
+    ],
+    "abs_change_p50_p95": [
+      2.2424740261506884,
+      12.831717766657102
+    ],
+    "gzip_bytes": 161141,
+    "max_encoded_edge": 0,
+    "water_change": 0,
+    "lowland_change": 0
+  },
+  {
+    "name": "airport",
+    "dimensions": [
+      500,
+      500
+    ],
+    "cells": 250000,
+    "area_km2": 25.0,
+    "raw_source_valid": 203920,
+    "void_tiles": 3,
+    "mapped_land": 59745,
+    "active_90pct": 22346,
+    "changed_cells": 35218,
+    "changed_area_km2": 3.5218,
+    "source_range": [
+      -0.36002448201179504,
+      440.8577880859375
+    ],
+    "delta_range": [
+      -35.70402018228981,
+      38.167355007596484
+    ],
+    "abs_change_p50_p95": [
+      1.464494069417185,
+      7.9979693094888376
+    ],
+    "gzip_bytes": 35027,
+    "max_encoded_edge": 0,
+    "water_change": 0,
+    "lowland_change": 0
+  },
+  {
+    "name": "leknes",
+    "dimensions": [
+      500,
+      500
+    ],
+    "cells": 250000,
+    "area_km2": 25.0,
+    "raw_source_valid": 250000,
+    "void_tiles": 0,
+    "mapped_land": 196395,
+    "active_90pct": 74084,
+    "changed_cells": 104970,
+    "changed_area_km2": 10.497,
+    "source_range": [
+      -0.10412368923425674,
+      209.64756774902344
+    ],
+    "delta_range": [
+      -16.37178039550747,
+      7.766038682725764
+    ],
+    "abs_change_p50_p95": [
+      0.518721262613898,
+      3.0661900520330105
+    ],
+    "gzip_bytes": 70640,
+    "max_encoded_edge": 0,
+    "water_change": 0,
+    "lowland_change": 0
+  }
+]

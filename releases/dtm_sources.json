@@ -1,0 +1,162 @@
+[
+  {
+    "name": "svolvaer",
+    "bbox": [
+      478000,
+      7567000,
+      484000,
+      7573000
+    ],
+    "url": "https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833?service=WCS&version=1.0.0&request=GetCoverage&coverage=nhm_dtm_topo_25833&CRS=EPSG%3A25833&RESPONSE_CRS=EPSG%3A25833&BBOX=478000%2C7567000%2C484000%2C7573000&WIDTH=600&HEIGHT=600&FORMAT=GeoTIFF&INTERPOLATION=bilinear",
+    "shape": [
+      600,
+      600
+    ],
+    "dtype": "float32",
+    "bytes": 1574199,
+    "sha256": "7cba6599c1dd5c21abf7668bcdb891c57aebb558f216a03a923b244471b689d3",
+    "tags": {
+      "33922": "(0.0, 0.0, 0.0, 478000.0, 7573000.0, 0.0)",
+      "33550": "(10.0, 10.0, 0.0)",
+      "34735": "(1, 1, 0, 16, 1024, 0, 1, 1, 1025, 0, 1, 1, 1026, 34737, 34, 0, 2048, 0, 1, 4258, 2049, 34737, 86, 34, 2050, 0, 1, 6258, 2051, 0, 1, 8901, 2054, 0, 1, 9102, 2055, 34736, 1, 0, 2056, 0, 1, 7019, 2057, 34736, 1, 1, 2059, 34736, 1, 2, 2061, 34736, 1, 3, 3072, 0, 1, 25833, 3073, 34737, 422, 120, 3076, 0, 1, 9001)",
+      "34736": "(0.0174532925199433, 6378137.0, 298.257222101, 0.0)",
+      "34737": "PCS Name = ETRS_1989_UTM_Zone_33N|GCS Name = GCS_ETRS_1989|Datum = D_ETRS_1989|Ellipsoid = GRS_1980|Primem = Greenwich||ESRI PE String = PROJCS[\"ETRS_1989_UTM_Zone_33N\",GEOGCS[\"GCS_ETRS_1989\",DATUM[\"D_ETRS_1989\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",15.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"La"
+    },
+    "valid": 356528,
+    "q": [
+      -784.3260498046875,
+      0.0,
+      37.788265228271484,
+      435.4353820800779,
+      1008.89404296875
+    ]
+  },
+  {
+    "name": "henningsvaer",
+    "bbox": [
+      464000,
+      7558500,
+      470000,
+      7564500
+    ],
+    "url": "https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833?service=WCS&version=1.0.0&request=GetCoverage&coverage=nhm_dtm_topo_25833&CRS=EPSG%3A25833&RESPONSE_CRS=EPSG%3A25833&BBOX=464000%2C7558500%2C470000%2C7564500&WIDTH=600&HEIGHT=600&FORMAT=GeoTIFF&INTERPOLATION=bilinear",
+    "shape": [
+      600,
+      600
+    ],
+    "dtype": "float32",
+    "bytes": 1246519,
+    "sha256": "baa476ff642468d3099b5384fbbf3398534f5d3d8ddaddb45b09f4d49c03fb28",
+    "tags": {
+      "33922": "(0.0, 0.0, 0.0, 464000.0, 7564500.0, 0.0)",
+      "33550": "(10.0, 10.0, 0.0)",
+      "34735": "(1, 1, 0, 16, 1024, 0, 1, 1, 1025, 0, 1, 1, 1026, 34737, 34, 0, 2048, 0, 1, 4258, 2049, 34737, 86, 34, 2050, 0, 1, 6258, 2051, 0, 1, 8901, 2054, 0, 1, 9102, 2055, 34736, 1, 0, 2056, 0, 1, 7019, 2057, 34736, 1, 1, 2059, 34736, 1, 2, 2061, 34736, 1, 3, 3072, 0, 1, 25833, 3073, 34737, 422, 120, 3076, 0, 1, 9001)",
+      "34736": "(0.0174532925199433, 6378137.0, 298.257222101, 0.0)",
+      "34737": "PCS Name = ETRS_1989_UTM_Zone_33N|GCS Name = GCS_ETRS_1989|Datum = D_ETRS_1989|Ellipsoid = GRS_1980|Primem = Greenwich||ESRI PE String = PROJCS[\"ETRS_1989_UTM_Zone_33N\",GEOGCS[\"GCS_ETRS_1989\",DATUM[\"D_ETRS_1989\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",15.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"La"
+    },
+    "valid": 346665,
+    "q": [
+      -783.2046508789062,
+      0.0,
+      0.0,
+      403.7482543945311,
+      1008.89404296875
+    ]
+  },
+  {
+    "name": "reine",
+    "bbox": [
+      416500,
+      7533500,
+      423500,
+      7540500
+    ],
+    "url": "https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833?service=WCS&version=1.0.0&request=GetCoverage&coverage=nhm_dtm_topo_25833&CRS=EPSG%3A25833&RESPONSE_CRS=EPSG%3A25833&BBOX=416500%2C7533500%2C423500%2C7540500&WIDTH=700&HEIGHT=700&FORMAT=GeoTIFF&INTERPOLATION=bilinear",
+    "shape": [
+      700,
+      700
+    ],
+    "dtype": "float32",
+    "bytes": 1705359,
+    "sha256": "6e1627938e411e6831d004327605d84c45aaa5e6f9855dc33b1620238e6d8f39",
+    "tags": {
+      "33922": "(0.0, 0.0, 0.0, 416500.0, 7540500.0, 0.0)",
+      "33550": "(10.0, 10.0, 0.0)",
+      "34735": "(1, 1, 0, 16, 1024, 0, 1, 1, 1025, 0, 1, 1, 1026, 34737, 34, 0, 2048, 0, 1, 4258, 2049, 34737, 86, 34, 2050, 0, 1, 6258, 2051, 0, 1, 8901, 2054, 0, 1, 9102, 2055, 34736, 1, 0, 2056, 0, 1, 7019, 2057, 34736, 1, 1, 2059, 34736, 1, 2, 2061, 34736, 1, 3, 3072, 0, 1, 25833, 3073, 34737, 422, 120, 3076, 0, 1, 9001)",
+      "34736": "(0.0174532925199433, 6378137.0, 298.257222101, 0.0)",
+      "34737": "PCS Name = ETRS_1989_UTM_Zone_33N|GCS Name = GCS_ETRS_1989|Datum = D_ETRS_1989|Ellipsoid = GRS_1980|Primem = Greenwich||ESRI PE String = PROJCS[\"ETRS_1989_UTM_Zone_33N\",GEOGCS[\"GCS_ETRS_1989\",DATUM[\"D_ETRS_1989\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",15.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"La"
+    },
+    "valid": 464513,
+    "q": [
+      -782.5648193359375,
+      0.0,
+      0.0,
+      486.6049133300776,
+      1008.89404296875
+    ]
+  },
+  {
+    "name": "airport",
+    "bbox": [
+      484000,
+      7567500,
+      489000,
+      7572500
+    ],
+    "url": "https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833?service=WCS&version=1.0.0&request=GetCoverage&coverage=nhm_dtm_topo_25833&CRS=EPSG%3A25833&RESPONSE_CRS=EPSG%3A25833&BBOX=484000%2C7567500%2C489000%2C7572500&WIDTH=500&HEIGHT=500&FORMAT=GeoTIFF&INTERPOLATION=bilinear",
+    "shape": [
+      500,
+      500
+    ],
+    "dtype": "float32",
+    "bytes": 853231,
+    "sha256": "6ef4301946f4742313eb9d4ccbb062e4f4afa507706791ecb77233e61d9226ab",
+    "tags": {
+      "33922": "(0.0, 0.0, 0.0, 484000.0, 7572500.0, 0.0)",
+      "33550": "(10.0, 10.0, 0.0)",
+      "34735": "(1, 1, 0, 16, 1024, 0, 1, 1, 1025, 0, 1, 1, 1026, 34737, 34, 0, 2048, 0, 1, 4258, 2049, 34737, 86, 34, 2050, 0, 1, 6258, 2051, 0, 1, 8901, 2054, 0, 1, 9102, 2055, 34736, 1, 0, 2056, 0, 1, 7019, 2057, 34736, 1, 1, 2059, 34736, 1, 2, 2061, 34736, 1, 3, 3072, 0, 1, 25833, 3073, 34737, 422, 120, 3076, 0, 1, 9001)",
+      "34736": "(0.0174532925199433, 6378137.0, 298.257222101, 0.0)",
+      "34737": "PCS Name = ETRS_1989_UTM_Zone_33N|GCS Name = GCS_ETRS_1989|Datum = D_ETRS_1989|Ellipsoid = GRS_1980|Primem = Greenwich||ESRI PE String = PROJCS[\"ETRS_1989_UTM_Zone_33N\",GEOGCS[\"GCS_ETRS_1989\",DATUM[\"D_ETRS_1989\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",15.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"La"
+    },
+    "valid": 233018,
+    "q": [
+      -782.7374267578125,
+      0.0,
+      0.0,
+      78.8366989135742,
+      1008.89404296875
+    ]
+  },
+  {
+    "name": "leknes",
+    "bbox": [
+      440000,
+      7558000,
+      445000,
+      7563000
+    ],
+    "url": "https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833?service=WCS&version=1.0.0&request=GetCoverage&coverage=nhm_dtm_topo_25833&CRS=EPSG%3A25833&RESPONSE_CRS=EPSG%3A25833&BBOX=440000%2C7558000%2C445000%2C7563000&WIDTH=500&HEIGHT=500&FORMAT=GeoTIFF&INTERPOLATION=bilinear",
+    "shape": [
+      500,
+      500
+    ],
+    "dtype": "float32",
+    "bytes": 1049839,
+    "sha256": "c7259db54ed5e466885e434e269dffdece4a6f0ff5fa96919742e953f364e613",
+    "tags": {
+      "33922": "(0.0, 0.0, 0.0, 440000.0, 7563000.0, 0.0)",
+      "33550": "(10.0, 10.0, 0.0)",
+      "34735": "(1, 1, 0, 16, 1024, 0, 1, 1, 1025, 0, 1, 1, 1026, 34737, 34, 0, 2048, 0, 1, 4258, 2049, 34737, 86, 34, 2050, 0, 1, 6258, 2051, 0, 1, 8901, 2054, 0, 1, 9102, 2055, 34736, 1, 0, 2056, 0, 1, 7019, 2057, 34736, 1, 1, 2059, 34736, 1, 2, 2061, 34736, 1, 3, 3072, 0, 1, 25833, 3073, 34737, 422, 120, 3076, 0, 1, 9001)",
+      "34736": "(0.0174532925199433, 6378137.0, 298.257222101, 0.0)",
+      "34737": "PCS Name = ETRS_1989_UTM_Zone_33N|GCS Name = GCS_ETRS_1989|Datum = D_ETRS_1989|Ellipsoid = GRS_1980|Primem = Greenwich||ESRI PE String = PROJCS[\"ETRS_1989_UTM_Zone_33N\",GEOGCS[\"GCS_ETRS_1989\",DATUM[\"D_ETRS_1989\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",15.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"La"
+    },
+    "valid": 250000,
+    "q": [
+      -0.10412368923425674,
+      0.0,
+      11.08528184890747,
+      75.80181617736814,
+      209.64756774902344
+    ]
+  }
+]

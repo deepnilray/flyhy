@@ -1,0 +1,46 @@
+{
+  "stat": {
+    "tested": 100000,
+    "water": 52864,
+    "waterChanged": 0,
+    "lowland": 51922,
+    "lowlandChanged": 0,
+    "maxEdgeJump": 0.0005000000004656613,
+    "maxIdentityError": 6.987477263464825e-11,
+    "unexpectedOutside": 0,
+    "airfield": 66,
+    "maxAirfieldDifference": 0
+  },
+  "result": [
+    {
+      "name": "svolvaer",
+      "changed": 9619,
+      "max": 48.72975590292799,
+      "p95": 4.905231893202284
+    },
+    {
+      "name": "henningsvaer",
+      "changed": 2802,
+      "max": 33.35543528771893,
+      "p95": 3.922686864792013
+    },
+    {
+      "name": "reine",
+      "changed": 5858,
+      "max": 38.32786791786995,
+      "p95": 5.590317897318187
+    },
+    {
+      "name": "airport",
+      "changed": 2483,
+      "max": 30.941125170369048,
+      "p95": 1.5337367697659552
+    },
+    {
+      "name": "leknes",
+      "changed": 6257,
+      "max": 15.373029861574146,
+      "p95": 1.473231675737381
+    }
+  ]
+}
