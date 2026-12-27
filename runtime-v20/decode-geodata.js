@@ -1,0 +1,1 @@
+export async function decodeGeoJSON(b64){const a=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream("gzip"))).text());}

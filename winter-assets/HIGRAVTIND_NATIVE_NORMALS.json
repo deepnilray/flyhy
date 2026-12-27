@@ -1,0 +1,23 @@
+{
+  "source": "Kartverket NHM DTM (ETRS89 / UTM33), CC BY 4.0, resampled derivative; not for navigation",
+  "source_url": "https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833?service=WCS&version=1.0.0&request=GetCoverage&coverage=nhm_dtm_topo_25833&CRS=EPSG%3A25833&RESPONSE_CRS=EPSG%3A25833&BBOX=490450%2C7581600%2C492450%2C7583600&WIDTH=2000&HEIGHT=2000&FORMAT=GeoTIFF&INTERPOLATION=bilinear",
+  "bounds": [
+    490450,
+    7581600,
+    492450,
+    7583600
+  ],
+  "source_step": 1,
+  "texture_step": 2,
+  "size": [
+    1000,
+    1000
+  ],
+  "encoding": "RGB 8-bit linear signed world normal [east,up,north] mapped [-1,1] to [0,255], alpha valid. Rows north to south, UV (E-minE)/(maxE-minE), (maxN-N)/(maxN-minN); Texture.flipY=false; NoColorSpace; shader should rotate east/north into game x/z frame.",
+  "valid_texels": 999308,
+  "source_sha256": "f310e7f74239c90c83066bd35c571b7953f4b5b5b6a3e8e8a37e12a4a5f67160",
+  "texture_sha256": "012b0c55b34ddcaad08872674798612cf7721fdd18bf3407dbf111f3198da962",
+  "texture_file": "higravtind-native-normals.png",
+  "max_elevation_source_m": 1138.31640625,
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}
