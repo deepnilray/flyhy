@@ -1,0 +1,751 @@
+{
+  "revision": "20261220_080001_pt",
+  "zoom": 14,
+  "bboxes": {
+    "Airport": [
+      68.229,
+      14.63,
+      68.256,
+      14.72
+    ],
+    "Svolvaer": [
+      68.221,
+      14.51,
+      68.248,
+      14.62
+    ],
+    "Henningsvaer": [
+      68.139,
+      14.188,
+      68.163,
+      14.224
+    ],
+    "Kabelvag": [
+      68.202,
+      14.447,
+      68.222,
+      14.51
+    ]
+  },
+  "tiles": [
+    {
+      "x": 8857,
+      "y": 3892,
+      "status": "ok",
+      "bytes": 750,
+      "sha256": "497a5c20cae3345e7d8c5950896808f953d7588841ed69ef9a56947162ce7e84",
+      "districts": [
+        "Airport",
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8857/3892.pbf"
+    },
+    {
+      "x": 8857,
+      "y": 3889,
+      "status": "ok",
+      "bytes": 3303,
+      "sha256": "00aa1325d79b375973aed664139514e1e54f87f1e31f927e195df7aa65d1751e",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8857/3889.pbf"
+    },
+    {
+      "x": 8857,
+      "y": 3890,
+      "status": "ok",
+      "bytes": 2525,
+      "sha256": "2af7d72d7c79e4ec2f75fffec14773b6213685400a26e212efa5085197ae4f09",
+      "districts": [
+        "Airport",
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8857/3890.pbf"
+    },
+    {
+      "x": 8857,
+      "y": 3891,
+      "status": "ok",
+      "bytes": 1788,
+      "sha256": "19fbdc6f91b690e2eb24c271a4e520a22010cac64d6f6d2bca43040d0cfb7059",
+      "districts": [
+        "Airport",
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8857/3891.pbf"
+    },
+    {
+      "x": 8858,
+      "y": 3889,
+      "status": "ok",
+      "bytes": 2336,
+      "sha256": "56eb7df147f34d40603db77454626d8ec6ae26d59c3a8c217e5164f47343f51a",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8858/3889.pbf"
+    },
+    {
+      "x": 8858,
+      "y": 3890,
+      "status": "ok",
+      "bytes": 3580,
+      "sha256": "5ce0017756cbf2eebefea80d1075c38dc960cbbb22d2c73f7df45134ad5ca82b",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8858/3890.pbf"
+    },
+    {
+      "x": 8858,
+      "y": 3892,
+      "status": "ok",
+      "bytes": 994,
+      "sha256": "20343cbdd42b6538e49cb2d07dbbe373adee840b70a8633fec4f22ce44c707aa",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8858/3892.pbf"
+    },
+    {
+      "x": 8858,
+      "y": 3891,
+      "status": "ok",
+      "bytes": 4404,
+      "sha256": "d542e79522d7c1c9190646cf905a6b674827722ed3f83153cbb436fd845e8f08",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8858/3891.pbf"
+    },
+    {
+      "x": 8859,
+      "y": 3890,
+      "status": "ok",
+      "bytes": 5010,
+      "sha256": "6bbfc07a49b348828bb2fafa700db14d1e20a961e37792a29a207bc4f16b68fd",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8859/3890.pbf"
+    },
+    {
+      "x": 8859,
+      "y": 3891,
+      "status": "ok",
+      "bytes": 4503,
+      "sha256": "1d53c09a205aeb1e034087d4ee0652291813bf9165c53112e4e9e625df7dc019",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8859/3891.pbf"
+    },
+    {
+      "x": 8859,
+      "y": 3892,
+      "status": "ok",
+      "bytes": 649,
+      "sha256": "465be80a23b314332b745e1822a2edad42dadcbadd4831ccac2158e93f28da8d",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8859/3892.pbf"
+    },
+    {
+      "x": 8859,
+      "y": 3889,
+      "status": "ok",
+      "bytes": 3683,
+      "sha256": "f5d333457be7b56b7f2df974b62f73218420c9b09329c91802a5dd1199c97333",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8859/3889.pbf"
+    },
+    {
+      "x": 8860,
+      "y": 3892,
+      "status": "ok",
+      "bytes": 272,
+      "sha256": "364528f967c48ea3019d73135dfed7efb5201471fde508efc2232459b305f6d3",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8860/3892.pbf"
+    },
+    {
+      "x": 8860,
+      "y": 3891,
+      "status": "ok",
+      "bytes": 494,
+      "sha256": "5284cc779225516b35bb602771f6608474f62f6a431cb6dbb1aeae7a4f09d638",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8860/3891.pbf"
+    },
+    {
+      "x": 8860,
+      "y": 3889,
+      "status": "ok",
+      "bytes": 1001,
+      "sha256": "c7f66fd1d2491a56ebc90f2a577edf870caa6aae2c0f0dc78e3a869fdf3fe414",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8860/3889.pbf"
+    },
+    {
+      "x": 8860,
+      "y": 3890,
+      "status": "ok",
+      "bytes": 371,
+      "sha256": "396128ce7578b7e8eaaebbee62266ee19c9dd6efdb97f5125c9737f4e1a78671",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8860/3890.pbf"
+    },
+    {
+      "x": 8861,
+      "y": 3891,
+      "status": "ok",
+      "bytes": 280,
+      "sha256": "8c789cc1720fca89787d65dd54b3d1225794574cfd84ac39ad7f8b3fca25653c",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8861/3891.pbf"
+    },
+    {
+      "x": 8861,
+      "y": 3890,
+      "status": "ok",
+      "bytes": 508,
+      "sha256": "2733827f28fc95396f8d051c69bb32fced22c728cd11f92d75976f536064dc6a",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8861/3890.pbf"
+    },
+    {
+      "x": 8861,
+      "y": 3892,
+      "status": "ok",
+      "bytes": 379,
+      "sha256": "4f4dc073b445bd07622b7c6e7ec03d9179116809823229b67ffc8d49f4c34560",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8861/3892.pbf"
+    },
+    {
+      "x": 8861,
+      "y": 3889,
+      "status": "ok",
+      "bytes": 495,
+      "sha256": "92d4592e66a7eb8e031333ec69e04620a417751725586adcacae2415828a8586",
+      "districts": [
+        "Airport"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8861/3889.pbf"
+    },
+    {
+      "x": 8852,
+      "y": 3891,
+      "status": "ok",
+      "bytes": 5190,
+      "sha256": "7095dca15b3776348b082638be48638138af729faaea383efe38cdeaf120540d",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8852/3891.pbf"
+    },
+    {
+      "x": 8852,
+      "y": 3892,
+      "status": "ok",
+      "bytes": 7795,
+      "sha256": "fccca4961a0e0391a54dbb3d40843b2f4e1be9882df555fb30987073ea6561c6",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8852/3892.pbf"
+    },
+    {
+      "x": 8852,
+      "y": 3893,
+      "status": "ok",
+      "bytes": 4006,
+      "sha256": "9ebc814dd13ef8ddca0c732cc187d4707ea11c6708aecfb9441b6fe91d359a3d",
+      "districts": [
+        "Svolvaer",
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8852/3893.pbf"
+    },
+    {
+      "x": 8852,
+      "y": 3890,
+      "status": "ok",
+      "bytes": 3011,
+      "sha256": "3b473a36db38484bd26d04769721d4c610967c5fb1298285f515b871da954179",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8852/3890.pbf"
+    },
+    {
+      "x": 8853,
+      "y": 3890,
+      "status": "ok",
+      "bytes": 6322,
+      "sha256": "bb4edab6ca4729988ce4096d5d18338dc677cee7c27718cde507463b39b8cf32",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8853/3890.pbf"
+    },
+    {
+      "x": 8853,
+      "y": 3893,
+      "status": "ok",
+      "bytes": 3927,
+      "sha256": "18109e0196f006c6732d28c71b566ff0a7606970051fb460bcb00b2fc827d57a",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8853/3893.pbf"
+    },
+    {
+      "x": 8853,
+      "y": 3891,
+      "status": "ok",
+      "bytes": 14808,
+      "sha256": "fc91e9880ff578152a9f895c31c2b945254ac1c3bc121c77f0598c1890388541",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8853/3891.pbf"
+    },
+    {
+      "x": 8854,
+      "y": 3892,
+      "status": "ok",
+      "bytes": 42103,
+      "sha256": "224d249b0967ffd8217a50b6538a3fe32e5817084ff918ec898a6a276b8364c2",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8854/3892.pbf"
+    },
+    {
+      "x": 8853,
+      "y": 3892,
+      "status": "ok",
+      "bytes": 20405,
+      "sha256": "1a488538c258147cb311cf243035a843b0a88adcae53087db332cda48082d215",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8853/3892.pbf"
+    },
+    {
+      "x": 8854,
+      "y": 3893,
+      "status": "ok",
+      "bytes": 7574,
+      "sha256": "5811fd5d1aeaac8204112e647a5116bc06562fe58e2bf55cf149517c38683839",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8854/3893.pbf"
+    },
+    {
+      "x": 8855,
+      "y": 3890,
+      "status": "ok",
+      "bytes": 9205,
+      "sha256": "ee48b82c1feb24e1fb8a17e814671c3d7f2803beb34cc22adc3011c6472e1e2b",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8855/3890.pbf"
+    },
+    {
+      "x": 8854,
+      "y": 3890,
+      "status": "ok",
+      "bytes": 13120,
+      "sha256": "b5c6b9b6aae50ccbcc33f58e70fdd823b4303f5308ebf239ae8f3eabd7433691",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8854/3890.pbf"
+    },
+    {
+      "x": 8854,
+      "y": 3891,
+      "status": "ok",
+      "bytes": 31478,
+      "sha256": "233fb09519d15c79cc402db8ad5cf09f2d96fd834d1d3b660568f114dc7d1bd4",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8854/3891.pbf"
+    },
+    {
+      "x": 8856,
+      "y": 3890,
+      "status": "ok",
+      "bytes": 2517,
+      "sha256": "fb3ab76f4033d16e9d6e28cd219d1e73bf210a9f967a6af2d20c36a372a46201",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8856/3890.pbf"
+    },
+    {
+      "x": 8855,
+      "y": 3892,
+      "status": "ok",
+      "bytes": 25311,
+      "sha256": "3ea545ac2e347c1c4d3f6ef7a9f9d409376ff671130163945b10d8719208461c",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8855/3892.pbf"
+    },
+    {
+      "x": 8855,
+      "y": 3891,
+      "status": "ok",
+      "bytes": 26244,
+      "sha256": "94ed58da5723167bb7541c61420e1ccc58e1353ef27e24df6c22148051e03bdf",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8855/3891.pbf"
+    },
+    {
+      "x": 8855,
+      "y": 3893,
+      "status": "ok",
+      "bytes": 3159,
+      "sha256": "8492132937dc4e99ee9b23eefe9a837ed09fb1e382f484294762ff7537cbb43e",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8855/3893.pbf"
+    },
+    {
+      "x": 8856,
+      "y": 3893,
+      "status": "ok",
+      "bytes": 98,
+      "sha256": "8ea45c0f8e5e527e6a495111457bbce42c5cfcea5af3b4f0002eb3104a1c3eb6",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8856/3893.pbf"
+    },
+    {
+      "x": 8856,
+      "y": 3891,
+      "status": "ok",
+      "bytes": 3912,
+      "sha256": "1731b77a7d5219755ff3d35c9d76ba1c7553cc1ee13c05877e142b5392d83772",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8856/3891.pbf"
+    },
+    {
+      "x": 8856,
+      "y": 3892,
+      "status": "ok",
+      "bytes": 881,
+      "sha256": "df41ca134fd57403384a391ee491a862b4f6ef0f6d62c5aa1ff93840ac9e3b29",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8856/3892.pbf"
+    },
+    {
+      "x": 8857,
+      "y": 3893,
+      "status": "ok",
+      "bytes": 540,
+      "sha256": "2d306a5f882e430fb2f07df1c271a7e6c6f4b3668edc8137e1bdb6998163d306",
+      "districts": [
+        "Svolvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8857/3893.pbf"
+    },
+    {
+      "x": 8837,
+      "y": 3903,
+      "status": "ok",
+      "bytes": 903,
+      "sha256": "1985d948904542b166f764ae1d2fefbb8943771e2ecefa5eefdb3483147edacc",
+      "districts": [
+        "Henningsvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8837/3903.pbf"
+    },
+    {
+      "x": 8837,
+      "y": 3901,
+      "status": "ok",
+      "bytes": 964,
+      "sha256": "b65d2c14e8502d7954aa3b1efc1c658db20c94eb9ad20a5d0e37a8dacf63fa6a",
+      "districts": [
+        "Henningsvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8837/3901.pbf"
+    },
+    {
+      "x": 8837,
+      "y": 3902,
+      "status": "ok",
+      "bytes": 2414,
+      "sha256": "b46f17391bc5d58f0d2bf6a29b28c38a2bde5bad51dd8e8b329e8420a7a294a9",
+      "districts": [
+        "Henningsvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8837/3902.pbf"
+    },
+    {
+      "x": 8838,
+      "y": 3901,
+      "status": "ok",
+      "bytes": 11636,
+      "sha256": "8182d241448777b640da828a741c921c159e31f1f4fcc076d8ea66c3a77e439e",
+      "districts": [
+        "Henningsvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8838/3901.pbf"
+    },
+    {
+      "x": 8838,
+      "y": 3903,
+      "status": "ok",
+      "bytes": 2768,
+      "sha256": "5b039f6dbdb92cc8632fa40b0ff5c5cbc258da700cda533dae357a80398e31a1",
+      "districts": [
+        "Henningsvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8838/3903.pbf"
+    },
+    {
+      "x": 8839,
+      "y": 3902,
+      "status": "ok",
+      "bytes": 1922,
+      "sha256": "1d4b686ac23b0c0dd857090975adde75b0cd34c8c58f1d6e4e7b46d4f83fc043",
+      "districts": [
+        "Henningsvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8839/3902.pbf"
+    },
+    {
+      "x": 8839,
+      "y": 3901,
+      "status": "ok",
+      "bytes": 4388,
+      "sha256": "514e29b153b53d3e84b6c5eac6b85d4f932d79aeb8275b8173dc41e3fd7f2665",
+      "districts": [
+        "Henningsvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8839/3901.pbf"
+    },
+    {
+      "x": 8838,
+      "y": 3902,
+      "status": "ok",
+      "bytes": 27612,
+      "sha256": "344265c62b717abf76beb129fdc79614283cc041b0a7628ecc91d7f8c8e39b04",
+      "districts": [
+        "Henningsvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8838/3902.pbf"
+    },
+    {
+      "x": 8839,
+      "y": 3903,
+      "status": "ok",
+      "bytes": 1274,
+      "sha256": "10414f6617924147a5d069e8cab7036a7f19f86ccf678e43bed0a8e229e2b833",
+      "districts": [
+        "Henningsvaer"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8839/3903.pbf"
+    },
+    {
+      "x": 8849,
+      "y": 3895,
+      "status": "ok",
+      "bytes": 11351,
+      "sha256": "58e9bab29983d61034c57652b3be6cd5e4d2deef1b8188e1f3a272e9b81144ec",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8849/3895.pbf"
+    },
+    {
+      "x": 8849,
+      "y": 3893,
+      "status": "ok",
+      "bytes": 5838,
+      "sha256": "e7a4776ad27a58004d2eb8a609b71c90bb6675f0c08d9eac8ceb7c163c7c52d4",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8849/3893.pbf"
+    },
+    {
+      "x": 8849,
+      "y": 3894,
+      "status": "ok",
+      "bytes": 10018,
+      "sha256": "8b7779e2ef90363e8794cdff78fbd7ebd4a08a64f8e50863293190aa23963320",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8849/3894.pbf"
+    },
+    {
+      "x": 8850,
+      "y": 3893,
+      "status": "ok",
+      "bytes": 5817,
+      "sha256": "73577c398973c9f591f6057d6ddb99990981196f7a43f0357a0760281971bdc3",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8850/3893.pbf"
+    },
+    {
+      "x": 8849,
+      "y": 3896,
+      "status": "ok",
+      "bytes": 1445,
+      "sha256": "e487be8ef16868589c18a834b9e70bfe878219088567e388301b6a3d6ef54ba0",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8849/3896.pbf"
+    },
+    {
+      "x": 8850,
+      "y": 3894,
+      "status": "ok",
+      "bytes": 17368,
+      "sha256": "c17677ffcfcbcb6aef75e2ab073ac081c2fcc75918e29c10e46971c519d4379a",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8850/3894.pbf"
+    },
+    {
+      "x": 8850,
+      "y": 3895,
+      "status": "ok",
+      "bytes": 31233,
+      "sha256": "708bc9b3c4a4ce784ddef0bd6bbf08eb58f3e552e810f0bbb17f839ca9d05541",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8850/3895.pbf"
+    },
+    {
+      "x": 8850,
+      "y": 3896,
+      "status": "ok",
+      "bytes": 1620,
+      "sha256": "0202e0a1dd1e315b231f6002e1b2fb4137501769909c0aeb8eeec5c00dabdac6",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8850/3896.pbf"
+    },
+    {
+      "x": 8851,
+      "y": 3893,
+      "status": "ok",
+      "bytes": 4296,
+      "sha256": "49d4c5b3718e66a89ad7d423664700c3ff7756815490d8cca0f8e4d6af261706",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8851/3893.pbf"
+    },
+    {
+      "x": 8851,
+      "y": 3895,
+      "status": "ok",
+      "bytes": 14305,
+      "sha256": "984dc1b7a6239b72050545e6bbad1ff5323b680d1b606cb0f706fc520c0fd9d0",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8851/3895.pbf"
+    },
+    {
+      "x": 8851,
+      "y": 3894,
+      "status": "ok",
+      "bytes": 17783,
+      "sha256": "7248db96ae0ad3c08a844d530646e8400cc5b59a85013debf11780290ae22410",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8851/3894.pbf"
+    },
+    {
+      "x": 8852,
+      "y": 3896,
+      "status": "ok",
+      "bytes": 277,
+      "sha256": "ee5d0f092c811d7516bc51773bd7f4c177a97f0e0cec98dd642870138df3da91",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8852/3896.pbf"
+    },
+    {
+      "x": 8852,
+      "y": 3895,
+      "status": "ok",
+      "bytes": 117,
+      "sha256": "b226bad304983475dd0adb59ae275826709f510e23ea1e1270b38f9f9abf8145",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8852/3895.pbf"
+    },
+    {
+      "x": 8851,
+      "y": 3896,
+      "status": "ok",
+      "bytes": 563,
+      "sha256": "5c5dd2d6c68b48355201dfeb594514f53d8face8d2b2f9e2a912150ccf4a143f",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8851/3896.pbf"
+    },
+    {
+      "x": 8852,
+      "y": 3894,
+      "status": "ok",
+      "bytes": 3684,
+      "sha256": "cdf06153c1009ef95a0a9446a2c887a64b7e7a1b8bacca95ce8a967f744cade4",
+      "districts": [
+        "Kabelvag"
+      ],
+      "url": "https://tiles.openfreemap.org/planet/20261220_080001_pt/14/8852/3894.pbf"
+    }
+  ]
+}
