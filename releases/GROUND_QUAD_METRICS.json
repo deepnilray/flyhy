@@ -1,0 +1,18 @@
+{
+  "ground_clear_before.png": {
+    "xParity": 3.967,
+    "yParity": 3.448
+  },
+  "ground_clear_after.png": {
+    "xParity": 1.019,
+    "yParity": 0.993
+  },
+  "ground_rain_before.png": {
+    "xParity": 5.118,
+    "yParity": 4.172
+  },
+  "ground_rain_after.png": {
+    "xParity": 1.024,
+    "yParity": 1.002
+  }
+}

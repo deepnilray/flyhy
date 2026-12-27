@@ -1,0 +1,178 @@
+{
+  "stats": {
+    "rain_rejected_atlas": {
+      "calls": 19,
+      "triangles": 110000,
+      "gl": 0,
+      "active": true,
+      "grass": {
+        "grass": 66734,
+        "mossTriangles": 0,
+        "leavesOrMotes": "off",
+        "birds": 0,
+        "draws": 14,
+        "rebuildMs": 113.6,
+        "singleBlades": 704,
+        "grassCards": {
+          "cards": 8804,
+          "blades": 66030,
+          "triangles": 35216,
+          "draws": 13,
+          "variants": 8,
+          "cache": 33,
+          "built": 33,
+          "pending": 0,
+          "rebuildMs": 0,
+          "maxBuildMs": 146.7,
+          "roads": 150460,
+          "excludedRoad": 56,
+          "excludedBuilding": 0,
+          "mode": "high",
+          "touch": {
+            "stamps": 0,
+            "peak": 0,
+            "resolution": [
+              64,
+              64
+            ],
+            "span": 24
+          },
+          "atlasSource": "CC0 Tevy foliage bake",
+          "scatter": "deterministic cross-chunk Poisson clumped",
+          "minSeparation": 0.34,
+          "visibleChunks": 12,
+          "clumps": 4402,
+          "reused": 3260,
+          "rootContacts": 240,
+          "rootContactDraws": 1,
+          "groundedChunks": 0,
+          "maxRootCorrection": 0,
+          "nearFlowerClumps": 52
+        },
+        "stones": 12,
+        "flock": {
+          "count": 0,
+          "steps": 0
+        }
+      },
+      "satellite": true,
+      "textureUnits": 32
+    },
+    "rain_original_grass": {
+      "calls": 19,
+      "triangles": 181644,
+      "gl": 0,
+      "active": true,
+      "grass": {
+        "grass": 67792,
+        "mossTriangles": 0,
+        "leavesOrMotes": "off",
+        "birds": 0,
+        "draws": 14,
+        "rebuildMs": 7.2,
+        "singleBlades": 352,
+        "grassCards": {
+          "cards": 8992,
+          "blades": 67440,
+          "triangles": 35968,
+          "draws": 13,
+          "variants": 8,
+          "cache": 33,
+          "built": 33,
+          "pending": 0,
+          "rebuildMs": 0,
+          "maxBuildMs": 18.9,
+          "roads": 150460,
+          "excludedRoad": 51,
+          "excludedBuilding": 0,
+          "mode": "high",
+          "touch": {
+            "stamps": 0,
+            "peak": 0,
+            "resolution": [
+              64,
+              64
+            ],
+            "span": 24
+          },
+          "scatter": "deterministic cross-chunk Poisson hard-core",
+          "minSeparation": 0.34,
+          "visibleChunks": 12,
+          "clumps": 4496,
+          "reused": 3776,
+          "rootContacts": 240,
+          "rootContactDraws": 1,
+          "groundedChunks": 0,
+          "maxRootCorrection": 0,
+          "nearFlowerClumps": 55
+        },
+        "stones": 12,
+        "flock": {
+          "count": 0,
+          "steps": 0
+        }
+      },
+      "satellite": true,
+      "textureUnits": 32
+    },
+    "rain_corrected_meadow": {
+      "calls": 19,
+      "triangles": 187132,
+      "gl": 0,
+      "active": true,
+      "grass": {
+        "grass": 73139,
+        "mossTriangles": 0,
+        "leavesOrMotes": "off",
+        "birds": 0,
+        "draws": 14,
+        "rebuildMs": 27.8,
+        "singleBlades": 704,
+        "grassCards": {
+          "cards": 9658,
+          "blades": 72435,
+          "triangles": 38632,
+          "draws": 13,
+          "variants": 8,
+          "cache": 33,
+          "built": 33,
+          "pending": 0,
+          "rebuildMs": 0,
+          "maxBuildMs": 35.4,
+          "roads": 150460,
+          "excludedRoad": 56,
+          "excludedBuilding": 0,
+          "mode": "high",
+          "touch": {
+            "stamps": 0,
+            "peak": 0,
+            "resolution": [
+              64,
+              64
+            ],
+            "span": 24
+          },
+          "atlasSource": "original procedural meadow, no ornamental plants",
+          "scatter": "deterministic cross-chunk Poisson hard-core",
+          "minSeparation": 0.34,
+          "visibleChunks": 12,
+          "clumps": 4829,
+          "reused": 3572,
+          "rootContacts": 240,
+          "rootContactDraws": 1,
+          "groundedChunks": 0,
+          "maxRootCorrection": 0,
+          "nearFlowerClumps": 0
+        },
+        "stones": 12,
+        "flock": {
+          "count": 0,
+          "steps": 0
+        }
+      },
+      "satellite": true,
+      "textureUnits": 32
+    }
+  },
+  "errors": []
+}

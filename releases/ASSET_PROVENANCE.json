@@ -1,0 +1,78 @@
+[
+  {
+    "id": "boathouse",
+    "source": "https://tevy.dev/models/boathouse/v2/lod2.glb",
+    "sourceSHA256": "cf316d558e840db81d9d511a19c8e8086e364e9f671b677c00ac2aa7b2ce1a53",
+    "sourceBytes": 97328,
+    "license": "CC0-1.0",
+    "author": "Tevy",
+    "version": 2,
+    "triangles": 342,
+    "bytes": 126628,
+    "sha256": "d5cf48cb294a76fd9bb6664f0aa5f9bc368d3302a6be36a09a0e42398809b10f",
+    "url": "assets/scenery/boathouse.glb",
+    "optional": true,
+    "dimensions": {
+      "x": 4.8,
+      "y": 5.033,
+      "z": 8.568
+    }
+  },
+  {
+    "id": "delivery-van",
+    "source": "https://tevy.dev/models/delivery-van/v1/lod2.glb",
+    "sourceSHA256": "4c6d165e7ed863c8aabba89af2b8e38ac4ec9f0529e4ee0c362161e6bc6c7d79",
+    "sourceBytes": 66908,
+    "license": "CC0-1.0",
+    "author": "Tevy",
+    "version": 1,
+    "triangles": 3253,
+    "bytes": 86240,
+    "sha256": "cbf6cbc2893333ebe01ef2e6de0d8116d05f8f96dd028e9bb552ac3b0d998e08",
+    "url": "assets/scenery/delivery-van.glb",
+    "optional": true,
+    "dimensions": {
+      "x": 2.455,
+      "y": 2.55,
+      "z": 5.948
+    }
+  },
+  {
+    "id": "traffic-cone",
+    "source": "https://tevy.dev/models/traffic-cone/v1/lod2.glb",
+    "sourceSHA256": "0a33a085592f7cea1180fc2b1afee830f63c1763ce65efd7be3824edfa7eff3a",
+    "sourceBytes": 52216,
+    "license": "CC0-1.0",
+    "author": "Tevy",
+    "version": 1,
+    "triangles": 191,
+    "bytes": 57036,
+    "sha256": "845e066d8e775f89fb64556b10401a08701ebc5cf0a32a38b887faaedec3ef66",
+    "url": "assets/scenery/traffic-cone.glb",
+    "optional": true,
+    "dimensions": {
+      "x": 0.38,
+      "y": 0.75,
+      "z": 0.38
+    }
+  },
+  {
+    "id": "wooden-crate",
+    "source": "https://tevy.dev/models/wooden-crate/v1/lod2.glb",
+    "sourceSHA256": "0c99b5483c076a6785950466dc73ab7d8b424c0a3f98473d313f825051b92ece",
+    "sourceBytes": 76296,
+    "license": "CC0-1.0",
+    "author": "Tevy",
+    "version": 1,
+    "triangles": 36,
+    "bytes": 92776,
+    "sha256": "c292b488ba082454e2be6b39e8e13324315980de4d043ee60d3609705f3463d2",
+    "url": "assets/scenery/wooden-crate.glb",
+    "optional": true,
+    "dimensions": {
+      "x": 0.603,
+      "y": 0.603,
+      "z": 0.602
+    }
+  }
+]

@@ -1,0 +1,13 @@
+# V21 near-water correction
+
+Matched actual renderer pose: camera (-1150, 32, 3320), target (-4000, 12, 1700), day/storm, 720×446. Full Kartverket terrain fixture (not entire gameplay scene) with actual Haze, Gerstner detail, coastal optical depth, and storm geometry, adaptive terrain scheduler. Planar pass deliberately disabled to match original independent QA's software-warmup mirror weight 0. Real source 10m DEM verified complete with existing fine alpine patch. No map, collision, coastline, shader texture, FFT, planar pass or low preset modifications.
+
+Root cause: V20 storm-only shader added a synthetic .79/.86/.91 linear RGB sky gap into existing reflection at up to 75%; high sloped Schlick Fresnel contrast amplified into silver ice patches. Periodic wave slopes near grazing angles remained individually visible after long-range handoff, creating zebra bars. This was not the genuine planar mirror, which was inactive.
+
+V1 changes only in storm-water.js: replace fake sky gap with bounded existing atmosphere radiance and broad rough-angular reflection, mix unresolved Fresnel toward a stable broad value, reduce excess storm peak whitewater, preserve geometry/analytic wave slopes, retain genuine planar and mapped local DEM samples. No new sampler, texture, pass, geometry or draw. No effect when storm weight 0. V2 additionally strengthens unresolved approximation beyond 320m, while preserving V1 exactly at distances ≤320m.
+
+At same fixed pose V1: foreground bright pixels (luma >150) 8.87%→1.40%, distant 37.87%→0.087%, distant vertical neighboring pixel delta 18.73→7.68 and neighboring row mean delta 4.33→2.10. Actual visible storm waves remain (near 37,249 vertices /73,728 triangles). Both actual renders GL error 0; no console errors. Clear/Low isolated renderer 720×446 output byte-identical SHA ce263548285565aff0136b97617db21c8049800333902d25e98c88edab7a7cf2. Independent render fixture terrain mesh scheduling between captures causes small varying total triangles/draw counts; no change to storm geometry/draw cost. No device-FPS claim based on SwiftShader.
+
+Original V1 and V2 source and captures kept separate; reference screenshot not copied or reused.
+
+Final V2 actual capture: v2_flyhy_v21_waterfix_storm_t2.png. Foreground *all* reported luminance metrics remain exactly V1. Far vertical jump 7.57 vs 18.73 original, far mean row jump 1.95 vs 4.33. Horizon row jump 0.47 vs 0.94 original; bright horizon >150 fraction 0% vs 39.606%. GL0, zero console errors, baseline and V2 60 draws and 190,888 total triangles in same terrain fixture. V2 source SHA cc8128c75dcf3cee63e62ef1c6deb975466e7d5203383803d44ced8877e0d637. Ready for root merge; no local root edits.

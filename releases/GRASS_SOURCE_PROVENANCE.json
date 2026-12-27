@@ -1,0 +1,59 @@
+[
+  {
+    "id": "grass-clump",
+    "source": "https://tevy.dev/models/grass-clump/v1/lod0.glb",
+    "sourceSHA256": "c29abb5fec295815a295a92df096ceb0522e72c43d0bda3d7e7b4f4363ca4fb3",
+    "sourceBytes": 882196,
+    "license": "CC0-1.0",
+    "author": "Tevy",
+    "version": 1,
+    "triangles": 4916,
+    "bytes": 1153840,
+    "sha256": "4971d6d30df414b6c943affa9c7c4256da356b0004a794843556e86125f4835a",
+    "url": "assets/scenery/grass-clump.glb",
+    "optional": true,
+    "dimensions": {
+      "x": 0.925,
+      "y": 0.708,
+      "z": 0.993
+    }
+  },
+  {
+    "id": "meadow-grass-patch",
+    "source": "https://tevy.dev/models/meadow-grass-patch/v1/lod0.glb",
+    "sourceSHA256": "9eae3876877776adb5e52a6a627b2567e205a9c4a608a68a9dbbbc1a485c36c8",
+    "sourceBytes": 928372,
+    "license": "CC0-1.0",
+    "author": "Tevy",
+    "version": 1,
+    "triangles": 11024,
+    "bytes": 1326236,
+    "sha256": "77be5f6f2268a10fe745b820cc4f640a97a11cae133e2b2db76b882fe302265c",
+    "url": "assets/scenery/meadow-grass-patch.glb",
+    "optional": true,
+    "dimensions": {
+      "x": 1.886,
+      "y": 0.761,
+      "z": 1.954
+    }
+  },
+  {
+    "id": "wildflower-patch",
+    "source": "https://tevy.dev/models/wildflower-patch/v1/lod0.glb",
+    "sourceSHA256": "8fd2262da4a62e4d16c97f4bfd24c0aff1498f08fa34c3245cee13a40aefc096",
+    "sourceBytes": 586924,
+    "license": "CC0-1.0",
+    "author": "Tevy",
+    "version": 1,
+    "triangles": 3860,
+    "bytes": 777752,
+    "sha256": "009340d9f3b804314dc5cada770d1e915d754da56154e10b71482c5bd2912f62",
+    "url": "assets/scenery/wildflower-patch.glb",
+    "optional": true,
+    "dimensions": {
+      "x": 1.189,
+      "y": 0.535,
+      "z": 1.143
+    }
+  }
+]

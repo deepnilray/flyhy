@@ -1,0 +1,24 @@
+{
+  "albedo-rough": {
+    "file": "natural-albedo-rough.webp",
+    "bytes": 688902,
+    "sha256": "344ef4518a30bb65786bb6bca5aaf9b03161db893984a3c866299285711c6685",
+    "size": [
+      1536,
+      512
+    ],
+    "lossless": false,
+    "alphaLossless": true
+  },
+  "normal-ao-height": {
+    "file": "natural-normal-ao-height.webp",
+    "bytes": 2029232,
+    "sha256": "08956d04f5207b9c207000364e83d83336cb2031a360df377697faf4317b063d",
+    "size": [
+      1536,
+      512
+    ],
+    "lossless": true,
+    "alphaLossless": true
+  }
+}

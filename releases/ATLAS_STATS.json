@@ -1,0 +1,92 @@
+{
+  "width": 1024,
+  "height": 512,
+  "bytes": 536014,
+  "sha256": "9884f7cc1cc25ca98cbbd4a778ab5e59008c50925d364e918bf2a16d111d42ed",
+  "variants": [
+    {
+      "variant": 0,
+      "alphaCoverage": 0.1439693524468611,
+      "bbox": [
+        63,
+        31,
+        448,
+        470
+      ]
+    },
+    {
+      "variant": 1,
+      "alphaCoverage": 0.14628204222865618,
+      "bbox": [
+        47,
+        32,
+        462,
+        470
+      ]
+    },
+    {
+      "variant": 2,
+      "alphaCoverage": 0.14534637384365512,
+      "bbox": [
+        78,
+        30,
+        432,
+        471
+      ]
+    },
+    {
+      "variant": 3,
+      "alphaCoverage": 0.13932631876279924,
+      "bbox": [
+        66,
+        31,
+        453,
+        478
+      ]
+    },
+    {
+      "variant": 4,
+      "alphaCoverage": 0.3118070757714851,
+      "bbox": [
+        77,
+        28,
+        404,
+        492
+      ]
+    },
+    {
+      "variant": 5,
+      "alphaCoverage": 0.2917166866746699,
+      "bbox": [
+        87,
+        27,
+        428,
+        492
+      ]
+    },
+    {
+      "variant": 6,
+      "alphaCoverage": 0.286950074147306,
+      "bbox": [
+        90,
+        25,
+        425,
+        492
+      ]
+    },
+    {
+      "variant": 7,
+      "alphaCoverage": 0.29784266647835606,
+      "bbox": [
+        95,
+        41,
+        411,
+        491
+      ]
+    }
+  ],
+  "webpBytes": 210278,
+  "webpSHA256": "53e16e705ea98ba57ea1a919053eb078d1d92d1b7568b42fcc7f69b4b785e16c",
+  "webpRGBMeanAbsError": 2.8183721150881187,
+  "alphaMaxError": 0
+}

@@ -1,0 +1,17 @@
+{
+  "frames": 108,
+  "capturedSource": "CMU subject 16 trial 33 slow walk, stop",
+  "capturedSeconds": 2.36667,
+  "plantedSamples": 138,
+  "plantGapMinM": 0.003999787836964685,
+  "plantGapMaxM": 0.004000372823966991,
+  "swingGapMinM": 0.006654558260873422,
+  "swingGapMaxM": 0.07258162416275855,
+  "maxPlantedSoleCentroidFrameDeltaM": 0.004655669340509548,
+  "maxIKErrorM": 2.6241965324367275e-07,
+  "actorRootTravelM": 1.4983636458918437,
+  "radioMax": 1,
+  "headTurnMax": 1,
+  "GL": 0,
+  "pageErrors": 0
+}

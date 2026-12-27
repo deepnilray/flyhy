@@ -1,0 +1,74 @@
+[
+  {
+    "id": "asphalt_track",
+    "kind": "albedo",
+    "file": "asphalt_track_albedo.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_diff_1k.jpg",
+    "md5": "92e0682878c39430e521cce235ac1f75",
+    "sha256": "05c4e79cd99160075969d37bfc6ef72be262153a410bb45510b2c23f7303894c",
+    "bytes": 858925
+  },
+  {
+    "id": "asphalt_track",
+    "kind": "normal",
+    "file": "asphalt_track_normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_nor_gl_1k.jpg",
+    "md5": "d61d8e22e24ea0e44873b9c9c97d4e0c",
+    "sha256": "18caf02427a7cd9cd577ceae5aa9daa7bb3ffba60598e2df8aaf75d1925a8a94",
+    "bytes": 832851
+  },
+  {
+    "id": "asphalt_track",
+    "kind": "arm",
+    "file": "asphalt_track_arm.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_arm_1k.jpg",
+    "md5": "f38c5981fb7f8e8c9a8a42726d7fe5a5",
+    "sha256": "1ad38c055c97547802912facec609ee6deda2dc9bc2f048f36ea484e5f5ccb6e",
+    "bytes": 529896
+  },
+  {
+    "id": "asphalt_track",
+    "kind": "height",
+    "file": "asphalt_track_height.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_disp_1k.jpg",
+    "md5": "b28970fde2a5c20efa71a8e377ed426f",
+    "sha256": "08f2b7352fdc6491c751405c09ff9171c80f40ad3dc6dc0b798b9cc7c5d302e5",
+    "bytes": 280742
+  },
+  {
+    "id": "concrete_floor_01",
+    "kind": "albedo",
+    "file": "concrete_floor_01_albedo.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_01/concrete_floor_01_diff_1k.jpg",
+    "md5": "187065cfc20a35eb421eac6d4f38c58f",
+    "sha256": "db7c800f1464359b5f359fc743e82ac51b34e014fdfd53844f4af34bb1949229",
+    "bytes": 755740
+  },
+  {
+    "id": "concrete_floor_01",
+    "kind": "normal",
+    "file": "concrete_floor_01_normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_01/concrete_floor_01_nor_gl_1k.jpg",
+    "md5": "3862d48eb9495b302652cac825738876",
+    "sha256": "28be1f6fa82eeab137c84954bf7ea0f5d8a4434352d01c29f15e20926eb7227e",
+    "bytes": 909898
+  },
+  {
+    "id": "concrete_floor_01",
+    "kind": "arm",
+    "file": "concrete_floor_01_arm.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_01/concrete_floor_01_arm_1k.jpg",
+    "md5": "146fe392b094a93768ba67216ea025d1",
+    "sha256": "44e3a0d18db295998c8af56ecc80095821e719e134974609aa92e5436709dabd",
+    "bytes": 177301
+  },
+  {
+    "id": "concrete_floor_01",
+    "kind": "height",
+    "file": "concrete_floor_01_height.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_01/concrete_floor_01_disp_1k.jpg",
+    "md5": "73834804736c950a488d159cd2bf6bc9",
+    "sha256": "6af0b602e20f766db96365647c8b0a7d3c66fb6674754da61cb5db0d83a9d40d",
+    "bytes": 334299
+  }
+]

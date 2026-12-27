@@ -1,0 +1,13 @@
+{
+  "frames": 108,
+  "plantedSamples": 114,
+  "plantGapMinM": 0.003999799018600569,
+  "plantGapMaxM": 0.004000317006782516,
+  "swingGapMinM": 0.0005495621445144039,
+  "swingGapMaxM": 0.08860957244054646,
+  "maxPlantedFootFrameDriftM": 1.2530776406143998e-07,
+  "maxIKErrorM": 2.525305444336823e-07,
+  "actorRootTravelM": 2.7138898711979564,
+  "radioMax": 1,
+  "headTurnMax": 1
+}

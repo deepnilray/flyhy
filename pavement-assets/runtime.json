@@ -1,0 +1,24 @@
+{
+  "albedo-rough": {
+    "file": "pavement-albedo-rough.webp",
+    "bytes": 370668,
+    "sha256": "e76a5990d8151929793ae16742006af70af7ac8c9a7ec46c6a46183343112f58",
+    "size": [
+      1024,
+      512
+    ],
+    "lossless": false,
+    "alphaLossless": true
+  },
+  "normal-ao-height": {
+    "file": "pavement-normal-ao-height.webp",
+    "bytes": 997276,
+    "sha256": "37769f93dd7643236290561214890e14e4de72f8b797c1d5ff97ac29ae741371",
+    "size": [
+      1024,
+      512
+    ],
+    "lossless": true,
+    "alphaLossless": true
+  }
+}
