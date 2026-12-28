@@ -1,0 +1,50 @@
+{
+  "framesRendered": 46,
+  "originalFrameCount": 108,
+  "unchangedFrameRanges": [
+    [
+      1,
+      36
+    ],
+    [
+      83,
+      108
+    ]
+  ],
+  "baselineReconstructedRig": {
+    "arms": {
+      "L": {
+        "upperAngleRangeDegrees": 43.572005830995764,
+        "forearmRangeDegrees": 127.45157446802664,
+        "handTravelMeters": 0.5268204104888632
+      },
+      "R": {
+        "upperAngleRangeDegrees": 8.537736462515939e-07,
+        "forearmRangeDegrees": 0.0,
+        "handTravelMeters": 0.0
+      }
+    },
+    "soleGapMinM": 0.003999792876039976,
+    "soleGapMaxM": 0.0040002973635978375,
+    "ikMaxM": 2.3847820242747407e-07
+  },
+  "correctedActualRenderedRig": {
+    "arms": {
+      "L": {
+        "upperAngleRangeDegrees": 44.904957253070194,
+        "forearmRangeDegrees": 127.70789082466584,
+        "handTravelMeters": 0.5325726327914484
+      },
+      "R": {
+        "upperAngleRangeDegrees": 32.04290369508451,
+        "forearmRangeDegrees": 70.59061866761981,
+        "handTravelMeters": 0.2873393103485572
+      }
+    },
+    "soleGapMinM": 0.003999792876039976,
+    "soleGapMaxM": 0.0040002973635978375,
+    "ikMaxM": 2.3847820242747407e-07
+  },
+  "GL": 0,
+  "pageErrors": 0
+}
