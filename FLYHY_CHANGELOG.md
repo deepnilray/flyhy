@@ -8,4 +8,5 @@
 - FLY-005: V42 valid approach terrain warning correction, independently approved; [PR #8](https://github.com/deepnilray/flyhy/pull/8) merged `dea12c813436fa6a36459def70c3c7792ebfe3b6`; 114 integrated safety cases and actual public WebGL2 startup verified.
 - FLY-012: V43 clear central flight composition and edge-mounted Full controls; [PR #9](https://github.com/deepnilray/flyhy/pull/9) merged `8681ac4707fc841366aaf556a69aeb6eb0e7afa7`; integrated and live real 3D center/configuration pass.
 - FLY-014: V44 bounded explicit Low resolution floor, pure wrapper preserving Auto, Medium, High. [PR #10](https://github.com/deepnilray/flyhy/pull/10) merged `c74cb85112ecb000058a0a02e801e1539751c595`; exact served app+wrapper+visual and public WebGL2 506×234 at CSS844×390 verified.
-- FLY-015: V45 required 3D dynamic module failure recovery, actual seven cases independently approved; pending public verification.
+- FLY-015: V45 required 3D dynamic module failure recovery, [PR #11](https://github.com/deepnilray/flyhy/pull/11) merged `7cf25f7e612f7a6eaa30c9d2ea8a2f1da95bc038`; exact entry/loader/app and actual public interrupted→Retry→WebGL2 verified.
+- FLY-013: V46 whole-model chase camera fit, split static visual assets without altering data, independent and combined normal gameplay/split retry PASS; public verification pending.
