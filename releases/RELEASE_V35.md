@@ -1,0 +1,11 @@
+# V35 mobile cockpit and terrain repair
+
+The real-device screenshots from V34 showed missing mountain terrain, floating mapped scenery, an obstructed destination map and no readable cockpit instrument strip. Reproducing Day 1 with a mobile viewport exposed a terrain shader using 18 active fragment texture samplers, above WebGL2's guaranteed minimum of 16. The software renderer supported more than 16, explaining why a previous desktop emulation did not reveal the missing-ground failure.
+
+This release selects a bounded, standard PBR terrain shader during mobile view construction, before initial warm-up. It uses four actual active fragment samplers in the tested configuration. Measured terrain geometry, vertex colours, collision sampling, all 954 land tiles and the existing CC0 natural texture atlas remain; there is no substituted synthetic terrain. On the mobile path panorama cards are disabled rather than allowed to hide measured geometry. Desktop devices with at least 20 fragment textures keep the enhanced shader. A separate lightweight, legible cockpit instrument overlay remains visible in landscape mobile mode.
+
+The navigation chart now has separate HIDE and NEAR/ROUTE controls outside the canvas. The route fits ownship and the exact mission destination, with a highlighted target and direct numerical heading/turn guidance. The six-kilometre local view displays an explicit edge arrow when the target is off-map. At approach, the runway strip is drawn at its actual position. No mission or instrument panel is obscured by a toggle.
+
+QA: actual Chromium WebGL2 Day 1 menu -> cockpit -> held mobile power and pitch -> continuous climb, zero crashes/landings through 30 seconds; 954/954 measured land tiles and zero missing-known tiles; no shader or page errors. With reported fragment limit 16, all 42 linked programs remained within the limit (maximum 9; terrain 4). Route/local switch, collapse/restore, and collision checks across 844×390, 780×360, 667×320 and 915×412 found zero listed layout overlaps. The unchanged V34 flight physics passed its 24 regression cases. This is mobile emulation on software WebGL, not a physical-phone benchmark.
+
+V34 and V35 have separate immutable entry points, aster-v34.html and aster-v35.html. The root loads V35.
