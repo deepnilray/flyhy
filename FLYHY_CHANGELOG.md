@@ -27,3 +27,5 @@ Branch only. Staging commit [9b0f1713](https://github.com/deepnilray/flyhy/commi
 - FLY-023 at [`0152e7f6`](https://github.com/deepnilray/flyhy/commit/0152e7f618cb795f92ca334bdf953b6dbe38675d). Next change in sequence — FLY-024 — Mark unvisited optional Story beacons on both charts.
 
 - FLY-024 at [`872c770f`](https://github.com/deepnilray/flyhy/commit/872c770ff58eee498ff94000d2fb257a80bf5a7b). Next change in sequence — FLY-017 — Apply full-mode angular rates in aircraft axes.
+
+- FLY-017 at [`6af1b6f9`](https://github.com/deepnilray/flyhy/commit/6af1b6f909e60fe502d68ab63db50e00bc7e1505). Next change in sequence — FLY-025 — Interpolate bank through the short arc.

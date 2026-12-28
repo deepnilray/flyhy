@@ -16,3 +16,5 @@ Branch `engineering/flight-reliability-r1` follows `engine/rebuild` 9b4aa40. The
 - FLY-024 — Mark unvisited optional Story beacons on both charts verified after `0152e7f6`. Next check Full body rotation.
 
 - FLY-017 — Apply full-mode angular rates in aircraft axes verified after `872c770f`. Next check the ±π interpolation seam.
+
+- FLY-025 — Interpolate bank through the short arc verified after `6af1b6f9`. Next check which landing gear actually supports first contact.

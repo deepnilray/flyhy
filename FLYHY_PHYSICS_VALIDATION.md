@@ -15,3 +15,8 @@ Node 24.24.0, `node tests/body-attitude.mjs`, seed 96785, all three aircraft, 1,
 
 Reviewed [JSBSim FGPropagate.cpp, eBuss1](https://github.com/JSBSim-Team/jsbsim/blob/33e9bbf573c124d13e52e52ffe8594cd392be1a0/src/models/FGPropagate.cpp), LGPL-2.0-or-later. Original JS implementation with no upstream source or runtime dependency added.
 
+### FLY-025 • Interpolated bank
+
+At ±179° bank crossing the ±π seam, the live V48 render helper selected a 358° path. Its midpoint was upright during inverted flight. The app now wraps the difference before interpolation using the existing heading helper. `node tests/roll-interpolation.mjs` exercises the actual render helper at 28 combinations of direction, start and frame fraction. Maximum angular error fell from 180° to 2.55 × 10⁻¹⁴°, under the 10⁻⁹° limit. Heading, position and the committed simulation state were preserved. This is a numeric pose check. Screen recording remains outstanding.
+
+Reviewed [Godot 4.4 math_funcs.h, lerp_angle](https://github.com/godotengine/godot/blob/4c311cbee68c0b66ff8ebb8b0defdd9979dd2a41/core/math/math_funcs.h), MIT, as a reference for shortest-arc interpolation.

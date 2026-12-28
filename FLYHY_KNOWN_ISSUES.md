@@ -95,3 +95,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - P1 flight. In V48 with 60° bank and a pure pitch rate of 0.3 rad/s the one-step rotation error equalled the intended forward-axis change. The full solver had integrated body rates as Euler rates.
 - Compose the post-moment body rotation at each substep. The worst basis-vector error in 1,200 seeded draws fell from 0.02703 to 1.95 × 10⁻¹⁵. 24 fixed-clock replays match per aircraft across eight render schedules. Flight, runway, warning and rollout suites passed. The ±85° pitch limit remains. See [validation](FLYHY_PHYSICS_VALIDATION.md).
 - Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/body-attitude.mjs && node tests/bank-replay.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
+
+## FLY-025 — Interpolate bank through the short arc
+- P1 display. When a bank crosses 179° to −179°, the old linear interpolation displayed a level midpoint during inverted flight.
+- Wrap the roll delta like heading. Worst angular error in 28 samples fell from 180° to 2.55 × 10⁻¹⁴°. Committed poses and linear position are preserved. This test observes pose values only.
+- Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/roll-interpolation.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
