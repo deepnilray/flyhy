@@ -151,6 +151,24 @@ export function createRouteChart(ctx,{sampleHeight,sampleSurface}){
       B=[A[0]+dx*scale,A[1]+dy*scale];
     }
     ctx.clearRect(0,0,size,size);ctx.drawImage(cached.img,0,0,size,size);
+    if(mission.fields){
+      ctx.save();
+      for(const field of mission.fields){
+        const [x,z]=point(field.x,field.z)
+        ctx.save();ctx.translate(x,z);ctx.rotate(field.heading)
+        ctx.fillStyle='#e1f2f5'
+        const length=Math.max(5,field.runwayLength*size/span)
+        ctx.fillRect(-1,-length/2,2,length);ctx.restore()
+      }
+      mission.points.forEach((place,i)=>{
+        if(i===target.index)return
+        const [x,z]=point(place.x,place.z)
+        if(x<3||x>177||z<3||z>177)return
+        ctx.fillStyle=state.discovered.includes(i)?'#8cc6ad':'#f7d28a'
+        ctx.beginPath();ctx.arc(x,z,2.4,0,Math.PI*2);ctx.fill()
+      })
+      ctx.restore()
+    }
     ctx.save();ctx.strokeStyle='#a8e1f2';ctx.lineWidth=2.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.stroke();ctx.setLineDash([]);
     // A precise runway marker appears as an outlined strip as you approach.
     const runway=mission.to;
