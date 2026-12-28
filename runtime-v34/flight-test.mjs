@@ -46,6 +46,7 @@ for(const type of ['jet','prop','concorde']){
  const a=spawn('coast',type,'accessible'),b=structuredClone(a)
  step(a,{},dt);step(b,{wind:{x:8,y:0,z:0}},dt)
  assert.ok(Math.abs(metres(b.x-a.x)/dt-8)<1e-6)
+ assert.ok(Math.abs(b.vx-a.vx-8)<1e-6)
 }
 // A crabbed touchdown preserves the longitudinal track until tire forces act.
 for(const direction of [1,-1]){
@@ -69,6 +70,14 @@ for(const mode of ['full','accessible']){
  }
  const a=sim(30),b=sim(120)
  assert.ok(metres(Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z))<2)
+}
+// Late rotation must not alternate between airborne and landed as the tail rises or falls.
+for (const field of [airport,leknes]) for (const threshold of [40,44,48,52]) {
+ const r=spawn(field.id,'prop','accessible')
+ for(let i=0;i<2400;i++) step(r,{throttleSet:1,pitch:r.speed>threshold?1:0},dt)
+ assert.equal(r.phase,'airborne')
+ assert.equal(r.landings,0,'false touchdown '+field.id+' '+threshold)
+ assert.ok(r.near>1)
 }
 console.log('Flight tests passed')
 
