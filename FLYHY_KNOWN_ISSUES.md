@@ -120,3 +120,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - P1 mobile. Cancel a press just before setPointerCapture or deliver its terminal event to the window. V48 recorded the pointer before capture and could leave an occupied stick or stale button. The regression caught an uncaught NotFoundError.
 - Commit a press only after successful capture. A terminal event on another element now clears only the affected pointer. Five interrupted controls accept the next press, and release of any of four simultaneous touches preserves the others. Control and gamepad suites pass.
 - Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/pointer-recovery.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
+
+## FLY-031 — Resolve shared terrain and pavement assets in suffixed runtimes
+- P0 staging regression. WebKitGTK loaded two terrain and two pavement maps from the wrong directory on R1 and got HTTP 404. Five renderer decisions only recognized unsuffixed runtime names. The version detection now accepts a numeric R suffix.
+- All 30 URL combinations resolve against the intended root. Reconstructed and split checks pass, including the unmodified compressed asset digests. The only changes to the renderer are the five directory tests.
+- Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/texture-locations.mjs && node tests/camera-split-check.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.

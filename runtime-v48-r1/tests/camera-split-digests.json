@@ -1,8 +1,8 @@
 {
   "fullCandidate": {
-    "bytes": 11744909,
-    "sha256": "5ce728e1fa373a8be10f4ef53e4f85777776d2439eee5156ab16eba17dd3d59d",
-    "gitBlob": "ddae62339145d902add3d8c8e5a4331293b80b3c"
+    "bytes": 11744959,
+    "sha256": "b90bbdba2fa86bee83f4e39d219669505c74efa3611b48a1df5e28761e49c955",
+    "gitBlob": "469c8dd575b44bbb31f7f906d2b164689fd3b8f8"
   },
   "files": {
     "visual-camera-static-0-0.js": {
@@ -46,9 +46,9 @@
       "gitBlob": "62672051abba5c223ab19f10acf37a351c513912"
     },
     "visual-L7ZALETR.js": {
-      "bytes": 2899911,
-      "sha256": "1155ac2303c41f3502e57ce73a87875a46f9d2e8ccd26fd816df12dba823fc9d",
-      "gitBlob": "01d19da0b507132d4559986024f9e390ad690824"
+      "bytes": 2899961,
+      "sha256": "ffa1c28bf28b26432b6f194e4f5dd4751faaedf5ad67a46683f74fbeb211b824",
+      "gitBlob": "e180da62b8937ff00c70755d0768376d796b4e02"
     }
   },
   "referenceHull": {

@@ -26,3 +26,5 @@ Branch `engineering/flight-reliability-r1` follows `engine/rebuild` 9b4aa40. The
 - FLY-028 — Place airport labels clear of runway and aircraft symbols verified after `536ec07f`. Next verify the Story camera contract and interruption handling.
 
 - FLY-029 — Recover flight inputs from interrupted pointer capture verified after `4ee448eb`. Next verify the Story camera policy against the gameplay state.
+
+- FLY-031 — Resolve shared terrain and pavement assets in suffixed runtimes verified after `ef8ad11e`. Recheck the cockpit in WebKitGTK.
