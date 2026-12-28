@@ -1,0 +1,4 @@
+# Rendering and geography validation
+See [V35 mobile terrain shader fix](releases/RELEASE_V35.md), [V37 controls and charts](releases/RELEASE_V37.md), [rendering standard](RENDERING_STANDARD.md) and [terrain provenance](releases/FULL_TERRAIN_PROVENANCE.md).
+Actual V37 mobile emulation WebGL2: 16 reported sampler limit, maximum linked shader 9, terrain 4, all 954 measured land tiles, zero missing known. Four landscape sizes checked. Original user Android V34 showed invisible mountains with floating scenery; the shader exceeded 16 sampler minimum. The fix uses measured terrain geometry and bounded mobile material. Physical-phone appearance/performance not yet measured after V37.
+Next: matched camera captures along routes, exact rendered-vs-collision height, water/shoreline geometry, roof contact, weather transitions and approved character motion. Loading design is a measured-data visualization, not a gameplay screenshot.
