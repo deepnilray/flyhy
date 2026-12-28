@@ -72,3 +72,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - P0 startup. Put `{"stale":true,"aircraft":"prop"}` in `flyhy-lofoten-settings-v1` and reload. Unfiltered assignment made the app look for a missing HTML control. Four fixtures threw at binding and two more allowed unexpected properties.
 - Import only own, enumerated values, including the legacy path. Preserve valid preferences, legacy departure exclusion, explicit URL overrides and weather migration. Both actual startup sections now pass 19/19 cases against the entry's IDs including denied storage and quota exceptions.
 - Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/settings-startup.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
+
+## FLY-021 — Apply queued trim on the next physics tick
+- P1 flight controls. In Full mode press +1° between two 60 Hz physics ticks. V48 consumed input in the display loop even when no simulation tick followed. It also reused a click on catch-up frames.
+- Sample the configuration controller at every fixed tick. 174/528 frame phases lost their tap before. The same sequence now delivers all 528 and preserves subsequent held trim. Unchanged control tests passed.
+- Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node trim-test.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.

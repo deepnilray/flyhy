@@ -17,3 +17,5 @@
 Branch only. Staging commit [9b0f1713](https://github.com/deepnilray/flyhy/commit/9b0f1713a34dee2f23b78b2028a9c218e8c62330) selects a separate runtime at the branch root and extends the renderer test's runtime detection. The previous versions remain unchanged.
 
 - Next change in sequence — FLY-020 — Restore only known settings at startup.
+
+- FLY-020 at [`4ba69dc2`](https://github.com/deepnilray/flyhy/commit/4ba69dc24a02aed3bcdb347d8c76abbe2b95b82e). Next change in sequence — FLY-021 — Apply queued trim on the next physics tick.

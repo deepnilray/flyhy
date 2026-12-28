@@ -4,3 +4,7 @@
 - V41 FLY-009, exact named target auto-fit; 160 route +152 local fixtures, 5,200 candidate mobile hit samples; integrated legacy eight browser save and public route/local/restore.
 - V43 FLY-012, protected center x30–70%, y24–70%; edge configuration disclosure, real gear/flap/trim, camera/cockpit and pause; independent narrow 568 ground expanded five chart states fixed overflow; integrated portable 13,100 touch hits incl keyboard/disclosure/saved defaults. Actual Pages WebGL airborne clear center, 300/300 configuration hits. Run `node runtime-v43/tests/hud-layout.cjs` with Playwright; `HUD_TEST_WEBGL=1` real rendering where hardware permits.
 - Remaining: physical multi-touch devices, nonstandard gamepads, left-handed option, keyboard remapping, interruptions, complete mission end-to-end.
+
+### R1 controller checks
+Run from `runtime-v48-r1`. Node VM harnesses evaluate the shipped controllers and input loop. They do not measure physical touch latency.
+- `node trim-test.mjs` replays one positive one-degree trim tap at each frame phase of one second at 15, 24, 30, 45, 60, 90, 120 and 144 Hz. V48 dropped 0, 0, 0, 0, 0, 30, 60 and 84 respectively. R1 dropped none. Held trim, two taps, reset before next tick and flaps checked.

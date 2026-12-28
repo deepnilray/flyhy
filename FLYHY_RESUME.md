@@ -6,3 +6,5 @@ V47 FLY-010 rollout verified live: 88 cases, exact 23 public files, full version
 Branch `engineering/flight-reliability-r1` follows `engine/rebuild` 9b4aa40. The V48 entry and runtime are immutable comparison fixtures. The branch root selects runtime-v48-r1. Work below is development evidence only. The historical public checks above belong to earlier releases.
 
 - FLY-020 — Restore only known settings at startup verified after `9b0f1713`. Next check trim clicks between physics steps.
+
+- FLY-021 — Apply queued trim on the next physics tick verified after `4ba69dc2`. Next check gamepad axes independently.
