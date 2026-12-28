@@ -7,4 +7,5 @@
 - FLY-009: V41 exact named target, adaptive route chart, LOCAL context. [PR #7](https://github.com/deepnilray/flyhy/pull/7) merged `15a302925ebbf924719a844088cda49831dd5c6f`; integrated save and campaign chart, actual public 3D route and LOCAL verified.
 - FLY-005: V42 valid approach terrain warning correction, independently approved; [PR #8](https://github.com/deepnilray/flyhy/pull/8) merged `dea12c813436fa6a36459def70c3c7792ebfe3b6`; 114 integrated safety cases and actual public WebGL2 startup verified.
 - FLY-012: V43 clear central flight composition and edge-mounted Full controls; [PR #9](https://github.com/deepnilray/flyhy/pull/9) merged `8681ac4707fc841366aaf556a69aeb6eb0e7afa7`; integrated and live real 3D center/configuration pass.
-- FLY-014: V44 bounded explicit Low resolution floor, pure wrapper preserving Auto, Medium, High. Independently approved, public verification pending.
+- FLY-014: V44 bounded explicit Low resolution floor, pure wrapper preserving Auto, Medium, High. [PR #10](https://github.com/deepnilray/flyhy/pull/10) merged `c74cb85112ecb000058a0a02e801e1539751c595`; exact served app+wrapper+visual and public WebGL2 506×234 at CSS844×390 verified.
+- FLY-015: V45 required 3D dynamic module failure recovery, actual seven cases independently approved; pending public verification.
