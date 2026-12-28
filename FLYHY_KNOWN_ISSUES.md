@@ -77,3 +77,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - P1 flight controls. In Full mode press +1° between two 60 Hz physics ticks. V48 consumed input in the display loop even when no simulation tick followed. It also reused a click on catch-up frames.
 - Sample the configuration controller at every fixed tick. 174/528 frame phases lost their tap before. The same sequence now delivers all 528 and preserves subsequent held trim. Unchanged control tests passed.
 - Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node trim-test.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
+
+## FLY-022 — Keep gamepad yaw and pitch dead zones independent
+- P1 controller. Select standard gamepad. Apply [0,0,0.95,0.12]. The radial filter admitted pitch drift during a rudder command. 32 of 40 combinations gave unwanted input.
+- Filter and rescale each physical axis separately. All 40 now isolate the intended axis. Diagonals can command both axes at full deflection. Named touch controls, trigger and keyboard behavior tested in the existing controls harness.
+- Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node gamepad-test.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.

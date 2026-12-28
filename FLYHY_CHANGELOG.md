@@ -19,3 +19,5 @@ Branch only. Staging commit [9b0f1713](https://github.com/deepnilray/flyhy/commi
 - Next change in sequence — FLY-020 — Restore only known settings at startup.
 
 - FLY-020 at [`4ba69dc2`](https://github.com/deepnilray/flyhy/commit/4ba69dc24a02aed3bcdb347d8c76abbe2b95b82e). Next change in sequence — FLY-021 — Apply queued trim on the next physics tick.
+
+- FLY-021 at [`89d5230c`](https://github.com/deepnilray/flyhy/commit/89d5230cdf847e56361afeaa1350ab0a4b648068). Next change in sequence — FLY-022 — Keep gamepad yaw and pitch dead zones independent.

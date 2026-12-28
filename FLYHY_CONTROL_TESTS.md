@@ -8,3 +8,4 @@
 ### R1 controller checks
 Run from `runtime-v48-r1`. Node VM harnesses evaluate the shipped controllers and input loop. They do not measure physical touch latency.
 - `node trim-test.mjs` replays one positive one-degree trim tap at each frame phase of one second at 15, 24, 30, 45, 60, 90, 120 and 144 Hz. V48 dropped 0, 0, 0, 0, 0, 30, 60 and 84 respectively. R1 dropped none. Held trim, two taps, reset before next tick and flaps checked.
+- `node gamepad-test.mjs` sweeps each stick in two directions against five noise values on its partner axis. Before, a yaw of 0.95 with 0.12 drift commanded −0.119 pitch. After, pitch stays neutral. Trigger, bumper, disconnect, pitch inversion, non-standard mapping, NaN and simultaneous axes checked. The 0.13 dead zone is an existing game setting, not a measured hardware calibration.

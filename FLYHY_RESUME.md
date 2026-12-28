@@ -8,3 +8,5 @@ Branch `engineering/flight-reliability-r1` follows `engine/rebuild` 9b4aa40. The
 - FLY-020 — Restore only known settings at startup verified after `9b0f1713`. Next check trim clicks between physics steps.
 
 - FLY-021 — Apply queued trim on the next physics tick verified after `4ba69dc2`. Next check gamepad axes independently.
+
+- FLY-022 — Keep gamepad yaw and pitch dead zones independent verified after `89d5230c`. Next verify the campaign runway footprint.
