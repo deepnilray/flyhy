@@ -20,3 +20,12 @@ Reviewed [JSBSim FGPropagate.cpp, eBuss1](https://github.com/JSBSim-Team/jsbsim/
 At ±179° bank crossing the ±π seam, the live V48 render helper selected a 358° path. Its midpoint was upright during inverted flight. The app now wraps the difference before interpolation using the existing heading helper. `node tests/roll-interpolation.mjs` exercises the actual render helper at 28 combinations of direction, start and frame fraction. Maximum angular error fell from 180° to 2.55 × 10⁻¹⁴°, under the 10⁻⁹° limit. Heading, position and the committed simulation state were preserved. This is a numeric pose check. Screen recording remains outstanding.
 
 Reviewed [Godot 4.4 math_funcs.h, lerp_angle](https://github.com/godotengine/godot/blob/4c311cbee68c0b66ff8ebb8b0defdd9979dd2a41/core/math/math_funcs.h), MIT, as a reference for shortest-arc interpolation.
+
+### FLY-026 — Jet credited for nose-only runway contact
+
+On `engine/rebuild` at `9b4aa40`, the landing gate treated any wheel as sufficient support. Start at 57 m/s, 1.2 m/s descent, 60 m inside the runway end, 20 mm above projected wheel contact. Test −0.10 and −0.15 rad pitch, both surveyed strips and directions, Accessible and Full, 60 and 120 Hz step calls, plus Full at 96% gear extension. The baseline credited 32 of 36 nose-only contacts as landings. Four others received a generic crash.
+
+Run `node nose-first-test.mjs` inside the candidate runtime. Under Node 24.24.0 on Linux the revised model rejected and identified all 36 nose-only contacts, accepted 100 intended contacts including both bank directions, and continued to reject 20 hard or gear-up arrivals. The main wheels were 0.303–0.582 m above the strip at projected nose contact. The recorded failure now includes attitude, time, and main clearance. Retry clears the event. All 156 cases use the existing game integrator.
+
+The individual wheel probes include pitch, roll, extension and surveyed grade. Either main can support touchdown. The simultaneous-contact allowance of 55 mm equals one 60 Hz tick at the existing Full jet sink-rate limit of 3.3 m/s. Converting larger nose-only contacts into a failed approach is an explicit game assumption. No strut compression, damage loads or rebound are simulated. Tailwheel propeller aircraft and the airborne-only Concorde retain their original rules.
+

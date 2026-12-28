@@ -29,3 +29,5 @@ Branch only. Staging commit [9b0f1713](https://github.com/deepnilray/flyhy/commi
 - FLY-024 at [`872c770f`](https://github.com/deepnilray/flyhy/commit/872c770ff58eee498ff94000d2fb257a80bf5a7b). Next change in sequence — FLY-017 — Apply full-mode angular rates in aircraft axes.
 
 - FLY-017 at [`6af1b6f9`](https://github.com/deepnilray/flyhy/commit/6af1b6f909e60fe502d68ab63db50e00bc7e1505). Next change in sequence — FLY-025 — Interpolate bank through the short arc.
+
+- FLY-025 at [`136dea6c`](https://github.com/deepnilray/flyhy/commit/136dea6cf8fed41ae87ba79adff13fa2c2f3b0d0). Next change in sequence — FLY-026 — Reject unsupported jet nose-wheel touchdowns.

@@ -100,3 +100,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - P1 display. When a bank crosses 179° to −179°, the old linear interpolation displayed a level midpoint during inverted flight.
 - Wrap the roll delta like heading. Worst angular error in 28 samples fell from 180° to 2.55 × 10⁻¹⁴°. Committed poses and linear position are preserved. This test observes pose values only.
 - Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/roll-interpolation.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
+
+## FLY-026 — Reject unsupported jet nose-wheel touchdowns
+- P1 landing. Replaying jet arrivals with roughly 0.3–0.6 m of main gear clearance gave 32 false landings out of 36. The gate allowed a single nose-wheel contact.
+- Project both mains and the nose wheel onto the graded surface. Either main suffices within 55 mm, a game allowance. The replay now rejects and identifies 36/36 nose-only impacts. It accepts 100 valid arrivals and rejects 20 unsafe ones. See the [contact assumptions](FLYHY_PHYSICS_VALIDATION.md).
+- Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node nose-first-test.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
