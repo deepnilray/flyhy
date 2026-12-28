@@ -1,0 +1,78 @@
+// A single, deterministic simulator clock. Rendering only samples committed poses.
+// Browser RAF, recording and tests all call advance(now); only this module steps.
+// All simulation time is seconds and physics state is in projected metres/radians.
+const TAU = Math.PI * 2;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+export const shortestAngleDelta = (from, to) => {
+  const delta=to-from;
+  return Math.abs(delta)<=Math.PI?delta:Math.atan2(Math.sin(delta),Math.cos(delta));
+};
+const POS = ['x','y','z','pitch','vertical','speed','rpm','time','controlRoll','controlPitch'];
+const ANGLES=['heading','roll'];
+const snapshot = state => {
+  const pose={phase:state.phase};
+  for(const k of [...POS,...ANGLES,'near'])if(Number.isFinite(state[k]))pose[k]=state[k];
+  return pose;
+};
+export function interpolatePose(previous,current,alpha,canInterpolate){
+  if(!previous||previous.phase!==current.phase||current.phase==='crashed'||
+      (canInterpolate&&!canInterpolate(previous,current)))return current;
+  const t=clamp(alpha,0,1),pose={...current};
+  for(const key of POS) if(Number.isFinite(previous[key])&&Number.isFinite(current[key]))
+    pose[key]=previous[key]+(current[key]-previous[key])*t;
+  for(const key of ANGLES)if(Number.isFinite(previous[key])&&Number.isFinite(current[key]))
+    pose[key]=previous[key]+shortestAngleDelta(previous[key],current[key])*t;
+  return pose;
+}
+export class SimulationClock{
+  constructor({step,readCommand=()=>({}),state,stepSeconds=1/60,maxCatchupSeconds=.25,
+      canInterpolate=(p,c)=>p.near>35&&c.near>35,
+      onStep=()=>{}}){
+    if(typeof step!=='function'||!state||!Number.isFinite(stepSeconds)||stepSeconds<=0||
+      !Number.isFinite(maxCatchupSeconds)||maxCatchupSeconds<stepSeconds)
+       throw new TypeError('Invalid clock configuration');
+    this.state=state;this.step=step;this.readCommand=readCommand;this.onStep=onStep;
+    this.fixed=stepSeconds;this.maxCatchup=maxCatchupSeconds;
+    this.canInterpolate=canInterpolate;this.maxSteps=Math.floor(maxCatchupSeconds/stepSeconds+1e-9);
+    this.reset(null);
+  }
+  reset(now=null,state=this.state){
+    if(now!==null&&!Number.isFinite(now))throw new TypeError('Invalid timestamp');
+    this.state=state;this.previous=null;this.last=now;this.acc=0;this.tick=0;
+    this.dropped=0;this.paused=false;this.stats={steps:0,simulated:0,dropped:0,lagged:false};
+  }
+  // A pause/visibility/aircraft reset discards uncommitted wall-time. Resume starts at
+  // the supplied monotonic timestamp (milliseconds), never catches up a hidden tab.
+  setPaused(paused,now=null){
+    if(now!==null&&!Number.isFinite(now))throw new TypeError('Invalid timestamp');
+    this.paused=Boolean(paused);this.last=now;this.acc=0;this.previous=null;
+    this.stats={steps:0,simulated:0,dropped:0,lagged:false};
+  }
+  advance(now){
+    if(!Number.isFinite(now))throw new TypeError('Invalid timestamp');
+    if(this.last===null||this.paused){this.last=now;return this.stats={steps:0,simulated:0,dropped:0,lagged:false}}
+    if(now<this.last)return this.stats={steps:0,simulated:0,dropped:0,lagged:false};
+    const elapsed=(now-this.last)/1000;this.last=now;
+    const accepted=Math.min(elapsed,this.maxCatchup);
+    const room=Math.max(0,this.maxCatchup-this.acc);
+    const credit=Math.min(accepted,room);
+    const lost=elapsed-credit;this.dropped+=lost;this.acc+=credit;
+    let steps=0;
+    while(this.acc+1e-10>=this.fixed&&steps<this.maxSteps){
+      this.previous=snapshot(this.state);
+      const command=this.readCommand(this.tick,this.tick*this.fixed,this.state);
+      this.step(this.state,command,this.fixed);
+      this.tick++;steps++;this.acc=Math.max(0,this.acc-this.fixed);
+      this.onStep(this.state,this.tick,command);
+    }
+    // Floating-point residue stays below one simulation quantum.
+    const overflow=Math.max(0,this.acc-this.fixed);
+    if(overflow>1e-9){this.acc-=overflow;this.dropped+=overflow}
+    this.stats={steps,simulated:steps*this.fixed,dropped:lost+overflow,lagged:lost+overflow>1e-9};
+    return this.stats;
+  }
+  get alpha(){return clamp(this.acc/this.fixed,0,1)}
+  get time(){return this.tick*this.fixed}
+  renderPose(){return interpolatePose(this.previous,this.state,this.alpha,this.canInterpolate)}
+  telemetry(){return {tick:this.tick,time:this.time,alpha:this.alpha,totalDroppedSeconds:this.dropped,paused:this.paused,...this.stats}}
+}
