@@ -82,3 +82,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - P1 controller. Select standard gamepad. Apply [0,0,0.95,0.12]. The radial filter admitted pitch drift during a rudder command. 32 of 40 combinations gave unwanted input.
 - Filter and rescale each physical axis separately. All 40 now isolate the intended axis. Diagonals can command both axes at full deflection. Named touch controls, trigger and keyboard behavior tested in the existing controls harness.
 - Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node gamepad-test.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
+
+## FLY-023 — Fit both runway thresholds in the Story route chart
+- P1 navigation. Fly the final 2 km of each Story leg from either runway direction. The mission projection discarded the solver's runway dimensions and the chart fitted only its centre. 832/832 drawn strips disagreed with the solver. 304/416 route frames cropped an end.
+- Pass surveyed dimensions and heading through the mission and include the rotated footprint in the cache check and fit. All 832 samples now agree within 1 µm in model space. Zero cropped ends on ROUTE. LOCAL retains 6 km. Existing 312 navigation fixtures and 12 two-scale legs pass.
+- Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/campaign-runways.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.

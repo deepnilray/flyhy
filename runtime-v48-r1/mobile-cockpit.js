@@ -116,13 +116,17 @@ export function createRouteChart(ctx,{sampleHeight,sampleSurface}){
   let cached=null;
   const size=180,margin=18,k=size-2*margin-20;
   function extentFor(state,dest,near,mission){
-    const x=dest.x-state.x,z=dest.z-state.z;
     if(near)return {cx:state.x,cz:state.z,span:sourceUnits(6000)};
-    // Fit the current leg rather than retaining the six-kilometre local extent.
-    // At an airport retain enough measured runway to show the approach.
-    const runway=dest.type==='checkpoint'?0:(dest.runwayLength||mission.to?.runwayLength||950);
-    const minimum=Math.max(sourceUnits(720),runway*1.6);
-    return {cx:(state.x+dest.x)/2,cz:(state.z+dest.z)/2,span:Math.max(minimum,Math.abs(x)*size/k,Math.abs(z)*size/k)};
+    // Fit the complete rotated strip and aircraft. The destination is the
+    // runway centre, so fitting only two points can crop the far threshold.
+    const strip=dest.type==='checkpoint'?null:mission.to;
+    const length=strip?.runwayLength||0, width=strip?.runwayWidth||0;
+    const cos=Math.abs(Math.cos(strip?.heading||0)),sin=Math.abs(Math.sin(strip?.heading||0));
+    const dx=(length*sin+width*cos)/2,dz=(length*cos+width*sin)/2;
+    const left=Math.min(state.x,dest.x-dx),right=Math.max(state.x,dest.x+dx);
+    const top=Math.min(state.z,dest.z-dz),bottom=Math.max(state.z,dest.z+dz);
+    return {cx:(left+right)/2,cz:(top+bottom)/2,dx,dz,
+      span:Math.max(sourceUnits(720),length*1.6,(right-left)*size/k,(bottom-top)*size/k)};
   }
   function bake(frame){
     const p=document.createElement('canvas');p.width=p.height=80;const c=p.getContext('2d');const img=c.createImageData(80,80);
@@ -139,8 +143,8 @@ export function createRouteChart(ctx,{sampleHeight,sampleSurface}){
     if(!near){
       // Refit immediately if a moving ownship or destination escapes the
       // protected inset, rather than substituting a misleading edge marker.
-      const inside=(x,z)=>Math.abs(x-cached.cx)*size/cached.span<=90-margin&&Math.abs(z-cached.cz)*size/cached.span<=90-margin;
-      if(!inside(state.x,state.z)||!inside(target.x,target.z))cached={...frame,mission:mission.id,near,img:bake(frame)};
+      const inside=(x,z,dx=0,dz=0)=>(Math.abs(x-cached.cx)+dx)*size/cached.span<=90-margin&&(Math.abs(z-cached.cz)+dz)*size/cached.span<=90-margin;
+      if(!inside(state.x,state.z)||!inside(target.x,target.z,frame.dx,frame.dz))cached={...frame,mission:mission.id,near,img:bake(frame)};
     }
     const {cx,cz,span}=cached;
     const point=(x,z)=>[90+(x-cx)*size/span,90+(z-cz)*size/span];
@@ -176,10 +180,11 @@ export function createRouteChart(ctx,{sampleHeight,sampleSurface}){
     ctx.save();ctx.strokeStyle='#a8e1f2';ctx.lineWidth=2.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.stroke();ctx.setLineDash([]);
     // A precise runway marker appears as an outlined strip as you approach.
     const runway=mission.to;
-    if(!outside&&target.type!=='checkpoint'&&span<19000){
-      const len=Math.max(5,((runway.runwayLength||950)*size/span));
-      const heading=runway.heading??(mission.destination==='leknes'?leknes.heading:0);
-      ctx.save();ctx.translate(...B);ctx.rotate(heading);ctx.strokeStyle='#f3e3ad';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-len/2);ctx.lineTo(0,len/2);ctx.stroke();ctx.restore();
+    if(!outside&&target.type!=='checkpoint'&&span<19000&&runway?.runwayLength>0){
+      const len=runway.runwayLength*size/span;
+      // Keep the runway visible as a centreline at low magnification.
+      const width=Math.max(3,(runway.runwayWidth||0)*size/span);
+      ctx.save();ctx.translate(...B);ctx.rotate(runway.heading??0);ctx.strokeStyle='#f3e3ad';ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(0,-len/2);ctx.lineTo(0,len/2);ctx.stroke();ctx.restore();
     }
     ctx.fillStyle='#f8d27f';ctx.strokeStyle='#182a31';ctx.lineWidth=2.4;
     if(outside){ctx.save();ctx.translate(...B);ctx.rotate(Math.atan2(B[0]-A[0],-(B[1]-A[1])));ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(6,5);ctx.lineTo(-6,5);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();}

@@ -10,3 +10,5 @@ Branch `engineering/flight-reliability-r1` follows `engine/rebuild` 9b4aa40. The
 - FLY-021 — Apply queued trim on the next physics tick verified after `4ba69dc2`. Next check gamepad axes independently.
 
 - FLY-022 — Keep gamepad yaw and pitch dead zones independent verified after `89d5230c`. Next verify the campaign runway footprint.
+
+- FLY-023 — Fit both runway thresholds in the Story route chart verified after `4505f1da`. Next verify optional Story waypoints.
