@@ -13,11 +13,11 @@
 ## FLY-003 — Stale tab can erase campaign delivery
 - Severity: P0, save. V37 actual Chromium, same-origin two tabs, tab 2 accepts completed leg; stale tab 1 START STORY overwrites persisted completed list with empty record.
 - Root cause: unconditional `localStorage.setItem` in app pa(), campaign only loaded at startup.
-- State: reproduced; isolated implementation candidate guards against stale writes, eight browser cases passed including non-owner free-flight Back/pause/resume, reviewer PASS on revised ownership guard; candidate integrated in isolated V39. Browser regression and public deployment verification required.
+- State: reproduced; isolated implementation candidate guards against stale writes, eight browser cases passed including non-owner free-flight Back/pause/resume, reviewer PASS on revised ownership guard; VERIFIED LIVE in V39. Eight integrated browser cases passed, existing controls/flight/map/runway suites passed. [PR #5](https://github.com/deepnilray/flyhy/pull/5) merge `13ed63eb2378d6d2af142d00dd4e9bc6d4b25742`, fix commit `5a7e084c8e40e4d87db1a681f2121da3d1e4bb3b`. Public app and entry bytes matched; actual startup reached parked WebGL2 with 954 surveyed tiles.
 ## FLY-004 — Expanded map intercepts independent controls
 - Severity: P1, mobile. V37 667×320 emulated landscape: expanded map intersects top 5/25 hit samples on each four independent pitch/rudder buttons; physics continues.
 - Root cause: centered large chart height plus toolbar/caption overlaps controls, higher z-index.
-- State: reproduced; reviewer rejected initial narrow viewport overlap; refined final CSS independently passed 15 browser cases and 20,625 hit samples, pending serialized integration. Keep separate from navigation readability. 
+- State: reproduced; reviewer rejected initial narrow viewport overlap; refined final CSS independently passed 15 browser cases and 20,625 rectangular button hit samples; V40 integrated with V39 runtime unchanged, public verification pending. Keep separate from navigation readability. 
 ## FLY-005 — Valid final approach receives false terrain warnings
 - Severity: P1, flight feedback. V37 valid short-final landings at both airports show PULL UP in approach despite valid touchdown.
 - Baseline independent matrix: 2,036 incorrect warning frames in 24 valid touchdown cases. Isolated final candidate: 48 valid directional landings with zero false warnings, 60 unsafe approaches still warn/collide, 2 actual terrain edge clearances, 4 injected wing hazards, 144 existing regressions; independent reviewer PASS for final per-point refinement, pending serialized integration.
