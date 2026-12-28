@@ -12,3 +12,8 @@
 - FLY-013: V46 whole-model chase camera fit, split static visual assets without altering data, [PR #12](https://github.com/deepnilray/flyhy/pull/12) merge 65cb9cde8293c0acf45479bdb81a8229e10bd90f, exact public modules and airborne full HUD check PASS.
 - FLY-010: V47 landed-state intent latch, independent and integrated regression PASS; [PR #13](https://github.com/deepnilray/flyhy/pull/13), merge c66d344c955ae00c2ae4921e4cab580d12ab33e0; exact 23 served files, full versioned terrain pack and actual WebGL2 verified.
 - FLY-007: V48 coherent 1:1 source/physical metres, exact chart and boundary, strict legacy save migration; 10 numerical suites, 8 migration and 8 stale-save browser cases and independently tested cross-version locks/2,400 boundary steps passed. Actual local full WebGL2, 954/954 land tiles; public verification pending.
+
+## R1 on engine/rebuild
+Branch only. Staging commit [9b0f1713](https://github.com/deepnilray/flyhy/commit/9b0f1713a34dee2f23b78b2028a9c218e8c62330) selects a separate runtime at the branch root and extends the renderer test's runtime detection. The previous versions remain unchanged.
+
+- Next change in sequence — FLY-020 — Restore only known settings at startup.

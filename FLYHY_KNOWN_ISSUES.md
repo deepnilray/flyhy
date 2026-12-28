@@ -64,3 +64,11 @@
 
 ## FLY-019 — Story uses third-person Chase
 - P1, player perspective. V47 Story launch and Continue explicitly force Chase; C/free camera cycling remains available in campaign. User requires first-person only in Story. Keep exterior camera choices for free flight, photo return and scripted story cinematics coherent. Actual WebGL2 reproduced; fix under independent testing.
+
+## R1 validation scope
+The following new entries refer to the development branch `engineering/flight-reliability-r1` branched from 9b4aa40. Reproduce against the same-named V48 file by copying the relevant test into a disposable copy of runtime-v48. Browser checks and physical hardware results are separate from the numerical, VM and source tests here.
+
+## FLY-020 — Restore only known settings at startup
+- P0 startup. Put `{"stale":true,"aircraft":"prop"}` in `flyhy-lofoten-settings-v1` and reload. Unfiltered assignment made the app look for a missing HTML control. Four fixtures threw at binding and two more allowed unexpected properties.
+- Import only own, enumerated values, including the legacy path. Preserve valid preferences, legacy departure exclusion, explicit URL overrides and weather migration. Both actual startup sections now pass 19/19 cases against the entry's IDs including denied storage and quota exceptions.
+- Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/settings-startup.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.

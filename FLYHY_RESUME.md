@@ -1,3 +1,8 @@
 # Resume
 Current verified live V47 main merge c66d344c955ae00c2ae4921e4cab580d12ab33e0. Exact public camera split/app/wrapper and actual airborne WebGL2 954 tiles, center clear and 300 config hits; combined actual 3D 667×320/844×390 and required split module retry verified locally.
 V47 FLY-010 rollout verified live: 88 cases, exact 23 public files, full versioned terrain pack, actual 954/954 known land tiles and zero page errors. V48 FLY-007 true scale1 integrated: strict migration/journal, actual 954-tile WebGL2, 8 campaign stale-save and 10 numerical suites pass; public verification pending. FLY-017 angular body-to-Euler error reproduced and under isolated repair; FLY-018 permanent DEM screen frustum candidate; FLY-016 CitationX airframe/flight identity audit; FLY-011 old tagline removal; FLY-008 portable source/closure scaffold; FLY-006 actual optional new gait, exact V31 source blocked. User wants repo-first MSFS standard and silence until complete or direct question. Physical Android FPS and full mission completion unverified.
+
+## Flight reliability candidate R1
+Branch `engineering/flight-reliability-r1` follows `engine/rebuild` 9b4aa40. The V48 entry and runtime are immutable comparison fixtures. The branch root selects runtime-v48-r1. Work below is development evidence only. The historical public checks above belong to earlier releases.
+
+- FLY-020 — Restore only known settings at startup verified after `9b0f1713`. Next check trim clicks between physics steps.
