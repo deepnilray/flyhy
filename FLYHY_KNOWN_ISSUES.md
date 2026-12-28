@@ -17,7 +17,7 @@
 ## FLY-004 — Expanded map intercepts independent controls
 - Severity: P1, mobile. V37 667×320 emulated landscape: expanded map intersects top 5/25 hit samples on each four independent pitch/rudder buttons; physics continues.
 - Root cause: centered large chart height plus toolbar/caption overlaps controls, higher z-index.
-- State: reproduced; reviewer rejected initial narrow viewport overlap; refined final CSS independently passed 15 browser cases and 20,625 rectangular button hit samples; V40 integrated with V39 runtime unchanged, public verification pending. Keep separate from navigation readability. 
+- State: reproduced; reviewer rejected initial narrow viewport overlap; refined final CSS independently passed 15 browser cases and 20,625 rectangular button hit samples; VERIFIED LIVE V40, [PR #6](https://github.com/deepnilray/flyhy/pull/6), merge `90da6e187dfdb21200ab2d1c6e39a2d7f2369f5d`. Exact served HTML, actual public WebGL2 airborne with 954 land tiles, expanded chart left all 275 flight-control hit samples accessible. Keep separate from navigation readability. 
 ## FLY-005 — Valid final approach receives false terrain warnings
 - Severity: P1, flight feedback. V37 valid short-final landings at both airports show PULL UP in approach despite valid touchdown.
 - Baseline independent matrix: 2,036 incorrect warning frames in 24 valid touchdown cases. Isolated final candidate: 48 valid directional landings with zero false warnings, 60 unsafe approaches still warn/collide, 2 actual terrain edge clearances, 4 injected wing hazards, 144 existing regressions; independent reviewer PASS for final per-point refinement, pending serialized integration.
@@ -31,3 +31,12 @@
 ## FLY-008 — Canonical editable source incomplete
 - Severity: P2, architecture. Current distributed bundle and compatibility module are tracked; no unbundled current build manifest found. Risk of regression on regeneration.
 - State: confirmed source-control gap; preserve existing versions and reconstruct a reproducible build in a separate issue.
+
+## FLY-009 — Exact route destination hidden by fixed minimum map extent
+- Severity P1, navigation. Route chart always retained 6km physical span, obscuring short legs; generic CHECK marker and rounded scale insufficient. User explicitly reported inability to locate destination.
+- Fix: route auto-fit to current leg (720m floor, airport/runway-aware), separate fixed 6km LOCAL chart, exact named target label and scale indicator, honest off-chart arrow, target ring when ownship overlaps. Distance uses existing simulation coordinates, not a claim of 1:1 geographic scale.
+- Independent tests: 160 route + 152 local source-coordinate fixtures, 38 proper off-chart directions, 76 closer-leg improved separations, exact target projection; four real WebGL mobile free-flight sizes and 5,200 control hit samples. Actual campaign target route/local/restore verified in compatibility 2D; cloud WebGL campaign page crashed, do not claim 3D story validation. Integrated source preserves V39 save region byte-for-byte, CLI passed. V41 deployment pending.
+## FLY-010 — Unintended re-liftoff after accepted touchdown
+- Severity P1, flight. Accepted landing incorrectly reverted to takeoff with retained approach commands. Final candidate preserves landed phase and only re-arms ground takeoff following intentional control changes; original lift/rotation criteria preserved. Independently rejected fixed throttle gate, revised intent-based solution PASS 88 new cases and older 144 + FLY-005 + controls/map/runway suites. Pending separate serial integration after FLY-005.
+## FLY-011 — Premature campaign tagline on intro
+- User requested removing old “One pilot. Seven days.” copy. Do not change progression or story until approved. Separate text-only change.
