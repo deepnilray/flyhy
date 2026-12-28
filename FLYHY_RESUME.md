@@ -20,3 +20,5 @@ Branch `engineering/flight-reliability-r1` follows `engine/rebuild` 9b4aa40. The
 - FLY-025 — Interpolate bank through the short arc verified after `6af1b6f9`. Next check which landing gear actually supports first contact.
 
 - FLY-026 — Reject unsupported jet nose-wheel touchdowns verified after `136dea6c`. Next remove spurious early contact on graded pavement.
+
+- FLY-027 — Use projected contacts on graded runways in Accessible mode verified after `0992aad1`. Next keep airport names clear of the strip on final.
