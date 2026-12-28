@@ -943,6 +943,38 @@ body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] #fullFlightC
 body:not(.intro):not(.photo) #orientation.chartLarge#orientation{position:fixed!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(76vw,62dvh,390px)!important;z-index:12}
 body #orientation.chartLarge#orientation #map{width:100%!important;height:auto!important;cursor:zoom-out}
 
+/* The enlarged chart is docked above the left stick, outside the live flight instruments. */
+body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"]:not(.intro):not(.photo) #orientation.chartLarge#orientation{
+ top:calc(var(--phone-top) + 48px)!important;left:var(--phone-left)!important;transform:none!important;
+ width:min(62dvh,390px,calc(26vw - var(--phone-left) - 8px),calc(100dvh - var(--phone-top) - var(--phone-bottom) - 196px))!important
+}
+
+
+@media(min-height:381px){
+ body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"]:not(.intro):not(.photo) #orientation.chartLarge#orientation{
+ width:min(62dvh,390px,calc(26vw - var(--phone-left) - 8px),calc(100dvh - var(--phone-top) - var(--phone-bottom) - 212px))!important
+ }
+}
+/* Keep compact and enlarged chart in one dock. The right-hand compact chart
+   can cover the brake/trim controls on short screens. Full mode reclaims the
+   non-interactive brand area while the chart is visible, with both horizontal
+   and vertical clearance for the compass and configuration row. */
+body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"]:not(.intro):not(.photo) #orientation:not(.chartLarge)#orientation{
+ top:calc(var(--phone-top) + 48px)!important;left:var(--phone-left)!important;right:auto!important;bottom:auto!important;transform:none!important
+}
+body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"]:not(.intro):not(.photo):has(#fullFlightControls:not([hidden])) #orientation#orientation{
+ top:var(--phone-top)!important;left:var(--phone-left)!important;right:auto!important;bottom:auto!important;transform:none!important
+}
+body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"]:not(.intro):not(.photo):has(#fullFlightControls:not([hidden])) #orientation.chartLarge#orientation{
+ width:min(62dvh,390px,calc(26vw - var(--phone-left) - 8px),calc(100dvh - var(--phone-top) - var(--phone-bottom) - 204px))!important
+}
+@media(min-height:381px){
+ body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"]:not(.intro):not(.photo):has(#fullFlightControls:not([hidden])) #orientation.chartLarge#orientation{
+ width:min(62dvh,390px,calc(26vw - var(--phone-left) - 8px),calc(100dvh - var(--phone-top) - var(--phone-bottom) - 225px))!important
+ }
+}
+body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"]:not(.intro):not(.photo):has(#fullFlightControls:not([hidden])) #orientation[data-map-collapsed="true"]#orientation{top:calc(var(--phone-top) + 48px)!important}
+body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"]:not(.intro):not(.photo):has(#fullFlightControls:not([hidden])):has(#orientation:not([data-map-collapsed="true"])) .topbar .brand{visibility:hidden}
 /* V37: keep new independent axes clear of primary instruments and power. */
 body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"]:not(.intro):not(.photo) .hud{bottom:calc(var(--phone-bottom) + 57px)!important}
 body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] #fullFlightControls:not([hidden]){bottom:calc(var(--phone-bottom) + 115px)!important}
