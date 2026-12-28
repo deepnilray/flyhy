@@ -9,15 +9,15 @@
 ## FLY-002 — Loading presentation not updated as requested
 - Severity: P2, experience. V37 still used the prior rain/firefighter poster and 305 KiB loop. User requested change 13:18 IST Dec 28.
 - Acceptance: distinctive measured Lofoten design, no fake progress or artificial delays; actual terrain tile counts, usable retry, legible landscape/portrait, no gameplay changes.
-- State: implemented, tested and independently reviewed; [V38 evidence](releases/RELEASE_V38.md). Actual terrain chart replaces old video; four layout checks, real startup progress, recoverable failure and optional image error tested. Byte-exact art regeneration. Commit/deployment pending. 
+- State: implemented, tested and independently reviewed; [V38 evidence](releases/RELEASE_V38.md). Actual terrain chart replaces old video; four layout checks, real startup progress, recoverable failure and optional image error tested. Byte-exact art regeneration. VERIFIED LIVE, [PR #4](https://github.com/deepnilray/flyhy/pull/4), merge `5e2feb75b6f57489170116bd2bb535eb7b480c02`. Fresh public Chromium WebGL2 startup reached parked, 954 land tiles. 
 ## FLY-003 — Stale tab can erase campaign delivery
 - Severity: P0, save. V37 actual Chromium, same-origin two tabs, tab 2 accepts completed leg; stale tab 1 START STORY overwrites persisted completed list with empty record.
 - Root cause: unconditional `localStorage.setItem` in app pa(), campaign only loaded at startup.
-- State: reproduced; isolated implementation candidate guards against stale writes, eight browser cases passed including non-owner free-flight Back/pause/resume, reviewer PASS on revised ownership guard; pending serialized integration. Do not claim live.
+- State: reproduced; isolated implementation candidate guards against stale writes, eight browser cases passed including non-owner free-flight Back/pause/resume, reviewer PASS on revised ownership guard; candidate integrated in isolated V39. Browser regression and public deployment verification required.
 ## FLY-004 — Expanded map intercepts independent controls
 - Severity: P1, mobile. V37 667×320 emulated landscape: expanded map intersects top 5/25 hit samples on each four independent pitch/rudder buttons; physics continues.
 - Root cause: centered large chart height plus toolbar/caption overlaps controls, higher z-index.
-- State: reproduced; reviewer rejected narrow viewport overlap and implementer is extending test matrix (including 568×320, 667×375). Keep separate from navigation readability. 
+- State: reproduced; reviewer rejected initial narrow viewport overlap; refined final CSS independently passed 15 browser cases and 20,625 hit samples, pending serialized integration. Keep separate from navigation readability. 
 ## FLY-005 — Valid final approach receives false terrain warnings
 - Severity: P1, flight feedback. V37 valid short-final landings at both airports show PULL UP in approach despite valid touchdown.
 - Baseline independent matrix: 2,036 incorrect warning frames in 24 valid touchdown cases. Isolated final candidate: 48 valid directional landings with zero false warnings, 60 unsafe approaches still warn/collide, 2 actual terrain edge clearances, 4 injected wing hazards, 144 existing regressions; independent reviewer PASS for final per-point refinement, pending serialized integration.
