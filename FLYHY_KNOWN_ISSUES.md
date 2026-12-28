@@ -5,22 +5,22 @@
 - Root cause: window non-capturing error listener misses resource-error events dispatched at the entry module; old loading observer only displays Retry after error text.
 - Fix: capture filtered module-script errors and ErrorEvent; handle unhandled startup rejection, ignore optional media error; detach handlers on completion. No flight physics change.
 - Independent tests: direct entry and dependency abort → Retry visible → remove induced failure → click Retry → parked/Start enabled/overlay detached; optional loading-loop video abort → normal startup. Reviewer PASS. Verification: `node tests/loading-startup-regression.cjs` with Playwright and a local HTTP server.
-- State: implemented/tested/independently reviewed; commit recorded at next checkpoint.
+- State: VERIFIED LIVE. Commit `7a4006e728cf31391385bbd87fe028375853d64a`; [PR #3](https://github.com/deepnilray/flyhy/pull/3) merge `77bb4bf8a4310764dd25939360adf0f1a9efc7d7`. Public V37 exact served loader: injected static dependency failure → Retry → real parked WebGL2 runtime, 954 land tiles. Root portable test 3/3, independent reviewer PASS. No flight changes.
 ## FLY-002 — Loading presentation not updated as requested
 - Severity: P2, experience. V37 still used the prior rain/firefighter poster and 305 KiB loop. User requested change 13:18 IST Dec 28.
 - Acceptance: distinctive measured Lofoten design, no fake progress or artificial delays; actual terrain tile counts, usable retry, legible landscape/portrait, no gameplay changes.
-- State: candidate V38 in review. 
+- State: implemented, tested and independently reviewed; [V38 evidence](releases/RELEASE_V38.md). Actual terrain chart replaces old video; four layout checks, real startup progress, recoverable failure and optional image error tested. Byte-exact art regeneration. Commit/deployment pending. 
 ## FLY-003 — Stale tab can erase campaign delivery
 - Severity: P0, save. V37 actual Chromium, same-origin two tabs, tab 2 accepts completed leg; stale tab 1 START STORY overwrites persisted completed list with empty record.
 - Root cause: unconditional `localStorage.setItem` in app pa(), campaign only loaded at startup.
-- State: reproduced; isolated implementation candidate guards against stale writes, seven browser cases passed; pending independent review and serialized integration. Do not claim live.
+- State: reproduced; isolated implementation candidate guards against stale writes, eight browser cases passed including non-owner free-flight Back/pause/resume, reviewer PASS on revised ownership guard; pending serialized integration. Do not claim live.
 ## FLY-004 — Expanded map intercepts independent controls
 - Severity: P1, mobile. V37 667×320 emulated landscape: expanded map intersects top 5/25 hit samples on each four independent pitch/rudder buttons; physics continues.
 - Root cause: centered large chart height plus toolbar/caption overlaps controls, higher z-index.
-- State: reproduced, isolated candidate under test; independent review pending. 
+- State: reproduced; reviewer rejected narrow viewport overlap and implementer is extending test matrix (including 568×320, 667×375). Keep separate from navigation readability. 
 ## FLY-005 — Valid final approach receives false terrain warnings
 - Severity: P1, flight feedback. V37 valid short-final landings at both airports show PULL UP in approach despite valid touchdown.
-- Baseline independent matrix: 2,036 incorrect warning frames in 24 valid touchdown cases. Isolated proposed candidate: none, 60 unsafe cases still warned or collided. Candidate pending independently reviewed integration.
+- Baseline independent matrix: 2,036 incorrect warning frames in 24 valid touchdown cases. Isolated final candidate: 48 valid directional landings with zero false warnings, 60 unsafe approaches still warn/collide, 2 actual terrain edge clearances, 4 injected wing hazards, 144 existing regressions; independent reviewer PASS for final per-point refinement, pending serialized integration.
 - Do not weaken physical collision handling to suppress warnings.
 ## FLY-006 — Approved V31 walking not integrated
 - Severity: P1, character experience. Live V37 uses older automatic CMU-derived arrival/briefing; exact V31 first-person rain/wind/footstep sequence approved by owner is only confirmed in video [Drive evidence](https://drive.google.com/file/d/1HSuOTxZNCc_LXDMyL1Ftc1aenngfpvCI/view).

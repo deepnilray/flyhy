@@ -893,26 +893,7 @@ body[data-flyhy-device="phone"] .brand b{font-size:15px}
 @media(max-height:650px) and (min-width:621px){#intro .intro-card{grid-template-columns:minmax(260px,1fr) minmax(20px,1fr) minmax(260px,1fr)}#intro h1{font-size:clamp(43px,5.7vw,68px)}}
 @media(max-height:470px) and (orientation:landscape){#intro .intro-card{grid-template-columns:1fr 1fr}#intro .dispatch-story{grid-area:2/1}#intro .dispatch-actions{grid-area:2/2}#intro h1{font-size:30px;line-height:1}#intro h1 em{display:inline;font-size:12px;margin-left:9px}#intro #campaignSlot .campaign-title{font-size:23px}}
 @media(max-width:620px) and (orientation:portrait),(max-width:555px) and (orientation:landscape){#intro h1{font-size:39px}#intro h1 em{display:block;margin-left:0}}
-</style><style>/* Static poster is instant, silent prerecorded original loop optional. The
-   loading UI never starts WebGL or blocks the actual terrain/asset preflight. */
-#loadingCinema{position:fixed;z-index:29000;inset:0;background:#090d10 url('./loading-poster.webp') center/cover no-repeat;color:#f2f0e9;display:grid;place-items:stretch;overflow:hidden;isolation:isolate;opacity:1;transition:opacity .22s ease}
-#loadingCinema.exiting{opacity:0;pointer-events:none}
-#loadingCinema .loading-motion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
-#loadingCinema::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,8,10,.88),rgba(6,10,13,.59) 36%,transparent 67%),linear-gradient(0deg,#06090c85,transparent 38%)}
-#loadingCinema .loading-content{position:relative;z-index:1;align-self:center;width:min(680px,94%);padding:clamp(22px,5vw,75px)}
-#loadingCinema .loading-brand{display:flex;align-items:center;gap:8px;color:#f6eddb;font:700 23px/1.2 Tektur,Arial,sans-serif;letter-spacing:.05em;margin-bottom:clamp(22px,4vw,42px)}
-#loadingCinema .loading-brand svg{width:32px;height:24px;color:#e8c68a}
-#loadingCinema .loading-series{font:600 clamp(18px,3vw,28px)/1.12 Tektur,Arial,sans-serif;color:#e8c68a;margin:0 0 6px}
-#loadingCinema h1{font:650 clamp(40px,6vw,82px)/.92 Tektur,Arial,sans-serif;letter-spacing:-.035em;margin:0 0 24px;max-width:600px}
-#loadingCinema .loading-status{font:400 clamp(14px,1.7vw,18px)/1.45 Arial,sans-serif;color:#e5e5df;max-width:480px;min-height:2.9em;margin:12px 0}
-#loadingCinema .loading-line{height:3px;background:#f4e8ca36;width:min(340px,80%);overflow:hidden;position:relative}
-#loadingCinema .loading-line i{position:absolute;left:0;height:100%;width:32%;background:#f0cf90;animation:flyhy-loading-band 1.8s ease-in-out infinite}
-#loadingCinema .loading-retry{min-height:44px;color:#f2f0e9;border:1px solid #e8c68a;font:700 15px/1 Arial,sans-serif;background:#101920;padding:10px 18px;margin-top:8px}
-@keyframes flyhy-loading-band{from{transform:translateX(-100%)}to{transform:translateX(420%)}}
-@media(max-width:740px) and (orientation:landscape){#loadingCinema .loading-content{padding:20px 26px;width:58%}#loadingCinema .loading-brand{font-size:19px;margin-bottom:20px}#loadingCinema h1{font-size:clamp(34px,6vw,54px);margin-bottom:13px}#loadingCinema .loading-series{font-size:17px}}
-@media(orientation:portrait){#loadingCinema{background-position:64% center}#loadingCinema::before{background:linear-gradient(0deg,#05080bea 0%,#080c0da8 42%,transparent 80%)}#loadingCinema .loading-motion{object-position:64% center}#loadingCinema .loading-content{align-self:end;padding:24px 20px 15vh;width:94%}}
-@media(prefers-reduced-motion:reduce){#loadingCinema .loading-motion{display:none}#loadingCinema .loading-line i{animation:none;width:100%;opacity:.5}#loadingCinema{transition:none}}
-</style><script defer src="loading-cinema.js"></script><style id="v35-cockpit-layout">
+</style><link rel="stylesheet" href="./loading-v38.css"><script defer src="./loading-v38.js"></script><style id="v35-cockpit-layout">
 /* Map controls have their own row: neither button may cover a chart marker. */
 #orientation,body[data-camera="cockpit"] #orientation{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:4px;background:#142832f2;border:1px solid #52717e;border-radius:4px;box-shadow:0 3px 9px #08131c66}
 #orientation #mapTools{position:static!important;display:flex;gap:3px;padding:0;border:0;min-height:0;justify-content:stretch}
@@ -969,14 +950,31 @@ body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] #orientation
 body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] #orientation:not(.chartLarge) #mapTools button{min-width:40px!important}
 body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] .touch .flightAxes{z-index:6}
 body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] footer .status{position:fixed!important;left:var(--phone-left)!important;right:auto!important;bottom:calc(var(--phone-bottom) + 101px)!important;top:auto!important;transform:none!important}
-</style></head><body class="intro"><section id="loadingCinema" aria-label="Loading Flyhy" role="status">
- <video class="loading-motion" muted autoplay playsinline loop preload="none" aria-hidden="true"></video>
- <div class="loading-content">
-  <div class="loading-brand"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M1 28 17 4h7L13 21h11l12-17h7L27 28H1Z" fill="currentColor"/></svg>FLYHY</div>
-  <p class="loading-series">ASTER COAST</p><h1>THE LAST LIGHT</h1>
-  <div class="loading-line" aria-hidden="true"><i></i></div><p class="loading-status" aria-live="polite">Preparing Lofoten…</p>
-  <button type="button" class="loading-retry" hidden>RELOAD</button>
+</style></head><body class="intro"><section id="loadingCinema" aria-label="Aster Coast loading" data-progress="indeterminate">
+ <figure class="load-map" aria-hidden="true">
+  <svg viewBox="0 0 1600 1160" xmlns="http://www.w3.org/2000/svg">
+   <defs><pattern id="loadGrid38" width="125" height="125" patternUnits="userSpaceOnUse"><path d="M125 0H0V125" fill="none" stroke="#81949d" stroke-opacity=".16" stroke-width="1.4"/></pattern></defs>
+   <image href="./loading-relief-v38.webp" x="0" y="0" width="1600" height="1160"/>
+   <rect width="1600" height="1160" fill="url(#loadGrid38)"/>
+   <path d="M1374 352L523 534" stroke="#0c151c" stroke-width="9" stroke-linecap="round" opacity=".65" fill="none"/>
+   <path class="load-route" d="M1374 352L523 534" stroke="#dfc18d" stroke-width="3.5" stroke-linecap="round" opacity=".95" fill="none"/>
+   <g fill="none" stroke="#e3c78d" stroke-width="2.4"><circle class="load-beacon" cx="1374" cy="352" r="17"/><circle cx="523" cy="534" r="17"/></g>
+   <g fill="#e6c88f"><circle cx="1374" cy="352" r="6"/><circle cx="523" cy="534" r="6"/></g>
+   <g font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="2" paint-order="stroke" stroke="#0a1520" stroke-width="7" stroke-linejoin="round" fill="#e9d4a6">
+    <text x="1354" y="318" text-anchor="end">ENSH · SVOLVÆR</text><text x="543" y="573">ENLK · LEKNES</text>
+   </g>
+   <g class="load-compass" transform="translate(1503 1006)" fill="none" stroke="#b2c4cc" stroke-width="2"><circle r="35" stroke-opacity=".6"/><path d="M0 -35V35M-35 0H35M0 -35L8 -15L0 -20L-8 -15Z" fill="#d5c49a"/></g>
+   <text class="load-compass" x="1503" y="957" text-anchor="middle" font-family="Arial" font-weight="700" font-size="18" letter-spacing="2" fill="#d8e2e4">N</text>
+  </svg>
+ </figure>
+ <div class="load-frame" aria-hidden="true"></div>
+ <div class="load-map-header" aria-hidden="true"><strong>LOFOTEN</strong>REGIONAL FLIGHT CHART</div>
+ <div class="load-content">
+  <div class="load-brand"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M1 28 17 4h7L13 21h11l12-17h7L27 28H1Z" fill="currentColor"/><path d="M5 21h7l-5 7H0Z" fill="#e7eadc"/></svg>FLYHY</div>
+  <div class="load-center"><p class="load-kicker">NORWAY · 68° N</p><h1><span>ASTER</span><span>COAST</span></h1><p class="load-subtitle">THE LAST LIGHT</p></div>
+  <div class="load-footer"><div class="load-stage"><span class="load-stage-label">INITIALIZING</span><span class="load-count"></span></div><div class="loading-line" role="progressbar" aria-label="Terrain validation progress"><i></i></div><p class="loading-status" role="status" aria-live="polite">Preparing Lofoten…</p><button type="button" class="loading-retry" hidden>RELOAD</button></div>
  </div>
+ <div class="load-credit" aria-hidden="true">KARTVERKET · NHM DTM · CC BY 4.0</div>
 </section>
 
 <canvas id="scene" aria-label="Flight view"></canvas><div id="vignette"></div>

@@ -1,0 +1,69 @@
+/* Aster Coast, V38. Measured Lofoten relief artwork, no video decode or artificial delay. */
+#loadingCinema{
+ position:fixed;inset:0;z-index:29000;isolation:isolate;overflow:hidden;
+ background:#09141e;color:#f2eee3;opacity:1;transition:opacity .22s ease;
+ font-family:Inter,Arial,sans-serif;
+}
+#loadingCinema.exiting{opacity:0;pointer-events:none}
+#loadingCinema .load-map{position:absolute;inset:0 0 0 36%;margin:0;z-index:-2;display:grid;place-items:center;overflow:hidden;background:#0a1720}
+#loadingCinema .load-map svg{width:100%;height:100%;display:block}
+#loadingCinema .load-map::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#09141e 0%,#09141e00 17%),linear-gradient(0deg,#09141eb0,transparent 15%,transparent 85%,#09141e55)}
+#loadingCinema::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 19% 45%,#09141e00 10%,#07101900 48%,#04101844 100%),linear-gradient(90deg,#09141e 25%,#09141ef0 34%,#09141e00 54%)}
+#loadingCinema .load-frame{position:absolute;inset:clamp(14px,2.4vw,35px);border:1px solid #67868a33;pointer-events:none}
+#loadingCinema .load-frame::before,#loadingCinema .load-frame::after{content:"";position:absolute;width:15px;height:15px;border-color:#debd80;border-style:solid}
+#loadingCinema .load-frame::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+#loadingCinema .load-frame::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+#loadingCinema .load-content{position:absolute;inset:clamp(24px,4.5vw,65px);display:grid;grid-template-rows:auto 1fr auto;align-items:start;width:min(42vw,580px);pointer-events:none}
+#loadingCinema .load-brand{display:flex;align-items:center;gap:9px;letter-spacing:.12em;font:650 clamp(15px,1.65vw,23px)/1 Tektur,Arial,sans-serif;color:#e9e9dd}
+#loadingCinema .load-brand svg{width:32px;height:23px;color:#d8bc88;flex:none}
+#loadingCinema .load-center{align-self:center;min-width:0}
+#loadingCinema .load-kicker{margin:0 0 12px;display:flex;align-items:center;gap:10px;color:#d7bd8b;font:650 clamp(9px,1.2vw,13px)/1.4 Arial,sans-serif;letter-spacing:.22em}
+#loadingCinema .load-kicker::before{content:"";width:24px;height:1px;background:#d7bd8b}
+#loadingCinema h1{margin:0;font:650 clamp(48px,7.4vw,108px)/.88 Tektur,Arial,sans-serif;letter-spacing:-.055em;text-shadow:0 5px 25px #050b12b0}
+#loadingCinema h1 span{display:block}
+#loadingCinema .load-subtitle{font:600 clamp(13px,2vw,24px)/1.15 Tektur,Arial,sans-serif;letter-spacing:.27em;color:#e1c18b;margin:clamp(16px,2vw,27px) 0 0}
+#loadingCinema .load-stage{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:#d7dce0;font:700 11px/1.2 Arial,sans-serif;letter-spacing:.12em;margin-bottom:10px}
+#loadingCinema .load-count{font:600 11px/1 Tektur,Arial,sans-serif;color:#d7bd8b;white-space:nowrap;letter-spacing:.03em}
+#loadingCinema .loading-line{height:3px;width:100%;background:#71878a38;position:relative;overflow:hidden}
+#loadingCinema .loading-line i{display:block;position:absolute;left:0;top:0;height:100%;width:26%;background:linear-gradient(90deg,#c3a56c,#f1d39d);box-shadow:0 0 10px #f0c57766;animation:aster-load-scan 1.9s ease-in-out infinite}
+#loadingCinema[data-progress="determinate"] .loading-line i{animation:none;width:var(--load-progress,0%);transition:width .16s linear}
+#loadingCinema[data-progress="interrupted"] .loading-line i{animation:none;transform:none;width:100%;background:#744f36;box-shadow:none;opacity:.6}
+#loadingCinema .loading-status{margin:9px 0 0;color:#cbd4d8;font:400 clamp(11px,1.35vw,15px)/1.4 Arial,sans-serif;min-height:2.8em;max-width:100%;overflow-wrap:break-word}
+#loadingCinema .loading-retry{pointer-events:auto;min-height:44px;padding:9px 14px;margin-top:9px;border:1px solid #e1c18b;color:#f6ecd5;background:#142632;font:700 12px/1 Arial,sans-serif;letter-spacing:.08em}
+#loadingCinema .loading-retry[hidden]{display:none}
+#loadingCinema .load-map-header{position:absolute;z-index:1;right:clamp(24px,4.5vw,65px);top:clamp(25px,4.5vw,65px);font:600 clamp(9px,1vw,12px)/1.4 Arial,sans-serif;color:#a2b4bc;letter-spacing:.18em;text-align:right;pointer-events:none}
+#loadingCinema .load-map-header strong{display:block;color:#e7e7dc;font:650 clamp(12px,1.4vw,18px)/1.3 Tektur,Arial,sans-serif;letter-spacing:.15em}
+#loadingCinema .load-credit{position:absolute;right:clamp(24px,4.5vw,65px);bottom:clamp(26px,4.5vw,65px);font:500 9px/1.25 Arial,sans-serif;letter-spacing:.04em;color:#7d919c;text-align:right;pointer-events:none}
+#loadingCinema .load-route{stroke-dasharray:9 10;animation:aster-route 5s linear infinite}
+#loadingCinema .load-beacon{animation:aster-beacon 2.4s ease-out infinite}
+@keyframes aster-load-scan{0%{transform:translateX(-110%)}100%{transform:translateX(490%)}}
+@keyframes aster-route{to{stroke-dashoffset:-57}}
+@keyframes aster-beacon{0%,100%{opacity:.45}55%{opacity:1}}
+@media(max-height:500px) and (orientation:landscape){
+ #loadingCinema .load-content{inset:clamp(19px,3.7vw,40px);width:39vw}
+ #loadingCinema h1{font-size:clamp(38px,7vw,76px)}
+ #loadingCinema .load-brand{font-size:15px}
+ #loadingCinema .load-brand svg{width:25px;height:20px}
+ #loadingCinema .load-kicker{margin-bottom:8px;font-size:9px}
+ #loadingCinema .load-subtitle{margin-top:12px;font-size:12px}
+ #loadingCinema .load-stage,#loadingCinema .load-count{font-size:9px;margin-bottom:6px}
+ #loadingCinema .loading-status{font-size:10px;min-height:2.8em;margin-top:6px}
+ #loadingCinema .load-map-header{top:23px;right:28px}
+ #loadingCinema .load-credit{bottom:23px;right:28px;font-size:8px}
+}
+@media(orientation:portrait){
+ #loadingCinema .load-content{inset:clamp(24px,7vw,38px);width:auto}
+ #loadingCinema .load-map{inset:7% -7% 28% -7%;align-content:center}
+ #loadingCinema .load-map::after{background:linear-gradient(0deg,#09141e 0%,#09141e00 24%,transparent 85%,#09141e88 100%)}
+ #loadingCinema::before{background:linear-gradient(0deg,#09141e 8%,#09141edc 26%,transparent 60%)}
+ #loadingCinema .load-center{align-self:end;margin-bottom:clamp(28px,6vh,60px)}
+ #loadingCinema h1{font-size:clamp(53px,13vw,82px)}
+ #loadingCinema .load-subtitle{font-size:15px;margin-top:13px}
+ #loadingCinema .load-map-header{top:clamp(28px,8vw,42px);right:clamp(24px,7vw,38px);font-size:9px}
+ #loadingCinema .load-compass{display:none}
+ #loadingCinema .load-credit{top:calc(clamp(28px,8vw,42px) + 34px);bottom:auto;right:clamp(24px,7vw,38px);font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ #loadingCinema,#loadingCinema *{animation:none!important;transition:none!important}
+ #loadingCinema:not([data-progress="determinate"]) .loading-line i{width:100%;opacity:.4}
+}
