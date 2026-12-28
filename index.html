@@ -81,7 +81,6 @@ button{transition:background-color .15s,color .15s,border-color .15s,opacity .15
 .instrument sup{font:600 11px/1 Arial;vertical-align:baseline;margin:0 0 0 3px;letter-spacing:.01em;color:var(--ui-dim)}
 .instrument .bar{margin-top:5px;height:2px;background:rgba(232,240,234,.28)}
 .instrument small{font:700 9px/1.25 Arial;color:var(--ui-accent);letter-spacing:.04em;margin-top:5px}
-body[data-camera="cockpit"] .hud{display:none!important}
 body[data-camera="cockpit"] .mission{opacity:.88}
 #orientation{
   z-index:5;right:var(--edge-x);bottom:calc(49px + env(safe-area-inset-bottom));
@@ -541,7 +540,6 @@ body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] .power small
 body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] #bankAssist{right:calc(var(--phone-right) + 55px);bottom:0;min-width:58px;min-height:44px}
 body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] #groundBrake{right:calc(var(--phone-right) + 55px);bottom:50px;min-width:58px;min-height:44px}
 body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] .hud{left:var(--phone-left);right:auto;bottom:calc(var(--phone-bottom) + var(--phone-controls) + 7px);display:flex;gap:8px}
-body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"][data-camera="cockpit"] .hud{display:none!important}
 body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] .instrument{min-width:0}
 body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] #orientation{width:76px;right:var(--phone-right);bottom:calc(var(--phone-bottom) + var(--phone-controls) + 7px)}
 body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] #map{width:76px;height:76px}
@@ -1064,6 +1062,26 @@ body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] .hud .instru
 
 
 
+/* A persistent, narrow pilot instrument stack leaves the windscreen and native gauges clear. */
+@media (min-width:741px) {
+ body:not([data-flyhy-device="phone"])[data-camera="cockpit"]:not(.intro):not(.photo) .hud {
+  display:grid;grid-template-columns:154px;gap:1px;padding:3px;
+  left:var(--edge-x);right:auto;bottom:calc(42px + env(safe-area-inset-bottom));pointer-events:none;
+  background:#0c1a24ec;border:1px solid #5d7988;border-radius:5px;
+ }
+ body:not([data-flyhy-device="phone"])[data-camera="cockpit"] .hud .instrument {
+  min-width:0;min-height:0;padding:5px 9px 7px;gap:3px;
+  border:0;background:#122734;box-shadow:none;
+ }
+ body:not([data-flyhy-device="phone"])[data-camera="cockpit"] .hud .instrument>span {
+  font:700 10px/1.1 Arial,sans-serif;color:#adc6d2;letter-spacing:.07em;
+ }
+ body:not([data-flyhy-device="phone"])[data-camera="cockpit"] .hud .instrument>b {
+  font:700 18px/1.1 Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;
+ }
+ body:not([data-flyhy-device="phone"])[data-camera="cockpit"] .hud .instrument sup {font-size:11px}
+ body:not([data-flyhy-device="phone"])[data-camera="cockpit"] .hud :is(.bar,.instrument-scale,.vs-scale) {height:3px;margin-top:2px}
+}
 </style></head><body class="intro"><section id="loadingCinema" aria-label="Aster Coast loading" data-progress="indeterminate">
  <figure class="load-map" aria-hidden="true">
   <svg viewBox="0 0 1600 1160" xmlns="http://www.w3.org/2000/svg">

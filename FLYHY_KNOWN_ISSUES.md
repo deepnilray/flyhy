@@ -125,3 +125,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - P0 staging regression. WebKitGTK loaded two terrain and two pavement maps from the wrong directory on R1 and got HTTP 404. Five renderer decisions only recognized unsuffixed runtime names. The version detection now accepts a numeric R suffix.
 - All 30 URL combinations resolve against the intended root. Reconstructed and split checks pass, including the unmodified compressed asset digests. The only changes to the renderer are the five directory tests.
 - Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/texture-locations.mjs && node tests/camera-split-check.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
+
+## FLY-030 — Keep primary readouts visible in the pilot view
+- P1 cockpit. Public V47 in Chromium and the pre-fix R1 in WebKitGTK hid every digital instrument in desktop Cockpit. The compatibility renderer had no native dials to fall back on.
+- Removed two blanket hide rules and restored a four-row left panel with 18 px numerals for desktop. Intro and Photo still hide it. WebKitGTK compatibility flights at 800×600, 844×390, 1024×768 and 1280×720 showed all four numeric fields left of the centre region without overflow. Photo hide and return and the Cinema transition passed. Existing mobile controls preserved.
+- Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/cockpit-panel.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.

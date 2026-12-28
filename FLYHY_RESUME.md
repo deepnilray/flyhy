@@ -28,3 +28,5 @@ Branch `engineering/flight-reliability-r1` follows `engine/rebuild` 9b4aa40. The
 - FLY-029 — Recover flight inputs from interrupted pointer capture verified after `4ee448eb`. Next verify the Story camera policy against the gameplay state.
 
 - FLY-031 — Resolve shared terrain and pavement assets in suffixed runtimes verified after `ef8ad11e`. Recheck the cockpit in WebKitGTK.
+
+- FLY-030 — Keep primary readouts visible in the pilot view verified after `5a2a6c36`. Test the Story camera and restore free camera controls on exit.
