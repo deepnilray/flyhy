@@ -1,4 +1,5 @@
-# Performance results and limits
-Software Chromium SwiftShader WebGL2, 844×390 mobile emulation, Low quality, V37: validated gameplay/UI/shader budget. Hardware phone FPS not measured; software renderer not comparable to user hardware. User V34 screenshot showed 28–30 FPS on Low, but rendering was missing terrain, so not a successful quality benchmark.
-Loading V37 shipped 17 KiB poster plus optional 305 KiB WebM. V38 candidate is approximately 97 KiB measured-data relief image plus 6 KiB CSS/3 KiB JS, no video decode and no forced loading delay. Actual startup time will be recorded in matched test runs rather than estimated.
-Engineering targets: low-end mobile stable 30; middle mobile 45–60; integrated desktop 45–60; dedicated desktop stable 60+ where measured. Do not confuse target and result.
+# Performance and measured limits
+Actual public V43 Chromium software WebGL2 mobile emulation with 954 measured land tiles and real input. User earlier V34 screenshot 28–30 FPS Low but missing terrain; not a valid quality benchmark. Software screenshots often 1–3 FPS due SwiftShader; never report those as physical Android performance.
+V38 measured-data loader ~98,750-byte relief plus CSS/JS, no old 305 KiB video decoding or forced wait. Actual startup/retry checked; no unmeasured speedup claim.
+V44 explicit Low correction: paired actual 844×390 CSS Low software buffer 337×156→506×234, 2.25× pixels, same terrain pose. Bounded density .60 software/.72 hardware, cap180k/240k added pixel area, no Auto floor change, large viewport not raised; actual physical-phone FPS unmeasured. 1728 mixed numerical cases +18 non-interactive cases. A bounded quality/performance tradeoff, not MSFS fidelity.
+Target stable30 low-end mobile, 45–60 mid and integrated desktop, 60+ capable desktop. Physical hardware benchmark with 1% lows and GPU time still required.

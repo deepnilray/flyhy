@@ -1,7 +1,6 @@
 # Flight physics validation
-Baseline V37 inherits V36 and PR #2. Game physics implements a simplified accessible model and force/moment full simulation; neither is a calibrated real-aircraft training model.
-- Reference relationships: dynamic pressure, lift/drag, momentum, moment integration and runway-relative contact; documented in [full physics report](releases/FULL_PHYSICS_REPORT.md) and [V36 changes](releases/RELEASE_V36.md).
-- [V36 flight regression](releases/V36_FLIGHT_REGRESSION.mjs): 24 departure-to-climb cases. [V36 wind and rotation](releases/V36_WIND_REGRESSION.mjs): 96 more cases. Runtime `runtime-v37/flight-test.mjs`, `runway-test.mjs`: dry/wet stop, touchdown, crosswind, banked turns and contact. All passed before V37 release.
-- FLY-007: geographic-to-SI 0.6 scale is deliberate in current build, but inconsistent with user 1:1 aim; separate migration required.
-- FLY-005: isolated 24 valid touchdown and 60 unsafe-case candidate in independent review. Do not report live until integrated and verified.
-- Remaining: full campaign approaches, energy balance, actual aircraft-specific coefficients and hardware behavior; not established by screenshots or takeoff-only test.
+Existing force/moment full and accessible simulation, not a calibrated pilot-training model. [Full physics report](releases/FULL_PHYSICS_REPORT.md), [V36](releases/RELEASE_V36.md). Prior V34 24 + V36 24 + V36 wind96 suite PASS, controls/flight/runway retained.
+- V42 FLY-005: 48 valid runway approaches zero false terrain warnings, 60 unsafe retain warning, 2 measured terrain edges and 4 individual wing hazard fixtures PASS; actual telemetry 207→0 false frames in one matched 5m/s crosswind with identical trajectory and 7.03s touchdown. Public exact chunk and startup verified. Two crosswind prop cases re-launch under retained inputs; separate rollout.
+- FLY-010 independently approved final intent-latch 88 rollout cases, no arbitrary throttle clamp; integrate individually after visual issues.
+- FLY-007 current map-scale discrepancy: legacy .6 multiplied every source coordinate distance, Helle 949m physically 569.4, Leknes 1070.906 physically 642.544. Isolated 1:1 and history migration underway; preserve exact survey pack and prior records, revalidate all adjusted physical fixtures, do not release before final independent review.
+- Remaining calibrated aircraft coefficients, realistic energy balance and maneuver tests, actual hardware and mission walkthrough.
