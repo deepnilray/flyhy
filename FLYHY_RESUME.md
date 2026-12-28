@@ -24,3 +24,5 @@ Branch `engineering/flight-reliability-r1` follows `engine/rebuild` 9b4aa40. The
 - FLY-027 — Use projected contacts on graded runways in Accessible mode verified after `0992aad1`. Next keep airport names clear of the strip on final.
 
 - FLY-028 — Place airport labels clear of runway and aircraft symbols verified after `536ec07f`. Next verify the Story camera contract and interruption handling.
+
+- FLY-029 — Recover flight inputs from interrupted pointer capture verified after `4ee448eb`. Next verify the Story camera policy against the gameplay state.

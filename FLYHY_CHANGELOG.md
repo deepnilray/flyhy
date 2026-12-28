@@ -35,3 +35,5 @@ Branch only. Staging commit [9b0f1713](https://github.com/deepnilray/flyhy/commi
 - FLY-026 at [`0992aad1`](https://github.com/deepnilray/flyhy/commit/0992aad1f504334de8ed23a28fd733bb357d0e6d). Next change in sequence — FLY-027 — Use projected contacts on graded runways in Accessible mode.
 
 - FLY-027 at [`536ec07f`](https://github.com/deepnilray/flyhy/commit/536ec07fe0e01a974643d214c5d582859e4c9b1a). Next change in sequence — FLY-028 — Place airport labels clear of runway and aircraft symbols.
+
+- FLY-028 at [`4ee448eb`](https://github.com/deepnilray/flyhy/commit/4ee448eb0fa9680977888fd3eb840b1ea27e919c). Next change in sequence — FLY-029 — Recover flight inputs from interrupted pointer capture.

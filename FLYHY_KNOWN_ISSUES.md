@@ -115,3 +115,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - P1 chart readability. Independent review found that ICAO text crossed the runway in 488 of 488 direct approaches. The label sat a fixed vertical distance from the centreline.
 - Place labels beside the projected strip first. Test the available slots against the aircraft, target, north mark, scale and optional beacon. In 4,880 direct and offset fixtures across both scales, strip overlaps fell from 4,880 to zero and aircraft overlaps from 608 to zero. All other chart checks passed. Canvas text measurements are simulated.
 - Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/chart-labels.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
+
+## FLY-029 — Recover flight inputs from interrupted pointer capture
+- P1 mobile. Cancel a press just before setPointerCapture or deliver its terminal event to the window. V48 recorded the pointer before capture and could leave an occupied stick or stale button. The regression caught an uncaught NotFoundError.
+- Commit a press only after successful capture. A terminal event on another element now clears only the affected pointer. Five interrupted controls accept the next press, and release of any of four simultaneous touches preserves the others. Control and gamepad suites pass.
+- Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/pointer-recovery.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
