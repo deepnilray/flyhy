@@ -110,3 +110,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - P1 landing. The old flat centre estimate overrode the jet's actual wheel heights on a slope. With 25–50 mm nose lead, four Svolvær arrivals crashed early and four Leknes arrivals settled high.
 - Use projected contacts on the strip, preserving the off-runway fallback. All 16 gentle arrivals land once within 0.1 mm of their calculated resting height. The 156 contact cases and inherited approach, rollout, flight and runway checks pass.
 - Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node slope-contact-test.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
+
+## FLY-028 — Place airport labels clear of runway and aircraft symbols
+- P1 chart readability. Independent review found that ICAO text crossed the runway in 488 of 488 direct approaches. The label sat a fixed vertical distance from the centreline.
+- Place labels beside the projected strip first. Test the available slots against the aircraft, target, north mark, scale and optional beacon. In 4,880 direct and offset fixtures across both scales, strip overlaps fell from 4,880 to zero and aircraft overlaps from 608 to zero. All other chart checks passed. Canvas text measurements are simulated.
+- Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/chart-labels.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.

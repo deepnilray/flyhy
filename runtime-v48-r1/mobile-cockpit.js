@@ -198,16 +198,30 @@ export function createRouteChart(ctx,{sampleHeight,sampleSurface}){
     // text inside the chart and clear of the ownship and bottom scale.
     ctx.font='bold 16px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
     const labelWidth=Math.min(156,ctx.measureText(label).width),half=labelWidth/2+4;
-    const labelX=clamp(B[0],half,size-half);
-    const above=B[1]-17,below=B[1]+17;
-    const validY=y=>y>=17&&y<=155;
-    const ownClear=y=>Math.abs(y-A[1])>=16||Math.abs(labelX-A[0])>half+7;
-    // If both sides are free, place the primary label away from the beacon.
     const beacon=target.optionalWaypoint;
     const marker=beacon&&!beacon.required?point(beacon.x,beacon.z):null;
-    const beaconClear=y=>!marker||Math.abs(y-marker[1])>15||Math.abs(labelX-marker[0])>half+5;
-    const labelY=([above,below].find(y=>validY(y)&&ownClear(y)&&beaconClear(y))??
-      [above,below].find(y=>validY(y)&&ownClear(y))??[above,below].find(validY)??clamp(above,17,155));
+    // Airport labels need room beside the whole rotated strip. Keep a stable
+    // side until the edge, aircraft, or north indicator blocks that placement.
+    const xx=clamp(B[0],half,size-half);
+    const vertical=[[xx,B[1]-21],[xx,B[1]+21]];
+    const horizontal=[];
+    if(stripBox){
+      const delta=half+Math.max(12,stripBox[2])+4;
+      const yy=clamp(B[1],17,153);
+      for(const offset of [0,-24,24,-48,48]){
+        for(const side of [1,-1])horizontal.push([B[0]+side*delta,yy+offset]);
+      }
+      const gap=stripBox[3]+14;
+      vertical.push([xx,B[1]-gap],[xx,B[1]+gap]);
+    }
+    const fixed=[[...A,12,12],[...B,10,10],[12,12,10,9]];
+    if(stripBox)fixed.push(stripBox);
+    const slots=horizontal.concat(vertical).filter(([x,y])=>
+      x>=half && x<=size-half && y>=17 && y<=153 &&
+      fixed.every(([cx,cy,w,h])=>Math.abs(x-cx)>half+w||Math.abs(y-cy)>10+h));
+    const [labelX,labelY]=slots.find(([x,y])=>!marker||
+      Math.abs(x-marker[0])>half+5||Math.abs(y-marker[1])>15) ??
+      slots[0] ?? [xx,clamp(B[1]+(B[1]<90?24:-24),17,153)];
     ctx.lineWidth=4;ctx.strokeStyle='#101e28';ctx.strokeText(label,labelX,labelY,156);ctx.fillStyle='#ffe2a0';ctx.fillText(label,labelX,labelY,156);
     // Only the main objective drives zoom, course, distance and edge arrows.
     // An unvisited optional beacon has a distinct icon at its true location.

@@ -22,3 +22,5 @@ Branch `engineering/flight-reliability-r1` follows `engine/rebuild` 9b4aa40. The
 - FLY-026 — Reject unsupported jet nose-wheel touchdowns verified after `136dea6c`. Next remove spurious early contact on graded pavement.
 
 - FLY-027 — Use projected contacts on graded runways in Accessible mode verified after `0992aad1`. Next keep airport names clear of the strip on final.
+
+- FLY-028 — Place airport labels clear of runway and aircraft symbols verified after `536ec07f`. Next verify the Story camera contract and interruption handling.

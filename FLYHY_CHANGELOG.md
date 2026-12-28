@@ -33,3 +33,5 @@ Branch only. Staging commit [9b0f1713](https://github.com/deepnilray/flyhy/commi
 - FLY-025 at [`136dea6c`](https://github.com/deepnilray/flyhy/commit/136dea6cf8fed41ae87ba79adff13fa2c2f3b0d0). Next change in sequence — FLY-026 — Reject unsupported jet nose-wheel touchdowns.
 
 - FLY-026 at [`0992aad1`](https://github.com/deepnilray/flyhy/commit/0992aad1f504334de8ed23a28fd733bb357d0e6d). Next change in sequence — FLY-027 — Use projected contacts on graded runways in Accessible mode.
+
+- FLY-027 at [`536ec07f`](https://github.com/deepnilray/flyhy/commit/536ec07fe0e01a974643d214c5d582859e4c9b1a). Next change in sequence — FLY-028 — Place airport labels clear of runway and aircraft symbols.
