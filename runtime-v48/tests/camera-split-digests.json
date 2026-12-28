@@ -1,0 +1,59 @@
+{
+  "fullCandidate": {
+    "bytes": 11744909,
+    "sha256": "5ce728e1fa373a8be10f4ef53e4f85777776d2439eee5156ab16eba17dd3d59d",
+    "gitBlob": "ddae62339145d902add3d8c8e5a4331293b80b3c"
+  },
+  "files": {
+    "visual-camera-static-0-0.js": {
+      "bytes": 2200039,
+      "sha256": "917f91fdd3cccc155a6c216a2c0b64b7f57be1023bc3de007f2ad3cf75eb7daf",
+      "gitBlob": "e3e890f975e1784ccdef1c513c5a40dbd2010b91"
+    },
+    "visual-camera-static-0-1.js": {
+      "bytes": 2200039,
+      "sha256": "c5459e7ad0cb41eb413ab3f9e8d4722cb2c48cefdd735e688e1e665457d4e540",
+      "gitBlob": "874726e9c63f890d2d8ccc4fbaa6192118a9a971"
+    },
+    "visual-camera-static-0-2.js": {
+      "bytes": 1922187,
+      "sha256": "bb2e29c861d7125690724726061d0c00d52c58e9dc1332d5349a022fe3c96eb3",
+      "gitBlob": "ff5b21808f8c3acd057c2a8115cfe9d4730d170d"
+    },
+    "visual-camera-static-1-0.js": {
+      "bytes": 208647,
+      "sha256": "147b4f2a5f1d733904c26bdbf22cb1a45838c6fca119ad52bfe8d96b013f67da",
+      "gitBlob": "377e03c11c1e158122b19486bcc3fe587ce131f8"
+    },
+    "visual-camera-static-2-0.js": {
+      "bytes": 300047,
+      "sha256": "f84dbb19b6f5eb9da45ba094b2785416b5b93770e926d669ff868f822ef099f3",
+      "gitBlob": "b8633a6fe330bcd1264a6cc6213d2809344b3f0c"
+    },
+    "visual-camera-static-3-0.js": {
+      "bytes": 224351,
+      "sha256": "9888e9d2b6ad692c6cbc5a293730865406d509ed7228a56828f1f83c877b66df",
+      "gitBlob": "724a829aabae701c250837038628a7cd97f635e7"
+    },
+    "visual-camera-static-4-0.js": {
+      "bytes": 1542011,
+      "sha256": "f552ff415ec7a0d0b659002648619cb5985ce6505f275ed2f04437e577087173",
+      "gitBlob": "03415909f4be2a1bb67102c869e0ae56e759e11f"
+    },
+    "visual-camera-static-5-0.js": {
+      "bytes": 248687,
+      "sha256": "3214870360a62e8792c6c3ef4e5995a433c1acdec00dc6cf9442127545e6a6cb",
+      "gitBlob": "62672051abba5c223ab19f10acf37a351c513912"
+    },
+    "visual-L7ZALETR.js": {
+      "bytes": 2899911,
+      "sha256": "1155ac2303c41f3502e57ce73a87875a46f9d2e8ccd26fd816df12dba823fc9d",
+      "gitBlob": "01d19da0b507132d4559986024f9e390ad690824"
+    }
+  },
+  "referenceHull": {
+    "bytes": 20581,
+    "sha256": "53f1c4bc355b34101011b1cb537466c1db031494ecd9b26ce15dedb9f898d7d2",
+    "gitBlob": "3495be349350e40f6dc9ec0e93ef6b56d26a8525"
+  }
+}
