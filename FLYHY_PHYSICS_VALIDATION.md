@@ -4,3 +4,14 @@ Existing force/moment full and accessible simulation, not a calibrated pilot-tra
 - FLY-010 independently approved final intent-latch 88 rollout cases, no arbitrary throttle clamp; integrate individually after visual issues.
 - FLY-007 current map-scale discrepancy: legacy .6 multiplied every source coordinate distance, Helle 949m physically 569.4, Leknes 1070.906 physically 642.544. Isolated 1:1 and history migration underway; preserve exact survey pack and prior records, revalidate all adjusted physical fixtures, do not release before final independent review.
 - Remaining calibrated aircraft coefficients, realistic energy balance and maneuver tests, actual hardware and mission walkthrough.
+
+### FLY-017 • Full flight attitude
+
+The Full solver computes angular acceleration in body axes. Feeding those rates directly to Euler angles left the pitch axis horizontal as the wings banked. At V48 development base `9b4aa40`, initialize an airborne jet at zero pitch, 60° bank, heading north and body pitch rate +0.3 rad/s. Advance one 1/120 s substep with no control input. The ratio of the incorrect axis displacement to the intended forward displacement was 100% at 60° bank and 128.56% at 80°.
+
+The update uses forward, right and down axes. Positive Flyhy bank lifts the right wing, so the standard rate tuple is (−rollRate, pitchRate, yawRate). Right-multiply orientation by the unit quaternion of that body rotation after moments update each substep. Normalize on matrix extraction. The global yaw factors out as a left rotation and returns after extraction. Rebuild from the public pose so changes due to contact, spawns and replay corrections remain authoritative.
+
+Node 24.24.0, `node tests/body-attitude.mjs`, seed 96785, all three aircraft, 1,200 one-step randomized states. Maximum Euclidean basis-vector error against a separate world-axis Rodrigues rotation fell from 0.0270291 to 1.95 × 10⁻¹⁵, under the 10⁻¹¹ limit. Maximum isolated pitch relative error fell to 4.49 × 10⁻¹⁴. Both pitch limits and recovery passed on each aircraft. `node tests/bank-replay.mjs` drives the experimental source clock and Full solver with the same eight seconds of commands at 15, 24, 30, 45, 60, 90, 120 and 144 Hz. All 24 runs reached identical end poses per aircraft. These are simulated render schedules. The game’s original ±85° pitch constraint still limits vertical maneuvers. Aerodynamic coefficients, moment dynamics and landing rules are unchanged.
+
+Reviewed [JSBSim FGPropagate.cpp, eBuss1](https://github.com/JSBSim-Team/jsbsim/blob/33e9bbf573c124d13e52e52ffe8594cd392be1a0/src/models/FGPropagate.cpp), LGPL-2.0-or-later. Original JS implementation with no upstream source or runtime dependency added.
+

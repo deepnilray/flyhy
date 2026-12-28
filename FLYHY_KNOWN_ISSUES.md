@@ -57,8 +57,6 @@
 ## FLY-016 — Business jet name and physics model dimensions disagree
 - P1 aircraft engineering. Existing Citation X converted exterior 12.15m length (documented scaled game asset); full jet profile span11.758m, mass5050kg and combined thrust26.7kN are not real 750 dimensions/mass/thrust. Official EASA type data supports much larger 22m/19m airframe and two 28.66/30.09kN engines. Real takeoff/landing field suitability depends on weight/conditions and real performance data. Avoid blind parameter tuning or airport operations claims. Research pinned licensed PAF model and JSBSim flight reference; coherent full model/gear/cockpit/controls/airport compatibility and independent validation needed. Accessible arcade separate. No real-aircraft training claim.
 
-## FLY-017 — Full simulator body-axis angular rates treated as Euler rates
-- P1/P0 flight. Independent actual V48 numerical audit pure body pitch at bank60 showed 100% derivative error and a spurious lateral angular component, at bank80 128.56%; at level near zero. Root cause solver applies body rate directly to Euler axis derivatives. Correct body-rate quaternion or finite rotation integration, preserving existing flight bounds/controls, accessible model and all regressions. Reference JSBSim FGPropagate body-axis quaternion source. Candidate in progress.
 ## FLY-018 — Permanent terrain sectors dominate rendering cost
 - P1 performance. Measured software V46 fixed coast Low direct forward ~208 draws/365k triangles, permanent DEM sectors alone ~90 draws/272k (74.6%). Evaluate conservative actual sector AABB frustum with unchanged collision/terrain coverage and side-effect shadow/reflection/transition testing. No physical FPS claims; no terrain removal or invisible obstacles.
 
@@ -92,3 +90,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - P1 navigation. Open each Story chart at departure and again in LOCAL near its optional stop. The chart ignored the optional waypoint in the game state. Before, none of the eight missions showed a beacon.
 - Draw a teal diamond and optional name when space permits. Preserve the primary objective, zoom and edge arrow. All eight now pass on both scales, with 183 checked diamond projections, eight offscreen and sixteen visited suppressions. No overlap in the sampled label boxes.
 - Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/campaign-beacons.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
+
+## FLY-017 — Apply full-mode angular rates in aircraft axes
+- P1 flight. In V48 with 60° bank and a pure pitch rate of 0.3 rad/s the one-step rotation error equalled the intended forward-axis change. The full solver had integrated body rates as Euler rates.
+- Compose the post-moment body rotation at each substep. The worst basis-vector error in 1,200 seeded draws fell from 0.02703 to 1.95 × 10⁻¹⁵. 24 fixed-clock replays match per aircraft across eight render schedules. Flight, runway, warning and rollout suites passed. The ±85° pitch limit remains. See [validation](FLYHY_PHYSICS_VALIDATION.md).
+- Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/body-attitude.mjs && node tests/bank-replay.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.

@@ -25,3 +25,5 @@ Branch only. Staging commit [9b0f1713](https://github.com/deepnilray/flyhy/commi
 - FLY-022 at [`4505f1da`](https://github.com/deepnilray/flyhy/commit/4505f1dae916d852ddc80a04ca1add48cefbf4a0). Next change in sequence — FLY-023 — Fit both runway thresholds in the Story route chart.
 
 - FLY-023 at [`0152e7f6`](https://github.com/deepnilray/flyhy/commit/0152e7f618cb795f92ca334bdf953b6dbe38675d). Next change in sequence — FLY-024 — Mark unvisited optional Story beacons on both charts.
+
+- FLY-024 at [`872c770f`](https://github.com/deepnilray/flyhy/commit/872c770ff58eee498ff94000d2fb257a80bf5a7b). Next change in sequence — FLY-017 — Apply full-mode angular rates in aircraft axes.
