@@ -1,0 +1,66 @@
+{
+  "fullCandidateSha256": "5ce728e1fa373a8be10f4ef53e4f85777776d2439eee5156ab16eba17dd3d59d",
+  "mainSha256": "1155ac2303c41f3502e57ce73a87875a46f9d2e8ccd26fd816df12dba823fc9d",
+  "assets": [
+    {
+      "index": 0,
+      "context": " DecompressionStream(\"gzip\"))).text())}var ne=await m1(",
+      "parts": 3,
+      "base64Chars": 6322148,
+      "gzipBytes": 4741611,
+      "gzipSha256": "28770312e48e8a639485071cf8dd44bcfb7bd3fa3141b25c822532496f0ca70f",
+      "unpackedSha256": "1aebfbab228e884d0d52750b339a2d1682cc9c4ab4a2cce561e74e2b21b87e99",
+      "expression": "(_flyhyCameraStatic0_0+_flyhyCameraStatic0_1+_flyhyCameraStatic0_2)"
+    },
+    {
+      "index": 1,
+      "context": "logy-preserving simplify; 60m cells, 960m sectors\"},f7=",
+      "parts": 1,
+      "base64Chars": 208608,
+      "gzipBytes": 156456,
+      "gzipSha256": "018cf4bd4109f827b664d63d52c64cd92e41c73ee8650d287cfec4dc6964b88d",
+      "unpackedSha256": "75d10cfcaba4097b740806bb29fd537fc9ad22aa974c1c765e6e3e096f171c79",
+      "expression": "(_flyhyCameraStatic1_0)"
+    },
+    {
+      "index": 2,
+      "context": "026fed72f1bc7088f54\",features:508,segments:14144}]},u7=",
+      "parts": 1,
+      "base64Chars": 300008,
+      "gzipBytes": 225004,
+      "gzipSha256": "e613e0b85e32fa30a5447068398b39d0d7ea8e241ee31fe86d2f1aa2f3bbe205",
+      "unpackedSha256": "0ff31b796f0fb6a13a2df957ab8d20d4d06526960650bfe55828f94f70615b0d",
+      "expression": "(_flyhyCameraStatic2_0)"
+    },
+    {
+      "index": 3,
+      "context": ".7003780283188737,rawBytes:781952,gzipBytes:168234},b7=",
+      "parts": 1,
+      "base64Chars": 224312,
+      "gzipBytes": 168234,
+      "gzipSha256": "08400dc277fdc8d5861ad6746bcea7fe1b43c47e124acf1223dcec57d4ca3c9e",
+      "unpackedSha256": "da4f8a247dde35a38afe8309eeef8f6ebac7d3a2b52f2ff6bb0635096b8fa840",
+      "expression": "(_flyhyCameraStatic3_0)"
+    },
+    {
+      "index": 4,
+      "context": "t W of Object.values(j))W.dispose()},r}var u1=await m1(",
+      "parts": 1,
+      "base64Chars": 1541972,
+      "gzipBytes": 1156477,
+      "gzipSha256": "c4ba68634784bad41f6c19410e549e1926fd1379c319c98e069ee282b671ef67",
+      "unpackedSha256": "7190e438d084ed58c29d88376519c7cec20a24aa03dc7a3484ee662d9d5c46c4",
+      "expression": "(_flyhyCameraStatic4_0)"
+    },
+    {
+      "index": 5,
+      "context": "ble&&R++}u.userData.visibleChunks=R},u}var si=await m1(",
+      "parts": 1,
+      "base64Chars": 248648,
+      "gzipBytes": 186485,
+      "gzipSha256": "af5cba842d658a3eaf8d5e0f4f21ffa4ca67c62e47739d5f7c1e07e9ccd30adc",
+      "unpackedSha256": "6ce0fa7f12ceafa28a513b4ea8b30288943cbfea709060d85a1df4287878eaff",
+      "expression": "(_flyhyCameraStatic5_0)"
+    }
+  ]
+}
