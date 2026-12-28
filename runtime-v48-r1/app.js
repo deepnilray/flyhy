@@ -243,7 +243,7 @@ function presentRouteChart(info){
  So.dataset.spanMeters=String(Math.round(info.spanMeters));
  So.dataset.targetDistanceMeters=String(meters);
  So.dataset.targetName=info.targetName;
- So.setAttribute("aria-label",(info.mode==="near"?"Local chart":"Auto-fit route chart")+" to "+info.targetName+", "+distance+" away. "+(info.outside?"Amber arrow points to off-chart destination. ":"Amber marker is exact destination, white arrow is aircraft. ")+range+" across. Press to resize.");
+ So.setAttribute("aria-label",(info.mode==="near"?"Local chart":"Auto-fit route chart")+" to "+info.targetName+", "+distance+" away. "+(info.outside?"Amber arrow points to off-chart destination. ":"Amber marker is exact destination, white arrow is aircraft. ")+range+" across. "+(info.optionalName?"Teal diamond marks optional "+info.optionalName+". ":"")+"Press to resize.");
  const scaleButton=f("mapScaleToggle");
  scaleButton.hidden=false;
  scaleButton.textContent=nearRoute35?"ROUTE":"LOCAL";

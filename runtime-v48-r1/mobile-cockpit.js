@@ -180,10 +180,13 @@ export function createRouteChart(ctx,{sampleHeight,sampleSurface}){
     ctx.save();ctx.strokeStyle='#a8e1f2';ctx.lineWidth=2.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.stroke();ctx.setLineDash([]);
     // A precise runway marker appears as an outlined strip as you approach.
     const runway=mission.to;
+    let stripBox;
     if(!outside&&target.type!=='checkpoint'&&span<19000&&runway?.runwayLength>0){
       const len=runway.runwayLength*size/span;
       // Keep the runway visible as a centreline at low magnification.
       const width=Math.max(3,(runway.runwayWidth||0)*size/span);
+      const sin=Math.abs(Math.sin(runway.heading??0)),cos=Math.abs(Math.cos(runway.heading??0));
+      stripBox=[...B,(len*sin+width*cos)/2,(len*cos+width*sin)/2];
       ctx.save();ctx.translate(...B);ctx.rotate(runway.heading??0);ctx.strokeStyle='#f3e3ad';ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(0,-len/2);ctx.lineTo(0,len/2);ctx.stroke();ctx.restore();
     }
     ctx.fillStyle='#f8d27f';ctx.strokeStyle='#182a31';ctx.lineWidth=2.4;
@@ -199,8 +202,39 @@ export function createRouteChart(ctx,{sampleHeight,sampleSurface}){
     const above=B[1]-17,below=B[1]+17;
     const validY=y=>y>=17&&y<=155;
     const ownClear=y=>Math.abs(y-A[1])>=16||Math.abs(labelX-A[0])>half+7;
-    const labelY=([above,below].find(y=>validY(y)&&ownClear(y))??[above,below].find(validY)??clamp(above,17,155));
+    // If both sides are free, place the primary label away from the beacon.
+    const beacon=target.optionalWaypoint;
+    const marker=beacon&&!beacon.required?point(beacon.x,beacon.z):null;
+    const beaconClear=y=>!marker||Math.abs(y-marker[1])>15||Math.abs(labelX-marker[0])>half+5;
+    const labelY=([above,below].find(y=>validY(y)&&ownClear(y)&&beaconClear(y))??
+      [above,below].find(y=>validY(y)&&ownClear(y))??[above,below].find(validY)??clamp(above,17,155));
     ctx.lineWidth=4;ctx.strokeStyle='#101e28';ctx.strokeText(label,labelX,labelY,156);ctx.fillStyle='#ffe2a0';ctx.fillText(label,labelX,labelY,156);
+    // Only the main objective drives zoom, course, distance and edge arrows.
+    // An unvisited optional beacon has a distinct icon at its true location.
+    let optionalName='';
+    if(marker){
+      const [x,y]=marker;
+      const keepClear=[[labelX,labelY,half,10],[12,12,10,9]];
+      if(stripBox)keepClear.push(stripBox);
+      const free=(cx,cy,w,h)=>keepClear.every(([bx,by,bw,bh])=>
+        Math.abs(cx-bx)>w+bw||Math.abs(cy-by)>h+bh);
+      if(x>=6&&x<=size-6&&y>=6&&y<=156&&free(x,y,5,5)&&
+         Math.hypot(x-A[0],y-A[1])>17&&Math.hypot(x-B[0],y-B[1])>13){
+        optionalName=beacon.name;
+        ctx.save();
+        ctx.font='bold 13px Arial';
+        const text='OPT · '+optionalName;
+        const w=Math.min(156,ctx.measureText(text).width)/2+4;
+        const tx=clamp(x,w,size-w);
+        keepClear.push([...A,12,12],[...B,10,10]);
+        const ty=[-17,17,-24,24,-36,36].map(dy=>y+dy).find(v=>v>=12&&v<=153&&free(tx,v,w,9));
+        ctx.strokeStyle='#10232d';ctx.fillStyle='#77ffe0';ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(x,y-4);ctx.lineTo(x+4,y);ctx.lineTo(x,y+4);ctx.lineTo(x-4,y);ctx.closePath();
+        ctx.stroke();ctx.fill();
+        if(ty!==undefined){ctx.lineWidth=4;ctx.strokeText(text,tx,ty,156);ctx.fillText(text,tx,ty,156)}
+        ctx.restore();
+      }
+    }
     ctx.save();ctx.translate(...A);ctx.rotate(state.heading);ctx.beginPath();ctx.moveTo(0,-11);ctx.lineTo(7,8);ctx.lineTo(0,4);ctx.lineTo(-7,8);ctx.closePath();ctx.fillStyle='#fff';ctx.strokeStyle='#112633';ctx.lineWidth=2;ctx.fill();ctx.stroke();ctx.restore();
     // When the aircraft is already over the target, retain a visible exact
     // amber ring around it instead of obscuring the destination under ownship.
@@ -218,7 +252,7 @@ export function createRouteChart(ctx,{sampleHeight,sampleSurface}){
     ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(7,170);ctx.lineTo(7,173);ctx.lineTo(7+scaleWidth,173);ctx.lineTo(7+scaleWidth,170);ctx.stroke();
     ctx.textBaseline='middle';ctx.strokeStyle='#10232d';ctx.lineWidth=3;ctx.strokeText(scaleText,12+scaleWidth,172);ctx.fillStyle='#fff';ctx.fillText(scaleText,12+scaleWidth,172);ctx.restore();
     const rangeKm=Math.round(spanMeters/100)/10;
-    return {rangeKm,spanMeters,distanceMeters:physical(Math.hypot(target.x-state.x,target.z-state.z)),targetName,scaleMeters,outside,ownship:A,destination:B,projectedDestination:destination,mode:near?'near':'route'};
+    return {rangeKm,spanMeters,distanceMeters:physical(Math.hypot(target.x-state.x,target.z-state.z)),targetName,scaleMeters,optionalName,outside,ownship:A,destination:B,projectedDestination:destination,mode:near?'near':'route'};
   }
   return {draw};
 }

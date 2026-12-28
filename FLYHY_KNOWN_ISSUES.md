@@ -87,3 +87,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - P1 navigation. Fly the final 2 km of each Story leg from either runway direction. The mission projection discarded the solver's runway dimensions and the chart fitted only its centre. 832/832 drawn strips disagreed with the solver. 304/416 route frames cropped an end.
 - Pass surveyed dimensions and heading through the mission and include the rotated footprint in the cache check and fit. All 832 samples now agree within 1 µm in model space. Zero cropped ends on ROUTE. LOCAL retains 6 km. Existing 312 navigation fixtures and 12 two-scale legs pass.
 - Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/campaign-runways.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
+
+## FLY-024 — Mark unvisited optional Story beacons on both charts
+- P1 navigation. Open each Story chart at departure and again in LOCAL near its optional stop. The chart ignored the optional waypoint in the game state. Before, none of the eight missions showed a beacon.
+- Draw a teal diamond and optional name when space permits. Preserve the primary objective, zoom and edge arrow. All eight now pass on both scales, with 183 checked diamond projections, eight offscreen and sixteen visited suppressions. No overlap in the sampled label boxes.
+- Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/campaign-beacons.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.

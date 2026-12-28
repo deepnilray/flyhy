@@ -12,3 +12,5 @@ Branch `engineering/flight-reliability-r1` follows `engine/rebuild` 9b4aa40. The
 - FLY-022 — Keep gamepad yaw and pitch dead zones independent verified after `89d5230c`. Next verify the campaign runway footprint.
 
 - FLY-023 — Fit both runway thresholds in the Story route chart verified after `4505f1da`. Next verify optional Story waypoints.
+
+- FLY-024 — Mark unvisited optional Story beacons on both charts verified after `0152e7f6`. Next check Full body rotation.

@@ -23,3 +23,5 @@ Branch only. Staging commit [9b0f1713](https://github.com/deepnilray/flyhy/commi
 - FLY-021 at [`89d5230c`](https://github.com/deepnilray/flyhy/commit/89d5230cdf847e56361afeaa1350ab0a4b648068). Next change in sequence — FLY-022 — Keep gamepad yaw and pitch dead zones independent.
 
 - FLY-022 at [`4505f1da`](https://github.com/deepnilray/flyhy/commit/4505f1dae916d852ddc80a04ca1add48cefbf4a0). Next change in sequence — FLY-023 — Fit both runway thresholds in the Story route chart.
+
+- FLY-023 at [`0152e7f6`](https://github.com/deepnilray/flyhy/commit/0152e7f618cb795f92ca334bdf953b6dbe38675d). Next change in sequence — FLY-024 — Mark unvisited optional Story beacons on both charts.
