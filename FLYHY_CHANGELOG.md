@@ -5,4 +5,5 @@
 - FLY-003: V39 campaign save ownership, stale write guard, cross-tab sync. [PR #5](https://github.com/deepnilray/flyhy/pull/5) merged `13ed63eb2378d6d2af142d00dd4e9bc6d4b25742`; eight integrated regression cases passed, exact app and actual public 3D startup verified.
 - FLY-004: V40 geometry-based chart dock; independently reviewed 15 actual viewport/mode cases; [PR #6](https://github.com/deepnilray/flyhy/pull/6) merged `90da6e187dfdb21200ab2d1c6e39a2d7f2369f5d`, exact public 3D 275 control samples passed.
 - FLY-009: V41 exact named target, adaptive route chart, LOCAL context. [PR #7](https://github.com/deepnilray/flyhy/pull/7) merged `15a302925ebbf924719a844088cda49831dd5c6f`; integrated save and campaign chart, actual public 3D route and LOCAL verified.
-- FLY-005: V42 valid approach terrain warning correction, independently approved; integrated safety matrix PASS, deployment pending.
+- FLY-005: V42 valid approach terrain warning correction, independently approved; [PR #8](https://github.com/deepnilray/flyhy/pull/8) merged `dea12c813436fa6a36459def70c3c7792ebfe3b6`; 114 integrated safety cases and actual public WebGL2 startup verified.
+- FLY-012: V43 clear central flight composition and edge-mounted Full controls; independently approved; public verification pending.
