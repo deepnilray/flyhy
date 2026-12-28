@@ -1,0 +1,4 @@
+# Performance results and limits
+Software Chromium SwiftShader WebGL2, 844×390 mobile emulation, Low quality, V37: validated gameplay/UI/shader budget. Hardware phone FPS not measured; software renderer not comparable to user hardware. User V34 screenshot showed 28–30 FPS on Low, but rendering was missing terrain, so not a successful quality benchmark.
+Loading V37 shipped 17 KiB poster plus optional 305 KiB WebM. V38 candidate is approximately 97 KiB measured-data relief image plus 6 KiB CSS/3 KiB JS, no video decode and no forced loading delay. Actual startup time will be recorded in matched test runs rather than estimated.
+Engineering targets: low-end mobile stable 30; middle mobile 45–60; integrated desktop 45–60; dedicated desktop stable 60+ where measured. Do not confuse target and result.

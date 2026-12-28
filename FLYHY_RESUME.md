@@ -1,0 +1,4 @@
+# Resume
+Baseline V37 main and verified live: `67e84c079d052183091b8c97d20cde7979b77b50`. Active distributed runtime V37. Start at [known issues](FLYHY_KNOWN_ISSUES.md), then roadmap. Do not alter Far from Gangtok.
+FLY-001 candidate: new capture-phase required module error listener in `loading-cinema.js`. Independent entry/transitive abort and retry recovery passed. First commit records this alone plus audit documents. Next: separate FLY-002 measured terrain loading design and verify loading/retry/layout at actual entry. After review, serialize FLY-003 stale save fix, FLY-004 expanded chart fix, FLY-005 valid-approach warning; FLY-006 blocked until source recovered. FLY-007 broad scale migration and FLY-008 canonical source remain open. 
+Use `node tests/loading-startup-regression.cjs` against a local HTTP server, then the runtime regression scripts linked by PHYSICS_VALIDATION. Record actual served runtime and physical-device limitations before claiming live.

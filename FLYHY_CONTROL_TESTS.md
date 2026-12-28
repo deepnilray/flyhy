@@ -1,0 +1,4 @@
+# Control validation
+[V37 PR #2](https://github.com/deepnilray/flyhy/pull/2) independent pitch/rudder, both gamepad sticks, ground speed label and map scales. `runtime-v37/controls-test.mjs` PASS, `map-test.mjs` 12 legs × both chart scales PASS, `runway-test.mjs` PASS. Actual Chromium mobile emulation: Day 1 independent nose-up with power climbed continuously; left rudder changed heading, four normal viewport layouts without overlap.
+Open fault FLY-004: deliberate expanded chart can intercept buttons at 667×320. Candidate must maintain visible controls and destination, touch responsiveness, expand/shrink, map modes, no unintended pause; tests pending independent review.
+Remaining: physical multitouch devices, nonstandard gamepads, left-handed option, real keyboard remapping, interrupted controls and full-mode stress matrix.
