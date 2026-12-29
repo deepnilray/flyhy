@@ -1,0 +1,83 @@
+{
+  "purpose": "User-approved static C-17 exterior visual checkpoint; no operational systems or live game changes.",
+  "archive": "C17_Approved_Exterior_Art_Checkpoint.zip",
+  "size": 2117240,
+  "sha256": "df40396e13a42f0e1f89c057e22be065083abea997604370301aabcf9c5e9a5f",
+  "source": "https://github.com/FGMEMBERS/C-17/tree/c5e85f7b510b0a0f123554336b5539aa020faee2/Models",
+  "authors": "Dave Austin, Adam Fothergill, FGMEMBERS contributors",
+  "license": "GPL-3.0-or-later",
+  "parts": [
+    {
+      "part": 0,
+      "size": 240000,
+      "blob": "b665078cd6ddf19462d59e1d7b3183c8b11a1fd6",
+      "sha256": "205eeba0e224300f14a032c6b5dce109f5770ab846e0e0342d9a068fd8556aca",
+      "remote": "b665078cd6ddf19462d59e1d7b3183c8b11a1fd6",
+      "file": "archive.part00"
+    },
+    {
+      "part": 1,
+      "size": 240000,
+      "blob": "649b7c74f38a5800b6b26c0b05948053fee2a618",
+      "sha256": "f74fa9925ba3dfc2b19d843b5e7f0227bcaac4a89e319f50dcedc876d7256dfb",
+      "remote": "649b7c74f38a5800b6b26c0b05948053fee2a618",
+      "file": "archive.part01"
+    },
+    {
+      "part": 2,
+      "size": 240000,
+      "blob": "951eb20abd97c39d699dc44e91c99500ee56c29f",
+      "sha256": "7d1632443380a4fc78c2098ddad14c806fbcf0f27ed4c8d77b9bc8b8bf9a1800",
+      "remote": "951eb20abd97c39d699dc44e91c99500ee56c29f",
+      "file": "archive.part02"
+    },
+    {
+      "part": 3,
+      "size": 240000,
+      "blob": "d0de6dc9005431aeb3045b60a722e1189606210e",
+      "sha256": "63a0b0662bf4a180e7395fbd965e9b62712befe0423224f7437b40410fb6b682",
+      "remote": "d0de6dc9005431aeb3045b60a722e1189606210e",
+      "file": "archive.part03"
+    },
+    {
+      "part": 4,
+      "size": 240000,
+      "blob": "d7cfdb14562d25829b06719c7ba1bee0e7949e60",
+      "sha256": "a7c32b81f951b85d8a0cb6a3c1a57c6cd73078eb917bb7eb0520e3651e939926",
+      "remote": "d7cfdb14562d25829b06719c7ba1bee0e7949e60",
+      "file": "archive.part04"
+    },
+    {
+      "part": 5,
+      "size": 240000,
+      "blob": "78aa9fbd813dc54a94fd9ad8d06b759fcf07a111",
+      "sha256": "ee7514f593d181fbff351a2704557b616e7d0d5c35c5628a4b9fe22a05e41dd7",
+      "remote": "78aa9fbd813dc54a94fd9ad8d06b759fcf07a111",
+      "file": "archive.part05"
+    },
+    {
+      "part": 6,
+      "size": 240000,
+      "blob": "8b285bfc0e37bf56a488e4a7ffdeee89dab693c8",
+      "sha256": "331219d0e5ea2324ffe4d29b96a240a856fec7712e9e0e644201cdb8dcd39663",
+      "remote": "8b285bfc0e37bf56a488e4a7ffdeee89dab693c8",
+      "file": "archive.part06"
+    },
+    {
+      "part": 7,
+      "size": 240000,
+      "blob": "9c73a158145c20902d12c4074a2bd09a1fd3db79",
+      "sha256": "462838f3514ac7b8b2ed9df9f8f781fd9db63c9d0552fa077ddc25674d77e3c5",
+      "remote": "9c73a158145c20902d12c4074a2bd09a1fd3db79",
+      "file": "archive.part07"
+    },
+    {
+      "part": 8,
+      "size": 197240,
+      "blob": "44b987669e7de7b62414d67bc7e0e93f34ded526",
+      "sha256": "c71fb99a4205ec62e166f50438b0c4c2f4414bb54d69444157e50461bf1e3f9e",
+      "remote": "44b987669e7de7b62414d67bc7e0e93f34ded526",
+      "file": "archive.part08"
+    }
+  ]
+}
