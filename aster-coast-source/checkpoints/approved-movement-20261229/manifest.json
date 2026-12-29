@@ -1,0 +1,252 @@
+{
+  "archive": "Aster_Coast_Approved_Movement_Checkpoint.zip",
+  "sha256": "3017368da85ec7261ee129e85a84a68d898ad76586d54ddf246328954f35b3d3",
+  "chunks": [
+    {
+      "name": "chunk-000",
+      "size": 524288,
+      "sha256": "9b9468102b2cb762e9eed969d43502980cab6d7e2a1432566b0c443fd965ed4e",
+      "git": "47c074e23bc7672b650e48f81caabc7c10295000"
+    },
+    {
+      "name": "chunk-001",
+      "size": 524288,
+      "sha256": "040cdf6424b20078b6e3a7ecdd1e111d603bc5694c3abc96216e7aaa08acd395",
+      "git": "9d2b381be46872652f57f94711a164004e7e15f1"
+    },
+    {
+      "name": "chunk-002",
+      "size": 524288,
+      "sha256": "b27e2e42addad82a4249fe8cf52bc74940d8aa81cb083d46949d48e2bb19e8f8",
+      "git": "9796479a437f0202fa8dc2a3a8047a35bae43ccc"
+    },
+    {
+      "name": "chunk-003",
+      "size": 524288,
+      "sha256": "18bdec728e20f255601d347f7d41c0910c19e81eba40d947cae9811b06a7a065",
+      "git": "2798091dbc361bc3361606ed178b232a215855a3"
+    },
+    {
+      "name": "chunk-004",
+      "size": 524288,
+      "sha256": "fcf6a4109da225c559ee04688c4b44cc2699228be53a8604892e5c988a1c1d50",
+      "git": "c467dcf7e45d4cb5a1cbe0eb75b5a81dc4565476"
+    },
+    {
+      "name": "chunk-005",
+      "size": 524288,
+      "sha256": "f82c8b24e342fcd0448b858ee5306f02126c9dc3f4dbd9ca01a0fb5649b6d911",
+      "git": "80427dae9af8a3ec88a298d28b82364d6775d64d"
+    },
+    {
+      "name": "chunk-006",
+      "size": 524288,
+      "sha256": "85dd92a8865b2ea7055b807f23e18ae4dd7d57df3eb002fae3e4e930211d2755",
+      "git": "52d7f7037969914edef87efcfb0eb3eba4b3273e"
+    },
+    {
+      "name": "chunk-007",
+      "size": 524288,
+      "sha256": "a1188602380b94e6ce6021d08f0218f411e889b3ae9ddc33de44f9255d87e86d",
+      "git": "bd07cc94fd625c3216a3862ad61c6a9e37253e9b"
+    },
+    {
+      "name": "chunk-008",
+      "size": 524288,
+      "sha256": "0cb49a47c9b53ab135fc77a72c372961cc7aa4a60ff0d894b5e300b6d078c8cd",
+      "git": "850c25dd9d8088cee5c48cd778bf02d1a0794618"
+    },
+    {
+      "name": "chunk-009",
+      "size": 524288,
+      "sha256": "0adec3a22361513ea66b05299ada4bf28922d9207ebad7ff0bb672fa4da34898",
+      "git": "9efde0093cc581441437b71558538fd3a1c4dc3e"
+    },
+    {
+      "name": "chunk-010",
+      "size": 524288,
+      "sha256": "424dd177bea6026b2894fc691295a835eb7050f39f1ca091c5e20ab3625964fb",
+      "git": "7dd37b013eeff2d56e01823c2638f9834f819ac8"
+    },
+    {
+      "name": "chunk-011",
+      "size": 524288,
+      "sha256": "775bc2ad073c271dca7ede64d347a56c15a551e71b245948533b50d5a8a8953c",
+      "git": "2adf8ffd48a845a18d16092b584ed4f6beae4f2a"
+    },
+    {
+      "name": "chunk-012",
+      "size": 524288,
+      "sha256": "34adaaa51a79c70e25396dff3c463d16cada50056e536ac2f031da369d46d496",
+      "git": "87f0ebf86b1871b587e134e57cfbbcc53b13a3a4"
+    },
+    {
+      "name": "chunk-013",
+      "size": 524288,
+      "sha256": "92a20a4f2a8623ea867f5273db561bf8610347156b0cd7aa93c391e362a9c976",
+      "git": "9dba0656f4563bb626c384be991f00ec7b82648c"
+    },
+    {
+      "name": "chunk-014",
+      "size": 524288,
+      "sha256": "eeae2ce93682f65a132f0bbba7cc001ee93871115b0e56f0bd6e57852c48ed80",
+      "git": "7e30936d80cecbc27e14d72e17fc67e7ba8a49c6"
+    },
+    {
+      "name": "chunk-015",
+      "size": 524288,
+      "sha256": "8d6b0e22d51c588627a6682ec8856923d683252e6dae5e81c6bb60c867ff0fe9",
+      "git": "14f584e80c0db71e8652d4c5187df1f5b8441c9d"
+    },
+    {
+      "name": "chunk-016",
+      "size": 524288,
+      "sha256": "96eabf267d4996ded316f5945ad10d9f492db535e5df7d46dce79aaa339dd3ad",
+      "git": "1156c267cf5326fc4bca8c75c0f36fc8e2fd6de5"
+    },
+    {
+      "name": "chunk-017",
+      "size": 524288,
+      "sha256": "cdba0bef16b524e94bce0f2d3be418df200a6a68a70424bc15572bd1edf489b2",
+      "git": "53b166291c1bf7b0536dadc55d5121976af9bbe5"
+    },
+    {
+      "name": "chunk-018",
+      "size": 524288,
+      "sha256": "50de3a9b4acb41fe7320f9130776bb7bf3f2da5a47a6b0d14f7ed8812eca36bd",
+      "git": "aaa62550ca2897974f914ccf8c7a403feff89fd0"
+    },
+    {
+      "name": "chunk-019",
+      "size": 524288,
+      "sha256": "4fe8d090efb49768aa7b1a0f01c70eacbf52ac20fec4af22cfe222e6375b3b0e",
+      "git": "43254c541ea8c487820fb7d6cbe6529f4a23f6fb"
+    },
+    {
+      "name": "chunk-020",
+      "size": 524288,
+      "sha256": "11c7fae48a3fd4b176e41c0748ed6f4aafe381b0ec52b1057cd68e4f9d54541a",
+      "git": "a73f4761a2d614e5c4c308bcd77e687e4584155d"
+    },
+    {
+      "name": "chunk-021",
+      "size": 524288,
+      "sha256": "85925369e38293b6efa56ce7b0ce21f0f4904f2c0b3bb294f5ff0ce3ae9e36f0",
+      "git": "62d54e15ff114e89842b34554a228bbb7f4c2309"
+    },
+    {
+      "name": "chunk-022",
+      "size": 524288,
+      "sha256": "c1552a4920e54f4930e665f57ebed96f5bc0e96ee7d8db86c23cf61392f9c446",
+      "git": "88189f1fa3588fe6b4ba717c22888b91a49bc3b6"
+    },
+    {
+      "name": "chunk-023",
+      "size": 524288,
+      "sha256": "ab6e495a4db12ad87b5f2fb93a70107ed748c9e00e3c23fa771b7e737887e5f5",
+      "git": "0660d53a2b62290cba1b88769e4d54c2e9a3c7b0"
+    },
+    {
+      "name": "chunk-024",
+      "size": 524288,
+      "sha256": "acf076060f63a1f543a5e40b22bc508ea3eedc17423e8d6878b5b9a95aa2e8bf",
+      "git": "33fb6d4bfe6cc8b675ac47b15ad04f071a374061"
+    },
+    {
+      "name": "chunk-025",
+      "size": 524288,
+      "sha256": "b405641189c87195655c49760f758a903dddb653c2d3bddce366966add398d83",
+      "git": "83a788d635c0ef27e41259051756eaa0f92e405d"
+    },
+    {
+      "name": "chunk-026",
+      "size": 524288,
+      "sha256": "48aff4027ae1051c53558f7df3e0a8e9b601dde6130549840201c8ef425d493a",
+      "git": "bc96c0a8cb0a01dea953c3e0ae06849c9e063b8a"
+    },
+    {
+      "name": "chunk-027",
+      "size": 524288,
+      "sha256": "b071f74de73510895ca8cb2c3923d9c61f734a8eee2a24428bce369005a602a8",
+      "git": "2bb6f3ffbbaba996378ab81876cd85193e72e391"
+    },
+    {
+      "name": "chunk-028",
+      "size": 524288,
+      "sha256": "d508185ce3ea7967e595b570cdc09b2d0ba69c29358eee0c4f0849b7aa2132f5",
+      "git": "a3ab3d9b729e30addb057e5f9b5da1500adae53a"
+    },
+    {
+      "name": "chunk-029",
+      "size": 524288,
+      "sha256": "3abee9eba6f142a242f05362dd155beab5c189c52543bbe11c526146824b3dd3",
+      "git": "2786fedb6112d2a3ad9b8b7126f4b2fdd27841cc"
+    },
+    {
+      "name": "chunk-030",
+      "size": 524288,
+      "sha256": "831fa0b103b4e545d3c3d5a9dfe867a8ff571c52b0c7cf112c8eebedfb470f51",
+      "git": "10d6e208f70abf6634fb99d9810154265fadac72"
+    },
+    {
+      "name": "chunk-031",
+      "size": 524288,
+      "sha256": "c87b91856ec5a6d009cce2f93d40930094a866efcb240185a7710e3cd8fec09b",
+      "git": "ed1c4f4eb8fe9004149ec83bd0c0af45354a7d5c"
+    },
+    {
+      "name": "chunk-032",
+      "size": 524288,
+      "sha256": "6cbc23a61fb773694fa693da7ce27dd3f2ae07bc29150fba6f08d8ba735a1cf4",
+      "git": "84c1aceccdc33c495b36d18d9959c60477b96add"
+    },
+    {
+      "name": "chunk-033",
+      "size": 524288,
+      "sha256": "e7274683f17d4bdf15d09336de88e7fb5527fe23aaee473e828e66a2c5fadfe2",
+      "git": "6b5b0cff4c853200ee93d98975072733ab4fe54a"
+    },
+    {
+      "name": "chunk-034",
+      "size": 524288,
+      "sha256": "6935bfc0b6a157cca0b6f989d3b98d87170ff1edab9235dc22d81ed32772fcf9",
+      "git": "263cd0067f14b952cf17e690a97b285b0bbeec69"
+    },
+    {
+      "name": "chunk-035",
+      "size": 524288,
+      "sha256": "7a0bf745d5f1195ccd1e135ded62957c4d726585c3465a270efdabc56fe5b9f8",
+      "git": "2d94f3c8bf0f6be43034418f4d5d68cb20e5a091"
+    },
+    {
+      "name": "chunk-036",
+      "size": 524288,
+      "sha256": "82a203ff66c89d5cd2bedc6f48507ce0a40af51673f2c8c02571ff5017aa65b4",
+      "git": "8d02b276c3d7156ac497a12627f889bf8699dab7"
+    },
+    {
+      "name": "chunk-037",
+      "size": 524288,
+      "sha256": "c085d8fe81b736d857a78b2c0104f828788847d49d11b8ca0042b68531701303",
+      "git": "eaaa387135c25cb0b33de999690df4404ab52f84"
+    },
+    {
+      "name": "chunk-038",
+      "size": 524288,
+      "sha256": "7f4fcdea4e0376c9a653255e2d6a079bb7f2825e15bfb4109b4ca7c356d32acf",
+      "git": "ce8f821f797d584ac401542c96b503ad9b44a7d4"
+    },
+    {
+      "name": "chunk-039",
+      "size": 524288,
+      "sha256": "c8ee8c406890b8de20bea77c09ad8967230928cfa6961a0986646af2df7062ae",
+      "git": "ae12337b51c58ef4e29d361a7621b82f40e6799c"
+    },
+    {
+      "name": "chunk-040",
+      "size": 128969,
+      "sha256": "68292dadae031be51645bd4685b042438eea6f5e6be8f79d80ad1b0f274b90c9",
+      "git": "c5a301477ae560ab8384e2d3cc3b9a893d34bde4"
+    }
+  ]
+}
