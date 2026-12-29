@@ -207,3 +207,9 @@ body[data-running=true] .input-bank.config-bank{display:flex;flex-direction:row;
  .input-bank.right .throttle-lever{height:140px}
  body[data-running=true] .flight-chart .chart-body{right:0;top:45px;width:150px}
 }
+
+/* Leave the actual cockpit instrument panel unobstructed: wheel brakes
+   belong with the right-side runway controls, not over the altitude display. */
+.input-bank.right .rudder-row{display:flex;gap:5px;align-items:center;justify-content:flex-end}
+.input-bank.right .rudder-row button{height:44px;min-height:44px;width:44px;min-width:44px;padding:5px;background:#11232e8c;border-color:#c6d9dd9c}
+body[data-running=true][data-manual-config=false] .input-bank.config-bank{display:none}

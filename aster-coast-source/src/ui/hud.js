@@ -36,7 +36,7 @@ export function createHUD(root=document){
    assign(flapButton,'title',manualFlaps?'Cycle actual flap target':'Automatic configuration (accessible mode)');
    text('gear-state',fixed?'FIXED':!manualGear?'AUTO':state.gear>=.98?'DN':state.gear<=.02?'UP':state.gearTarget===1?'↓ MOV':'↑ MOV');
    text('flap-state',manualFlaps?Math.round((state.flaps??0)*100)+'%':'AUTO');
-   text('warning',departureAdvisory?'LOW CLEARANCE · CONTINUE CLIMB':state.warning||'');hidden('warning',!state.warning);
+   text('warning',departureAdvisory?'LOW CLEARANCE · CONTINUE CLIMB':state.warning==='TERRAIN AHEAD'?'TERRAIN AHEAD · CLIMB':state.warning||'');hidden('warning',!state.warning);
    text('pause',clock.paused?'RESUME':'PAUSE');
   },
   setRunning(running){root.body.dataset.running=String(running);f('pause').disabled=!running;f('start').hidden=running;f('reset').disabled=!running;}

@@ -359,7 +359,9 @@ export function installFinishing(renderer,{scene,getState,advanced=null}){
     return '';
   }
   const forwardCull=createForwardTerrainCull(scene.userData.visibilityTerrain);
-  const forwardCullEnabled=new URLSearchParams(location.search).get('forwardCull')!=='off';
+  // Stable original sector buffers remain authoritative on all devices.
+  // Index-buffer swapping is experimental and must be explicitly enabled.
+  const forwardCullEnabled=new URLSearchParams(location.search).get('forwardCull')==='on';
   function direct(sc,cam,reason,s){
     enabled=false;lastReason=reason;stats.active=false;stats.reason=reason;stats.passes=stats.drawOverhead=stats.samples=stats.pixels=0;
     // Release GPU attachments upon leaving the high-quality effect path.

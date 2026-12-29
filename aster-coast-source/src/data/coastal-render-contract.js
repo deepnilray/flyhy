@@ -92,7 +92,18 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
  const east=view.atmo.water.material.uniforms.uCoastDistance.value.image,west=view.atmo.water.material.uniforms.uWestCoastDistance.value.image;
  if(east.data.length!==east.width*east.height||west.data.length!==west.width*west.height)throw Error('Measured distance raster dimensions invalid');
  const width=Math.min(4096,max),westX=east.width,maskY=Math.max(east.height,west.height),maskStart=maskY*width,height=maskY+Math.ceil(MASK_BYTES/width);
- if(width<east.width+west.width||height>max||width*height>=16777216)throw Error('GPU texture dimensions insufficient for authoritative coastline atlas');
+ if(width<east.width+west.width||height>max||width*height>=16777216){
+  // Guaranteed WebGL2 texture limits may be 2048. Never prevent flight or
+  // hide measured terrain when the optional packed GPU atlas is too large.
+  // Keep conservative audited coastal classification in a compact CPU mask;
+  // render the original visible terrain and original two distance textures.
+  const cpu=new Uint8Array(MASK_BYTES);for(const [data,offset] of [[prepared.g,0],[prepared.l,G.size/2]])for(let i=0;i<data.byteLength;i+=2)cpu[offset+i/2]=nibble(data[i])*16+nibble(data[i+1]);
+  prepared.g=prepared.l=null;prepared.bitmap?.close();
+  let collisionCorrections=0,sourceConflicts=0;
+  const sampleCode=(x,z)=>{const {east,north}=toProjected(x,z);let i=index(east,north,L);if(i>=0)i+=G.size;else i=index(east,north,G);if(i<0)return CODES.UNKNOWN;const byte=cpu[Math.floor(i/2)];return COAST_CODES[i%2?byte%16:Math.floor(byte/16)];};
+  return Object.freeze({sampleCode,surfaceHeight(x,z){const old=view.surfaceHeight(x,z);if(!enabled||sampleCode(x,z)!==CODES.SEA)return old;if(terrain.rawHeight(x,z)>0.001){sourceConflicts++;return old;}if(old>0.001)collisionCorrections++;return Math.max(0,view.coastalRoofHeight?.(x,z)??-Infinity);},
+   info:()=>({model:'guarded N50 CPU mask + original visible geography',enabled:false,visualFallback:true,reason:'GPU texture dimension budget',gpuMaxTextureSize:max,signedNibbleBytes:cpu.byteLength,collisionCorrections,sourceConflicts}),dispose(){}}); 
+ }
  const packed=new Uint8Array(width*height);
  for(const [data,offset] of [[prepared.g,maskStart],[prepared.l,maskStart+G.size/2]])for(let i=0;i<data.byteLength;i+=2)packed[offset+i/2]=nibble(data[i])*16+nibble(data[i+1]);
  for(let y=0;y<east.height;y++)packed.set(east.data.subarray(y*east.width,(y+1)*east.width),y*width);

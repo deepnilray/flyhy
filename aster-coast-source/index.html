@@ -29,20 +29,19 @@
  <div class="rudder-buttons"><button data-control="rudderLeft" aria-label="Rudder left">YAW L</button><button data-control="rudderRight" aria-label="Rudder right">YAW R</button></div>
  </div>
 </section>
-<section class="input-bank right" aria-label="Power and rudder">
+<section class="input-bank right" aria-label="Power, rudder and brakes">
  <div class="power-bank">
   <div class="power-title"><span>POWER</span><output id="power">0%</output></div>
   <div class="power-adjust"><button data-control="powerUp" aria-label="Increase throttle by five percent">+</button><button data-control="powerDown" aria-label="Decrease throttle by five percent">−</button></div>
   <div class="throttle-lever" data-throttle role="slider" tabindex="0" aria-label="Throttle power" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="throttle-fill"></span><span class="throttle-handle"></span></div>
  </div>
- <div class="rudder-slider" data-rudder role="slider" tabindex="0" aria-label="Rudder, hold left or right; springs to center on release" aria-orientation="horizontal" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Centered"><span class="rudder-track"></span><span class="rudder-knob"></span></div>
+ <div class="rudder-row"><button data-control="brake" aria-label="Wheel brakes">BRK</button><div class="rudder-slider" data-rudder role="slider" tabindex="0" aria-label="Rudder, hold left or right; springs to center on release" aria-orientation="horizontal" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Centered"><span class="rudder-track"></span><span class="rudder-knob"></span></div></div>
 </section>
-<section class="input-bank config-bank" aria-label="Aircraft configuration and brakes">
+<section class="input-bank config-bank" aria-label="Aircraft configuration">
  <div class="configuration-bank">
   <button data-control="gear" aria-label="Toggle gear">GEAR <output id="gear-state">DN</output></button>
   <button data-control="flaps" aria-label="Cycle flaps">FLAP <output id="flap-state">0%</output></button>
   <button data-control="trimUp" aria-label="Hold nose up trim">TRIM+</button><output id="trim-state" class="trim-state">0.0°</output><button data-control="trimDown" aria-label="Hold nose down trim">TRIM−</button>
-  <button data-control="brake" aria-label="Wheel brakes">BRK</button>
  </div>
 </section>
 <section class="launch" aria-label="Flight setup">

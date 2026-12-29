@@ -8,7 +8,7 @@ const approach=(a,b,dt,tau)=>mix(a,b,1-Math.exp(-clamp(dt,0,.25)/tau));
 const ground=p=>['parked','taxi','takeoff','landed'].includes(p);
 const enabledValue=v=>!(v===false||v==='off'||v==='0'||v===0);
 const volumeValue=v=>{let x=num(v,.65);return clamp(x>1?x/100:x);};
-export function createFlightSoundState(){return {jetSpool:.14,propRPM:850,gear:1,prevPhase:null,prevTime:null,prevGear:null,prevWarning:'',prevLandings:null,prevCrashes:null,stallClock:0,terrainClock:0,runwayClock:0,prevSpeed:0,events:[],initialized:false};}
+export function createFlightSoundState(){return {jetSpool:.14,propRPM:850,gear:1,prevPhase:null,prevTime:null,prevGear:null,prevWarning:'',prevLandings:null,prevCrashes:null,stallClock:0,terrainClock:0,terrainSeverity:0,runwayClock:0,prevSpeed:0,events:[],initialized:false};}
 export function flightSoundFrame(state,f={},o={}){
  const dt=clamp(num(o.dt,.05),0,.25),jet=f.aircraft!=='prop',classic=f.aircraft==='concorde',phase=f.phase||'parked',onGround=ground(phase),crashed=phase==='crashed',active=o.active!==false&&!o.hidden&&enabledValue(o.enabled??true)&&!f.pause;
  const speed=clamp(num(f.speed),0,classic?350:260),throttle=clamp(num(classic?f.engineSpool??f.throttle:f.throttle)),rpm=clamp(num(f.rpm,850),0,3600),height=Math.max(0,num(f.y)),air=clamp(Math.exp(-height/11000),.35,1),cockpit=(o.cam||f.cam)==='cockpit';
@@ -18,7 +18,7 @@ export function flightSoundFrame(state,f={},o={}){
  // Gear position supplied by actual visual asset when possible, conservative inference otherwise.
  const gearTarget=jet?(Number.isFinite(Number(o.gear))&&o.gear!==null?clamp(Number(o.gear)):(onGround||phase==='crashed'||(num(f.near,1000)<95&&num(f.vertical)<.2&&speed<100)?1:0)):1;
  const nTarget=crashed?0:.145+.845*Math.pow(throttle,.78);
- if(initial){state.jetSpool=nTarget;state.propRPM=crashed?0:rpm;state.gear=gearTarget;state.prevGear=gearTarget;state.prevPhase=phase;state.prevTime=rawTime;state.prevLandings=landings;state.prevCrashes=crashes;state.prevWarning='';state.prevSpeed=speed;state.stallClock=0;state.terrainClock=0;state.runwayClock=0;state.initialized=true}
+ if(initial){state.jetSpool=nTarget;state.propRPM=crashed?0:rpm;state.gear=gearTarget;state.prevGear=gearTarget;state.prevPhase=phase;state.prevTime=rawTime;state.prevLandings=landings;state.prevCrashes=crashes;state.prevWarning='';state.prevSpeed=speed;state.stallClock=0;state.terrainClock=0;state.terrainSeverity=0;state.runwayClock=0;state.initialized=true}
  state.jetSpool=approach(state.jetSpool,nTarget,dt,nTarget>state.jetSpool?1.30:1.85);
  state.propRPM=approach(state.propRPM,crashed?0:rpm,dt,.24);
  state.gear=approach(state.gear,gearTarget,dt,.23);
@@ -29,9 +29,12 @@ export function flightSoundFrame(state,f={},o={}){
  // Nonverbal caution tones, not an attempt at real avionics voice/copyrighted recording.
  const warning=String(f.warning||'');const stall=!!f.stall||/STALL|LOW AIRSPEED/.test(warning);const terrain=/PULL UP|TERRAIN AHEAD/.test(warning)&&!stall;
  if(stall&&!crashed){state.stallClock-=dt;if(state.stallClock<=0){events.push({type:'stall',strength:.55});state.stallClock=.82;}}else state.stallClock=0;
- if(terrain&&!crashed){state.terrainClock-=dt;if(state.terrainClock<=0){events.push({type:'terrain',strength:.45});state.terrainClock=1.45;}}else state.terrainClock=0;
+ // Keep a genuine warning immediate and a sustained warning audible, but
+ // do not restart the tone on every brief boundary flicker. PULL UP outranks caution.
+ if(terrain&&!crashed){const severity=/PULL UP/.test(warning)?2:1;state.terrainClock-=dt;if(state.terrainClock<=0||severity>state.terrainSeverity){events.push({type:'terrain',strength:severity===2?.62:.45});state.terrainClock=1.45;state.terrainSeverity=severity;}}
+ else{state.terrainClock=Math.max(0,state.terrainClock-dt);if(state.terrainClock<=0)state.terrainSeverity=0;}
  if(onGround&&speed>8&&!crashed){state.runwayClock-=dt;if(state.runwayClock<=0){events.push({type:'runwayTick',strength:clamp(speed/100,.08,.55)});state.runwayClock=clamp(8.5/Math.max(speed,8),.19,1.1);}}else state.runwayClock=0;
- }else if(!active){state.stallClock=0;state.terrainClock=0;state.runwayClock=0;}
+ }else if(!active){state.stallClock=0;state.terrainClock=0;state.terrainSeverity=0;state.runwayClock=0;}
  // Power, wind, tyre/strut and weather layers use physically motivated but
  // intentionally stylised bounded gains; no claim these are actual engine recordings.
  const spool=clamp(state.jetSpool),power=Math.pow(spool,.88),prop=clamp(state.propRPM/3050),wind=clamp(speed/190),gust=clamp(Math.abs(num(f.rollRate))*.12+Math.abs(num(f.pitchRate))*.16+Math.max(0,num(f.load,1)-1)*.10+(f.stall?.20:0),0,.5);

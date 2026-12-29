@@ -1,0 +1,530 @@
+{
+  "baselineRelease": "027f7a54678f63387090049c019a1b7d44695d3e",
+  "testHardware": "Actual SwiftShader WebGL2 native driver, advertised fragment cap 16 and texture cap 4096; not physical Android GPU emulation or a physical-device FPS test",
+  "viewport": [
+    924,
+    366
+  ],
+  "baselineTerrainPrograms": [
+    {
+      "terrain": true,
+      "link": true,
+      "n": 93,
+      "samplers": [
+        {
+          "name": "uCoastPacked",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uLeknesActualPhoto",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uTerrainAtlas",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uRockAtlas",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uOrganicGround",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uSatellite",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uSatelliteRegion",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uHorizonA",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uHorizonB",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uForestNear",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uForestWide",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uCanopyRelief",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uSurfaceTurf",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uSurfaceMoor",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uGroundMicro",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "envMap",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "dfgLUT",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "spotLightMap",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "directionalShadowMap",
+          "size": 1,
+          "fragment": true,
+          "type": 35682
+        }
+      ],
+      "fragmentCount": 19,
+      "overBudget": true,
+      "log": "",
+      "sourceLengths": [
+        19551,
+        107143
+      ]
+    }
+  ],
+  "candidateTerrainPrograms": [
+    {
+      "terrain": true,
+      "link": true,
+      "n": 85,
+      "samplers": [
+        {
+          "name": "uCoastPacked",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uLeknesActualPhoto",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uTerrainAtlas",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uRockAtlas",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uOrganicGround",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uSatellite",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uSatelliteRegion",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uHorizonA",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uHorizonB",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "uSurfaceTurf",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "envMap",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "dfgLUT",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "spotLightMap",
+          "size": 1,
+          "fragment": true,
+          "type": 35678
+        },
+        {
+          "name": "directionalShadowMap",
+          "size": 1,
+          "fragment": true,
+          "type": 35682
+        }
+      ],
+      "fragmentCount": 14,
+      "overBudget": false,
+      "log": "",
+      "sourceLengths": [
+        19551,
+        105883
+      ]
+    }
+  ],
+  "allCandidateViolations": [],
+  "errors": [],
+  "fixtures": [
+    {
+      "kind": "runway73",
+      "airdata": {
+        "trackDeg": 12.470000000000027,
+        "bankDeg": 0,
+        "pitchDeg": 10.886198107485642,
+        "speedKind": "GS",
+        "speedKnots": 72.5436441163749,
+        "speedUnit": "kt",
+        "iasKnots": 72.51243306290121,
+        "tasKnots": 72.5436441163749,
+        "groundSpeedKnots": 72.5436441163749,
+        "mach": 0.10968058736461606,
+        "altitudeFeet": 29.40962786331585,
+        "altitudeUnit": "ft",
+        "verticalFpm": 0,
+        "verticalUnit": "ft/min",
+        "headingDeg": 12.470000000000027,
+        "headingUnit": "deg",
+        "throttlePercent": 100,
+        "nearMetres": 0,
+        "indicatedApproximate": false
+      },
+      "fixture": {
+        "x": 0,
+        "y": 8.964054285888935,
+        "z": 263.66426990728274,
+        "heading": 0,
+        "pitch": 0.19,
+        "phase": "takeoff",
+        "speed": 37.31968414974396,
+        "vertical": 0
+      },
+      "terrainProfile": {
+        "mode": "portable",
+        "units": 16,
+        "reason": "fragment sampler budget",
+        "emergency": false,
+        "shaderFailure": null,
+        "emergencyFailed": false
+      },
+      "terrainCoverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 2181,
+        "baseVisible": 33,
+        "baseTriangles": 162688,
+        "masked": 7,
+        "activeVisible": 4,
+        "activeTriangles": 15616,
+        "liveDetail": 7,
+        "pending": 21,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 10485760,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "projected-dem-error",
+          "targetPx": 3.1,
+          "peakSelectedErrorPx": 71.1,
+          "visibleAboveTarget": 3,
+          "recentKept": 0,
+          "enhanced128Tiles": 0,
+          "pixelScale": 247,
+          "visibleCandidates": 65,
+          "refinedVisible": 17,
+          "peakBaseErrorPx": 9.5,
+          "baseKept": 31,
+          "expandedDetail": 10,
+          "requestedTriangles": 74240,
+          "triangleBudget": 103000,
+          "candidates": 22
+        },
+        "built": 7,
+        "reused": 0,
+        "morphs": 0,
+        "morphCount": 0,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 27,
+          "maxGap": 0.10745239353389113,
+          "visibleGap": 0,
+          "ms": 0.1,
+          "active": 0,
+          "revision": 0
+        }
+      }
+    },
+    {
+      "kind": "airborne",
+      "airdata": {
+        "trackDeg": 262,
+        "bankDeg": 0,
+        "pitchDeg": 0.8594366926962348,
+        "speedKind": "TAS",
+        "speedKnots": 116,
+        "speedUnit": "kt",
+        "iasKnots": 114.87091041889711,
+        "tasKnots": 116,
+        "groundSpeedKnots": 116,
+        "mach": 0.1757691313732422,
+        "altitudeFeet": 667,
+        "altitudeUnit": "ft",
+        "verticalFpm": 19,
+        "verticalUnit": "ft/min",
+        "headingDeg": 262,
+        "headingUnit": "deg",
+        "throttlePercent": 100,
+        "nearMetres": 0,
+        "indicatedApproximate": false
+      },
+      "fixture": {
+        "x": -2000,
+        "y": 203.30159349434902,
+        "z": 1000,
+        "heading": 4.35512008250145,
+        "pitch": 0.015,
+        "phase": "airborne",
+        "speed": 59.6755706733668,
+        "vertical": 0.0965199969113601
+      },
+      "terrainProfile": {
+        "mode": "portable",
+        "units": 16,
+        "reason": "fragment sampler budget",
+        "emergency": false,
+        "shaderFailure": null,
+        "emergencyFailed": false
+      },
+      "terrainCoverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 2181,
+        "baseVisible": 93,
+        "baseTriangles": 383488,
+        "masked": 7,
+        "activeVisible": 0,
+        "activeTriangles": 0,
+        "liveDetail": 7,
+        "pending": 24,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 10485760,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "projected-dem-error",
+          "targetPx": 3.1,
+          "peakSelectedErrorPx": 6.6,
+          "visibleAboveTarget": 2,
+          "recentKept": 9,
+          "enhanced128Tiles": 1,
+          "pixelScale": 282,
+          "visibleCandidates": 49,
+          "refinedVisible": 11,
+          "peakBaseErrorPx": 7,
+          "baseKept": 29,
+          "expandedDetail": 11,
+          "requestedTriangles": 98176,
+          "triangleBudget": 103000,
+          "candidates": 24
+        },
+        "built": 7,
+        "reused": 0,
+        "morphs": 2,
+        "morphCount": 2,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 39,
+          "maxGap": 0,
+          "visibleGap": 0,
+          "ms": 5.6,
+          "active": 0,
+          "revision": 0
+        }
+      }
+    },
+    {
+      "kind": "emergency",
+      "airdata": {
+        "trackDeg": 262,
+        "bankDeg": 0,
+        "pitchDeg": 0.8594366926962348,
+        "speedKind": "TAS",
+        "speedKnots": 116,
+        "speedUnit": "kt",
+        "iasKnots": 114.87091041889711,
+        "tasKnots": 116,
+        "groundSpeedKnots": 116,
+        "mach": 0.1757691313732422,
+        "altitudeFeet": 667,
+        "altitudeUnit": "ft",
+        "verticalFpm": 19,
+        "verticalUnit": "ft/min",
+        "headingDeg": 262,
+        "headingUnit": "deg",
+        "throttlePercent": 100,
+        "nearMetres": 0,
+        "indicatedApproximate": false
+      },
+      "fixture": {
+        "x": -2000,
+        "y": 203.30159349434902,
+        "z": 1000,
+        "heading": 4.35512008250145,
+        "pitch": 0.015,
+        "phase": "airborne",
+        "speed": 59.6755706733668,
+        "vertical": 0.0965199969113601
+      },
+      "terrainProfile": {
+        "mode": "portable",
+        "units": 16,
+        "reason": "fragment sampler budget",
+        "emergency": true,
+        "shaderFailure": "QA simulation of rejected terrain shader link",
+        "emergencyFailed": false
+      },
+      "terrainCoverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 2181,
+        "baseVisible": 93,
+        "baseTriangles": 383488,
+        "masked": 7,
+        "activeVisible": 0,
+        "activeTriangles": 0,
+        "liveDetail": 7,
+        "pending": 24,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 10485760,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "projected-dem-error",
+          "targetPx": 3.1,
+          "peakSelectedErrorPx": 6.6,
+          "visibleAboveTarget": 2,
+          "recentKept": 9,
+          "enhanced128Tiles": 1,
+          "pixelScale": 282,
+          "visibleCandidates": 49,
+          "refinedVisible": 11,
+          "peakBaseErrorPx": 7,
+          "baseKept": 29,
+          "expandedDetail": 11,
+          "requestedTriangles": 98176,
+          "triangleBudget": 103000,
+          "candidates": 24
+        },
+        "built": 7,
+        "reused": 0,
+        "morphs": 2,
+        "morphCount": 2,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 39,
+          "maxGap": 0,
+          "visibleGap": 0,
+          "ms": 0.1,
+          "active": 0,
+          "revision": 0
+        }
+      }
+    }
+  ]
+}

@@ -110,6 +110,7 @@ export function terrainAux(x,z,h,slope){
 }
 
 export function makeTerrainMaterial(atmo,shadowQuality,shadowPower){
+ const portable=atmo.terrainProfile?.mode==='portable';
  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0,envMapIntensity:.24,dithering:true});
  const pixel=new T.DataTexture(new Uint8Array([127,127,127,255]),1,1,T.RGBAFormat);pixel.colorSpace=T.SRGBColorSpace;pixel.needsUpdate=true;
  const sat={value:pixel},satReady={value:0},widePixel=new T.DataTexture(new Uint8Array([0,0,0,255]),1,1,T.RGBAFormat);widePixel.colorSpace=T.SRGBColorSpace;widePixel.needsUpdate=true;const satRegion={value:widePixel},satRegionReady={value:0};mat.userData.satelliteReady=()=>satReady.value===1&&satRegionReady.value===1;
@@ -118,25 +119,28 @@ export function makeTerrainMaterial(atmo,shadowQuality,shadowPower){
  const turfSampler={value:terrainPhotos.turf??photoFallback},moorSampler={value:terrainPhotos.moor??photoFallback},photoReady={value:new T.Vector2(terrainPhotos.turf?1:0,terrainPhotos.moor?1:0)};
  // The diagnostic comparison can switch the same real terrain draw between the previous shader and scans.
  mat.userData.setPhotoMaterials=enabled=>{photoStrength.value=enabled?1:0;rockSampler.value=enabled&&terrainPhotos.rock?terrainPhotos.rock:fractureAtlas();};
- let aniso=4;mat.userData.setAnisotropy=n=>{aniso=Math.max(1,Math.min(16,Math.floor(n||1)));for(const t of[terrainAtlas(),rockSampler.value,organicGroundAtlas(),canopyReliefAtlas(),forestMaskTextures().near.texture,forestMaskTextures().wide.texture,sat.value,satRegion.value,turfSampler.value,moorSampler.value])if((t.generateMipmaps||t.mipmaps?.length)&&t.anisotropy!==aniso){t.anisotropy=aniso;t.needsUpdate=true;}};
- mat.userData.terrainMaterials={source:'real Sentinel-2 RGB + scanned CC0 turf/moor/mineral relief, single-shader 4-biome splat',photoTextures:{grass:!!terrainPhotos.turf,moor:!!terrainPhotos.moor,rock:!!terrainPhotos.rock},slopeRock:[.55,.78],wetCliffNormalY:.62,mappedCanopyHandoff:[2150,2500],forestMask:'N50 exact projected raster',fractureAtlas:256,organicGroundAtlas:256,filteredNormalTilt:true,wetSpecular:'dielectric wet film',measuredDEMUnchanged:true};
+ let aniso=4;mat.userData.setAnisotropy=n=>{aniso=Math.max(1,Math.min(16,Math.floor(n||1)));for(const t of[terrainAtlas(),rockSampler.value,organicGroundAtlas(),...(portable?[]:[canopyReliefAtlas(),forestMaskTextures().near.texture,forestMaskTextures().wide.texture]),sat.value,satRegion.value,turfSampler.value,...(portable?[]:[moorSampler.value])])if((t.generateMipmaps||t.mipmaps?.length)&&t.anisotropy!==aniso){t.anisotropy=aniso;t.needsUpdate=true;}};
+ mat.userData.terrainMaterials={source:'real Sentinel-2 RGB + scanned CC0 turf/moor/mineral relief, single-shader 4-biome splat',profile:portable?'portable':'full',photoTextures:{grass:!!terrainPhotos.turf,moor:!portable&&!!terrainPhotos.moor,rock:!!terrainPhotos.rock},slopeRock:[.55,.78],wetCliffNormalY:.62,mappedCanopyHandoff:[2150,2500],forestMask:'N50 exact projected raster',fractureAtlas:256,organicGroundAtlas:256,filteredNormalTilt:true,wetSpecular:'dielectric wet film',measuredDEMUnchanged:true};
  new T.TextureLoader().load(LOFOTEN_RGB,t=>{t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;t.needsUpdate=true;sat.value=t;satReady.value=1;pixel.dispose();});
  new T.TextureLoader().load(REGION_RGB,t=>{t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;t.needsUpdate=true;satRegion.value=t;satRegionReady.value=1;widePixel.dispose();});
 
  const horizonTex=(b,w=256,h=288)=>{const t=new T.DataTexture(b,w,h,T.RGBAFormat);t.colorSpace=T.NoColorSpace;t.flipY=false;t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;return t;};
- const horizon0=horizonTex(HORIZON_REGION_0,HORIZON_REGION_META.width,HORIZON_REGION_META.height),horizon1=horizonTex(HORIZON_REGION_1,HORIZON_REGION_META.width,HORIZON_REGION_META.height),coast=makeCoastalWaterUniforms().uniforms,forestMap=forestMaskTextures();
+ const horizon0=horizonTex(HORIZON_REGION_0,HORIZON_REGION_META.width,HORIZON_REGION_META.height),horizon1=horizonTex(HORIZON_REGION_1,HORIZON_REGION_META.width,HORIZON_REGION_META.height),coast=makeCoastalWaterUniforms().uniforms,forestMap=portable?null:forestMaskTextures();
  mat.userData.updateLandUse=()=>{};
- mat.customProgramCacheKey=()=> 'lofoten-terrain-v18-licensed-material-scans';
+ mat.customProgramCacheKey=()=> 'lofoten-terrain-v19-licensed-material-scans-'+(portable?'portable':'full');
  mat.onBeforeCompile=s=>{
   Object.assign(s.uniforms,{
-   uTerrainAtlas:{value:terrainAtlas()},uRockAtlas:rockSampler,uSurfaceTurf:turfSampler,uSurfaceMoor:moorSampler,uPhotoReady:photoReady,uPhotoStrength:photoStrength,uOrganicGround:{value:organicGroundAtlas()},uLeknes:{value:new T.Vector4(LEKNES.x,LEKNES.z,Math.cos(LEKNES.heading),Math.sin(LEKNES.heading))},uLeknesHalf:{value:new T.Vector2(LEKNES.runwayWidth/2-.02,LEKNES.runwayLength/2-.05)},uForestNear:{value:forestMap.near.texture},uForestWide:{value:forestMap.wide.texture},uForestNearBounds:{value:forestMap.near.bounds},uForestWideBounds:{value:forestMap.wide.bounds},uCanopyRelief:{value:canopyReliefAtlas()},uSatellite:sat,uSatelliteReady:satReady,uSatelliteRegion:satRegion,uSatelliteRegionReady:satRegionReady,uHorizonA:{value:horizon0},uHorizonB:{value:horizon1},cloudShadowTime:atmo.u.uTime,cloudShadowSun:atmo.u.uSun,cloudShadowQuality:shadowQuality,cloudShadowPower:shadowPower,cloudShadowCoverBias:atmo.u.uCloudCoverBias??{value:0},
+   uTerrainAtlas:{value:terrainAtlas()},uRockAtlas:rockSampler,uSurfaceTurf:turfSampler,uSurfaceMoor:moorSampler,uPhotoReady:photoReady,uPhotoStrength:photoStrength,uOrganicGround:{value:organicGroundAtlas()},uLeknes:{value:new T.Vector4(LEKNES.x,LEKNES.z,Math.cos(LEKNES.heading),Math.sin(LEKNES.heading))},uLeknesHalf:{value:new T.Vector2(LEKNES.runwayWidth/2-.02,LEKNES.runwayLength/2-.05)},uForestNear:{value:forestMap?.near.texture??photoFallback},uForestWide:{value:forestMap?.wide.texture??photoFallback},uForestNearBounds:{value:forestMap?.near.bounds??new T.Vector4(0,0,1,1)},uForestWideBounds:{value:forestMap?.wide.bounds??new T.Vector4(0,0,1,1)},uCanopyRelief:{value:portable?photoFallback:canopyReliefAtlas()},uSatellite:sat,uSatelliteReady:satReady,uSatelliteRegion:satRegion,uSatelliteRegionReady:satRegionReady,uHorizonA:{value:horizon0},uHorizonB:{value:horizon1},cloudShadowTime:atmo.u.uTime,cloudShadowSun:atmo.u.uSun,cloudShadowQuality:shadowQuality,cloudShadowPower:shadowPower,cloudShadowCoverBias:atmo.u.uCloudCoverBias??{value:0},
    uCoastDistance:atmo.u.uCoastDistance??coast.uCoastDistance,uCoastBounds:atmo.u.uCoastBounds??coast.uCoastBounds,uCoastCS:atmo.u.uCoastCS??coast.uCoastCS,uWestCoastDistance:atmo.u.uWestCoastDistance??coast.uWestCoastDistance,uWestCoastBounds:atmo.u.uWestCoastBounds??coast.uWestCoastBounds,uRainbowAmount:atmo.u.uRainbowAmount??{value:0},
    uWetness:atmo.u.uWetness??{value:0},uSnowCover:atmo.u.uSnowCover??{value:0},uSun:atmo.u.uSun,uZenith:atmo.u.uZenith,uHorizon:atmo.u.uHorizon,uScatter:atmo.u.uScatter,uHazeDensity:atmo.u.uHazeDensity,uTerrainDetail:atmo.u.uWaterDetail
   });
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 terrainAuxData; varying vec3 vTerrainAux; varying vec3 rockWorld;').replace('#include <begin_vertex>','#include <begin_vertex>\nrockWorld=(modelMatrix*vec4(position,1.)).xyz;vTerrainAux=terrainAuxData;');
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-uniform sampler2D uTerrainAtlas,uRockAtlas,uOrganicGround,uSatellite,uSatelliteRegion,uHorizonA,uHorizonB,uForestNear,uForestWide,uCanopyRelief;
-uniform sampler2D uSurfaceTurf,uSurfaceMoor;
+#define ASTER_TERRAIN_PORTABLE ${portable?1:0}
+uniform sampler2D uTerrainAtlas,uRockAtlas,uOrganicGround,uSatellite,uSatelliteRegion,uHorizonA,uHorizonB,uSurfaceTurf;
+#if ASTER_TERRAIN_PORTABLE == 0
+ uniform sampler2D uForestNear,uForestWide,uCanopyRelief,uSurfaceMoor;
+#endif
 uniform vec2 uPhotoReady;
 uniform float uPhotoStrength;
 uniform vec4 uForestNearBounds,uForestWideBounds,uLeknes;
@@ -152,12 +156,16 @@ ${COAST_DISTANCE_GLSL}
 vec2 forestUV(vec2 en,vec4 b){return vec2(en.x-b.x,b.y-en.y)/b.zw;}
 float maskEdge(vec2 uv){return min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y));}
 float mappedForest(vec2 en){
+#if ASTER_TERRAIN_PORTABLE == 1
+ return clamp(vTerrainAux.z,0.,1.);
+#else
  vec2 a=forestUV(en,uForestNearBounds),b=forestUV(en,uForestWideBounds);
  vec2 adx=dFdx(a),ady=dFdy(a),bdx=dFdx(b),bdy=dFdy(b);
  vec2 w=textureGrad(uForestWide,clamp(b,0.,1.),bdx,bdy).rg;
  vec2 q=textureGrad(uForestNear,clamp(a,0.,1.),adx,ady).rg;
  float old=w.r*step(0.,maskEdge(b)),blend=q.g*smoothstep(0.,.002,maskEdge(a));
  return clamp(mix(old,q.r/max(q.g,.001),blend),0.,1.);
+#endif
 }
 float dtHash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float dn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(dtHash(i),dtHash(i+vec2(1,0)),f.x),mix(dtHash(i+vec2(0,1)),dtHash(i+vec2(1,1)),f.x),f.y);}
@@ -216,7 +224,11 @@ vec4 triplanarRock(vec3 p,vec3 n,float invScale,vec3 pdx,vec3 pdy){
  // True mapped forest coverage is conserved at flight altitude. Cellular crown
  // relief and self-occlusion are texture-only beyond the card budget.
  vec2 cuv=mat2(.91,-.4146,.4146,.91)*xy/240.;
+ #if ASTER_TERRAIN_PORTABLE == 1
+ vec4 cells=vec4(macroB.b,.15,macroA.r,1.);
+#else
  vec4 cells=textureGrad(uCanopyRelief,cuv,dFdx(cuv),dFdy(cuv));
+#endif
  float canopyPixel=max(length(dFdx(xy)),length(dFdy(xy)));
  float reliefAA=1.-smoothstep(2.,9.,canopyPixel);
  detailRelief+=(cells.r-.47)*2.3*farCanopy*reliefAA;
@@ -344,16 +356,20 @@ vec4 triplanarRock(vec3 p,vec3 n,float invScale,vec3 pdx,vec3 pdy){
  // Actual photographed material detail. The near airfield is grass, not bare green paint.
  // No change to survey mesh, no new draw pass, no new distant fragment fetches.
  float photoGrassMask=(1.-smoothstep(.34,.86,rock))*(1.-woodland*.76)*smoothstep(.65,.98,worldNormal.y);
+ #if ASTER_TERRAIN_PORTABLE == 0
  float macroPhotoFade=uPhotoStrength*uPhotoReady.y*photoGrassMask*(1.-smoothstep(360.,2600.,dist))*(1.-smoothstep(2.,9.,pixelFoot));
+#endif
  float nearPhotoFade=uPhotoStrength*uPhotoReady.x*photoGrassMask*(1.-smoothstep(40.,280.,dist))*(1.-smoothstep(.10,.62,pixelFoot));
  vec2 moorUV=mat2(.946,-.324,.324,.946)*xy/90.,turfUV=mat2(.86,.51,-.51,.86)*xy/1.4;
  vec2 moorDx=dFdx(moorUV),moorDy=dFdy(moorUV),turfDx=dFdx(turfUV),turfDy=dFdy(turfUV);
+ #if ASTER_TERRAIN_PORTABLE == 0
  if(macroPhotoFade>.004){
    vec4 moorScan=textureGrad(uSurfaceMoor,moorUV,moorDx,moorDy);
    float relative=clamp(dot(moorScan.rgb,vec3(.2126,.7152,.0722))/.074,.48,1.84);
    layer*=mix(1.,relative,macroPhotoFade*mix(.60,.75,field));
    detailRelief+=(moorScan.a-.5)*.22*macroPhotoFade;
  }
+ #endif
  if(nearPhotoFade>.004){
    vec4 grassScan=textureGrad(uSurfaceTurf,turfUV,turfDx,turfDy);
    vec3 naturalTurf=grassScan.rgb*vec3(.96,.97,1.35);
