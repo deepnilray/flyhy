@@ -8,3 +8,6 @@ Max quality target is Microsoft Flight Simulator, not a claim of equivalence. Pr
 
 ## R2 checkpoint
 FLY-011, 017, 018, 019, 020–034 are implemented in the versioned releases. Validate no-WebGL cost, high-resolution ridge coverage and actual low-memory hardware next. Keep the homepage and earlier versioned links stable during comparison. See FLYHY_RESUME.md.
+
+## R3 checkpoint
+FLY-035 to 037 shipped. Compare R3 on real low-memory hardware with the same coastal route, log browser frame times, animation cadence, process memory and displayed quality. Investigate presentation and map invalidation before further reducing scene resolution. Compare the separate Aster Coast source line before proposing any shared modules.

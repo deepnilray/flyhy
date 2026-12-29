@@ -15,3 +15,6 @@ Run from `runtime-v48-r1`. Node VM harnesses evaluate the shipped controllers an
 ### R2 launch and motion
 - The compatibility browser run reproduced the old Story Chase start, then launched in Cockpit and retained it through C, Photo and pause. Exit to Free Flight restored Chase, Cockpit and Cinema. `tests/story-view.mjs` also covers both supported aircraft and ten start/continue states.
 - The independent harness covers the actual settings options, 20,000 seeded gamepad inputs, and 20,000 attitude round trips. `tests/gear-matrix.mjs` adds 384 touchdown checks with 176 unsupported nose arrivals and 208 valid landings. No physical controller or phone results are inferred from replay.
+
+### R3 HUD
+Run `node runtime-v48-r3/tests/hud-readouts.mjs` from a full checkout. A scripted DOM replay of 288 Free Flight states compared values, units, titles and indicators with R2 across all aircraft and six flight phases. Keeping the same state for one additional update avoided 5,256 child writes in aggregate. This does not measure browser paint time.

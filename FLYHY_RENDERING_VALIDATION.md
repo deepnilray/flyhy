@@ -22,3 +22,13 @@ Ridge rejection uses only live, stitched terrain. The entire padded tile project
 - 640 camera transforms checked, 5,585 potentially visible triangles retained. A separate ridge oracle traced all 684 rays to 19 rejected boxes, including pass, crest and gap checks. See `tests/terrain-frustum.mjs` and `tests/ridge-visibility.mjs`.
 - Local CPU WebGL2 low coastal sample. 42,944 of 211,328 terrain triangles removed including 2,304 behind mountains. A separate 4 GB budget run showed 42,368 of 211,328 removed, including 2,688 behind ridges, three draw calls avoided. Cockpit sample showed 25,856 of 278,464 removed, including 4,224 behind ridges. Camera positions vary between frames.
 - Actual R2 public flight verified in Chrome on the Canvas compatibility renderer. Full WebGL2 and physical hardware are separate validation items.
+
+## R3 detailed grids and Canvas
+- Independently verified that all 150,080 triangles removed across 128 test camera poses were outside a camera plane. Retained 144,832 triangles. The 29 split cases skip interior intervals and keep the original indices. Changed attributes, partial draw ranges, skirts and attribution to ridges are covered. The 640-camera sector tests also run unchanged.
+- At most one gap is skipped per batch, with six extra calls allowed across the frame. Each gap must save at least 512 triangles on detected software and 1,024 elsewhere. The conservative path draws the original geometry during changes. Narrower gaps may still draw hidden triangles.
+- Canvas uses 24 depth rows. Inverse-rotate the screen about the horizon and expand by three backing pixels. Skip columns outside the interval before computing heights. For each remaining face, discard only if all four vertices lie above or below the padded view. The 240-case separating-axis test confirmed 68,308 removed cells, 155,283 retained. The legacy Canvas projection has no depth buffer and its terrain counter measures skipped samples. WebGL has the mountain occlusion pass.
+
+### R3 local WebGL2 samples
+At 2.0 seconds the game submitted 159,936 of 211,136 terrain triangles in Chase. It skipped 12,736 triangles behind ridges and 38,464 outside the view, including 2,240 skipped from the detailed grids. Two complete calls were avoided and two added for interior gaps. The monitor refreshes periodically, so captures and program samples may represent adjacent frames.
+
+At 3.5 seconds the Cockpit pass submitted 238,016 of 283,072 terrain triangles. The counters showed 27,904 outside the camera, 17,152 behind ridges, one complete call avoided and four added for gaps. The full scene included 365,996 triangles and 224 calls. Both samples retained 954 known land tiles with none missing.

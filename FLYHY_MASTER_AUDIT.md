@@ -12,3 +12,6 @@ Actual named entry and commit, immutable previous release, saved inputs, measure
 
 ## V48 R1 and R2 follow-up
 The versioned builds include settings recovery, fixed-step trim input, independent joystick axes, pointer cancellation, campaign chart and waypoint fixes, body-rate conversion, roll interpolation, touchdown support and slopes, camera and cockpit corrections, tile frustum and ridge rejection, bounded scene resolution and an optional meter. See the [version record](FLYHY_CHANGELOG.md) and [checks](FLYHY_CONTROL_TESTS.md). The 34 development checks pass. Public fallback FPS is still below target. Aircraft calibration, optional character work, full campaign completion, broad occlusion coverage and on-device performance remain open.
+
+## R3 visibility follow-up
+FLY-035 to 037 extend visibility into streamed detail and Canvas and reduce HUD node replacement. The public deployment was verified in Chrome. CPU WebGL2 chase and cockpit retained 954 land tiles. 36 checks plus the added HUD replay passed. The software frame-rate target remains open. The additional Aster Coast engine and source published independently on main are separate from these versioned Flyhy releases.

@@ -43,3 +43,12 @@
 |FLY-034|Show current terrain savings and draw counts in flight|[`5af9705d`](https://github.com/deepnilray/flyhy/commit/5af9705de53cb383e0e554fd0d0eae2d948320b3)|
 |FLY-019|Start Story at the pilot eye and restore the Free Flight camera on exit|[`0fa55d7c`](https://github.com/deepnilray/flyhy/commit/0fa55d7c258db981cd310950ef56dc9186e46056)|
 |FLY-011|Remove the old campaign slogan from the intro|[`6c12b09d`](https://github.com/deepnilray/flyhy/commit/6c12b09d6c68b818876714a174d2498782c52018)|
+
+## V48 R3 · streamed terrain and CPU drawing
+[Open coastal flight with the monitor](https://deepnilray.github.io/flyhy/aster-v48-r3.html?budget=4gb&stats=1&departure=coast&quality=low&weather=clear&light=day&route=free&aircraft=jet) · [Pages release](https://github.com/deepnilray/flyhy/commit/555e9702155529c5385956aa7dadb77f69874441). The release adds a versioned entry and its runtime. All 1,046 prior tree entries, including the root and independent Aster Coast build, retain their original Git objects.
+
+|Issue|Change|Source|
+|---|---|---|
+|FLY-035|Clip the Canvas terrain before elevation and colour lookup|[`c1471922`](https://github.com/deepnilray/flyhy/commit/c14719223bee963046f86095470f4a56d568d0ec)|
+|FLY-036|Cull streamed terrain strips and large gaps inside indexed batches|[`4561ab9d`](https://github.com/deepnilray/flyhy/commit/4561ab9d80fdd58bb7f05f99cb94beffdabbf2ec)|
+|FLY-037|Keep unchanged flight readouts and units in the DOM|[`b128fd37`](https://github.com/deepnilray/flyhy/commit/b128fd37b89f9a53a07a7fd990075aa477e76d2d)|
