@@ -471,8 +471,8 @@
   },
   {
     "path": "source-v19/atmosphere.js",
-    "bytes": 67541,
-    "sha256": "fc9bb18465bf03a7f40cebb4a502580020179ac72560a17a79dc7cec539d7555"
+    "bytes": 67851,
+    "sha256": "890dd2d5430a4aff78f4579b5069c1a0d699af84554dc1469a2ec624710e5170"
   },
   {
     "path": "source-v19/bathymetry-data.js",
@@ -1076,8 +1076,8 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 4619,
-    "sha256": "73b7ef173a6acf2746c9d6c246bb7f8c3863cb3a1dfa3c0ca44ca0a161c7d4f3"
+    "bytes": 4672,
+    "sha256": "2939f599aae46106b77d6020da600820e8ab3a9dae5191bcf3fba53cd159204b"
   },
   {
     "path": "src/core/accessible-command.js",
@@ -1135,6 +1135,16 @@
     "sha256": "46f23ba0c26abb474ce5c053a1f90510a24dde065094c6beda979ec6bf5f346d"
   },
   {
+    "path": "src/data/coast-assets/REINE_VISUAL_PROVENANCE.md",
+    "bytes": 4282,
+    "sha256": "ddf0b94cd6658287f094e131c2991df89bfa9b1103fb773ef3dd9d27d614873d"
+  },
+  {
+    "path": "src/data/coast-assets/build_reine_distance.py",
+    "bytes": 2300,
+    "sha256": "cfb7074c02aa5f29b4fb7dee8fd5597bf9fdb9d7d7b71731da3873b4e16e385a"
+  },
+  {
     "path": "src/data/coast-assets/coast-global-guarded.gz",
     "bytes": 79495,
     "sha256": "51c14429709325bbdf6d78d49ef024fcd67f2317965652082ec92c8c47384d9b"
@@ -1155,9 +1165,34 @@
     "sha256": "c7b51ccaf0a1bc1989cb6b06f05619c5dfe6c06309100845ffbfecebf239c9cc"
   },
   {
+    "path": "src/data/coast-assets/derive_reine_relief.py",
+    "bytes": 2551,
+    "sha256": "79d77106aedd4a18413dcc175d744ebdfc1ab8c22dd08d7ecf37bd897e961be4"
+  },
+  {
     "path": "src/data/coast-assets/leknes-sentinel2-10m.jpg",
     "bytes": 1182734,
     "sha256": "e5d3e0c0e6c6f003c689eb573f9b282bb194cec29b710ddde26f41187fac3a58"
+  },
+  {
+    "path": "src/data/coast-assets/reine-coast-distance-10m.gz",
+    "bytes": 90986,
+    "sha256": "a43d67ca3e56847d3e66a0d5a7d8177eae84150565496511d9298d5226bed19b"
+  },
+  {
+    "path": "src/data/coast-assets/reine-coast-distance-10m.json",
+    "bytes": 940,
+    "sha256": "ade039db89d041b1a70c9639df6ca60617ab3bb1c584d01cbc4ae19732d52d9e"
+  },
+  {
+    "path": "src/data/coast-assets/reine-sentinel-item.json",
+    "bytes": 33705,
+    "sha256": "737347cd76049a94985a58419b201aaf579b1b5b5cbe92bac5720ccebcda60d8"
+  },
+  {
+    "path": "src/data/coast-assets/reine-sentinel2-relief.webp",
+    "bytes": 592462,
+    "sha256": "051c0bfc9075c6236ed0fdc62d73e5566200179ee1f5e059c4755e6a1c08b6d0"
   },
   {
     "path": "src/data/coast-assets/render-safe-mask-provenance.json",
@@ -1166,8 +1201,8 @@
   },
   {
     "path": "src/data/coastal-render-contract.js",
-    "bytes": 14748,
-    "sha256": "73460e142b581195606c461b10c89c463c529a2ec041684a9ac911930afd4891"
+    "bytes": 24803,
+    "sha256": "f12037aef4d377273627ef072b3adc2939c0f45940c0cb8c5d0ca7c259864204"
   },
   {
     "path": "src/data/fdt2.js",

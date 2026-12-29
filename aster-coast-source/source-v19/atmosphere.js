@@ -203,7 +203,11 @@ void main(){
    vec2 nw=(dA*a*.043*(.82+.32*warp)+dB*b*.033*(.82+.32*warp2)+dC*c*.022+dD*detailWave*.012);
    float swellPatch=n2(p*.006+wind*.12),grain=n2(p*.038+wind*.41);
    nw*=mix(.64,1.32,smoothstep(.12,.88,swellPatch));
-   vec2 ripple=coastalRippleSlopes(rippleP,wind,uWaterDetail,rippleDx,rippleDy);nw+=ripple;
+   // Clear calm fjords have gentler aerial-scale waves; retain actual
+   // capillary structure, close detail, rain and stronger weather waves.
+   float aerialCalm=(1.-lake)*smoothstep(350.,1800.,dist)*(1.-smoothstep(.12,.65,uWetness+uRainRate*.25));
+   nw*=mix(1.,.73,aerialCalm);
+   vec2 ripple=coastalRippleSlopes(rippleP,wind,uWaterDetail,rippleDx,rippleDy);nw+=ripple*mix(1.,.84,aerialCalm);
    if(uWaterDetail>.5){
      vec2 cloudPoint=p+uSun.xz*max(0.,655.-vWorld.y)/max(uSun.y,.09);vec2 q=cloudPoint*.00105+vec2(uTime*.0024,-uTime*.0015);
      float nm=.56*n2(q)+.29*n2(q*2.08+17.2)+.15*n2(q*4.13+vec2(8.2,14.7));
@@ -263,7 +267,7 @@ void main(){
  }
  vec3 directBeam=max(vec3(0.),uSurfaceSunColor*uSurfaceSunPower);
  vec3 surfaceDiffuse=max(vec3(0.),uSurfaceSky+directBeam*max(0.,uSun.y))*.318309886;
- vec3 waterBody=mix(uWater*tint*mix(vec3(1.),vec3(.78,1.06,.90),lake),mix(uWater*1.36,vec3(.032,.137,.119)*surfaceDiffuse,.47),shore)*shadow+vec3(.33,.52,.48)*caustic*directBeam*.58;
+ vec3 waterBody=mix(uWater*tint*mix(vec3(1.),vec3(.78,1.06,.90),lake),mix(uWater*1.36,vec3(.032,.137,.119)*surfaceDiffuse,.47),shore*.67)*shadow+vec3(.33,.52,.48)*caustic*directBeam*.58;
  // Actual marine mean DTM only controls optical tint; mapped N50 geometry remains authoritative.
  if(uGeoWater>.5&&lake<.5){vec2 bathy=mappedOpticalDepth(p);
    float depth=max(.1,bathy.x),shallow=exp(-depth*.078)*bathy.y;

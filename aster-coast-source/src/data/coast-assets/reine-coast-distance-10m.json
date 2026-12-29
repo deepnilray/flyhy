@@ -1,0 +1,33 @@
+{
+  "width": 1000,
+  "height": 1000,
+  "minE": 417800,
+  "minN": 7534000,
+  "span": 10000,
+  "step": 10,
+  "cap": 72.0,
+  "orientation": "south-up",
+  "sources": [
+    {
+      "file": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+      "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+      "features": 508,
+      "segments": 14144
+    },
+    {
+      "file": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+      "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+      "features": 669,
+      "segments": 21928
+    }
+  ],
+  "segments": 36072,
+  "localSegments": 5750,
+  "near72m": 81910,
+  "near10m": 14021,
+  "maxQuantizationErrorM": 0.14117494470933067,
+  "rawSha256": "4bd6d7dbb78d5470ce888182e5b58644507f5fdc9d9644477def8936be7b8806",
+  "gzipSha256": "a43d67ca3e56847d3e66a0d5a7d8177eae84150565496511d9298d5226bed19b",
+  "gzipBytes": 90986,
+  "rawBytes": 1000000
+}
