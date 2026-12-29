@@ -22,3 +22,20 @@ console.log('PASS focused visible sliders preserve flight keys; editable/setting
 hud.update({...state,pitch:.21,roll:-.72},{...metrics,pitchDeg:12.4,bankDeg:-42.6},clock);assert.equal(nodes.get('pitch-readout').textContent,'+12°');assert.equal(nodes.get('bank-readout').textContent,'R43°');
 hud.update({...state,pitch:-.21,roll:.72},{...metrics,pitchDeg:-12.4,bankDeg:42.6},clock);assert.equal(nodes.get('pitch-readout').textContent,'-12°');assert.equal(nodes.get('bank-readout').textContent,'L43°');
 hud.update({...state,pitch:0,roll:0},{...metrics,pitchDeg:0,bankDeg:0},clock);assert.equal(nodes.get('pitch-readout').textContent,'0°');assert.equal(nodes.get('bank-readout').textContent,'0°');console.log('PASS true signed native pitch/bank; left/right bank convention and zero state');
+
+// Reproduce the prop parked frame at 0.25 s and the signed zero seen at taxi.
+// Instrument telemetry is read-only. Moving and airborne descent must survive.
+for (const [phase, speedKnots, verticalFpm, shown] of [
+ ['parked', .14, -84, '0'],
+ ['parked', 1, -84, '-84'],
+ ['taxi', 2, -.12, '0'],
+ ['airborne', 0, -84, '-84'],
+ ['airborne', 75, -1234.3, '-1,234'],
+ ['landed', 61, 34, '34']
+]) {
+ const reading=Object.freeze({...metrics,speedKind:phase==='airborne'?'IAS':'GS',speedKnots,verticalFpm,altitudeFeet:-.1});
+ hud.update(Object.freeze({...state,phase}),reading,clock);
+ assert.equal(nodes.get('vs').textContent,shown,phase+' V/S');
+ assert.equal(nodes.get('alt').textContent,'0');
+}
+console.log('PASS parked settling, signed zero, live descent and rollout HUD values');

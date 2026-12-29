@@ -20,19 +20,71 @@ export function createOpeningFilm(root=document,{src='cinematics/aster-coast-ope
   panel.hidden=true;video.pause();video.removeAttribute('src');track.removeAttribute('src');video.preload='none';video.load();unlockPage();status.hidden=false;play.hidden=true;
   previousFocus?.focus?.({preventScroll:true});next?.(reason);
  }
+ // Only count visible time in which playback was actually requested.
+ // A pause, tab change, retry or Back invalidates the outstanding play promise.
+ let requested=false,retried=false,resumeAt=0,wantCC=defaultCaptions;
+ function hold(message){
+  ++attempt;clearTimeout(timeout);requested=false;video.pause();
+  pause.textContent='Play';play.hidden=false;status.textContent=message;status.hidden=false;
+ }
+ function watch(ms){
+  clearTimeout(timeout);
+  const token=attempt;
+  timeout=setTimeout(()=>{
+   if(token===attempt&&active&&requested&&!root.hidden&&video.readyState<3)recover();
+  },ms);
+ }
+ function recover(){
+  if(!active||!requested||root.hidden)return;
+  if(retried){done('error');return}
+  retried=true;resumeAt=video.currentTime||0;
+  ++attempt;clearTimeout(timeout);
+  status.textContent='Reconnecting…';status.hidden=false;
+  // Reload the same local asset, preserving mute and caption preferences.
+  video.load();void playNow();
+ }
  async function playNow(){
-  if(!active)return;let a=++attempt;try{await video.play();if(a!==attempt||!active)return;play.hidden=true;status.hidden=true;pause.textContent='Pause'}catch{if(a!==attempt||!active)return;status.textContent='Tap Play to watch with sound.';status.hidden=false;play.hidden=false;pause.textContent='Play';play.focus({preventScroll:true})}
+  if(!active)return;
+  if(root.hidden){hold('Film paused. Tap Play to continue.');return}
+  requested=true;
+  if(video.error){recover();return}
+  const a=++attempt;watch(12000);play.hidden=true;pause.textContent='Pause';
+  try{
+   await video.play();
+   if(a!==attempt||!active)return;
+   clearTimeout(timeout);status.hidden=true;
+  }catch{
+   if(a!==attempt||!active)return;
+   if(video.error){recover();return}
+   hold('Tap Play to watch with sound.');play.focus({preventScroll:true});
+  }
  }
  play.onclick=()=>void playNow();
- pause.onclick=()=>{if(!active)return;if(video.paused)void playNow();else{video.pause();pause.textContent='Play';play.hidden=false}};
+ pause.onclick=()=>{if(!active)return;if(!requested||video.paused)void playNow();else hold('Film paused. Tap Play to continue.')};
  mute.onclick=()=>{if(!active)return;video.muted=!video.muted;mute.textContent=video.muted?'Unmute':'Mute';mute.setAttribute('aria-pressed',String(video.muted));mute.setAttribute('aria-label',video.muted?'Unmute '+kind+' film sound':'Mute '+kind+' film sound')};
- cc.onclick=()=>{if(!active||!video.textTracks[0])return;video.textTracks[0].mode=captionsOn()?'hidden':'showing';updateCC()};
+ cc.onclick=()=>{if(!active||!video.textTracks[0])return;wantCC=!captionsOn();video.textTracks[0].mode=wantCC?'showing':'hidden';updateCC()};
  skip.onclick=()=>done('skip');back.onclick=()=>done('menu');
- video.addEventListener('ended',()=>done('finished'));video.addEventListener('error',()=>done('error'));
- video.addEventListener('playing',()=>{clearTimeout(timeout);status.hidden=true;play.hidden=true;pause.textContent='Pause'});
- video.addEventListener('waiting',()=>{if(active){status.textContent='Buffering…';status.hidden=false;clearTimeout(timeout);timeout=setTimeout(()=>{if(active&&video.readyState<3)done('error')},15000)}});
- root.addEventListener('visibilitychange',()=>{if(root.hidden&&active&&!video.paused){video.pause();pause.textContent='Play';play.hidden=false;status.textContent='Film paused. Tap Play to continue.';status.hidden=false;}});
- video.addEventListener('loadedmetadata',()=>{if(active){try{video.textTracks[0].mode=defaultCaptions?'showing':'hidden'}catch{}updateCC()}});
+ video.addEventListener('ended',()=>{if(video.ended)done('finished')});
+ video.addEventListener('error',()=>{if(video.error)recover()});
+ video.addEventListener('playing',()=>{
+  if(!active||!requested||video.paused)return;
+  clearTimeout(timeout);status.hidden=true;play.hidden=true;pause.textContent='Pause';
+ });
+ video.addEventListener('waiting',()=>{
+  if(active&&requested&&!root.hidden){
+   status.textContent='Buffering…';status.hidden=false;watch(15000);
+  }
+ });
+ root.addEventListener('visibilitychange',()=>{
+  if(root.hidden&&active)hold('Film paused. Tap Play to continue.');
+ });
+ video.addEventListener('loadedmetadata',()=>{
+  if(!active)return;
+  if(resumeAt>0&&resumeAt<video.duration)video.currentTime=resumeAt;
+  resumeAt=0;
+  if(video.textTracks[0])video.textTracks[0].mode=wantCC?'showing':'hidden';
+  updateCC();
+ });
  root.addEventListener('keydown',e=>{if(!active)return;if(e.code==='Escape'){e.preventDefault();e.stopPropagation();done('menu')}else if(e.code==='Space'&&!e.target.closest?.('button')){e.preventDefault();e.stopPropagation();pause.click()}else if(e.code==='Tab'){const buttons=[play,pause,mute,cc,skip,back].filter(x=>!x.hidden);let idx=buttons.indexOf(root.activeElement);if(e.shiftKey&&idx<=0){e.preventDefault();buttons.at(-1)?.focus()}else if(!e.shiftKey&&idx===buttons.length-1){e.preventDefault();buttons[0]?.focus()}}},true);
- return Object.freeze({get active(){return active},snapshot:()=>({active,paused:video.paused,muted:video.muted,volume:video.volume,time:video.currentTime,duration:Number.isFinite(video.duration)?video.duration:null,readyState:video.readyState,source:video.getAttribute('src'),captions:captionsOn()}),show(cb){if(active)return false;active=true;callback=cb;previousFocus=root.activeElement;panel.hidden=false;lockPage();video.muted=false;video.defaultMuted=false;try{video.volume=1}catch{}mute.textContent='Mute';mute.setAttribute('aria-pressed','false');mute.setAttribute('aria-label','Mute '+kind+' film sound');status.textContent='Preparing '+kind+'…';status.hidden=false;play.hidden=true;pause.textContent='Pause';track.src=new URL(captions,root.baseURI).href;video.src=new URL(src,root.baseURI).href;video.preload='auto';updateCC();skip.focus({preventScroll:true});timeout=setTimeout(()=>{if(active&&video.readyState<2)done('error')},12000);void playNow();return true},close:()=>done('menu')});
+ return Object.freeze({get active(){return active},snapshot:()=>({active,paused:video.paused,muted:video.muted,volume:video.volume,time:video.currentTime,duration:Number.isFinite(video.duration)?video.duration:null,readyState:video.readyState,source:video.getAttribute('src'),captions:captionsOn()}),show(cb){if(active)return false;active=true;callback=cb;previousFocus=root.activeElement;panel.hidden=false;lockPage();video.muted=false;video.defaultMuted=false;try{video.volume=1}catch{}mute.textContent='Mute';mute.setAttribute('aria-pressed','false');mute.setAttribute('aria-label','Mute '+kind+' film sound');status.textContent='Preparing '+kind+'…';status.hidden=false;play.hidden=true;pause.textContent='Pause';track.src=new URL(captions,root.baseURI).href;video.src=new URL(src,root.baseURI).href;video.preload='auto';updateCC();skip.focus({preventScroll:true});retried=false;resumeAt=0;wantCC=defaultCaptions;void playNow();return true},close:()=>done('menu')});
 }

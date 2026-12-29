@@ -22,6 +22,13 @@ function inverseMoment(target,response){
 export function createAccessibleController(profileFor){
  const flights=new WeakMap();
  return function commandAccessible(state,command){
+  // The BRK button is digital. On the AC-07 taildragger, holding full
+  // pressure immediately after touchdown pitches the nose into the runway.
+  // Meter the player's request during rollout only. No automatic braking.
+  if(state.fdmModel==='ac07-jsbsim'&&state.physicsMode==='accessible'&&
+     state.departed&&state.wow&&state.groundSpeed>4&&command.brake){
+   return {...command,brake:Math.min(.42,Number(command.brake))};
+  }
   if(state.fdmModel==='ac07-jsbsim'||state.physicsMode==='full'||state.aircraft==='concorde'||state.phase==='crashed')return command;
   const profile=profileFor(state.aircraft);
   if(!profile||!['prop','jet'].includes(state.aircraft))return command;

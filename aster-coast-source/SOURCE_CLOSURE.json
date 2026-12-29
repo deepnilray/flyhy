@@ -6,8 +6,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 9583,
-    "sha256": "07cd6c19d7af03a18a49f15b783419b3dba81796cbaa2c98e614b2526f5a1ed0"
+    "bytes": 9700,
+    "sha256": "2006e84588fb7aeab83c78d6cb21e4283cc816084a5923d5fff3f399f8294de4"
   },
   {
     "path": "package-lock.json",
@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1088,
-    "sha256": "00ce58b9086ff171394f7a0f7974cf84fc5b7f21f81b493abb336be66b09a759"
+    "bytes": 1335,
+    "sha256": "ed72a431ea4281f0bd2adcaa84b8536ec1c337ac5c683a4506460573bce76b32"
   },
   {
     "path": "public/assets/README.md",
@@ -361,8 +361,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 5074,
-    "sha256": "c7185c33ad8dc9c3b71a29f9138b8ae6884167a3250e929320738551f8a01a0d"
+    "bytes": 5318,
+    "sha256": "23fae889d8aefb837b040f565c0dd39595fad4820e17d95f0c4fe636de01f051"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -426,8 +426,8 @@
   },
   {
     "path": "source-v19/airport.js",
-    "bytes": 15570,
-    "sha256": "a92bf976a3caf6520638b6a6dbfe0f292e70fadcc183c9d611bf4b71e3bdcb93"
+    "bytes": 16301,
+    "sha256": "9ce838721d36cffdfe028335d337533b04ca4b21f4983aa46bbab9212c9b5b4e"
   },
   {
     "path": "source-v19/airport_cast.js",
@@ -616,13 +616,13 @@
   },
   {
     "path": "source-v19/finishing.js",
-    "bytes": 32516,
-    "sha256": "e506ab217ebd32fe0a5427edddd509b31bf3c500aa130f6d9bf5b555a00ca1c4"
+    "bytes": 32513,
+    "sha256": "e1c7144c1e37505dfac49a9c70076890fde7fb2d09ae50292d5f8c7d6db6251e"
   },
   {
     "path": "source-v19/flight-audio.js",
-    "bytes": 18125,
-    "sha256": "5f51f94db39a49fa455a092069a3c3ccbeaa424f74a7ffae91be97c2fdf6f697"
+    "bytes": 19946,
+    "sha256": "fe4bd679f5a262a95490f0c95c42192645aa265deb1624db5f1c71e446897c15"
   },
   {
     "path": "source-v19/flight-lighting.js",
@@ -651,8 +651,8 @@
   },
   {
     "path": "source-v19/forward-terrain-cull.js",
-    "bytes": 4147,
-    "sha256": "de3569958153eaf5df6fad8ad6172cd3ca35b57b722f8a534b1e17afdede3e44"
+    "bytes": 4970,
+    "sha256": "f550e6acd52da25a43e814d824727803b7ace68e444ede60a1021907f57b911a"
   },
   {
     "path": "source-v19/gpu-profiler.js",
@@ -1011,8 +1011,8 @@
   },
   {
     "path": "source-v19/visual.js",
-    "bytes": 40187,
-    "sha256": "d3d2326abd8af507f5e45c2b19caf4c18a7f279def0b5e2fa0c956a1380efd92"
+    "bytes": 40627,
+    "sha256": "5d374d603e12d6dc4ebfd792a8ad3784a8c4cda2f2ef34a377385c6de204595d"
   },
   {
     "path": "source-v19/west-coast-distance-data.js",
@@ -1076,13 +1076,18 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 4672,
-    "sha256": "2939f599aae46106b77d6020da600820e8ab3a9dae5191bcf3fba53cd159204b"
+    "bytes": 4823,
+    "sha256": "0166719b17eb0fa2d2d3290eb87f08d09d07dbb73d4f8cf2b45870cb0c1f317d"
+  },
+  {
+    "path": "src/adapters/wet-glass.js",
+    "bytes": 6222,
+    "sha256": "9cc7cf3188c48bd4fe10dfdacefddca35d55c94343cff37b40bd155ca22d6af8"
   },
   {
     "path": "src/core/accessible-command.js",
-    "bytes": 4607,
-    "sha256": "39787d9a039955a33e726ab83076e8123499a25b074044f0ebcb935a6653411f"
+    "bytes": 5040,
+    "sha256": "c681a24aa33d563753ca5647d0c8ca0ba70cd5da4c7a910425682e2fe66edfe1"
   },
   {
     "path": "src/core/adaptive-render-quality.js",
@@ -1110,6 +1115,11 @@
     "sha256": "817d8bc9a2b1a9e556a1d5da1dfc264edb65935523ad1732fd6c29c19cab5b9d"
   },
   {
+    "path": "src/core/glass-water.js",
+    "bytes": 2118,
+    "sha256": "eecded14c6bf0c671877b953cd29dfc1cd7c6449e7dd42ee1880f1997e86de57"
+  },
+  {
     "path": "src/core/input.js",
     "bytes": 14264,
     "sha256": "5e834cef5b11e67120a25b3bd695ad5ce8a50e5cd480e8dfa689f7283cb80dc4"
@@ -1123,6 +1133,11 @@
     "path": "src/core/pilot-command.js",
     "bytes": 325,
     "sha256": "cf7b00e4634cb0a338c2b31e262b810335737ffa5d306435f862852b93c9da78"
+  },
+  {
+    "path": "src/core/pilot-head.js",
+    "bytes": 2618,
+    "sha256": "fc505ffe2800ecd18567080ec8d08b584b18f80e671b8d9be3172d960b5c14c2"
   },
   {
     "path": "src/core/session.js",
@@ -1201,8 +1216,8 @@
   },
   {
     "path": "src/data/coastal-render-contract.js",
-    "bytes": 24803,
-    "sha256": "f12037aef4d377273627ef072b3adc2939c0f45940c0cb8c5d0ca7c259864204"
+    "bytes": 25304,
+    "sha256": "c73fe3947582a7ed6acd1c275e1f01441ef4af109de487e8c588f05c7078e259"
   },
   {
     "path": "src/data/fdt2.js",
@@ -1241,8 +1256,8 @@
   },
   {
     "path": "src/fdm/ac07-runtime.js",
-    "bytes": 8415,
-    "sha256": "2471c989ae58dcc18234c9b93d4b48702dc78cc5ca26ade323e0d2e67bacf2c7"
+    "bytes": 8776,
+    "sha256": "b4123ab01934a9f6db3deddf8cf095b85cafceddb8baeb0b75e3eaf61032b0d5"
   },
   {
     "path": "src/main.js",
@@ -1251,13 +1266,13 @@
   },
   {
     "path": "src/story/campaign-engine.js",
-    "bytes": 34027,
-    "sha256": "9917c085f71b6d1218fb55a3c7d018b9e72a2cebd8f6cf8b5ef39a871966da55"
+    "bytes": 34594,
+    "sha256": "98c6b4ae5993736aa465f7b2e88fede40e9e69d6fcd6685eec94d93bfa9e9242"
   },
   {
     "path": "src/story/campaign-storage.js",
-    "bytes": 3987,
-    "sha256": "46f32074ffb9bbc6cbee34e5ae412eed10a60b4eedc25f4298b088a3c13020ea"
+    "bytes": 4154,
+    "sha256": "4eece2f652830dd7c9597c7ae3078121d46af86ab2f34004264bbb4114d8b5af"
   },
   {
     "path": "src/story/ground-motion.js",
@@ -1271,8 +1286,8 @@
   },
   {
     "path": "src/story/last-light.js",
-    "bytes": 12218,
-    "sha256": "ae162ce41e0ead33a5fa3ca8149cbdc3690a17f93b0b7f8bfd6c29e39756fcea"
+    "bytes": 12370,
+    "sha256": "9b05b8307b065c56ae9c8ee2af4e4035ac0373ded6627fcbe0330a88fd9071e4"
   },
   {
     "path": "src/story/offline-media.js",
@@ -1281,13 +1296,13 @@
   },
   {
     "path": "src/story/offline-story.js",
-    "bytes": 7748,
-    "sha256": "76f1f8173ac1233ef9a5f9b6c3e82a4e959c2546f4f51e6b56d2e25c229a65d3"
+    "bytes": 7811,
+    "sha256": "f2a8fbe17984eb0e1de719d9a18c211acb1650cbf0ce0dc1d728e03525fdc247"
   },
   {
     "path": "src/story/opening-film.js",
-    "bytes": 6971,
-    "sha256": "a69bc37e6a1eff6a8463c7c3c9804d8685f3d677e620d5af6a3e427cced1ed49"
+    "bytes": 8104,
+    "sha256": "97368d68933dd5dace38525afa8fd2ead0cc3ce205d3c98df8d73d63483ca1a8"
   },
   {
     "path": "src/story/pilot-journal-events.js",
@@ -1296,8 +1311,8 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 13063,
-    "sha256": "886d6b673cdf468047b12494f36929cb4ca6ac501a88a265811add5f1d7defea"
+    "bytes": 13423,
+    "sha256": "fe47af772f0f5134dda43acc723ca352b53901631fbfacffd9ca1055c768c91d"
   },
   {
     "path": "src/style.css",
@@ -1311,13 +1326,13 @@
   },
   {
     "path": "src/ui/flight-chart.js",
-    "bytes": 4405,
-    "sha256": "5f87cebc0aed7d5e05d5e2c96835be0f4c4e3e978ad98a81268d6ed36b1ad5e6"
+    "bytes": 5043,
+    "sha256": "3f650d6326c20506162a3e5197554dab9e215d844bc7030136e79b552e4423ae"
   },
   {
     "path": "src/ui/hud.js",
-    "bytes": 5302,
-    "sha256": "cce1aaaef6b713c635744e660c26907c1d40cf345a72f4bc9507f18bcd9cd230"
+    "bytes": 5687,
+    "sha256": "9db6d516911e4b5aa257df05af95f9b00cea4b293ab4772996c7d122c0b53cd8"
   },
   {
     "path": "src/ui/offline-story.css",
@@ -1331,8 +1346,8 @@
   },
   {
     "path": "src/ui/story-ui.js",
-    "bytes": 7307,
-    "sha256": "def1bb5d71e07c8788500682e64c2cee29fc3e7382df3da87f5c77aa5ae6002a"
+    "bytes": 8020,
+    "sha256": "eeeb87f37b86bdd741983185a529c0576460d9ac3276acdd64ae80bdf69401d0"
   },
   {
     "path": "tests/absolute-throttle-contract.mjs",
@@ -1351,8 +1366,8 @@
   },
   {
     "path": "tests/android-controls-contracts.mjs",
-    "bytes": 5842,
-    "sha256": "d8228c49252618953ba9133909c146fafa261a115c746dc5ad3e051f49e5a570"
+    "bytes": 6623,
+    "sha256": "09a05235d7bf7c356785b2d717821c8190eb339652a518c1f0b4010aacda52de"
   },
   {
     "path": "tests/android-controls-production.py",
@@ -1385,6 +1400,26 @@
     "sha256": "39b37200a522f4de0487b13f70c3df752e2e44d6483c0e1276bc7c4d726ce884"
   },
   {
+    "path": "tests/campaign-browser.cjs",
+    "bytes": 13712,
+    "sha256": "f8e22dc7f24d7d107fef3465dcfe8f07283a8b6b03be25c8bd260296dee0fafe"
+  },
+  {
+    "path": "tests/campaign-checkpoints.mjs",
+    "bytes": 7662,
+    "sha256": "5ddaf09ed139c2d5d99d7ba9bd75672ea85037de28a738a61bee0ece825a69ee"
+  },
+  {
+    "path": "tests/campaign-pilot.mjs",
+    "bytes": 3515,
+    "sha256": "247c26fde7682aeb1461cb53f816410e3241b3c05a7fea9826dae3be2d095267"
+  },
+  {
+    "path": "tests/campaign-recovery.cjs",
+    "bytes": 6497,
+    "sha256": "d70f2bb8675698bb09742c9560bc5fbf757bd94ea5f9b97a8141497dd5fb1928"
+  },
+  {
     "path": "tests/core-contracts.mjs",
     "bytes": 1853,
     "sha256": "4c570c501053d795878df9c9c34b7b9aa9a5af6c303b09db8e4c74ebe30548da"
@@ -1395,9 +1430,19 @@
     "sha256": "a7d6f8e408e3eda2e646cd126cb560bef42a2f4a0e76aeb11b7cbffcb239c515"
   },
   {
+    "path": "tests/film-recovery.cjs",
+    "bytes": 2665,
+    "sha256": "1f308c21a1514c9dc47f1a157edc567b126beb964cb5e7ec283fd8fe695e4df3"
+  },
+  {
     "path": "tests/forward-terrain-cull.mjs",
-    "bytes": 3653,
-    "sha256": "68e3f41ed73c286d50923e8c4cf671cbe01f54dcdbd95040884dc36294ef0536"
+    "bytes": 4449,
+    "sha256": "dd28f58cd18f01adeaa95541ad7638eb9563e05fbf741709ee9d6238fdc51293"
+  },
+  {
+    "path": "tests/glass-water.mjs",
+    "bytes": 1227,
+    "sha256": "ddbab4e832035b589041d9a307aaacab75c5472f9fc8efa784307c80499cee60"
   },
   {
     "path": "tests/ground-story-contract.mjs",
@@ -1411,8 +1456,13 @@
   },
   {
     "path": "tests/last-light-contracts.mjs",
-    "bytes": 3522,
-    "sha256": "326ffd8556b75b1afed067ca8bf54f7c6bf45f62eb927278fa081c748d3f80d5"
+    "bytes": 3908,
+    "sha256": "4728782ef600b84ef85fe07e9c685af1683e8d8aaf4a1087bcef1eab88df27ad"
+  },
+  {
+    "path": "tests/matched-capture.cjs",
+    "bytes": 4436,
+    "sha256": "9fd16bd79f775099c5b69f42e992e37530936d900bf12b6f27c1e7293e1d6b4e"
   },
   {
     "path": "tests/mobile-terrain-compat.mjs",
@@ -1450,14 +1500,24 @@
     "sha256": "634046be3d534befbbfb78c97f5b6a352b5498bd7f6de2b122b5a1c9d592f399"
   },
   {
+    "path": "tests/pilot-audio.cjs",
+    "bytes": 3269,
+    "sha256": "c0da25d355bfc3db5ef50ef891001748446dbe64b843063581d0164ffbb35227"
+  },
+  {
     "path": "tests/pilot-command.mjs",
     "bytes": 1614,
     "sha256": "afec948d98780d16b7058219c1514e6fc569a825e954353849ee17c74a5e77cf"
   },
   {
+    "path": "tests/pilot-head.mjs",
+    "bytes": 4030,
+    "sha256": "00b60355558c7bbfb11d23bc881353c36e2f3e4c2df27068481e2de2c64c6cb9"
+  },
+  {
     "path": "tests/reunion-film-browser.cjs",
-    "bytes": 4903,
-    "sha256": "3ca8be5d4c81d90eb7d2652d80d5c32f8b3123fd4ef39e4f20db9862c034f9f4"
+    "bytes": 5293,
+    "sha256": "67c3ca58d0559d35d95db59bee172d6e700fadd004238ac64c51787241678148"
   },
   {
     "path": "tests/reunion-production-browser.cjs",

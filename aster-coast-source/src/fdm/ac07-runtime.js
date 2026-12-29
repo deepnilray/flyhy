@@ -27,6 +27,9 @@ function contactLocations(s,geometry=contacts){const cr=Math.cos(s.roll),sr=Math
 function obstacle(cmd,x,z){return cmd.obstacleTop?.(x,z)??-Infinity}
 export async function createRuntime(s,world,providedDeps=null){
  const surfaceHeight=world.terrainHeight,dep=providedDeps??await(deps??=load().catch(e=>{deps=null;throw e})),bridge=await createCivilianFdmBridge({...dep,surfaceHeight});let disposed=false,contact=null;
+ // Reuse the current contact samples only for the zero-second forecast.
+ // Never share elevations between steps or between aircraft.
+ const contactTops=new Float64Array(contacts.length);
  const assist=createAc07Assist(world),mode=s.physicsMode==='accessible'?'accessible':'full';
  function crash(reason){s.phase='crashed';s.crashes=(s.crashes||0)+1;s.warning='SORTIE ENDED · '+reason;s.collided=true;}
  try{const ground=['parked','taxi','takeoff','landed'].includes(s.phase),app=s.approachStart;
@@ -40,8 +43,9 @@ export async function createRuntime(s,world,providedDeps=null){
  if(!inside(s.x,s.z)){crash('OUTSIDE MEASURED WORLD');return s;}
  const floor=surfaceHeight(s.x,s.z),roof=obstacle(cmd,s.x,s.z),air=world.nearestAirfield(s.x,s.z),rg=runwayGeometry(s,air);
  const points=contactLocations(s);
- for(const [dx,dz,dy] of points){const x=s.x+dx,z=s.z+dz;if(!inside(x,z)){crash('OUTSIDE MEASURED WORLD');return s;}
-  if(s.y+dy<Math.max(surfaceHeight(x,z),obstacle(cmd,x,z))-.08){crash('AIRFRAME CONTACT');return s;}}
+ for(let i=0;i<points.length;i++){const [dx,dz,dy]=points[i],x=s.x+dx,z=s.z+dz;if(!inside(x,z)){crash('OUTSIDE MEASURED WORLD');return s;}
+  contactTops[i]=Math.max(surfaceHeight(x,z),obstacle(cmd,x,z));
+  if(s.y+dy<contactTops[i]-.08){crash('AIRFRAME CONTACT');return s;}}
  if(roof>floor+1&&s.y-.2<roof){crash('OBSTACLE CONTACT');return s;}
  if(s.wow&&(floor<.05||!world.inAirfield(s.x,s.z,0))){crash(floor<.05?'WATER CONTACT':'OFF-RUNWAY CONTACT');return s;}
  if(s.departed&&s.wow&&!previousWow&&!contact){
@@ -61,26 +65,34 @@ export async function createRuntime(s,world,providedDeps=null){
   const aligned=rg.headingError<12*D&&rg.trackError<15*D&&Math.abs(s.roll)<9*D&&Math.abs(rg.p.x)<air.runwayWidth*.5-2&&rg.remaining>2&&rg.entry<450&&sink>=-.15&&sink<Math.min(5,along*.095)&&s.iasKnots>57&&s.iasKnots<100;
   const wheelPoints=contactLocations(s,wheels);
   let conflict=false,approachConflict=false,touchdownExpected=false;
-  // Stop the prediction only at geometrically valid paved wheel contact.
-  // Any actual or forecast conflict with structure or terrain before that
-  // moment remains a warning. Native contacts and crash checks never change.
-  for(let k=0;k<=6;k+=.125){
+  // A hard conflict ends prediction immediately. A caution still scans all
+  // remaining samples until verified paved contact or the six-second limit.
+  forecast: for(let k=0;k<=6;k+=.125){
    const x=s.x+s.vx*k,z=s.z+s.vz*k,h=s.y+s.vertical*k;
-   const center=runwayLocal(air,x,z),onPad=Math.abs(center.x)<air.runwayWidth*.5-2&&Math.abs(center.z)<air.runwayLength*.5-2;
-   let wheelContact=false,wheelsSafe=true,structureSafe=true;
-   for(const [dx,dz,dy] of points){
-    const sx=x+dx,sz=z+dz,top=Math.max(surfaceHeight(sx,sz),obstacle(cmd,sx,sz)),gap=h+dy-top;
-    if(!inside(sx,sz)||gap<35)conflict=true;
-    if(!inside(sx,sz)||gap<.10)structureSafe=false;
+   for(let i=0;i<points.length;i++){
+    const [dx,dz,dy]=points[i],sx=x+dx,sz=z+dz;
+    if(k!==0&&!inside(sx,sz)){approachConflict=true;break forecast;}
+    const top=k===0?contactTops[i]:Math.max(surfaceHeight(sx,sz),obstacle(cmd,sx,sz)),gap=h+dy-top;
+    if(gap<.10){approachConflict=true;break forecast;}
+    if(gap<35)conflict=true;
    }
+   let wheelContact=false;
    for(const [dx,dz,dy] of wheelPoints){
-    const sx=x+dx,sz=z+dz,terrain=surfaceHeight(sx,sz),top=Math.max(terrain,obstacle(cmd,sx,sz)),gap=h+dy-top,local=runwayLocal(air,sx,sz);
-    if(!inside(sx,sz)||gap<35)conflict=true;
-    if(!inside(sx,sz)||(gap<.5&&(top>terrain+.05||Math.abs(local.x)>air.runwayWidth*.5||Math.abs(local.z)>air.runwayLength*.5)))wheelsSafe=false;
-    if(gap<=.08)wheelContact=true;
+    const sx=x+dx,sz=z+dz;
+    if(!inside(sx,sz)){approachConflict=true;break forecast;}
+    const terrain=surfaceHeight(sx,sz),top=Math.max(terrain,obstacle(cmd,sx,sz)),gap=h+dy-top;
+    if(gap<35)conflict=true;
+    // Only a wheel within half a metre can require a pavement check.
+    if(gap<.5){
+     const local=runwayLocal(air,sx,sz);
+     if(top>terrain+.05||Math.abs(local.x)>air.runwayWidth*.5||Math.abs(local.z)>air.runwayLength*.5){
+      approachConflict=true;break forecast;
+     }
+     if(gap<=.08)wheelContact=true;
+    }
    }
-   if(!structureSafe||!wheelsSafe){approachConflict=true;break;}
    if(wheelContact){
+    const center=runwayLocal(air,x,z),onPad=Math.abs(center.x)<air.runwayWidth*.5-2&&Math.abs(center.z)<air.runwayLength*.5-2;
     if(aligned&&onPad&&sink>-.15){touchdownExpected=true;break;}
     approachConflict=true;break;
    }

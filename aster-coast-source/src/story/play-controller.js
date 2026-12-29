@@ -10,21 +10,49 @@ import {createStoryUI} from '../ui/story-ui.js';
 export function createPlayController({flight,root=document,query=new URLSearchParams(location.search),onStart=()=>{}}){
  const engine=createCampaignEngine(flight.campaignWorld());
  let scenePlayed=null;
- let ui,session,current=null,active=false,restartArmed=false,busy=false,pendingNotice='';
- const notice=m=>{pendingNotice=m;ui?.notice(m)};
+ let ui,session,current=null,active=false,restartArmed=false,busy=false,pendingNotice='',transientNotice=false;
+ const notice=(m,temporary=false)=>{pendingNotice=m;transientNotice=temporary;ui?.notice(m)};
  const local=(()=>{try{return globalThis.localStorage}catch{return null}})();
- const history=createLastLightHistory(local),scenes=createOfflineStory(root,history);
+ const store=createCampaignStore({engine,storage:local,onNotice:notice});
+ // A temporary run must not replace the choices of an unreadable save.
+ const storyStorage=local&&{
+  getItem:key=>local.getItem(key),
+  setItem(key,value){
+   if(!store.persistent)throw Error('This story is stored only in memory');
+   local.setItem(key,value);
+  }
+ };
+ const history=createLastLightHistory(storyStorage),scenes=createOfflineStory(root,history,completeHandover);
  const film=openingFilm?createOpeningFilm(root,openingFilm):null,filmKey='aster-coast-opening-film-recovered-v1';
  let filmPlayed=false,filmWatched=false;try{const f=local?.getItem(filmKey);filmPlayed=f==='watched'||f==='skipped';filmWatched=f==='watched'}catch{}
  const freeze=()=>session?.suspendPresentation(true),release=()=>session?.suspendPresentation(false);
- const store=createCampaignStore({engine,storage:local,onNotice:notice});
  const recoverFinale=()=>recoverLegacyEpilogue(history,store.state,engine.legs.length);recoverFinale();
  const journal=createJournal({placeCount:flight.points().length,storage:local,onNotice:notice});
  const $=id=>root.getElementById(id);
  const mode=()=>$('flight-mode').value;
  const isJsb=()=>!ui.story&&$('aircraft').value==='prop'&&$('fdm-engine').value==='jsbsim';
  function limitFdm(){const ok=!ui.story&&$('aircraft').value==='prop';$('fdm-choice').hidden=!ok;$('fdm-engine').disabled=!ok;const aok=isJsb();for(const o of $('departure').querySelectorAll('[data-ac07-approach]')){o.hidden=!aok;o.disabled=!aok}if(!aok&&$('departure').value.startsWith('approach-'))$('departure').value='airport'}
- let previewSeq=0;
+ let generation=0,away=false;
+ // A receipt and its outstanding handover share one campaign write. Only
+ // leaving the transcript deliberately may advance the saved story.
+ function completeHandover(mission){
+  const s=store.state;
+  if(!store.owned||!store.check()||s.pendingArrival!==mission.id)return false;
+  s.pendingArrival=null;
+  return store.save();
+ }
+ function showHandover(){
+  const mission=engine.currentMission(store.state);
+  if(away||!store.owned||!store.check()||mission?.id!==store.state.pendingArrival||!freeze())return false;
+  return scenes.arrival(mission,session,reason=>{
+   if(reason!=='menu'&&store.state.pendingArrival)completeHandover(mission);
+   store.relinquish();void preview();
+  });
+ }
+ function menu(){
+  recoverFinale();ui.updateMenu();
+  if(ui.story&&store.state.status==='finished'&&!store.state.pendingArrival&&history.epilogueStatus()==='pending')$('start').textContent='RESUME EPILOGUE';
+ }
  function freeChoice(){const aircraft=$('aircraft').value;return {departure:$('departure').value,aircraft,mode:aircraft==='concorde'?'accessible':mode(),fdm:isJsb()?'jsbsim':null,weather:$('weather-select')?.value??'clear',light:$('light-select')?.value??'day'}}
  function missionChoice(){const mission=engine.currentMission(store.state);const aircraft=mission.allowedAircraft.includes($('aircraft').value)?$('aircraft').value:mission.recommendedAircraft;return {departure:mission.departure,aircraft,mode:mode(),fdm:aircraft==='prop'?'jsbsim':null,weather:mission.weather,light:mission.light}}
  const choice=()=>ui.story?missionChoice():freeChoice();
@@ -32,81 +60,112 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const makeState=async opts=>{await session?.prepareAircraft?.(opts.aircraft);const f=opts.fdm==='jsbsim'?await flight.spawnAc07(opts):flight.spawn(opts);f.cam='cockpit';f.zoom=1;return f};
  const env=opts=>({weather:opts.weather??'clear',light:opts.light??'day'});
  async function preview(){
-  limitFdm();if(!session||active||busy||scenes.active||film?.active)return;
+  limitFdm();if(away||!session||active||busy||scenes.active||film?.active)return;
   // The renderer already drew a static initial preview; no continuous world on menus.
-  ++previewSeq;freeze();recoverFinale();ui.updateMenu();if(ui.story&&store.state.status==='finished'&&history.epilogueStatus()==='pending')$('start').textContent='RESUME EPILOGUE';$('start').disabled=false;ui.notice(pendingNotice);
+  freeze();menu();$('start').disabled=false;ui.notice(pendingNotice);
  }
  function stop(outcome='ended'){
   if(current&&active)journal.finalize(current,outcome);
   active=false;session?.stop();freeze();ui.setRunning(false);
  }
- function campaignReturn(){
+ function campaignReturn(retry=false){
   if(!active)return;
   if(ui.story&&store.owned&&store.state.status==='active'&&store.check()){
    engine.resetSortie(store.state);store.save();
   }
-  stop();if(store.owned)store.relinquish();ui.updateMenu();void preview();
+  stop();
+  // Releasing and requesting the same ifAvailable lock in a single click
+  // can reject our own reset. Keep ownership across the parked respawn.
+  if(retry&&store.owned&&store.check()&&store.state.status==='ready'){
+   void start();return;
+  }
+  if(store.owned)store.relinquish();void preview();
  }
  async function start(){
-  if(!session||active||busy||scenes.active||film?.active)return;
+  if(away||!session||active||busy||scenes.active||film?.active)return;
+  if(transientNotice)notice('');
   // Unlock aircraft audio only on the actual flight-launch gesture, not
   // title/story/film/next-day/epilogue clicks. Keep the gesture synchronous
   // before Web Locks; the approved film has its own native video audio.
   const audioMission=engine.currentMission(store.state),audioStatus=store.state.status;
   const startsFlight=!ui.story||(['ready','failed','active'].includes(audioStatus)&&audioMission&&scenePlayed===audioMission.id&&(!film||filmPlayed));
   if(startsFlight)try{onStart()}catch{}
-  busy=true;++previewSeq;$('start').disabled=true;let retryPreview=false;const initialKey=choiceKey();
+  const token=++generation,initialKey=choiceKey(),initialStory=store.state;
+  const stale=()=>away||token!==generation||choiceKey()!==initialKey||store.state!==initialStory;
+  busy=true;$('start').disabled=true;
   try{
-   if(!ui.story){const opts=freeChoice(),key=choiceKey(),next=await makeState(opts);if(choiceKey()!==key){flight.disposeState(next);retryPreview=true;return}current=next;release();session.setEnvironment(env(opts));session.reset(current);journal.start();active=true;ui.setRunning(true);session.start();return}
-   recoverFinale();
-   if(store.state.status==='finished'&&history.epilogueStatus()==='pending'){
-    // Use the existing exclusive campaign lease throughout the final
-    // offline scene. A second tab cannot start the same pending film.
-    if(!await store.acquire()){retryPreview=true;return}
-    if(!ui.story||!store.check()||history.epilogueStatus()!=='pending'){store.relinquish();retryPreview=true;return}
-    if(!freeze())throw Error('Unable to suspend live world presentation for the epilogue');
-    const finale=engine.currentMission(store.state),done=()=>{if(store.owned)store.relinquish();void preview()};
-    if(finale?.id==='harbour-2'&&scenes.resumeEpilogue(finale,session,done))return;
-    throw Error('Saved epilogue could not be resumed');
+   if(!ui.story){
+    const opts=freeChoice(),next=await makeState(opts);
+    if(stale()){flight.disposeState(next);return}
+    launch(next,opts);return;
    }
-   if(store.state.status==='finished'&&!restartArmed){restartArmed=true;notice('Restart clears the saved story. Select RESTART STORY once more to confirm.');return}
-   const pending=engine.currentMission(store.state);
-   if(pending?.id==='letters-1'&&film&&!filmPlayed&&['ready','failed','active'].includes(store.state.status)&&freeze()){
-    let opened=false;try{opened=film.show(result=>{if(result==='menu')return;filmPlayed=true;filmWatched=result==='finished';if(result!=='error')try{local?.setItem(filmKey,filmWatched?'watched':'skipped')}catch{}if(result==='error')notice('Opening film unavailable; continuing with the story transcript.');void start()})}catch{film.close();notice('Opening film unavailable; continuing with the story transcript.')}
+   recoverFinale();
+   const s=store.state,pending=engine.currentMission(s);
+   if(s.status==='finished'&&!s.pendingArrival&&history.epilogueStatus()!=='pending'&&!restartArmed){
+    restartArmed=true;notice('Restart clears the saved story. Select RESTART STORY once more to confirm.',true);return;
+   }
+   // Hold the same lease through dialogue, aircraft loading and flight.
+   if(!await store.acquire()||stale()||!store.check())return;
+   if(s.pendingArrival){
+    if(!showHandover())throw Error('Saved handover could not be resumed');
+    return;
+   }
+   if(s.status==='finished'){
+    if(history.epilogueStatus()==='pending'){
+     if(pending?.id!=='harbour-2'||!freeze()||!scenes.resumeEpilogue(pending,session,()=>{store.relinquish();void preview()}))
+      throw Error('Saved epilogue could not be resumed');
+     return;
+    }
+    if(!restartArmed||!store.restart())return;
+    restartArmed=false;scenePlayed=null;history.reset();filmPlayed=filmWatched=false;
+    if(store.persistent)try{local?.removeItem(filmKey)}catch{}
+    notice('');return;
+   }
+   if(s.status==='day-complete'||s.status==='leg-complete'){
+    if(s.status==='day-complete'?engine.continueDay(s):engine.continueLeg(s)){
+     scenePlayed=null;store.save();
+    }
+    return;
+   }
+   const resume=result=>{
+    if(result==='menu'||stale()||!store.owned||!store.check()){
+     scenePlayed=null;store.relinquish();void preview();return;
+    }
+    void start();
+   };
+   if(pending?.id==='letters-1'&&film&&!filmPlayed&&freeze()){
+    const opened=film.show(result=>{
+     if(result!=='menu'){
+      filmPlayed=true;filmWatched=result==='finished';
+      if(result!=='error')try{if(store.persistent)local?.setItem(filmKey,filmWatched?'watched':'skipped')}catch{}
+      else notice('Opening film unavailable. Continuing with the story transcript.');
+     }
+     resume(result);
+    });
     if(opened)return;
    }
-   if(['ready','failed','active'].includes(store.state.status)&&pending&&scenePlayed!==pending.id){
-    if(!freeze())throw Error('Unable to suspend live world presentation for story');
-    if(scenes.opening(pending,session,result=>{if(result==='menu'){scenePlayed=null;return}scenePlayed=pending.id;void start()},{brief:filmWatched}))return;
+   if(scenePlayed!==pending.id){
+    if(!freeze()||!scenes.opening(pending,session,result=>{scenePlayed=pending.id;resume(result)},{brief:filmWatched}))
+     throw Error('Story briefing could not be shown');
+    return;
    }
-   if(!await store.acquire()){ui.updateMenu();return}
-   if(!ui.story){store.relinquish();retryPreview=true;return}
-   if(!store.check()){store.relinquish();ui.updateMenu();return}
-   if(store.state.status==='finished'){
-    if(!store.restart()){store.relinquish();return}
-    restartArmed=false;scenePlayed=null;history.reset();filmPlayed=filmWatched=false;try{local?.removeItem(filmKey)}catch{}store.relinquish();ui.updateMenu();retryPreview=true;return
-   }
-   const s=store.state;
-   if(s.status==='day-complete'||s.status==='leg-complete'){
-    const advanced=s.status==='day-complete'?engine.continueDay(s):engine.continueLeg(s);
-    // Chapter advancement commits the new briefing before starting any flight.
-    // The pilot can read the dispatch, change simulation mode and review
-    // conditions. Only a separate Begin Sortie action starts the clock.
-    if(advanced&&store.save()){store.relinquish();ui.updateMenu();retryPreview=true;return}
-    store.relinquish();ui.updateMenu();return
-   }
+   // A failed download or a stale choice must never count as an attempt.
+   const opts=missionChoice(),next=await makeState(opts);
+   if(stale()||!store.owned||!store.check()){flight.disposeState(next);return}
    if(s.status==='active')engine.resetSortie(s);
-   // The recommendation changes only with mission identity, not a retry.
-   ui.updateMenu();
-   const opts=missionChoice(),key=choiceKey();await session.prepareAircraft(opts.aircraft);if(choiceKey()!==key){store.relinquish();retryPreview=true;return}const launch=engine.startSortie(s,{aircraft:opts.aircraft});
-   if(!launch){store.relinquish();return}
-   current=await makeState({...opts,...launch,mode:opts.mode});
-   const observed=engine.updateSortie(s,current);
-   if(observed.failed){store.save();store.relinquish();ui.updateMenu();notice(observed.reason);return}
-   if(!store.save()){store.relinquish();ui.updateMenu();return}
-   release();session.setEnvironment(env(launch));session.reset(current);journal.start();active=true;ui.setRunning(true);ui.observe(current);session.start();
-  }catch(err){ui.notice('Sortie could not start: '+String(err?.message||err));if(active)stop();if(store.owned)store.relinquish()}
-  finally{busy=false;$('start').disabled=false;if(!active&&(retryPreview||choiceKey()!==initialKey))void preview()}
+   if(!engine.startSortie(s,{aircraft:opts.aircraft})){flight.disposeState(next);return}
+   const observed=engine.updateSortie(s,next);
+   if(!store.save()||observed.failed){flight.disposeState(next);return}
+   launch(next,opts);
+  }catch(err){notice('Sortie could not start: '+String(err?.message||err),true);if(active)stop()}
+  finally{
+   busy=false;$('start').disabled=false;
+   if(!active&&!scenes.active&&!film?.active){store.relinquish();void preview()}
+  }
+ }
+ function launch(next,opts){
+  current=next;release();session.setEnvironment(env(opts));session.reset(current);
+  journal.start();active=true;ui.setRunning(true);ui.observe(current);session.start();
  }
  function observe(state){
   current=state;if(!active)return;
@@ -114,39 +173,47 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   if(ui.story){
    const result=engine.updateSortie(store.state,state);
    if(result.legCompleted||result.failed){
-    const saved=store.save(),finale=!!(result.finished&&saved);
-    if(finale)history.beginEpilogue();
+    if(result.legCompleted)store.state.pendingArrival=result.record.id;
+    const saved=store.save();
     if(!saved)notice('This sortie could not be saved because the stored story changed.');
     stop(result.legCompleted?'landed':state.phase==='crashed'?'crashed':'ended');
-    if(!finale)store.relinquish();ui.updateMenu();
     if(result.legCompleted&&saved){
-     const mission=result.mission||engine.currentMission(store.state),done=()=>{if(finale&&store.owned)store.relinquish();void preview()};
-     queueMicrotask(()=>{try{if(freeze()&&scenes.arrival(mission,session,done))return}catch(e){notice('Story scene unavailable; return to the saved menu.')}done()});return;
-    }
-    void preview();return
+     queueMicrotask(()=>{
+      try{if(showHandover())return}catch{notice('Resume the saved handover from the menu.')}
+      store.relinquish();void preview();
+     });
+    }else{store.relinquish();void preview()}
+    return;
    }
-   ui.observe(state);
+   ui.observe(state,result.checkpoint);
   }else if(state.phase==='crashed'){journal.finalize(state,'crashed')}
   else if(state.phase==='landed'&&state.speed<.1)journal.finalize(state,'landed');
  }
  async function reset(){
   if(!active||busy)return;
-  if(ui.story){campaignReturn();void start()}
+  if(ui.story)campaignReturn(true);
   else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);if(!wasPaused)session.togglePause()}catch(e){notice('Reset failed: '+e.message)}finally{busy=false}}
  }
  const defaultStory=query.get('play')==='story'||(!query.has('play')&&!query.has('departure')&&!query.has('aircraft')&&!query.has('mode'));
- ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{scenePlayed=null;restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
+ ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{if(transientNotice)notice('');++generation;scenePlayed=null;restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
  if(pendingNotice)ui.notice(pendingNotice);else ui.notice('');
- const changed=()=>{if(!active){store.reload();ui.updateMenu();preview()}else if(ui.story&&!store.check()){stop();store.relinquish();ui.updateMenu()}};
+ const changed=()=>{
+  if(store.owned&&store.check())return;
+  ++generation;scenePlayed=null;restartArmed=false;
+  if(scenes.active)scenes.close();if(film?.active)film.close();
+  if(active&&ui.story)stop();
+  store.relinquish();store.reload();if(!active)void preview();
+ };
  globalThis.addEventListener('storage',e=>{if(e.key===null||e.key==='flyhy-island-link-campaign-v2-scale100'||e.key==='flyhy-island-link-campaign-v2-scale060')changed()});
  globalThis.addEventListener('pagehide',()=>{
+  away=true;++generation;scenePlayed=null;restartArmed=false;
   if(active&&current)journal.finalize(current);
   // A cached/restored page must never keep a film open after releasing
   // the exclusive campaign lease. Closing is a resumable menu exit.
   try{if(scenes.active)scenes.close();if(film?.active)film.close()}finally{if(store.owned)store.relinquish()}
  });
  globalThis.addEventListener('pageshow',e=>{
-  if(!e.persisted)return;
+  away=false;if(!e.persisted)return;
   if(active){stop();store.reload();ui.updateMenu();notice('Previous sortie was paused when this page was closed. Start it again to continue safely.')}
   else{store.reload();recoverFinale();ui.updateMenu();void preview()}
  });
@@ -160,7 +227,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    $('pause').addEventListener('click',()=>session.togglePause());
    $('camera').addEventListener('click',()=>{if(!ui.story)session.toggleCamera()});
    for(const id of ['departure','aircraft','flight-mode','fdm-engine','weather-select','light-select'])$(id)?.addEventListener('change',preview);
-   ui.updateMenu();if(ui.story&&store.state.status==='finished'&&history.epilogueStatus()==='pending')$('start').textContent='RESUME EPILOGUE';
+   menu();
   },
   observe,
   navigation:()=>ui.story&&current?engine.navigationTarget(store.state,current):null,

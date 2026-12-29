@@ -1,5 +1,10 @@
 const assign=(node,key,value)=>{if(node[key]!==value)node[key]=value};
 const attr=(node,key,value)=>{if(node.getAttribute(key)!==value)node.setAttribute(key,value)};
+const integerFormat=new Intl.NumberFormat('en-US');
+function wholeReadout(value){
+ const rounded=Math.round(value);
+ return rounded===0?'0':integerFormat.format(rounded);
+}
 export function createHUD(root=document){
  const nodes=new Map();
  const f=name=>{if(!nodes.has(name))nodes.set(name,root.getElementById(name));return nodes.get(name)};
@@ -11,7 +16,15 @@ export function createHUD(root=document){
   ready(){f('loading').hidden=true;f('start').disabled=false;},
   fail(err){f('loading').hidden=false;text('loading-text',String(err?.message||err));f('retry').hidden=false;f('start').disabled=true;},
   update(state,metrics,clock,{departureAdvisory=false}={}){
-   text('speed-kind',metrics.speedKind+' · KT');assign(f('speed-kind'),'title',metrics.indicatedApproximate?'Approximate indicated airspeed':metrics.speedKind==='GS'?'Ground speed':'True airspeed');text('ias',Math.round(metrics.speedKnots));text('alt',Math.round(metrics.altitudeFeet).toLocaleString('en-US'));text('hdg',String(Math.round(metrics.headingDeg)%360).padStart(3,'0'));text('vs',Math.round(metrics.verticalFpm).toLocaleString('en-US'));
+   text('speed-kind',metrics.speedKind+' · KT');assign(f('speed-kind'),'title',metrics.indicatedApproximate?'Approximate indicated airspeed':metrics.speedKind==='GS'?'Ground speed':'True airspeed');
+   const speed=Math.round(metrics.speedKnots);
+   // A stationary aircraft can settle onto its struts during initialization.
+   // Suppress only that parked indication. Keep the actual telemetry intact.
+   const parked=state.phase==='parked'&&speed===0;
+   text('ias',speed);
+   text('alt',wholeReadout(metrics.altitudeFeet));
+   text('hdg',String(Math.round(metrics.headingDeg)%360).padStart(3,'0'));
+   text('vs',parked?'0':wholeReadout(metrics.verticalFpm));
    const trk=Math.round(metrics.trackDeg??metrics.headingDeg)%360,hdg=Math.round(metrics.headingDeg)%360,drift=Math.atan2(Math.sin((trk-hdg)*Math.PI/180),Math.cos((trk-hdg)*Math.PI/180))*180/Math.PI;
    text('heading-kind',Math.abs(drift)>=3?'HDG · TRK '+String(trk).padStart(3,'0'):'HDG · °');
    const bank=Number.isFinite(metrics.bankDeg)?metrics.bankDeg:Number.isFinite(state.roll)?state.roll*180/Math.PI:null,pitch=Number.isFinite(metrics.pitchDeg)?metrics.pitchDeg:Number.isFinite(state.pitch)?state.pitch*180/Math.PI:null;

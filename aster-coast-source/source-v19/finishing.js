@@ -361,14 +361,14 @@ export function installFinishing(renderer,{scene,getState,advanced=null}){
   const forwardCull=createForwardTerrainCull(scene.userData.visibilityTerrain);
   // Stable original sector buffers remain authoritative on all devices.
   // Index-buffer swapping is experimental and must be explicitly enabled.
-  const forwardCullEnabled=new URLSearchParams(location.search).get('forwardCull')==='on';
+  const cullMode=new URLSearchParams(location.search).get('forwardCull');
   function direct(sc,cam,reason,s){
     enabled=false;lastReason=reason;stats.active=false;stats.reason=reason;stats.passes=stats.drawOverhead=stats.samples=stats.pixels=0;
     // Release GPU attachments upon leaving the high-quality effect path.
     if(resources)cleanup();ssr.disable('direct/low path');contactAO.disable(reason);smaa.disable();visibilityHints.disable();skinPost.disable(reason);stats.skinScatter=skinPost.info();advanced?.disable();fogPost?.disable();mist?.setPostActive(false);havePose=false;stats.ultra=false;stats.depth=false;stats.effects=[];
     // Direct Low only; offscreen calls bypass this wrapper. Reflections/GI and
     // all shadow casters retain original visibility. No view-quality change.
-    forwardCull.run(cam,()=>baseRender(sc,cam),forwardCullEnabled&&s.detail==='low'&&s.mode==='cockpit'&&!s.photo);
+    forwardCull.run(cam,()=>baseRender(sc,cam),cullMode!=='off'&&s.detail==='low'&&s.mode==='cockpit'&&!s.photo,cullMode!=='on');
     stats.forwardCull=forwardCull.info();
     stats.sceneDraws=renderer.info.render.calls;stats.sceneTriangles=renderer.info.render.triangles;
   }

@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {createGlassWater} from '../src/core/glass-water.js';
+
+const water=createGlassWater(165);
+const bead=(x,y,r)=>({x,y,r,pin:1,vx:0,vy:0});
+water.drops.push(bead(.001,.2,.002),bead(.002,.2,.002));
+water.step(.01,0,0,0);
+assert.equal(water.drops.length,1);
+assert.ok(Math.abs(water.drops[0].r**3-2*(.002-.00019*.01)**3)<1e-16);
+assert.equal(water.drops[0].y,.2);
+water.drops.push(bead(.3,.4,.006));
+water.step(.04,0,0,.4);
+assert.ok(water.drops[1].vy>0 && water.drops[1].vx<0);
+water.step(.04,0,70,0);
+assert.ok(water.drops[1].vy<0);
+water.reset();
+water.drops.push(bead(0,.2,.002),bead(-.68,.1,.002));
+water.wipe();
+for(let i=0;i<24;i++){water.wipe();water.step(.04,0,0,0)}
+assert.equal(water.angle,null);
+assert.equal(water.drops.length,1);
+assert.equal(water.drops[0].x,-.68);
+water.reset();
+const storm=()=>{for(let i=0;i<600;i++)water.step(.04,.94,55,.2);return structuredClone(water.drops)};
+const a=storm();
+assert.ok(a.length>20&&a.length<=165);
+water.reset();
+assert.deepEqual(storm(),a);
+for(let i=0;i<1200;i++)water.step(.04,0,0,0);
+assert.equal(water.drops.length,0);
+console.log('PASS bead volume, adhesion, banking, airflow, sweep limits, capacity, reset and drying');

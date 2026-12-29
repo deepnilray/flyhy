@@ -275,13 +275,13 @@ export function createCampaignEngine(world) {
         "harbour",
         "The light at the quay",
         "The Skrova community",
-        "The hall is nearly ready. An extension cable and the celebration boxes are still in Leknes. Make the outward collection, then bring the visiting friends and last boxes back to Helle.",
+        "Fly the authorized medical transfer to Leknes, then return supplies and a support team to Helle.",
         "The last ferry ties up at Skrova. The pump hums. In the hall, someone has pinned a yellow-winged aeroplane beside the post list. Ingrid sends a photograph of next week\u2019s roster. This time your name is in ink.",
         [
           legDefinition(
             "airport",
             "leknes",
-            "Harbour-hall equipment collection",
+            "Authorized medical transfer to Leknes",
             "prop",
             "maritime",
             "day",
@@ -290,31 +290,31 @@ export function createCampaignEngine(world) {
             {
               dispatcher: "Ingrid",
               story:
-                "Ingrid has drawn a line through every item except two: cable, boxes. The drawing with the yellow wings is still beside your flight notes. The last outward collection is ready.",
+                "The sea transfer from Skrova is complete. The medical team has cleared the onward flight from Helle to Leknes.",
               arrival:
-                "Cable and boxes checked. Ingrid has the return passengers ready. One more empty line in the log.",
+                "Medical staff received the patients for onward care at Gravdal. Replacement supplies and a support team are ready.",
               dispatch:
-                "\u201CCable. Boxes. Then back here. Your list is shorter than mine.\u201D",
-              decision: "Henningsv\xE6r is optional; the pickup takes priority.",
-              via: "Henningsv\xE6r logged. Ingrid\u2019s first two boxes are crossed out.",
-              direct: "Cable and boxes collected. Two lines crossed out; one left.",
+                "\u201CThe medical team is in charge of the patients.\u201D",
+              decision: "Henningsv\xE6r is optional; the transfer takes priority.",
+              via: "Henningsv\xE6r logged. The team confirmed the transfer.",
+              direct: "Direct to Leknes. The medical team confirmed the transfer.",
             },
           ),
           legDefinition(
             "leknes",
             "airport",
-            "Visiting friends and the final harbour boxes",
+            "Replacement supplies and support team",
             "jet",
             "clear",
             "golden",
             [1],
             !1,
             {
-              dispatcher: "Marta",
+              dispatcher: "Elias",
               story:
-                "Marta calls from Skrova. The lamp works, the coffee is boiling, and the ferry crew is ready at Helle. Liv and the visiting friends have taken their seats. Eirik has the last receipt.",
+                "The patients are in the care of medical staff. Return the support team and replacement supplies to Helle.",
               dispatch:
-                "\u201CI put your cup out. It\u2019ll still be there when you come.\u201D",
+                "\u201CWhatever happens, we report exactly what happened.\u201D",
               decision:
                 "Log Svolv\xE6r if conditions allow, or fly directly home to Helle. There is no reward for risking the arrival.",
               via: "Svolv\xE6r goes into the logbook beside your eighth receipt.",
@@ -380,6 +380,7 @@ export function createCampaignEngine(world) {
       attemptsThisLeg: 0,
       retries: 0,
       completed: [],
+      pendingArrival: null,
       attempt: null,
       reason: "",
       resumeNotice: "",
@@ -453,6 +454,11 @@ export function createCampaignEngine(world) {
       (a.retries = boundedCount(t.retries)),
       (a.attemptsThisLeg = boundedCount(t.attemptsThisLeg)));
     let o = a.completed.length;
+    // Only a validated receipt for the current, completed leg can reopen its
+    // handover. Saves predating the marker keep their existing next action.
+    const last = LEGS[o - 1];
+    if (last && t.pendingArrival === last.id && t.day === last.day &&
+        t.leg === last.leg && t.status === completionStatus(last)) a.pendingArrival = last.id;
     if (o === LEGS.length) {
       let u = LEGS.at(-1);
       return ((a.day = u.day), (a.leg = u.leg), (a.status = "finished"), a);
@@ -486,6 +492,7 @@ export function createCampaignEngine(world) {
       attemptsThisLeg: boundedCount(e.attemptsThisLeg),
       retries: boundedCount(e.retries),
       completed: e.completed || [],
+      pendingArrival: e.pendingArrival || null,
       reason: String(e.reason || "").slice(0, 180),
     });
   }
@@ -532,7 +539,7 @@ export function createCampaignEngine(world) {
         ],
         "harbour-1": [
           "Ingrid",
-          "Cable, boxes, checked. I\u2019ve one line left on the entire sheet.",
+          "Medical staff received the patients at Leknes.",
         ],
         "harbour-2": ["Eirik", "There you are. Eight receipts. You can put your pen down."],
       },
@@ -638,7 +645,7 @@ export function createCampaignEngine(world) {
       : !1;
   }
   function continueLeg(e) {
-    if (e.status !== "leg-complete") return !1;
+    if (e.pendingArrival || e.status !== "leg-complete") return !1;
     let t = findMissionLeg(e.day, e.leg);
     return !t || e.leg + 1 >= t.dayData.legs.length
       ? !1
@@ -650,7 +657,7 @@ export function createCampaignEngine(world) {
         !0);
   }
   function continueDay(e) {
-    return e.status !== "day-complete" || e.day >= DAYS.length
+    return e.pendingArrival || e.status !== "day-complete" || e.day >= DAYS.length
       ? !1
       : (e.day++,
         (e.leg = 0),
@@ -782,10 +789,13 @@ export function createCampaignEngine(world) {
   }
   function updateSortie(e, t) {
     if (e.status !== "active" || !e.attempt) return result(e);
-    let a = currentMission(e),
+    // The 60 Hz acceptance checks need route data. Build the story briefing
+    // only at touchdown and handover. Keep all unvisited beacon heights live.
+    const a = findMissionLeg(e.day, e.leg),
       r = e.attempt;
     if (!a || r.missionId !== a.id)
       return failSortie(e, "This sortie no longer matches the current leg. Retry.");
+    const { from: departure, to: destination, beacons, required } = a.legData;
     if (
       !validFlightState(t) ||
       t.aircraft !== r.aircraft ||
@@ -800,7 +810,7 @@ export function createCampaignEngine(world) {
         t.time > 2 ||
         t.landings !== 0 ||
         t.crashes !== 0 ||
-        !matchesAirport(a.departure, t.x, t.z) ||
+        !matchesAirport(departure, t.x, t.z) ||
         physicalMetres(Math.abs(t.y - surfaceElevation(t.x, t.z))) > 12
         ? failSortie(
             e,
@@ -836,23 +846,24 @@ export function createCampaignEngine(world) {
     if (t.phase === "airborne" && !r.departed) {
       if (
         !isGroundPhase(o.phase) ||
-        !matchesAirport(a.departure, o.x, o.z, !1) ||
+        !matchesAirport(departure, o.x, o.z, !1) ||
         !t.departed ||
         t.speed < AIRCRAFT_PROFILES[r.aircraft].rotation * 0.8
       )
         return failSortie(e, "Take off from the scheduled runway before attempting delivery.");
       r.departed = !0;
     }
-    if (!r.departed && isGroundPhase(t.phase) && !matchesAirport(a.departure, t.x, t.z, !1))
+    if (!r.departed && isGroundPhase(t.phase) && !matchesAirport(departure, t.x, t.z, !1))
       return failSortie(e, "The aircraft left the departure airfield before a valid takeoff.");
     r.departed &&
       (o.phase === "airborne" || t.phase === "airborne") &&
       ((r.distance += s), (r.airborneTime += Math.max(0, i)));
     let l = null;
     if (r.departed && t.phase === "airborne") {
-      for (let m of a.waypoints)
+      for (const index of beacons) {
+        if (r.visited.includes(index)) continue;
+        const m = makeWaypoint(index, required);
         if (
-          !r.visited.includes(m.index) &&
           physicalMetres(Math.hypot(t.x - m.x, t.z - m.z)) <= m.radius &&
           physicalMetres(Math.abs(t.y - m.y)) <= m.vertical &&
           physicalMetres(t.y - terrainHeight(t.x, t.z)) >= m.minClearance
@@ -860,6 +871,7 @@ export function createCampaignEngine(world) {
           (r.visited.push(m.index), (l = m.name));
           break;
         }
+      }
     }
     if (t.landings > o.landings || (!r.touchdown && t.phase === "landed")) {
       if (
@@ -869,22 +881,23 @@ export function createCampaignEngine(world) {
         o.phase !== "airborne"
       )
         return failSortie(e, "No verified airborne-to-touchdown event for this delivery.");
-      if (!validateTouchdown(t, a, r))
+      const mission = currentMission(e);
+      if (!validateTouchdown(t, mission, r))
         return failSortie(
           e,
-          "Wrong airfield or invalid touchdown. Deliver only at " + a.to.name + ".",
+          "Wrong airfield or invalid touchdown. Deliver only at " + mission.to.name + ".",
         );
       if (
-        r.distance < a.distance * 0.89 ||
-        r.airborneTime < (a.distance / AIRCRAFT_PROFILES[r.aircraft].max) * 0.74 ||
-        a.waypoints.some((m) => m.required && !r.visited.includes(m.index))
+        r.distance < mission.distance * 0.89 ||
+        r.airborneTime < (mission.distance / AIRCRAFT_PROFILES[r.aircraft].max) * 0.74 ||
+        mission.waypoints.some((m) => m.required && !r.visited.includes(m.index))
       )
         return failSortie(e, "Route or airborne travel was incomplete. Retry the sortie.");
       r.touchdown = Object.freeze({ ...t.landingSample });
     }
     if (r.touchdown) {
       if (
-        !matchesAirport(a.destination, t.x, t.z, !1) ||
+        !matchesAirport(destination, t.x, t.z, !1) ||
         t.phase === "airborne" ||
         t.phase === "takeoff"
       )
@@ -898,7 +911,7 @@ export function createCampaignEngine(world) {
           t.speed <= 0.65 &&
           t.throttle <= 0.08 &&
           r.brakingSeen &&
-          matchesAirport(a.destination, t.x, t.z))
+          matchesAirport(destination, t.x, t.z))
       ) {
         if (e.completed.some((b) => b.id === a.id))
           return failSortie(e, "This delivery was already logged. Do not award it twice.");
@@ -907,8 +920,8 @@ export function createCampaignEngine(world) {
             id: a.id,
             day: a.day,
             leg: a.leg,
-            from: a.departure,
-            to: a.destination,
+            from: departure,
+            to: destination,
             aircraft: r.aircraft,
             time: t.time - r.startTime,
             distance: r.distance,

@@ -1,6 +1,7 @@
 // Flyhy original procedural civil aviation sound effects. Audio ONLY: no music,
 // recordings, remote assets, speech or network. One lazy gesture-unlocked context.
 // All continuous oscillator/noise nodes are bounded and reused; one-shots capped.
+import {contactStrength} from '../src/core/pilot-head.js';
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const num=(v,d=0)=>Number.isFinite(Number(v))?Number(v):d;
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -8,7 +9,7 @@ const approach=(a,b,dt,tau)=>mix(a,b,1-Math.exp(-clamp(dt,0,.25)/tau));
 const ground=p=>['parked','taxi','takeoff','landed'].includes(p);
 const enabledValue=v=>!(v===false||v==='off'||v==='0'||v===0);
 const volumeValue=v=>{let x=num(v,.65);return clamp(x>1?x/100:x);};
-export function createFlightSoundState(){return {jetSpool:.14,propRPM:850,gear:1,prevPhase:null,prevTime:null,prevGear:null,prevWarning:'',prevLandings:null,prevCrashes:null,stallClock:0,terrainClock:0,terrainSeverity:0,runwayClock:0,groundStepClock:0,prevSpeed:0,events:[],initialized:false};}
+export function createFlightSoundState(){return {jetSpool:.14,propRPM:850,gear:1,prevPhase:null,prevTime:null,prevGear:null,prevWarning:'',prevLandings:null,prevCrashes:null,stallClock:0,terrainClock:0,terrainSeverity:0,jointDistance:0,jointIndex:0,prevFlaps:0,groundStepClock:0,prevSpeed:0,events:[],initialized:false};}
 export function flightSoundFrame(state,f={},o={}){
  const dt=clamp(num(o.dt,.05),0,.25),jet=f.aircraft!=='prop',classic=f.aircraft==='concorde',phase=f.phase||'parked',onGround=ground(phase),crashed=phase==='crashed',active=o.active!==false&&!o.hidden&&enabledValue(o.enabled??true)&&!f.pause;
  const speed=clamp(num(f.speed),0,classic?350:260),throttle=clamp(num(classic?f.engineSpool??f.throttle:f.throttle)),rpm=clamp(num(f.rpm,850),0,3600),height=Math.max(0,num(f.y)),air=clamp(Math.exp(-height/11000),.35,1),cockpit=(o.cam||f.cam)==='cockpit';
@@ -18,14 +19,21 @@ export function flightSoundFrame(state,f={},o={}){
  // Gear position supplied by actual visual asset when possible, conservative inference otherwise.
  const gearTarget=jet?(Number.isFinite(Number(o.gear))&&o.gear!==null?clamp(Number(o.gear)):(onGround||phase==='crashed'||(num(f.near,1000)<95&&num(f.vertical)<.2&&speed<100)?1:0)):1;
  const nTarget=crashed?0:.145+.845*Math.pow(throttle,.78);
- if(initial){state.jetSpool=nTarget;state.propRPM=crashed?0:rpm;state.gear=gearTarget;state.prevGear=gearTarget;state.prevPhase=phase;state.prevTime=rawTime;state.prevLandings=landings;state.prevCrashes=crashes;state.prevWarning='';state.prevSpeed=speed;state.stallClock=0;state.terrainClock=0;state.terrainSeverity=0;state.runwayClock=0;state.initialized=true}
+ if(initial){state.jetSpool=nTarget;state.propRPM=crashed?0:rpm;state.gear=gearTarget;state.prevGear=gearTarget;state.prevPhase=phase;state.prevTime=rawTime;state.prevLandings=landings;state.prevCrashes=crashes;state.prevWarning='';state.prevSpeed=speed;state.stallClock=0;state.terrainClock=0;state.terrainSeverity=0;state.jointDistance=state.jointIndex=0;state.prevFlaps=num(f.flaps);state.initialized=true}
  state.jetSpool=approach(state.jetSpool,nTarget,dt,nTarget>state.jetSpool?1.30:1.85);
  state.propRPM=approach(state.propRPM,crashed?0:rpm,dt,.24);
  state.gear=approach(state.gear,gearTarget,dt,.23);
  const gearMotion=jet?clamp(Math.abs(gearTarget-state.gear)*3.1+Math.abs(state.gear-(state.prevGear??state.gear))/Math.max(dt,.018)*.3):0;
+ // Use actual control travel. Static extended surfaces should be silent.
+ const flaps=clamp(num(f.flaps)),flapDelta=Math.abs(flaps-state.prevFlaps);
+ const flapMotion=clamp(flapDelta/Math.max(.01,dt)*2);
  const events=[];const landing=state.prevPhase==='airborne'&&phase==='landed'||landings>state.prevLandings;
  const impact=state.prevPhase!=='crashed'&&crashed||crashes>state.prevCrashes;
- if(active&&!initial){if(landing)events.push({type:'touchdown',strength:clamp(.42+speed/150+Math.abs(num(f.vertical))*.035,.4,.94)});if(impact)events.push({type:'impact',strength:.8});
+ if(active&&!initial){
+  if(landing)events.push({type:'touchdown',strength:contactStrength(f),cockpit});
+  if(impact)events.push({type:'impact',strength:.8});
+  if(cockpit&&!crashed&&Math.abs(state.prevFlaps-f.flapTarget)>.01&&Math.abs(flaps-f.flapTarget)<=.01)
+   events.push({type:'detent',strength:.52});
  // Nonverbal caution tones, not an attempt at real avionics voice/copyrighted recording.
  const warning=String(f.warning||'');const stall=!!f.stall||/STALL|LOW AIRSPEED/.test(warning);const terrain=/PULL UP|TERRAIN AHEAD|TERRAIN · CLIMB/.test(warning)&&!stall;
  if(stall&&!crashed){state.stallClock-=dt;if(state.stallClock<=0){events.push({type:'stall',strength:.55});state.stallClock=.82;}}else state.stallClock=0;
@@ -33,8 +41,17 @@ export function flightSoundFrame(state,f={},o={}){
  // do not restart the tone on every brief boundary flicker. PULL UP outranks caution.
  if(terrain&&!crashed){const severity=/PULL UP/.test(warning)?2:1;state.terrainClock-=dt;if(state.terrainClock<=0||severity>state.terrainSeverity){events.push({type:'terrain',strength:severity===2?.62:.45});state.terrainClock=1.45;state.terrainSeverity=severity;}}
  else{state.terrainClock=Math.max(0,state.terrainClock-dt);if(state.terrainClock<=0)state.terrainSeverity=0;}
- if(onGround&&speed>8&&!crashed){state.runwayClock-=dt;if(state.runwayClock<=0){events.push({type:'runwayTick',strength:clamp(speed/100,.08,.55)});state.runwayClock=clamp(8.5/Math.max(speed,8),.19,1.1);}}else state.runwayClock=0;
- }else if(!active){state.stallClock=0;state.terrainClock=0;state.terrainSeverity=0;state.runwayClock=0;}
+ if(onGround&&speed>8&&!landing){
+  // Aggregate adjacent joints at high speed to bound transient voice use.
+  state.jointDistance+=speed*dt;
+  const spacing=8.5*Math.ceil(speed*.19/8.5);
+  if(state.jointDistance>=spacing){
+   state.jointDistance%=spacing;
+   const variation=.8+.2*Math.sin(++state.jointIndex*2.4);
+   events.push({type:'runwayTick',strength:variation*clamp(speed/100,.08,.55)});
+  }
+ }else state.jointDistance=0;
+ }else if(!active){state.stallClock=0;state.terrainClock=0;state.terrainSeverity=0;state.jointDistance=0;}
  // Power, wind, tyre/strut and weather layers use physically motivated but
  // intentionally stylised bounded gains; no claim these are actual engine recordings.
  const spool=clamp(state.jetSpool),power=Math.pow(spool,.88),prop=clamp(state.propRPM/3050),wind=clamp(speed/190),gust=clamp(Math.abs(num(f.rollRate))*.12+Math.abs(num(f.pitchRate))*.16+Math.max(0,num(f.load,1)-1)*.10+(f.stall?.20:0),0,.5);
@@ -53,7 +70,8 @@ export function flightSoundFrame(state,f={},o={}){
   buffetGain:(!onGround&&!crashed?clamp(gust+((f.stall)? .16:0))*.053:0)*windInside,
   rollGain:rollNoise*.105*(cockpit?.62:1)*(crashed?0:1),rollHz:mix(75,240,rollNoise),brakeGain:braking*.047*(cockpit?.72:1),
   rainGain:rain*(cockpit?.064:.042)*(crashed?.4:1),rainHz:cockpit?1730:3150,
-  gearGain:gearMotion*.045*(cockpit?.75:1),gearHz:mix(77,115,gearMotion),
+  gearGain:crashed?0:Math.max(gearMotion*.045*(cockpit?.75:1),flapMotion*(cockpit?.016:.008)),
+  gearHz:gearMotion>.1?mix(77,115,gearMotion):mix(117,170,flapMotion),
   cabinGain:cockpit&&!crashed?(.005+.013*power):0,
   cabinCutoff:cockpit?1800:14000,master:active?volumeValue(o.volume??.65):0,
   events
@@ -67,7 +85,7 @@ export function flightSoundFrame(state,f={},o={}){
   if(active&&o.storyGround.walking){state.groundStepClock-=dt;if(state.groundStepClock<=0){events.push({type:'footstep',strength:.46});state.groundStepClock=.43}}
   else state.groundStepClock=0;
  }else state.groundStepClock=0;
- state.prevPhase=phase;state.prevTime=rawTime;state.prevGear=state.gear;state.prevWarning=String(f.warning||'');state.prevLandings=landings;state.prevCrashes=crashes;state.prevSpeed=speed;state.events=events;
+ state.prevFlaps=flaps;state.prevPhase=phase;state.prevTime=rawTime;state.prevGear=state.gear;state.prevWarning=String(f.warning||'');state.prevLandings=landings;state.prevCrashes=crashes;state.prevSpeed=speed;state.events=events;
  return values;
 }
 const seeded=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
@@ -87,10 +105,23 @@ export function createFlightAudioGraph(ctx,{destination=ctx.destination,seed=170
  const filter=(type,f,q=.7)=>{const n=add(ctx.createBiquadFilter());n.type=type;n.frequency.value=f;n.Q.value=q;return n};
  const compressor=add(ctx.createDynamicsCompressor());compressor.threshold.value=-14;compressor.knee.value=10;compressor.ratio.value=5.5;compressor.attack.value=.012;compressor.release.value=.19;
  const master=gain(0),cabin=filter('lowpass',14000,.74),bus=gain(1);bus.connect(cabin);cabin.connect(compressor);compressor.connect(master);master.connect(destination);
+ // First reflections from two differently spaced cabin surfaces. Only the
+ // physical mix is sent here. Keep control and warning buses direct.
+ let reflection=null;
+ if(ctx.createDelay&&ctx.createChannelMerger){
+  const walls=add(ctx.createChannelMerger(2)),band=filter('highpass',230,.65);
+  cabin.connect(band);
+  for(const [channel,path] of [1.14,2.06].entries()){
+   const tap=add(ctx.createDelay(.01));
+   tap.delayTime.value=path/343;
+   band.connect(tap);tap.connect(walls,0,channel);
+  }
+  reflection=gain(0);walls.connect(reflection);reflection.connect(compressor);
+ }
  const alertBus=gain(.73);alertBus.connect(compressor);
  const controlBus=gain(1);controlBus.connect(compressor);
  function osc(f,type='sine',harmonics=null,detune=0){const o=add(ctx.createOscillator());o.frequency.value=f;o.detune.value=detune;if(harmonics&&ctx.createPeriodicWave){const real=new Float32Array(harmonics.length+1),imag=new Float32Array(harmonics.length+1);for(let i=0;i<harmonics.length;i++)imag[i+1]=harmonics[i];o.setPeriodicWave(ctx.createPeriodicWave(real,imag));}else o.type=type;const g=gain(0);o.connect(g);g.connect(bus);o.start();sources.push(o);return{o,g};}
- function noise(type,hz,Q=.8,offset=0,extra=null){let s=add(ctx.createBufferSource());s.buffer=noiseBuf;s.loop=true;let f=filter(type,hz,Q),g=gain(0);s.connect(f);if(extra){let ef=filter(extra.type,extra.hz,extra.q??.7);f.connect(ef);ef.connect(g);}else f.connect(g);g.connect(bus);s.start(0,offset%noiseBuf.duration);sources.push(s);return{s,f,g};}
+ function noise(type,hz,Q=.8,offset=0,extra=null){let s=add(ctx.createBufferSource());s.buffer=noiseBuf;s.loop=true;s.loopStart=.032;let f=filter(type,hz,Q),g=gain(0);s.connect(f);if(extra){let ef=filter(extra.type,extra.hz,extra.q??.7);f.connect(ef);ef.connect(g);}else f.connect(g);g.connect(bus);s.start(0,offset%noiseBuf.duration);sources.push(s);return{s,f,g};}
  const fan=osc(65,'sine',[1,.48,.17,.11,.062]),fan2=osc(66,'sine',[1,.36,.15,.07],8),turbine=osc(490,'sine',[1,.11,.052],-5);
  const roar=noise('lowpass',180,.7,.23),hiss=noise('bandpass',1240,.83,1.13,{type:'highpass',hz:350});
  const prop=osc(45,'triangle',[1,.64,.45,.26,.145,.09,.055,.035]),propH=osc(90,'sine',[1,.36,.17,.062],4),propNoise=noise('bandpass',220,.6,2.02);
@@ -102,14 +133,22 @@ export function createFlightAudioGraph(ctx,{destination=ctx.destination,seed=170
   if(disposed||oneshots.size>=12)return;
   let o=ctx.createOscillator(),g=ctx.createGain();o.type=kind;o.frequency.setValueAtTime(freq,when);o.frequency.exponentialRampToValueAtTime(Math.max(10,endFreq),when+dur);g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(amp,when+.013);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(g);g.connect(control?controlBus:alert?alertBus:bus);let rec={o,g};oneshots.add(rec);peakOneShots=Math.max(peakOneShots,oneshots.size);o.onended=()=>{oneshots.delete(rec);try{o.disconnect();g.disconnect()}catch{}};o.start(when);o.stop(when+dur+.025);
  }
+ let transientOffset=.17;
  function eventNoise(type,hz,dur,amp,when=ctx.currentTime,Q=.7){
   if(disposed||oneshots.size>=12)return;
-  let o=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.buffer=noiseBuf;f.type=type;f.frequency.value=hz;f.Q.value=Q;g.gain.setValueAtTime(.0001,when);g.gain.linearRampToValueAtTime(amp,when+.010);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(f);f.connect(g);g.connect(bus);let rec={o,g,f};oneshots.add(rec);peakOneShots=Math.max(peakOneShots,oneshots.size);o.onended=()=>{oneshots.delete(rec);try{o.disconnect();f.disconnect();g.disconnect()}catch{}};o.start(when,.17);o.stop(when+dur+.02);
+  let o=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.buffer=noiseBuf;f.type=type;f.frequency.value=hz;f.Q.value=Q;g.gain.setValueAtTime(.0001,when);g.gain.linearRampToValueAtTime(amp,when+.010);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(f);f.connect(g);g.connect(bus);let rec={o,g,f};oneshots.add(rec);peakOneShots=Math.max(peakOneShots,oneshots.size);o.onended=()=>{oneshots.delete(rec);try{o.disconnect();f.disconnect();g.disconnect()}catch{}};transientOffset=(transientOffset+.613)%3;o.start(when,transientOffset);o.stop(when+dur+.02);
  }
  function playEvent(e,when=ctx.currentTime){
   let k=clamp(num(e.strength,.5));
   switch(e.type){
-   case 'touchdown':eventNoise('lowpass',175,.34,.22*k,when);eventNoise('bandpass',1150,.19,.12*k,when+.018,1.8);eventTone(68,.22,.08*k,when,34,'sine',false);break;
+   case 'touchdown':
+    eventNoise('lowpass',175,.34,.26*k,when);
+    eventNoise('bandpass',1150,.19,.14*k,when+.018,1.8);
+    eventTone(68,.22,.10*k,when,34,'sine',false);
+    // Belt webbing under load, delayed until the seat compresses.
+    if(e.cockpit)eventNoise('bandpass',750+460*k,.21,.09*k*k,when+.048,.85);
+    break;
+   case 'detent':eventNoise('bandpass',940,.11,.11*k,when,1.25);break;
    case 'impact':eventNoise('lowpass',240,.58,.22*k,when);eventTone(78,.37,.075*k,when,27,'sine',false);break;
    case 'stall':eventTone(580,.14,.085*k,when,610);eventTone(690,.14,.073*k,when+.20,665);break;
    case 'terrain':eventTone(445,.16,.075*k,when,445);eventTone(445,.12,.058*k,when+.25,445);break;
@@ -123,11 +162,16 @@ export function createFlightAudioGraph(ctx,{destination=ctx.destination,seed=170
   n(fan,v.jetFanGain*.66,v.jetFanHz,.10);n(fan2,v.jetFanGain*.40,v.jetFanHz*1.027,.10);n(turbine,v.jetTurbineGain,v.jetTurbineHz,.14);
   n(roar,v.jetRoarGain,v.jetRoarHz,.13);n(hiss,v.jetHissGain,v.jetTurbineHz*.82,.12);n(prop,v.propGain,v.propHz,.07);n(propH,v.propHarmonicGain,v.propHz*2.0,.07);n(propNoise,v.propNoiseGain,v.propHz*2.8,.10);
   n(wind,v.windGain,v.windHz,.14);n(buffet,v.buffetGain,undefined,.09);n(roll,v.rollGain,v.rollHz);n(brake,v.brakeGain,undefined,.12);n(rain,v.rainGain,v.rainHz,.18);n(gear,v.gearGain,v.gearHz,.09);n(cabinHum,v.cabinGain,undefined,.14);
+  if(reflection)set(reflection.gain,v.cockpit?.17:0,t,.09);
   set(cabin.frequency,Math.min(v.cabinCutoff,ctx.sampleRate*.45),t,.16);set(master.gain,v.master,t,v.master===0?.025:.07);
   for(const e of v.events||[])playEvent(e,t);last=v;
  }
  function cue(action){
-  const frequencies={powerUp:[480,660],powerDown:[660,480],gear:[215,140],flaps:[335,270],brake:[145,105],pitchUp:[410,500],pitchDown:[500,410],rollLeft:[320,390],rollRight:[390,320],rudderLeft:[260,320],rudderRight:[320,260],stick:[365,285],pause:[410,255],start:[255,475],reset:[545,330],camera:[580,420],select:[475,380]};
+  if(action==='flaps'||action==='gear'||action==='brake'){
+   playEvent({type:'detent',strength:.64});
+   return;
+  }
+  const frequencies={powerUp:[480,660],powerDown:[660,480],pitchUp:[410,500],pitchDown:[500,410],rollLeft:[320,390],rollRight:[390,320],rudderLeft:[260,320],rudderRight:[320,260],stick:[365,285],pause:[410,255],start:[255,475],reset:[545,330],camera:[580,420],select:[475,380]};
   const [a,b]=frequencies[action]??[390,305],now=ctx.currentTime;
   eventTone(a,.065,.035,now,b,'triangle',false,true);
  }

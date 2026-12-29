@@ -5,3 +5,16 @@ const entries=[make(0,-10),make(20,-10),make(-20,-10)].map((mesh,i)=>({mesh,inde
 // Two sectors compete for one index allocation, and budget exhaustion must
 // fall back to original index/range without falsely counting rejected triangles.
 const g2=g.clone(),sector2={...sector,mesh:new T.Mesh(g2,mat),original:orig.slice()};sector2.mesh.updateMatrixWorld();camera.lookAt(0,0,-1);camera.updateMatrixWorld();const bounded=createForwardTerrainCull({baseReady:true,baseSectors:[sector,sector2]},{budgetBytes:orig.byteLength*2});const full2=g2.index;bounded.run(camera,()=>{assert.equal(g.drawRange.count,6);assert.equal(g2.drawRange.count,Infinity);assert.equal(g2.index,full2)});const m=bounded.info();assert.equal(m.combinedIndexBytes,orig.byteLength*2);assert.equal(m.allocatedCpuIndexBytes,orig.byteLength);assert.equal(m.combinedIndexBytes,m.budgetBytes);assert.equal(m.budgetFallbackSectors,1);assert.equal(m.budgetFallbackTriangles,4);assert.equal(m.trianglesRejected,4);assert.equal(m.potentialCombinedIndexBytes,orig.byteLength*4);assert.equal(g.index,full);assert.equal(g2.index,full2);bounded.run(camera,()=>{});assert.equal(bounded.info().uploads,0);assert.equal(bounded.info().budgetFallbackSectors,1);const zero=createForwardTerrainCull({baseReady:true,baseSectors:[sector]},{budgetBytes:0});zero.run(camera,()=>assert.equal(g.index,full));assert.equal(zero.info().combinedIndexBytes,0);assert.equal(zero.info().trianglesRejected,0);assert.equal(zero.info().budgetFallbackSectors,1);console.log('PASS combined CPU/GPU cap, no-GC monotonic accounting, exhausted and zero-budget fallback, exact accepted triangle counters');
+
+// Default low path narrows only the original contiguous index span.
+const ranges=createForwardTerrainCull({baseReady:true,baseSectors:[sector]},{budgetBytes:0});
+ranges.run(camera,()=>{
+ assert.equal(g.index,full);assert.deepEqual(g.drawRange,{start:0,count:6});
+},true,true);
+assert.equal(g.drawRange.count,Infinity);assert.equal(ranges.info().combinedIndexBytes,0);
+assert.equal(ranges.info().trianglesRejected,4);
+entries[0].masked=true;
+ranges.run(camera,()=>assert.equal(sector.mesh.visible,false),true,true);
+assert.equal(sector.mesh.visible,true);entries[0].masked=false;
+sector.dirty=true;ranges.run(camera,()=>assert.equal(g.drawRange.count,Infinity),true,true);sector.dirty=false;
+console.log('PASS range-only culling, unchanged GPU buffers, restored coverage, dirty sector bypass');

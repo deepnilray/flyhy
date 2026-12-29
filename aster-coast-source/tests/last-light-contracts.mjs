@@ -9,3 +9,9 @@ assert.equal(reload.epilogueStatus(),'unseen');assert(reload.beginEpilogue());as
 const oldSave={status:'finished',completed:Array.from({length:8},(_,i)=>({id:i}))};const oldH=createLastLightHistory(storage);assert(!recoverLegacyEpilogue(oldH,{status:'ready',completed:oldSave.completed},8));assert(!recoverLegacyEpilogue(oldH,{status:'finished',completed:oldSave.completed.slice(0,7)},8));assert(recoverLegacyEpilogue(oldH,oldSave,8));assert.equal(oldH.epilogueStatus(),'pending');assert(!recoverLegacyEpilogue(oldH,oldSave,8));oldH.recordFilm('epilogue','finished');oldH.completeEpilogue();const preserved=createLastLightHistory(storage);assert(!recoverLegacyEpilogue(preserved,oldSave,8));assert.equal(preserved.film('epilogue'),'finished');assert.equal(preserved.epilogueStatus(),'complete');console.log('PASS validated legacy completed campaign → one-time pending epilogue without replay; completed film unchanged');
 
 const unavailable={getItem:()=>JSON.stringify({version:1,choices:{}}),setItem:()=>{throw Error('storage quota')}};const memOnly=createLastLightHistory(unavailable);assert(memOnly.choose('d1-father','ask'));assert.equal(memOnly.get('d1-father'),'ask');assert(memOnly.beginEpilogue());assert(memOnly.recordFilm('epilogue','finished'));assert.equal(memOnly.film('epilogue'),'finished');memOnly.completeEpilogue();assert.equal(memOnly.epilogueStatus(),'complete');console.log('PASS blocked storage retains in-memory immutable choices and film state');
+
+const retryHistory=createLastLightHistory();
+retryHistory.beginEpilogue();assert(retryHistory.recordFilm('epilogue','error'));
+assert(retryHistory.recordFilm('epilogue','finished'));assert(!retryHistory.recordFilm('epilogue','error'));
+assert.equal(retryHistory.film('epilogue'),'finished');
+console.log('PASS recover a failed pending movie without overwriting a successful viewing');

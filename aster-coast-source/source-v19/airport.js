@@ -1,60 +1,110 @@
 // Svolvær Helle runway: real mapped alignment and simplified grade, shared in world.js.
 import * as T from './vendor/three.module.min.js';
-import {AIRFIELD, noise} from './world.js';
+import {AIRFIELD, noise, smooth} from './world.js';
 
 // Original tileable, colour/roughness/normal textures, generated once locally.
 const atlasCache=new Map();
 function surfaceAtlas(kind){
  if(atlasCache.has(kind))return atlasCache.get(kind);
- const n=128,a=new Uint8Array(n*n*4),nm=new Uint8Array(n*n*4),rm=new Uint8Array(n*n*4),he=new Float32Array(n*n);
+ const n=128,a=new Uint8Array(n*n*4),nm=new Uint8Array(n*n*4),he=new Float32Array(n*n);
+ const rm=['asphalt','mark','shoulder'].includes(kind)?null:new Uint8Array(n*n*4);
  const byte=v=>Math.max(0,Math.min(255,Math.round(v*255)));
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n,v=y/n,i=y*n+x,k=i*4;let grit=noise(x*.89+11,y*.82+31),coarse=noise(u*14+5,v*14+2),wash=noise(u*4+3,v*4+6),t=.86+.085*wash+.065*grit,rough=.9,h=(grit-.5)*.20+(coarse-.5)*.13;
-  if(kind==='asphalt'){t=.79+.11*wash+.09*coarse+.09*grit;rough=.79+.12*grit;h*=.9;}
+  if(kind==='asphalt'){t=.79+.11*wash+.09*coarse+.09*grit;h*=.9;}
   else if(kind==='apron'){const j=Math.min(x,n-x,y,n-y),joint=1-Math.min(1,j/.9);t=.82+.11*wash+.059*grit-.22*joint;rough=.86+.08*grit;h=(grit-.5)*.08-.12*joint;}
   else if(kind==='shoulder'){t=.77+.15*wash+.10*coarse+.10*grit;h*=1.65;}
-  else if(kind==='mark'){let worn=noise(u*24+12,v*24+16);t=.93+.05*grit-.23*Math.pow(1-worn,4);rough=.88;h=(grit-.5)*.04;}
+  else if(kind==='mark'){let worn=noise(u*24+12,v*24+16);t=.93+.05*grit-.23*Math.pow(1-worn,4);h=(grit-.5)*.04;}
   else if(kind==='metal'){let seam=Math.exp(-.5*Math.pow(Math.min(x,n-x)/1.5,2));t=.87+.075*wash+.02*grit-.11*seam;rough=.66+.13*grit;h=.03*Math.sin(u*Math.PI*2)-seam*.15;}
   else if(kind==='roof'){let rib=Math.pow(.5+.5*Math.cos(u*Math.PI*2*8),14);t=.81+.09*wash+.04*grit+.09*rib;rough=.69+.16*grit;h=.25*rib;}
-  a.set([byte(t),byte(t),byte(t),255],k);rm.set([byte(rough),byte(rough),byte(rough),255],k);he[i]=h;
+  a.set([byte(t),byte(t),byte(t),255],k);if(rm)rm.set([byte(rough),byte(rough),byte(rough),255],k);he[i]=h;
  }
  const at=(x,y)=>he[((y+n)%n)*n+(x+n)%n];
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){let dx=(at(x+1,y)-at(x-1,y))*.8,dy=(at(x,y+1)-at(x,y-1))*.8,l=Math.hypot(dx,dy,1);nm.set([byte(.5-.5*dx/l),byte(.5-.5*dy/l),byte(.5+.5/l),255],(y*n+x)*4);}
  function tex(data,color){const t=new T.DataTexture(data,n,n,T.RGBAFormat);t.colorSpace=color;t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=2;t.needsUpdate=true;return t;}
- const ans={map:tex(a,T.SRGBColorSpace),normalMap:tex(nm,T.NoColorSpace),roughnessMap:tex(rm,T.NoColorSpace),normalScale:new T.Vector2(kind==='shoulder'?.36:.21,kind==='shoulder'?.36:.21)};atlasCache.set(kind,ans);return ans;
+ const ans={map:tex(a,T.SRGBColorSpace),normalMap:tex(nm,T.NoColorSpace),roughnessMap:rm?tex(rm,T.NoColorSpace):null,normalScale:new T.Vector2(kind==='shoulder'?.36:.21,kind==='shoulder'?.36:.21)};atlasCache.set(kind,ans);return ans;
 }
 function mapped(g,mat){const tile=mat.userData.tile;if(!tile)return;const pos=g.attributes.position,norm=g.attributes.normal,uv=g.attributes.uv;for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i),nx=Math.abs(norm.getX(i)),ny=Math.abs(norm.getY(i)),nz=Math.abs(norm.getZ(i));uv.setXY(i,(ny>.6?x:nx>nz?z:x)/tile,(ny>.6?z:y)/tile);}uv.needsUpdate=true;}
 
+
+// One mipmapped strip replaces the former 128 × 512 transparent tyre decal
+// and the three tiled roughness maps. R = mineral variation, G = dry
+// roughness, B = rubber, A = retained water. Data stays in linear space.
+// A shared metric frame keeps the pavement, paint and verge registered.
+function runwaySubstrate(A){
+ const w=128,h=512,pixels=new Uint8Array(w*h*4);
+ const scale=new T.Vector2(1/(A.runwayWidth+15),1/(A.runwayLength+25));
+ const byte=t=>Math.round(255*Math.max(0,Math.min(1,t)));
+ const seed=A.id==='leknes'?71:17;
+ for(let j=0;j<h;j++){
+  const z=((j+.5)/h-.5)/scale.y;
+  const fromThreshold=A.threshold-Math.abs(z);
+  // Tyre spin-up concentrates deposits beyond the displaced thresholds.
+  // Several wheel tracks wander together along each approach.
+  const contact=smooth(0,55,fromThreshold)*(1-smooth(135,310,fromThreshold));
+  const offset=(noise(seed,z*.028)-.5)*.94;
+  for(let i=0;i<w;i++){
+   const x=((i+.5)/w-.5)/scale.x,k=(j*w+i)*4;
+   const grit=noise(i*.87+seed,j*.64);
+   const patch=noise(x*.47+seed,z*.19);
+   const broad=noise(x*.14-seed,z*.061);
+   const wheel=Math.abs(x-offset);
+   const twin=1-smooth(.08,.78,Math.abs(wheel-1.67));
+   const outer=1-smooth(.05,.54,Math.abs(wheel-2.56));
+   const rubber=(twin+.59*outer)*(.16+.84*contact)*(.12+.88*noise(x*2.3+seed,z*.075));
+   // Subtle longitudinal differences between paving passes, with material
+   // variation and shallow pooling across the seams. No change to grade.
+   const course=Math.floor((x+.05*(patch-.5))/3.75+.5);
+   const seam=smooth(1.63,1.875,Math.abs(x-course*3.75));
+   const aggregate=.45*patch+.31*broad+.24*noise(seed+course,z*.014)-.16*seam;
+   pixels[k]=byte(aggregate);
+   pixels[k+1]=byte(.75+.11*grit+.09*aggregate-.14*rubber);
+   pixels[k+2]=byte(rubber);
+   pixels[k+3]=byte(.54*broad+.34*patch+.12*grit+.08*seam+.07*rubber);
+  }
+ }
+ const map=new T.DataTexture(pixels,w,h,T.RGBAFormat);
+ map.magFilter=T.LinearFilter;
+ map.minFilter=T.LinearMipmapLinearFilter;
+ map.generateMipmaps=true;
+ map.needsUpdate=true;
+ return {map,scale};
+}
 
 export function makeAirport(A=AIRFIELD){
  const root=new T.Group();root.name=A.name+' runway (simplified game grade)';root.position.set(A.x,A.height,A.z);root.rotation.order='YXZ';root.rotation.y=-(A.heading||0);root.rotation.x=-Math.atan(A.slope||0);
  const standard=(color,roughness=.93,kind=null,tile=1,metalness=0)=>{const m=new T.MeshStandardMaterial({color,roughness,metalness,...(kind?surfaceAtlas(kind):{})});if(kind)m.userData.tile=tile;return m};
  const asphalt=standard(0x41474b,.88,'asphalt',8),shoulder=standard(0x74786c,1,'shoulder',5),white=standard(0xf1e9d3,.64,'mark',2),frame=standard(0x26343c,.79,'metal',1,0);
  const wetU={value:0},lampMats=[],groundGlows=[];
- // Dry runway remains rough with two softly polished wheel paths. Rain
- // darkens porous asphalt and lowers roughness without modifying geometry.
+ const substrate=runwaySubstrate(A);
  function weatherMaterial(material,mode='shoulder'){
   const tracks=mode==='asphalt',paint=mode==='paint',target=tracks?.40:paint?.43:.52;
+  material.roughnessMap=substrate.map;
   material.onBeforeCompile=shader=>{
    shader.uniforms.uRunwayWet=wetU;
-   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vRunwayLocal;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRunwayLocal=position;');
+   shader.uniforms.uRunwayScale={value:substrate.scale};
+   shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
+    uniform vec2 uRunwayScale;
+    varying vec2 vRunwayUV;
+   `).replace('#include <begin_vertex>',`#include <begin_vertex>
+    vRunwayUV=position.xz*uRunwayScale+.5;
+   `);
    shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
-    uniform float uRunwayWet; varying vec3 vRunwayLocal;
-    float rwHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-    float rwNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rwHash(i),rwHash(i+vec2(1,0)),f.x),mix(rwHash(i+vec2(0,1)),rwHash(i+1.),f.x),f.y);}
+    uniform float uRunwayWet;
+    varying vec2 vRunwayUV;
    `).replace('#include <map_fragment>',`#include <map_fragment>
-    float track=${tracks?'exp(-pow((abs(vRunwayLocal.x)-1.9)/.75,2.))':'0.'};
-    float worn=rwNoise(vRunwayLocal.xz*vec2(.32,.11));
-    float saturated=rwNoise(vRunwayLocal.xz*vec2(.19,.13)+vec2(4.8,8.2));
-    float puddle=${tracks?'smoothstep(.69,.93,saturated+uRunwayWet*.07)*smoothstep(.52,.96,uRunwayWet)':'0.'};
-    diffuseColor.rgb*=mix(1.,.91+.03*worn,track)*mix(1.,${paint?'.84':'.59+.10*saturated'},uRunwayWet);
-    diffuseColor.rgb*=mix(1.,.78,puddle);
-   `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-    float targetR=${target.toFixed(3)}+.035*(saturated-.5);
-    roughnessFactor=mix(roughnessFactor,roughnessFactor*.79,track*(1.-uRunwayWet));
-    roughnessFactor=mix(roughnessFactor,targetR,uRunwayWet);
-    roughnessFactor=mix(roughnessFactor,.28,puddle);
-   `).replace('#include <normal_fragment_maps>',T.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;','mapN.xy *= normalScale*mix(1.,.76,uRunwayWet)*mix(1.,.58,puddle);'));
-  };material.customProgramCacheKey=()=> 'runway-v18-porous-film-'+mode;
+    vec4 bed=texture2D(roughnessMap,vRunwayUV);
+    float pooled=smoothstep(.58,.88,bed.a)*smoothstep(.52,.96,uRunwayWet);
+    float puddle=${tracks?'pooled':'0.'};
+    float damp=uRunwayWet*(.68+.32*bed.a);
+    diffuseColor.rgb*=${paint?'.91+.16*bed.r-.23*bed.b':tracks?'.72+.56*bed.r-.34*bed.b':'.68+.64*bed.r'};
+    diffuseColor.rgb*=mix(1.,${paint?'.84':'.56'},damp)*mix(1.,.78,puddle);
+   `).replace('#include <roughnessmap_fragment>',`
+    float dry=roughness*${tracks?'bed.g':paint?'.88':'.90'};
+    float wet=${target.toFixed(3)}+.07*(.5-bed.a);
+    float roughnessFactor=mix(mix(dry,wet,uRunwayWet),.28,puddle);
+   `).replace('#include <normal_fragment_maps>',T.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;','mapN.xy *= normalScale*mix(1.,.76,damp)*mix(1.,.58,puddle);'));
+  };
+  material.customProgramCacheKey=()=> 'runway-substrate-1-'+mode;
  }
  weatherMaterial(asphalt,'asphalt');weatherMaterial(shoulder,'shoulder');weatherMaterial(white,'paint');
  // Layered surfaces are only centimetres apart, but distant depth precision is coarser.
@@ -66,14 +116,6 @@ export function makeAirport(A=AIRFIELD){
  // Runway dimensions are shared with contact physics. Apron, taxi lane and shoulders are all on the same plateau.
  slab(0,0,A.runwayWidth+15,A.runwayLength+25,shoulder,.042);
  slab(0,0,A.runwayWidth,A.runwayLength,asphalt,.070);
-
-
-
-
- // Local worn centre rubber track, softly decaying at far end. Generated strip alpha texture.
- const rc=document.createElement('canvas');rc.width=128;rc.height=512;const rd=rc.getContext('2d'),rimg=rd.createImageData(128,512);
- for(let y=0;y<512;y++)for(let x=0;x<128;x++){let u=x/127*16-8,v=y/511,tyres=Math.max(Math.exp(-((u-1.6)**2)/.32),Math.exp(-((u+1.6)**2)/.32))*.94,patch=.52+.45*noise(x*.18,y*.15),touch=Math.max(Math.exp(-((v-.17)**2)/.02),Math.exp(-((v-.83)**2)/.02)),i=(y*128+x)*4;rimg.data.set([18,22,24,Math.round(Math.min(1,tyres*patch*touch*.45)*255)],i);}
- rd.putImageData(rimg,0,0);const rtex=new T.CanvasTexture(rc);rtex.colorSpace=T.SRGBColorSpace;const rubber=new T.Mesh(new T.PlaneGeometry(16,A.runwayLength-36),new T.MeshStandardMaterial({map:rtex,roughness:.9,metalness:0,transparent:true,depthWrite:false,opacity:.88,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-5}));rubber.rotation.x=-Math.PI/2;rubber.position.y=.082;root.add(rubber);
  // Threshold identification, one local two-number texture.
  const nc=document.createElement('canvas');nc.width=128;nc.height=128;const nd=nc.getContext('2d');nd.fillStyle='#eee6d5';nd.textAlign='center';nd.textBaseline='middle';nd.font='bold 99px Arial';nd.fillText('36',64,65);const nt=new T.CanvasTexture(nc);nt.colorSpace=T.SRGBColorSpace;const mt=new T.MeshStandardMaterial({map:nt,roughness:.64,metalness:0,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-10});
  function number(z,opposite=false){const t=opposite?nt.clone():nt;if(opposite){const alt=document.createElement('canvas');alt.width=alt.height=128;const d=alt.getContext('2d');d.fillStyle='#eee6d5';d.textAlign='center';d.textBaseline='middle';d.font='bold 99px Arial';d.fillText('18',64,65);t.image=alt;t.needsUpdate=true;}const m=new T.Mesh(new T.PlaneGeometry(11,11),opposite?mt.clone():mt);m.material.map=t;m.rotation.set(-Math.PI/2,0,opposite?Math.PI:0);m.position.set(0,.101,z);root.add(m);}
