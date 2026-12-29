@@ -560,6 +560,11 @@
     "sha256": "3a99ff79a013497e31aa6e3c5c0c044ab9663c2c25a7c7f0d5d8b2a7d9513c86"
   },
   {
+    "path": "source-v19/forest-foliage-atlas.js",
+    "bytes": 87540,
+    "sha256": "11a381cae9747cb9fc57da6e9e5e13ebf84a11971c3d740f10049b85e4ff00e5"
+  },
+  {
     "path": "source-v19/forest-wind.js",
     "bytes": 1698,
     "sha256": "0c302801ecbd67303d4dcf38273e5c6d76168f015e1a93eb78dd19a62309e8af"
@@ -636,8 +641,8 @@
   },
   {
     "path": "source-v19/lofoten-forest.js",
-    "bytes": 26908,
-    "sha256": "981eacd9c5a730aa69c833626292ebfcccf8a61251198e70a5dd5020d9427875"
+    "bytes": 29057,
+    "sha256": "1388b76dc47040b9620c3d5f5e88abe7e6d720b909e3a3f0eaea3cf60bfaa7fc"
   },
   {
     "path": "source-v19/lofoten-horizons-region-blended.js",

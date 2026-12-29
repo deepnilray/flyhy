@@ -1,4 +1,5 @@
 import {makeAuthoredForest} from './environment-assets.js';
+import {FOLIAGE_ATLAS_SIZE,FOLIAGE_ATLAS_B64} from './forest-foliage-atlas.js';
 import {AERIAL_PERSPECTIVE} from './atmosphere.js';
 // Original low-poly Nordic forest stand-in, placed only inside Kartverket N50 mapped forest.
 // Existing OSM road data used as clearance only; not a surveyed tree inventory.
@@ -24,35 +25,54 @@ function makeRoadClearance(){
  }
  return (x,z)=>{for(const a of index.get(key(Math.floor(x/cell),Math.floor(z/cell)))||[]){let t=Math.max(0,Math.min(1,((x-a.x)*a.dx+(z-a.z)*a.dz)/a.l2));if((x-a.x-a.dx*t)**2+(z-a.z-a.dz*t)**2<a.width*a.width)return false;}return true;};
 }
+// Shared cutout foliage and true tapered branch geometry: no solid candy-shaped crowns.
+const leafPixels=Uint8Array.from(atob(FOLIAGE_ATLAS_B64),c=>c.charCodeAt(0));
+const leafAtlas=new T.DataTexture(leafPixels,FOLIAGE_ATLAS_SIZE,FOLIAGE_ATLAS_SIZE,T.RGBAFormat);
+leafAtlas.colorSpace=T.SRGBColorSpace;leafAtlas.generateMipmaps=true;leafAtlas.minFilter=T.LinearMipmapLinearFilter;leafAtlas.magFilter=T.LinearFilter;leafAtlas.needsUpdate=true;
+const WHITE=[.992,.008],PATCHES=[[.0235,.5235,.4765,.9765],[.5235,.5235,.9765,.9765],[.0235,.0235,.4765,.4765]];
 function geo(species,detail){
- const pos=[],col=[],idx=[];
- const vert=(x,y,z,t)=>{pos.push(x,y,z);col.push(...t);return pos.length/3-1};
- // Crown ring shells with irregular outlines and joined top/bottom. Vertex colors are linear RGB.
- function shell(rows,n,phase=0){
-  let start=pos.length/3;
-  for(let j=0;j<rows.length;j++){let [cx,y,cz,r,shade]=rows[j];for(let i=0;i<n;i++){let a=i*Math.PI*2/n+phase,asym=1+.12*Math.sin(i*2.7+phase+j*.9);const tone=.87+.17*(.5+.5*Math.sin(i*2.19+j*1.77+phase));vert(cx+Math.cos(a)*r*asym,y+.025*r*Math.sin(i*3.1+j),cz+Math.sin(a)*r*asym,shade.map((v,k)=>v*tone*(k===0?1.02:1)));}}
-  for(let j=0;j<rows.length-1;j++)for(let i=0;i<n;i++){let a=start+j*n+i,b=start+j*n+(i+1)%n,d=a+n,e=b+n;idx.push(a,d,b,b,d,e);}
-  for(let i=1;i<n-1;i++){idx.push(start,start+i,start+i+1);let t=start+(rows.length-1)*n;idx.push(t,t+i+1,t+i);}
- }
- const bark=species==='birch'?[.34,.29,.23]:[.13,.09,.06];
- const base=species==='birch'?[.033,.067,.033]:[.024,.052,.027],mid=species==='birch'?[.075,.136,.057]:[.043,.102,.047],tip=species==='birch'?[.124,.184,.081]:[.068,.142,.061];
- const trunk=(x,z,h,r)=>shell([[x,-.075,z,r,bark],[x+.035,h,z+.02,r*.45,bark]],detail?5:3,.2);
- function birch(x,z,h,r,p){
-  trunk(x,z,.78*h,.065*r);
-  const n=detail?6:4;
-  shell([[x,.18*h,z,.31*r,base],[x-.09*r,.40*h,z,.89*r,mid],[x+.04*r,.68*h,z,.98*r,mid],[x+.16*r,.91*h,z,.55*r,tip],[x+.19*r,1.02*h,z,.12*r,tip]],n,p);
-  if(detail)shell([[x+.41*r,.38*h,z-.07*r,.16*r,base],[x+.57*r,.61*h,z-.10*r,.53*r,mid],[x+.48*r,.89*h,z-.07*r,.10*r,tip]],5,p+.7);
- }
- function spruce(x,z,h,r,p){
-  trunk(x,z,.76*h,.065*r);
-  for(const [yy,rr] of (detail?[[.14,1],[.39,.75],[.64,.49]]:[[.20,1],[.55,.64]])){
-   shell([[x,yy*h,z,.55*r*rr,base],[x, (yy+.09)*h,z,r*rr,mid],[x+.035*r,(yy+(detail?.37:.47))*h,z,.02*r,tip]],detail?7:4,p+yy);
+ const pos=[],col=[],uv=[],idx=[];
+ const vert=(v,c,u=WHITE)=>{pos.push(...v);col.push(...c);uv.push(...u);return pos.length/3-1};
+ const birch=species==='birch',bark=birch?[.32,.30,.255]:[.12,.085,.052],twig=birch?[.19,.15,.096]:[.08,.055,.032];
+ const tube=(a,b,r0,r1,n,c,barkMap=false)=>{
+  const A=new T.Vector3(...a),B=new T.Vector3(...b),dir=B.clone().sub(A).normalize(),along=new T.Vector3(Math.abs(dir.y)>.85?1:0,Math.abs(dir.y)>.85?0:1,0).cross(dir).normalize(),across=dir.clone().cross(along);
+  const start=pos.length/3;
+  for(const [vector,r,v] of [[A,r0,.026],[B,r1,.474]])for(let i=0;i<n;i++){let phase=2*Math.PI*i/n,V=vector.clone().addScaledVector(along,Math.cos(phase)*r).addScaledVector(across,Math.sin(phase)*r);vert(V.toArray(),c,barkMap?[.53+.44*i/(n-1),v]:WHITE);}
+  for(let i=0;i<n;i++){let j=(i+1)%n;idx.push(start+i,start+j,start+n+i,start+j,start+n+j,start+n+i);}
+ };
+ const cards=(cx,cy,cz,width,height,angle,tilt,patch,tone,count=2)=>{
+  const [u0,v0,u1,v1]=PATCHES[patch],c=[tone,tone,tone*.98];
+  for(let i=0;i<count;i++){
+   const a=angle+i*Math.PI/count,w=width*.5,h=height*.5,dx=Math.cos(a)*w,dz=Math.sin(a)*w,sx=-Math.sin(a)*tilt,dz2=Math.cos(a)*tilt,k=pos.length/3;
+   vert([cx-dx-sx,cy-h,cz-dz-dz2],c,[u0,v0]);vert([cx+dx-sx,cy-h,cz+dz-dz2],c,[u1,v0]);vert([cx+dx+sx,cy+h,cz+dz+dz2],c,[u1,v1]);vert([cx-dx+sx,cy+h,cz-dz+dz2],c,[u0,v1]);idx.push(k,k+1,k+2,k,k+2,k+3);
   }
+ };
+ function deciduous(x,z,h,r,p){
+  const lean=.13*r,top=[x+lean,h*.97,z-.06*r];tube([x,-.065,z],top,.052*r,.009*r,detail?5:4,[.90,.87,.78],true);
+  const count=detail?7:5;
+  for(let i=0;i<count;i++){
+   const t=i/(count-1),a=p+i*2.399963+Math.sin(i*4.27+p)*.22,level=.30+t*.59,spread=r*(.80*Math.sin((.10+t*.84)*Math.PI)+.17)*(1+.08*Math.sin(i*3.7)),start=[x+lean*level,h*level,z-.06*r*level],end=[start[0]+Math.cos(a)*spread,h*Math.min(1.01,level+.17),start[2]+Math.sin(a)*spread];
+   tube(start,end,.024*r*(1-.5*t),.004*r,3,twig);
+   cards(end[0],end[1],end[2],r*(1.26-.32*t),h*(.40-.08*t),a+.53,.08*r,i%2,.88+.12*Math.sin(i*2.4+p),detail?3:2);
+   cards(start[0]+.60*(end[0]-start[0]),start[1]+.68*(end[1]-start[1])+.045*h,start[2]+.60*(end[2]-start[2]),r*(.68-.10*t),h*.28,a+1.13,.07*r,(i+1)%2,.97,1);
+  }
+  cards(top[0],h*.92,top[2],r*.81,h*.28,p+1,.04*r,1,1,2);
  }
- // Clusters mimic tidal coastal birch thickets and sparse upright spruce; no imported trees.
- if(species==='birch'){birch(-.38,-.05,.88,.57,.19);birch(.38,.23,.70,.51,.63);if(detail)birch(.10,-.39,.99,.42,.93);}
- else{spruce(0,0,1,.60,.1);if(detail)spruce(.58,.25,.75,.32,.6);}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();return g;
+ function conifer(x,z,h,r,p){
+  tube([x,-.07,z],[x+.02*r,h,z],.045*r,.004*r,detail?5:4,bark);
+  const levels=detail?7:5,arms=detail?5:4;
+  for(let j=0;j<levels;j++){
+   const t=j/(levels-1),y=h*(.22+t*.68),spread=r*(1-t*.84);for(let i=0;i<arms;i++){
+    const a=p+i*2*Math.PI/arms+j*.71,ex=x+Math.cos(a)*spread,ez=z+Math.sin(a)*spread,ey=y-h*.03*(1-t);
+    if(detail)tube([x,y,z],[ex,ey,ez],.012*r,.002*r,3,twig);
+    cards((x+ex)*.5,ey+h*.035,(z+ez)*.5,spread*1.45,Math.max(h*.11,h*.24*(1-t)),a,spread*.12,2,.82+.15*Math.sin(j*3+i),1);
+   }
+  }
+  cards(x,h*.94,z,r*.32,h*.17,p,0,2,1,2);
+ }
+ if(birch){deciduous(-.32,-.07,.88,.58,.19);deciduous(.36,.23,.73,.51,.63);if(detail)deciduous(.08,-.38,.99,.41,.93);}
+ else{conifer(0,0,1,.60,.1);if(detail)conifer(.56,.23,.75,.32,.6);}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();return g;
 }
 export function forestCandidates({obstacleTop=null,clearRoad=makeRoadClearance(),step=40}={}){
  const buckets=new Map(),totals={sampled:0,mapped:0,trees:0,birch:0,spruce:0,rejectedSlope:0,rejectedRoad:0,rejectedObstacle:0,rejectedEdge:0};const sz=1050;
@@ -88,7 +108,7 @@ export function forestCandidates({obstacleTop=null,clearRoad=makeRoadClearance()
 // Bake an orthographic 96px image from the original low-mesh triangle geometry.
 // Two tight crossed cutout cards retain the silhouette without a live render pass.
 function bakeSilhouette(g){
- const N=96,p=g.attributes.position.array,c=g.attributes.color.array,ix=g.index.array;
+ const N=96,p=g.attributes.position.array,c=g.attributes.color.array,uv=g.attributes.uv.array,ix=g.index.array;
  let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;
  for(let k=0;k<p.length;k+=3){left=Math.min(left,p[k]);right=Math.max(right,p[k]);bottom=Math.min(bottom,p[k+1]);top=Math.max(top,p[k+1]);}
  // Symmetric card width; small texture padding avoids sampling over the atlas edge.
@@ -98,13 +118,13 @@ function bakeSilhouette(g){
  for(let k=0;k<ix.length;k+=3){
   let ia=ix[k]*3,ib=ix[k+1]*3,ic=ix[k+2]*3,ax=tx(p[ia]),ay=ty(p[ia+1]),bx=tx(p[ib]),by=ty(p[ib+1]),cx=tx(p[ic]),cy=ty(p[ic+1]),den=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);if(Math.abs(den)<1e-6)continue;
   let x0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),x1=Math.min(N-1,Math.ceil(Math.max(ax,bx,cx))),y0=Math.max(0,Math.floor(Math.min(ay,by,cy))),y1=Math.min(N-1,Math.ceil(Math.max(ay,by,cy)));
-  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){let a=((by-cy)*(x-cx)+(cx-bx)*(y-cy))/den,b=((cy-ay)*(x-cx)+(ax-cx)*(y-cy))/den,d=1-a-b;if(a<0||b<0||d<0)continue;let z=a*p[ia+2]+b*p[ib+2]+d*p[ic+2],i=y*N+x;if(z<depth[i])continue;depth[i]=z;for(let j=0;j<3;j++)rgba[i*4+j]=srgb((a*c[ia+j]+b*c[ib+j]+d*c[ic+j])*(.88+.13*Math.max(0,z/r)));rgba[i*4+3]=255;}
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){let a=((by-cy)*(x-cx)+(cx-bx)*(y-cy))/den,b=((cy-ay)*(x-cx)+(ax-cx)*(y-cy))/den,d=1-a-b;if(a<0||b<0||d<0)continue;let z=a*p[ia+2]+b*p[ib+2]+d*p[ic+2],i=y*N+x;if(z<depth[i])continue;const ua=ix[k]*2,ub=ix[k+1]*2,uc=ix[k+2]*2,N2=FOLIAGE_ATLAS_SIZE,tu=Math.max(0,Math.min(N2-1,Math.floor((a*uv[ua]+b*uv[ub]+d*uv[uc])*N2))),tv=Math.max(0,Math.min(N2-1,Math.floor((a*uv[ua+1]+b*uv[ub+1]+d*uv[uc+1])*N2))),tex=(tv*N2+tu)*4;if(leafPixels[tex+3]<115)continue;depth[i]=z;for(let j=0;j<3;j++){let q=leafPixels[tex+j]/255,linear=q<=.04045?q/12.92:((q+.055)/1.055)**2.4;rgba[i*4+j]=srgb(linear*(a*c[ia+j]+b*c[ib+j]+d*c[ic+j])*(.88+.13*Math.max(0,z/r)));}rgba[i*4+3]=255;}
  }
  // Fill edge RGB behind transparent pixels (no black fringe when minified).
  for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){let i=(y*N+x)*4;if(rgba[i+3])continue;for(let j of [i-4,i+4,i-N*4,i+N*4])if(rgba[j+3]){rgba[i]=rgba[j];rgba[i+1]=rgba[j+1];rgba[i+2]=rgba[j+2];break;}}
  const texture=new T.DataTexture(rgba,N,N,T.RGBAFormat);texture.colorSpace=T.SRGBColorSpace;texture.generateMipmaps=true;texture.minFilter=T.LinearMipmapLinearFilter;texture.magFilter=T.LinearFilter;texture.needsUpdate=true;
- let verts=[],uv=[],inds=[];for(let a of [0,Math.PI/2]){let dx=Math.cos(a)*r,dz=Math.sin(a)*r,start=verts.length/3;verts.push(-dx,minY,-dz,dx,minY,dz,dx,maxY,dz,-dx,maxY,-dz);uv.push(0,0,1,0,1,1,0,1);inds.push(start,start+1,start+2,start,start+2,start+3);}
- const card=new T.BufferGeometry();card.setAttribute('position',new T.Float32BufferAttribute(verts,3));card.setAttribute('uv',new T.Float32BufferAttribute(uv,2));card.setIndex(inds);card.computeVertexNormals();card.computeBoundingSphere();return{card,texture,opaque:depth.reduce((n,z)=>n+Number.isFinite(z),0)};
+ let verts=[],cardUV=[],inds=[];for(let a of [0,Math.PI/2]){let dx=Math.cos(a)*r,dz=Math.sin(a)*r,start=verts.length/3;verts.push(-dx,minY,-dz,dx,minY,dz,dx,maxY,dz,-dx,maxY,-dz);cardUV.push(0,0,1,0,1,1,0,1);inds.push(start,start+1,start+2,start,start+2,start+3);}
+ const card=new T.BufferGeometry();card.setAttribute('position',new T.Float32BufferAttribute(verts,3));card.setAttribute('uv',new T.Float32BufferAttribute(cardUV,2));card.setIndex(inds);card.computeVertexNormals();card.computeBoundingSphere();return{card,texture,opaque:depth.reduce((n,z)=>n+Number.isFinite(z),0)};
 }
 export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null,registry=null}={}){
  const start=performance.now(),group=new T.Group(),{buckets,totals}=forestCandidates({obstacleTop});group.name='Kartverket N50 · Nordic woodland';const authored=makeAuthoredForest(registry,group);
@@ -141,8 +161,8 @@ export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null
 
   };if(atmo)mat.fog=false;return mat;
  }
- const nearMat=fade(new T.MeshStandardMaterial({vertexColors:true,roughness:.83,metalness:0,envMapIntensity:.12}),0);
- const midMat=fade(new T.MeshLambertMaterial({vertexColors:true}),1);
+ const nearMat=fade(new T.MeshStandardMaterial({vertexColors:true,map:leafAtlas,alphaTest:.45,side:T.DoubleSide,roughness:.92,metalness:0,envMapIntensity:.12}),0);
+ const midMat=fade(new T.MeshLambertMaterial({vertexColors:true,map:leafAtlas,alphaTest:.45,side:T.DoubleSide}),1);
  const farMats={};for(let type of ['birch','spruce'])farMats[type]=fade(new T.MeshLambertMaterial({map:baked[type].texture,alphaTest:.50,alphaToCoverage:true,side:T.DoubleSide}),2);
  const wind=installForestWind(nearMat),windLow=installForestWind(midMat),p=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3(),m=new T.Matrix4(),axis=new T.Vector3(0,1,0),frustum=new T.Frustum(),pm=new T.Matrix4(),clusters=[],active=[],plans=[],pool=[];
  let index=0,maxCount=1;

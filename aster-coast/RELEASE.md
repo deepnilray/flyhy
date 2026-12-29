@@ -25,3 +25,5 @@ Performance and cockpit consolidation:
 - Active contrail strips use 124 instead of 1,272 triangles in a matched frame; framebuffer identical.
 - Corrected passive material glow, mapped water/land bounce, moon below horizon and existing cloud optical paths, without new default draw objects. Optional DDGI skips unused volume diffusion and uploads.
 - Larger separate analog pitch/bank, throttle and rudder; traditional pull-back pitch, Wide cockpit retained, optional clear view, gamepad response/deadzone. Verified actual simultaneous mobile controls. Additional quarter-resolution cloud prototype and terrain-depth occlusion are not included: further integration or performance evidence required.
+
+Woodland revision: replaced solid polygon crowns with tapered branches, texture-cutout leaf sprays, and authored CC0 birch bark. Adapted the existing impostor bake to preserve foliage transparency. Same instancing and render budgets; matched Medium/Low scenes retained 61/67 draw calls and slightly fewer submitted triangles. No additional model download.
