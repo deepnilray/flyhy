@@ -199,7 +199,7 @@ else{
  try{let{loadFlyhyAssets:loadAssets}=await import("./flyhy-assets-OPPYZO3G.js");assets=await loadAssets()}catch(error){console.warn("Aircraft asset unavailable; original fallback:",error.message)}
  try{
   A=constructCompatibleView(Renderer,f("scene"),d,z,assets);
-  if(mt.get("culling")!=="off")installTerrainFrustum(A);
+  if(mt.get("culling")!=="off")installTerrainFrustum(A,mt.get("culling")!=="frustum");
   !A.concorde&&z.aircraft==="concorde"&&nt();
   A.interactiveLite||A.warmCockpit?.(()=>!q&&!Y);
   f("scene").addEventListener("webglcontextlost",event=>{event.preventDefault();Xa("Context lost")},{once:!0});

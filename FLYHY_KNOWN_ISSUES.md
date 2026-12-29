@@ -132,3 +132,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - Large bounding spheres admitted entire coarse sectors on low-end hardware. Added padded per-tile boxes and one contiguous index span per sector on the main pass. The camera, mesh and material must match and the sector must be clean.
 - 640 synthetic camera transforms and streaming masks retained all 5,585 potentially visible test triangles. Actual software WebGL2 excluded 35,840 base triangles on a coastal Chase frame and 21,632 in Cockpit. See the rendering log for limits.
 - Check from `runtime-v48-r2` with `node tests/terrain-frustum.mjs`.
+
+## FLY-032 — Reject distant terrain hidden by a continuous mountain ridge
+- A sector inside the camera could still be hidden by a nearer ridge. Each frame the renderer now indexes the opaque grids actually in the scene. A tile can be dropped if its entire padded angular footprint crosses from above to below one unbroken foreground patch. Runway cutouts, narrow notches, masked tiles and dithered materials cannot act as blockers. Shadow and secondary cameras keep their original geometry.
+- Tested all four directions, partial cover, overflight, gaps and fields. Of 1,473 candidate pairs built from the embedded Lofoten terrain, 19 met the test. All 684 sampled rays to those 19 boxes independently intersected the nearer surface. Frustum-only comparison is available with `?culling=frustum`, and the baseline with `?culling=off`.
+- Check from `runtime-v48-r2` with `node tests/ridge-visibility.mjs && node tests/terrain-frustum.mjs`.
