@@ -1,0 +1,864 @@
+{
+  "candidate": {
+    "by": {
+      "32": {
+        "total": 326,
+        "rawPositive": 193,
+        "rawNonpositive": 133,
+        "geomPositive": 221,
+        "geomNegative": 105,
+        "geomMissing": 0,
+        "collisionPositive": 248,
+        "correctedCollision": 0,
+        "sourceKind": {
+          "1": 158,
+          "2": 167,
+          "4": 1
+        }
+      },
+      "64": {
+        "total": 8,
+        "rawPositive": 8,
+        "rawNonpositive": 0,
+        "geomPositive": 8,
+        "geomNegative": 0,
+        "geomMissing": 0,
+        "collisionPositive": 8,
+        "correctedCollision": 0,
+        "sourceKind": {
+          "3": 8
+        }
+      },
+      "128": {
+        "total": 5442,
+        "rawPositive": 5383,
+        "rawNonpositive": 59,
+        "geomPositive": 5319,
+        "geomNegative": 123,
+        "geomMissing": 0,
+        "collisionPositive": 5439,
+        "correctedCollision": 0,
+        "sourceKind": {
+          "1": 4737,
+          "2": 99,
+          "4": 606
+        }
+      },
+      "255": {
+        "total": 9025,
+        "rawPositive": 0,
+        "rawNonpositive": 9025,
+        "geomPositive": 415,
+        "geomNegative": 6691,
+        "geomMissing": 1919,
+        "collisionPositive": 0,
+        "correctedCollision": 415,
+        "sourceKind": {
+          "2": 9025
+        }
+      }
+    },
+    "rawConflicts": [],
+    "visualDryMissing": [],
+    "rawDryMissing": [
+      {
+        "x": -34630.56568993219,
+        "z": 20964.98326902022,
+        "raw": -0.45913023529578273,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": 0.15454940928919203,
+        "collision": 0.18
+      },
+      {
+        "x": -34452.528928221865,
+        "z": 20938.470791208798,
+        "raw": -0.007005997697387356,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -1.2813117283368824,
+        "collision": 0.18
+      },
+      {
+        "x": -33859.07305585412,
+        "z": 20850.095865170733,
+        "raw": -0.19125366885227776,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -1.1450281332266272,
+        "collision": 0.18
+      },
+      {
+        "x": -42609.597556524954,
+        "z": 22176.121600016595,
+        "raw": -0.14584231469060646,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.05887403709940797,
+        "collision": 0.18
+      },
+      {
+        "x": -42579.78862674872,
+        "z": 22172.741111058585,
+        "raw": -0.34896342660579416,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -0.2830641476240833,
+        "collision": 0.18
+      },
+      {
+        "x": -34650.61330626896,
+        "z": 21273.531048228524,
+        "raw": -0.12725976786265703,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.40217852088809447,
+        "collision": 0.18
+      },
+      {
+        "x": -33577.49183432434,
+        "z": 21151.833445740245,
+        "raw": -1.1910046880357879,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -1.399999976158142,
+        "collision": 0.18
+      },
+      {
+        "x": -42966.33980100971,
+        "z": 22226.763768352695,
+        "raw": -0.3726942034386016,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -0.3095049748581174,
+        "collision": 0.18
+      },
+      {
+        "x": -33305.81408561568,
+        "z": 21471.553266432347,
+        "raw": -0.28547251695659576,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -0.30782129563643734,
+        "collision": 0.18
+      },
+      {
+        "x": -42965.72713380635,
+        "z": 22236.86760595462,
+        "raw": -0.9381930297441657,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -1.1095539199951763,
+        "collision": 0.18
+      },
+      {
+        "x": -33164.84137239506,
+        "z": 21814.093089497626,
+        "raw": -1.4,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -1.366943986558446,
+        "collision": 0.18
+      },
+      {
+        "x": -39335.58958931379,
+        "z": 22217.20994192901,
+        "raw": -1.0876994744626698,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -1.3604499407398143,
+        "collision": 0.18
+      },
+      {
+        "x": -39065.59867341124,
+        "z": 22214.99514394738,
+        "raw": -1.194400937314366,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": 2.2115227885504485,
+        "collision": 2.2115227885504485
+      },
+      {
+        "x": -33005.80256093167,
+        "z": 22165.285233692997,
+        "raw": -1.1575709643062035,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.5710890985653924,
+        "collision": 0.18
+      },
+      {
+        "x": -32375.823757159043,
+        "z": 22160.117371735858,
+        "raw": -0.7327003279668984,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -1.399999976158142,
+        "collision": 0.18
+      },
+      {
+        "x": -40506.438126926914,
+        "z": 22322.79152856949,
+        "raw": -0.18637982672558318,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -1.3069985259761148,
+        "collision": -0.18637982672558318
+      },
+      {
+        "x": -39163.236645368284,
+        "z": 22501.80725597383,
+        "raw": -0.11789002847099553,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": 0.10164540703606431,
+        "collision": 0.18
+      },
+      {
+        "x": -34851.43299579442,
+        "z": 22767.794638233765,
+        "raw": -0.16507478678586265,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -0.11832253855968512,
+        "collision": 0.18
+      },
+      {
+        "x": -34821.4899148946,
+        "z": 22769.64177283279,
+        "raw": -0.007661580137883539,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": 0.23874637484727737,
+        "collision": 0.23874637484727737
+      },
+      {
+        "x": -34791.546833994784,
+        "z": 22771.48890743182,
+        "raw": -0.8919440805949741,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": 0.5036259217841363,
+        "collision": 0.5036259217841363
+      },
+      {
+        "x": -34546.18127614138,
+        "z": 23092.576143841932,
+        "raw": -0.1383210707844889,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -1.3275193753799541,
+        "collision": 0.18
+      },
+      {
+        "x": -33769.81149192223,
+        "z": 23167.74234736118,
+        "raw": -0.8293524860793271,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -1.399999976158142,
+        "collision": 0.18
+      },
+      {
+        "x": -33658.93432278051,
+        "z": 23517.883969677554,
+        "raw": -1.2326281752536656,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": 3.162036957188339,
+        "collision": 3.162036957188339
+      },
+      {
+        "x": -42706.75840004058,
+        "z": 22361.29888432669,
+        "raw": -0.6424900019261223,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.6259436992723776,
+        "collision": 0.18
+      },
+      {
+        "x": -42769.33392397371,
+        "z": 22366.342759206196,
+        "raw": -0.7076868807758128,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.11314623115768091,
+        "collision": 0.18
+      },
+      {
+        "x": -42710.99907064933,
+        "z": 22380.38002701813,
+        "raw": -0.3958197891513269,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.29209128703390697,
+        "collision": 0.18
+      },
+      {
+        "x": -39735.92155110632,
+        "z": 23096.28068542668,
+        "raw": -0.7830792860583066,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -1.399999976158142,
+        "collision": 0.18
+      },
+      {
+        "x": -41262.51861663474,
+        "z": 22878.88423511418,
+        "raw": -0.7341469538426287,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.7876829347473077,
+        "collision": 0.18
+      },
+      {
+        "x": -42576.98784019709,
+        "z": 22544.795124914148,
+        "raw": -0.7769137978439582,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.7780313421928342,
+        "collision": 0.18
+      },
+      {
+        "x": -41724.31625752662,
+        "z": 22916.07826768559,
+        "raw": -1.3961605770115801,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -1.038135920265543,
+        "collision": 0.18
+      },
+      {
+        "x": -37983.563507746505,
+        "z": 24544.93334565063,
+        "raw": -0.5295883777691339,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -0.5978974509625447,
+        "collision": 0.18
+      },
+      {
+        "x": -41802.658511337206,
+        "z": 22943.249172260013,
+        "raw": -0.3397325623908273,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.5145482855577423,
+        "collision": 0.18
+      },
+      {
+        "x": -35576.37626702459,
+        "z": 25917.03622148823,
+        "raw": -0.09368313210595758,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": 4.0593117797588665,
+        "collision": 4.0593117797588665
+      },
+      {
+        "x": -35089.10200442621,
+        "z": 26149.767381862614,
+        "raw": -1.4,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -1.399999976158142,
+        "collision": 0.18
+      },
+      {
+        "x": -42572.64561742158,
+        "z": 22605.269527972567,
+        "raw": -0.46785488738454795,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -0.4928241147767122,
+        "collision": -0.46785488738454795
+      },
+      {
+        "x": -42585.48243858733,
+        "z": 22628.88251895454,
+        "raw": -0.2785030973106408,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -0.32344192703966607,
+        "collision": 0.18
+      },
+      {
+        "x": -41613.272174617334,
+        "z": 23337.541383961627,
+        "raw": -0.8503197279277769,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -0.540179337858009,
+        "collision": -0.540179337858009
+      },
+      {
+        "x": -38962.434623323345,
+        "z": 25094.089213270494,
+        "raw": -0.6615363476042864,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.41406299527537194,
+        "collision": 0.18
+      },
+      {
+        "x": -42335.85087457626,
+        "z": 22906.041462395875,
+        "raw": -0.3336405574538154,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": 0.17986963675387518,
+        "collision": 0.17986963675387518
+      },
+      {
+        "x": -42476.904683739376,
+        "z": 22938.898121492402,
+        "raw": -0.20543700322568684,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": 0.32196605688011926,
+        "collision": 6.72782793061082
+      },
+      {
+        "x": -40972.20125484105,
+        "z": 24271.552461920415,
+        "raw": -0.221219900126846,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -0.49301241312136007,
+        "collision": 0.18
+      },
+      {
+        "x": -37244.13007279446,
+        "z": 27573.352768055498,
+        "raw": -1.4,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -1.3999999761581423,
+        "collision": 0.18
+      },
+      {
+        "x": -42544.94412869348,
+        "z": 22924.325128161836,
+        "raw": -0.39978448264460315,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.014574513186829672,
+        "collision": 0.18
+      },
+      {
+        "x": -42736.2178523241,
+        "z": 22857.96225668218,
+        "raw": -0.10930842933526896,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.07161786749008883,
+        "collision": 0.18
+      },
+      {
+        "x": -42716.746357973374,
+        "z": 22880.78463402876,
+        "raw": -8.627809682285048e-05,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -0.19968011445747938,
+        "collision": 0.18
+      },
+      {
+        "x": -42697.274863622646,
+        "z": 22903.607011375338,
+        "raw": -0.768750336818022,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -0.8810904343156889,
+        "collision": 0.18
+      },
+      {
+        "x": -42677.80336927192,
+        "z": 22926.429388721917,
+        "raw": -0.036765912100872766,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.04129418693401763,
+        "collision": 0.18
+      },
+      {
+        "x": -40944.840372057224,
+        "z": 24957.620972567383,
+        "raw": -0.20826890635858838,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": 0.03067109489583153,
+        "collision": 0.03067109489583153
+      },
+      {
+        "x": -40847.482900303585,
+        "z": 25071.732859300275,
+        "raw": -0.27959555061687225,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": 2.1531211713405796,
+        "collision": 2.1531211713405796
+      },
+      {
+        "x": -40828.01140595286,
+        "z": 25094.555236646855,
+        "raw": -0.23948467885867192,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": 2.6512503515174415,
+        "collision": 2.6512503515174415
+      },
+      {
+        "x": -41868.81981447002,
+        "z": 24269.201008305474,
+        "raw": -0.19943695079680332,
+        "surface": {
+          "kind": 1,
+          "lake": null
+        },
+        "visual": -1.0051496450060742,
+        "collision": 0.18
+      },
+      {
+        "x": -40816.10696948854,
+        "z": 25802.62712847266,
+        "raw": -0.2559031671544914,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": 7.248830456634306,
+        "collision": 7.248830456634306
+      },
+      {
+        "x": -40765.16925118298,
+        "z": 25876.825166545266,
+        "raw": -1.4,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": 2.8082880093914735,
+        "collision": 2.8082880093914735
+      },
+      {
+        "x": -42809.86561480781,
+        "z": 22949.613834913755,
+        "raw": -0.7076486767788892,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.18530845949421676,
+        "collision": 0.18
+      },
+      {
+        "x": -40522.85080750423,
+        "z": 26543.659364838793,
+        "raw": -1.374402057238977,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.08043743862613506,
+        "collision": 0.18
+      },
+      {
+        "x": -42028.30680972259,
+        "z": 24335.150916298677,
+        "raw": -0.8950111800487918,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.7340432507954661,
+        "collision": 0.18
+      },
+      {
+        "x": -41184.37404554939,
+        "z": 26800.256922466113,
+        "raw": -0.5481999247411842,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": 0.10759828932552606,
+        "collision": 0.10759828932552606
+      },
+      {
+        "x": -40575.47545064793,
+        "z": 28138.218992603764,
+        "raw": -0.3881543713388963,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -1.3999999761581423,
+        "collision": 0.18
+      },
+      {
+        "x": -41006.1203917008,
+        "z": 28983.642152731773,
+        "raw": -0.7670338900855262,
+        "surface": {
+          "kind": 2,
+          "lake": null
+        },
+        "visual": -0.15957074293209544,
+        "collision": 0.18
+      }
+    ],
+    "coverage": {
+      "domainTiles": 3564,
+      "landTiles": 954,
+      "sectors": 140,
+      "baseLOD": 8,
+      "adaptiveIslandTiles": 374,
+      "surveyTiles": 954,
+      "recovered": 0,
+      "missingKnown": 0,
+      "buildMs": 2626,
+      "baseVisible": 39,
+      "baseTriangles": 122432,
+      "masked": 10,
+      "activeVisible": 8,
+      "activeTriangles": 23168,
+      "liveDetail": 10,
+      "pending": 11,
+      "cache": 2,
+      "cacheBytes": 138330,
+      "cacheBudgetBytes": 8388608,
+      "cacheEvictions": 0,
+      "lod": {
+        "mode": "projected-dem-error",
+        "targetPx": 4.25,
+        "peakSelectedErrorPx": 4.2,
+        "visibleAboveTarget": 0,
+        "recentKept": 0,
+        "enhanced128Tiles": 0,
+        "pixelScale": 312,
+        "visibleCandidates": 50,
+        "refinedVisible": 9,
+        "peakBaseErrorPx": 6.5,
+        "baseKept": 56,
+        "expandedDetail": 0,
+        "requestedTriangles": 34816,
+        "triangleBudget": 76000,
+        "candidates": 12
+      },
+      "built": 17,
+      "reused": 0,
+      "morphs": 1,
+      "morphCount": 1,
+      "preemptions": 0,
+      "safety": {
+        "built": 0,
+        "evicted": 0,
+        "probes": 69,
+        "maxGap": 1.7984918458082007,
+        "visibleGap": 0,
+        "ms": 0.2,
+        "active": 0,
+        "revision": 0
+      }
+    },
+    "camera": {
+      "position": [
+        -43252.67939994344,
+        349.34118884188194,
+        22250.765041455143
+      ],
+      "quaternion": [
+        0.017996426292421652,
+        0.8725711234822804,
+        0.03223874418415717,
+        -0.4870897519749323
+      ]
+    },
+    "coast": {
+      "model": "guarded N50 shared signed coastline",
+      "enabled": true,
+      "texture": [
+        4096,
+        3295
+      ],
+      "atlasBytes": 13496320,
+      "photoNative": [
+        2400,
+        2400
+      ],
+      "photoTier": [
+        1200,
+        1200
+      ],
+      "photoGPUEstimatedBytes": 7680000,
+      "netSamplerChange": {
+        "terrain": 0,
+        "sea": -1
+      },
+      "packedDistanceBytes": 6589383,
+      "signedNibbleBytes": 5382000,
+      "gpuMaxFragmentSamplers": 32,
+      "collisionCorrections": 415,
+      "sourceConflicts": 0
+    },
+    "gl": {
+      "errors": 0,
+      "programs": [
+        {
+          "name": "",
+          "uniforms": [
+            "uCoastPacked",
+            "uSeaMirror",
+            "uSeaSpectral",
+            "uSeaSpectralPrev",
+            "uSeaFlow",
+            "uLocalTerrain",
+            "uRippleNormal",
+            "uBathy"
+          ]
+        },
+        {
+          "name": "",
+          "uniforms": [
+            "uCoastPacked",
+            "uLeknesActualPhoto",
+            "uTerrainAtlas",
+            "uRockAtlas",
+            "uOrganicGround",
+            "uSatellite",
+            "uSatelliteRegion",
+            "uHorizonA",
+            "uHorizonB",
+            "uForestNear",
+            "uForestWide",
+            "uCanopyRelief",
+            "uGroundMicro",
+            "envMap",
+            "dfgLUT",
+            "spotLightMap[0]"
+          ]
+        }
+      ],
+      "max": 32
+    },
+    "draws": 155,
+    "triangles": 287334,
+    "bytes": [
+      607,
+      280
+    ],
+    "gpu": {
+      "mismatches": 0,
+      "total": 14801,
+      "details": [],
+      "maxDistanceByteDelta": 1,
+      "distanceMismatch": 0
+    },
+    "errors": [],
+    "requestsFailed": []
+  }
+}

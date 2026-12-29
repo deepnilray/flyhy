@@ -1,0 +1,50 @@
+{
+  "sourceSurveySha": "886585a9678802a78f8e4ef38db1072d4bd3bdce0637071dba917cc309ca7503",
+  "rows": 954,
+  "rule": "DRY -> UNCERTAIN if rotated cell AABB intersects any tile not in verified 954 rendered terrain survey. Dry geometry and sea confidence unchanged. No terrain height edits.",
+  "reports": [
+    {
+      "name": "coast-global-guarded",
+      "width": 2760,
+      "height": 2000,
+      "step": 30,
+      "minE": 415200,
+      "maxN": 7588200,
+      "srcSha": "fe7bf484ebd30268571178dbb5071a8a3924b6a71eb925a042370ca5d2ddd383",
+      "outGzipSha": "51c14429709325bbdf6d78d49ef024fcd67f2317965652082ec92c8c47384d9b",
+      "outRawSha": "76a22889d9d5f4bc0cadcc5cd885917bbc14fa7ac50ccf4e0ef229278dcbebfc",
+      "dryBefore": 971128,
+      "dryAfter": 967626,
+      "downgraded": 3502,
+      "tiles": [
+        "-43,34",
+        "-43,35",
+        "-43,36",
+        "-44,29",
+        "-44,30",
+        "-44,31",
+        "-45,26",
+        "-45,27"
+      ],
+      "nonDryUnchanged": true
+    },
+    {
+      "name": "coast-local-5m",
+      "width": 2280,
+      "height": 2300,
+      "step": 5,
+      "minE": 439000,
+      "maxN": 7558100,
+      "srcSha": "2310c4316fe390c27e981ca8bbab0e41fc9b4a362e74d4d142ef3e5e710f83bb",
+      "outGzipSha": "0b0c85f3d41a1fdfe1e3fd58dc78111d0c1d3a3b19c6e66fe2d89116e0b15b61",
+      "outRawSha": "ecacf7223ce74e31594d6fc8518b360b7ea77a5e6703380b4a054cf4548a7ef5",
+      "dryBefore": 1326507,
+      "dryAfter": 1326501,
+      "downgraded": 6,
+      "tiles": [
+        "-24,18"
+      ],
+      "nonDryUnchanged": true
+    }
+  ]
+}

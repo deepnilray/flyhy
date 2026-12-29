@@ -1,0 +1,106 @@
+[
+  {
+    "slug": "aircraft-hangar",
+    "ok": true,
+    "meshObjects": 9,
+    "triangles": 2084,
+    "dimensionsBlenderXYZ": [
+      61.39999771118164,
+      52.45055389404297,
+      18.656585693359375
+    ],
+    "render": "renders/aircraft-hangar.png",
+    "importedImageCount": 18
+  },
+  {
+    "slug": "fishing-trawler",
+    "ok": true,
+    "meshObjects": 15,
+    "triangles": 7354,
+    "dimensionsBlenderXYZ": [
+      9.899999618530273,
+      30.43600082397461,
+      16.99068832397461
+    ],
+    "render": "renders/fishing-trawler.png",
+    "importedImageCount": 2
+  },
+  {
+    "slug": "lawn-tufts",
+    "ok": true,
+    "meshObjects": 1,
+    "triangles": 256,
+    "dimensionsBlenderXYZ": [
+      1.0063183307647705,
+      0.8741368055343628,
+      0.11928283423185349
+    ],
+    "render": "renders/lawn-tufts.png",
+    "importedImageCount": 2
+  },
+  {
+    "slug": "red-cottage",
+    "ok": true,
+    "meshObjects": 1,
+    "triangles": 932,
+    "dimensionsBlenderXYZ": [
+      9.649999618530273,
+      8.814787864685059,
+      7.412950038909912
+    ],
+    "render": "renders/red-cottage.png",
+    "importedImageCount": 3
+  },
+  {
+    "slug": "silver-birch",
+    "ok": true,
+    "meshObjects": 3,
+    "triangles": 5446,
+    "dimensionsBlenderXYZ": [
+      9.213351249694824,
+      9.300992965698242,
+      17.22152328491211
+    ],
+    "render": "renders/silver-birch.png",
+    "importedImageCount": 4
+  },
+  {
+    "slug": "tugboat",
+    "ok": true,
+    "meshObjects": 12,
+    "triangles": 5570,
+    "dimensionsBlenderXYZ": [
+      11.880411148071289,
+      32.106014251708984,
+      19.68000030517578
+    ],
+    "render": "renders/tugboat.png",
+    "importedImageCount": 2
+  },
+  {
+    "slug": "wooden-jetty",
+    "ok": true,
+    "meshObjects": 1,
+    "triangles": 413,
+    "dimensionsBlenderXYZ": [
+      1.8749282360076904,
+      9.883489608764648,
+      2.162079334259033
+    ],
+    "render": "renders/wooden-jetty.png",
+    "importedImageCount": 3
+  },
+  {
+    "slug": "young-spruce",
+    "ok": true,
+    "meshObjects": 2,
+    "triangles": 532,
+    "dimensionsBlenderXYZ": [
+      2.9832346439361572,
+      2.690063953399658,
+      3.721435546875
+    ],
+    "render": "renders/young-spruce.png",
+    "importedImageCount": 4
+  }
+]

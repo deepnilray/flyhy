@@ -1,0 +1,47 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+const src=fs.readFileSync(__dirname+'/../src/core/input.js','utf8'),sessionSrc=fs.readFileSync(__dirname+'/../src/core/session.js','utf8'),clockSrc=fs.readFileSync(__dirname+'/../src/core/clock.js','utf8');
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:'/tmp/chromium',args:['--no-sandbox']});try{
+ const context=await browser.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
+ const p=await context.newPage();await p.route('http://input-audit.local/**',r=>{const url=r.request().url();for(const [name,body] of [['input.js',src],['session.js',sessionSrc],['clock.js',clockSrc],['pilot-command.js',fs.readFileSync(__dirname+'/../src/core/pilot-command.js','utf8')],['accessible-command.js',fs.readFileSync(__dirname+'/../src/core/accessible-command.js','utf8')],['departure-advisory.js',fs.readFileSync(__dirname+'/../src/core/departure-advisory.js','utf8')]])if(url.endsWith(name))return r.fulfill({contentType:'application/javascript',body});return r.fulfill({contentType:'text/html',body:`<meta name=viewport content="width=device-width,initial-scale=1"><style>button{min-width:70px;min-height:55px;touch-action:none}</style><div data-joystick style="width:108px;height:108px;touch-action:none;background:#ccc"></div><button id="launch">Launch</button><select id="choice"><option>A</option><option>B</option></select><button data-control="pitchUp">Up</button><button data-control="pitchDown">Down</button><button data-control="rollLeft">Left</button><button data-control="powerUp">Power</button><button data-control="flaps">Flaps</button><button data-control="gear">Gear</button><script type=module>import {createInput} from "/input.js";import {createSession} from "/session.js";window.createInput=createInput;window.createSession=createSession;window.input=createInput();window.n=0;document.getElementById("launch").onclick=()=>window.n++</script>`})});await p.goto('http://input-audit.local/');await p.waitForFunction(()=>!!window.input);const read=()=>p.evaluate(()=>input.read()),reset=()=>p.evaluate(()=>input.releaseAll());
+ await p.keyboard.down('s');await p.keyboard.down('ArrowDown');assert.equal((await read()).pitch,1);await p.keyboard.up('s');assert.equal((await read()).pitch,1);await p.keyboard.up('ArrowDown');assert.equal((await read()).pitch,0);console.log('PASS conventional nose-up keyboard aliases independent');
+ await p.keyboard.down('s');await p.locator('#choice').focus();await p.keyboard.up('s');assert.equal((await read()).pitch,0);console.log('PASS key release survives focus transfer');
+ await p.locator('#launch').focus();await p.keyboard.down('Space');assert.equal((await read()).brake,false);await p.keyboard.up('Space');assert.equal(await p.evaluate(()=>n),1);console.log('PASS focused native button Space activation');
+ await p.locator('[data-control=pitchUp]').focus();await p.keyboard.down('Space');assert.equal((await read()).pitch,1);assert.equal(await p.locator('[data-control=pitchUp]').getAttribute('data-held'),'true');await p.keyboard.up('Space');assert.equal((await read()).pitch,0);assert.equal(await p.locator('[data-control=pitchUp]').getAttribute('data-held'),null);console.log('PASS keyboard activation holds focused pitch button, then releases');
+ await p.locator('[data-control=flaps]').click();await p.locator('[data-control=flaps]').click();assert.equal((await read()).flapsToggle,true);assert.equal((await read()).flapsToggle,true);assert.equal((await read()).flapsToggle,false);console.log('PASS separate deliberate physical edge presses queued, no duplicate click');
+ await p.locator('[data-control=gear]').focus();await p.keyboard.down('Space');await p.keyboard.up('Space');assert.equal((await read()).gearToggle,true);assert.equal((await read()).gearToggle,false);await p.locator('[data-control=gear]').evaluate(e=>e.click());assert.equal((await read()).gearToggle,true);assert.equal((await read()).gearToggle,false);console.log('PASS gear keyboard and assistive synthetic-click activation singular');
+ await p.locator('#launch').focus();await p.keyboard.down('s');await p.keyboard.down('w');assert.equal((await read()).pitch,0);await p.keyboard.up('w');assert.equal((await read()).pitch,1);await p.keyboard.up('s');assert.equal((await read()).pitch,0);console.log('PASS opposing keys resolve as independent sources');
+ await p.keyboard.down('ShiftLeft');assert.equal((await read()).throttle,1);await p.keyboard.up('ShiftLeft');await p.keyboard.down('ControlLeft');assert.equal((await read()).throttle,-1);await p.keyboard.up('ControlLeft');assert.equal((await read()).throttle,0);console.log('PASS legacy keyboard power controls');
+ await p.evaluate(()=>{window.pointerEvents=[];for(const type of ['pointerdown','pointerup','pointercancel','lostpointercapture'])window.addEventListener(type,e=>pointerEvents.push({type,id:e.pointerId,action:e.target?.dataset?.control}),true)});const cdp=await context.newCDPSession(p);
+ const point=async(action,id)=>{const r=await p.locator('[data-control='+action+']').boundingBox();return{x:r.x+r.width/2,y:r.y+r.height/2,id}};
+ const pp=await point('pitchUp',1),pow=await point('powerUp',2);
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[pp]});
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[pp,pow]});
+ let cmd=await read();assert.equal(cmd.pitch,1);assert.equal(cmd.throttle,0);assert.equal(cmd.powerNudge,.05);
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[pp]});cmd=await read();console.log('CDP end state',cmd,await p.evaluate(()=>pointerEvents));assert.equal(cmd.pitch,0);assert.equal(cmd.throttle,0);assert.equal(cmd.powerNudge,undefined);
+ await p.evaluate(()=>window.dispatchEvent(new Event('blur')));cmd=await read();assert.equal(cmd.throttle,0);assert.equal(cmd.pitch,0);await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});console.log('PASS concurrent real touch pointers independently released; blur clears');
+ const joyBox=await p.locator('[data-joystick]').boundingBox(),joy={x:joyBox.x+joyBox.width*.75,y:joyBox.y+joyBox.height*.75,id:21};
+ const thrust=await point('powerUp',22);
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[joy]});
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[joy,thrust]});
+ cmd=await read();assert(cmd.roll>.3&&cmd.pitch>.3&&cmd.throttle===0&&cmd.powerNudge===.05,JSON.stringify(cmd));
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[joy]});cmd=await read();assert.equal(cmd.roll,0);assert.equal(cmd.pitch,0);assert.equal(cmd.throttle,0);assert.equal(cmd.powerNudge,undefined);
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});assert.equal((await read()).throttle,0);
+ console.log('PASS conventional pull-back analog main stick plus independent simultaneous discrete throttle nudge');
+ await p.keyboard.down('s');await p.evaluate(()=>input.releaseAll());assert.equal((await read()).pitch,0);await p.keyboard.up('s');console.log('PASS releaseAll clears keyboard source');
+ // Session with deterministic minimal physics and renderer stubs, actual RAF,
+ // actual window blur event, and the exact same input module.
+ await p.evaluate(()=>{
+  input.dispose();window.fresh=createInput();window.errors=[];
+  const flight={step(s,c,dt){s.time+=dt;s.pitch+=c.pitch*dt},instruments:()=>({}),terrainInfo:()=>({})};
+  const view={draw(){},surfaceHeight:()=>0,obstacleTop:()=>0,info:()=>({}),dispose(){}};
+  const hud={setRunning(){},update(){}};
+  const state={phase:'airborne',x:0,y:100,z:0,pitch:0,near:100,time:0,cam:'cockpit'};
+  window.session=createSession({flight,view,input:fresh,hud,initialState:state,onError:e=>errors.push(String(e))});session.start();
+ });
+ await p.waitForFunction(()=>session.snapshot().clock.tick>5);
+ await p.keyboard.down('s');await p.waitForFunction(()=>session.snapshot().state.pitch>0.02);await p.evaluate(()=>window.dispatchEvent(new Event('blur')));await p.keyboard.up('s');
+ let paused=await p.evaluate(()=>session.snapshot());assert.equal(paused.paused,true);await p.waitForTimeout(250);assert.equal((await p.evaluate(()=>session.snapshot())).clock.tick,paused.clock.tick);
+ await p.evaluate(()=>session.togglePause());await p.waitForFunction(t=>session.snapshot().clock.tick>t+3,paused.clock.tick);const resumed=await p.evaluate(()=>session.snapshot());assert.equal(resumed.state.pitch,paused.state.pitch);assert.equal(resumed.clock.totalDroppedSeconds,0);console.log('PASS session blur pauses motion, resume discards elapsed time and held commands');
+ await p.evaluate(()=>session.abort(new Error('fixture context loss')));let failed=await p.evaluate(()=>session.snapshot());assert.equal(failed.failed,true);assert.equal(failed.paused,true);assert.equal(failed.running,false);await p.waitForTimeout(150);assert.equal((await p.evaluate(()=>session.snapshot())).clock.tick,failed.clock.tick);await p.evaluate(()=>session.start());assert.equal((await p.evaluate(()=>session.snapshot())).running,false);assert.deepEqual(await p.evaluate(()=>errors),['Error: fixture context loss']);console.log('PASS fatal renderer context loss aborts RAF and blocks stale restart');
+ await p.evaluate(()=>session.dispose());
+ }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,66 @@
+import {makeGrassCards} from './grass-cards.js';
+// Flyhy near-ground visual ambience. Procedural vegetation/animals, not surveyed species/sightings.
+// Placement constrained by actual N50 open/forest/wetland raster and strict water/urban/road/airfield exclusions.
+import * as T from './vendor/three.module.min.js';
+import {DETAIL_MASK as D} from './near-landcover.js';
+import {AIRPORT_ORIGIN, mappedSurface, terrainColor, inAirfield, noise} from './world.js';
+const C=Math.cos(AIRPORT_ORIGIN.angle),S=Math.sin(AIRPORT_ORIGIN.angle),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+let mask=null;function decode(){if(mask)return mask;const data=atob(D.rle),out=new Uint8Array(D.width*D.height);let p=0;for(let i=0;i<data.length;i+=2){const v=data.charCodeAt(i)|(data.charCodeAt(i+1)<<8),n=(v&16383)+1;out.fill(v>>>14,p,p+n);p+=n;}if(p!==out.length)throw Error('N50 near cover mask length mismatch');return mask=out;}
+export function nearCover(x,z){const e=AIRPORT_ORIGIN.east+C*x-S*z,n=AIRPORT_ORIGIN.north-S*x-C*z,i=Math.round((e-D.east)/D.step),j=Math.round((D.north-n)/D.step);if(i<0||j<0||i>=D.width||j>=D.height)return 0;return decode()[j*D.width+i];}
+const output=`#include <tonemapping_fragment>\n#include <colorspace_fragment>`;
+const grassVertex=`attribute vec3 bladeColor,bladeRoot;attribute float flex;uniform float uTime,uRange,uWet,uSnow;uniform vec3 uSun,uSky;varying vec3 vColor;varying float vFade;
+void main(){vec3 p=position;float d=length(cameraPosition-bladeRoot);vFade=1.-smoothstep(uRange*.55,uRange,d);float rootPhase=dot(bladeRoot.xz,vec2(.045,.028));float gust=sin(uTime*.86+rootPhase*.23)*.63+sin(uTime*2.13+rootPhase)*.37;
+ p.x+=flex*flex*gust*.13;p.z+=flex*flex*sin(uTime*1.28+rootPhase*.61)*.075;float lambert=.52+.38*max(0.,dot(normalize(normal+vec3(0.,.35,0.)),uSun));vColor=bladeColor*(lambert+.18)*.42*(1.-uWet*.22);vColor=mix(vColor,vec3(.64,.70,.76),uSnow*(1.-flex)*.75);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
+const grassFrag=`varying vec3 vColor;varying float vFade;void main(){float d=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(d>vFade||vFade<.002)discard;gl_FragColor=vec4(vColor,1.);\n${output}\n}`;
+const birdVertex=`attribute float birdIndex;uniform float uTime;varying vec3 vColor;void main(){float i=birdIndex,phase=uTime*(.26+i*.014)+i*1.14,rad=23.+mod(i,3.)*8.;vec3 p=position;float flap=sin(uTime*2.5+i*1.73)*.45+sin(uTime*.56+i)*.12;p.y+=abs(p.x)*flap;float s=sin(phase),c=cos(phase);p.xz=mat2(-s,c,-c,-s)*p.xz;p+=vec3(c*rad,16.+i*2.1+sin(phase*.77)*2.6,s*rad);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);vColor=mix(vec3(.13,.16,.19),vec3(.60,.62,.63),1.-smoothstep(.21,.58,abs(position.x)));}`;
+const birdFrag=`varying vec3 vColor;void main(){gl_FragColor=vec4(vColor,1.);\n${output}\n}`;
+const moteVertex=`attribute vec3 seed;uniform float uTime,uType,uDpr,uAmount;varying float vAlpha,vAngle;void main(){vec3 vol=vec3(14.,4.,14.);vec3 flow=mix(vec3(.38,.08,.16),vec3(.50,-.32,.19),uType);vec3 p=(fract(seed+uTime*flow/vol)-.5)*vol;p.x+=uType*sin(uTime*1.2+seed.z*34.)*.18;vAngle=uTime*1.3+seed.x*16.;vec4 mv=modelViewMatrix*vec4(p,1.);float dist=length(mv.xyz);float edge=1.-smoothstep(.34,.49,max(max(abs(p.x)/vol.x,abs(p.y)/vol.y),abs(p.z)/vol.z));vAlpha=uAmount*edge*smoothstep(1.5,2.7,dist)*(1.-smoothstep(12.,19.,dist))*(.4+.6*seed.y);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(mix(.016,.075,uType)*650./max(2.,dist),.65,5.5)*uDpr;}`;
+const moteFrag=`uniform float uType;varying float vAlpha,vAngle;void main(){vec2 p=gl_PointCoord-.5;float c=cos(vAngle),s=sin(vAngle);p=mat2(c,-s,s,c)*p;float r=length(p*mix(vec2(1.),vec2(2.4,.83),uType));float a=(1.-smoothstep(.18,.48,r))*vAlpha;gl_FragColor=vec4(mix(vec3(.68,.61,.45),vec3(.29,.24,.10),uType),a);\n${output}\n}`;
+function rng(seed){return()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)}
+const key=(x,z)=>(Math.imul(x,1597334677)^Math.imul(z,3812015801)^34342451)>>>0;
+export function makeNearGround({surfaceHeight,obstacleTop=()=>0,atmo,isExactLand}){
+ if(typeof surfaceHeight!=='function'||!atmo)throw Error('Near ground needs visible terrain surface and atmosphere');
+ const group=new T.Group();group.name='Lofoten close nature detail';const maxVerts=12000,positions=new Float32Array(maxVerts*3),colors=new Float32Array(maxVerts*3),roots=new Float32Array(maxVerts*3),flex=new Float32Array(maxVerts),normals=new Float32Array(maxVerts*3);
+ const geo=new T.BufferGeometry();for(const [k,a,n] of [['position',positions,3],['normal',normals,3],['bladeColor',colors,3],['bladeRoot',roots,3],['flex',flex,1]])geo.setAttribute(k,new T.BufferAttribute(a,n).setUsage(T.DynamicDrawUsage));
+ const gu={uTime:atmo.u.uTime,uSun:atmo.u.uSun,uSky:atmo.u.uZenith,uRange:{value:36},uWet:atmo.u.uWetness??{value:0},uSnow:atmo.u.uSnowCover??{value:0}};
+ const grass=new T.Mesh(geo,new T.ShaderMaterial({uniforms:gu,vertexShader:grassVertex,fragmentShader:grassFrag,side:T.DoubleSide}));grass.name='Near single-blade grass & moss';grass.visible=false;group.add(grass);geo.boundingSphere=new T.Sphere(new T.Vector3(),60);
+ // Small independent bird loop: one mesh draw, folded wings at far range, no claimed species ID.
+ const bp=[],bi=[];for(let b=0;b<6;b++){const vertices=[[-.05,0,-.20],[.05,0,-.20],[0,0,.27],[-.045,0,-.12],[-.72,.02,.11],[-.36,.005,.20],[.045,0,-.12],[.72,.02,.11],[.36,.005,.20]];for(const v of vertices){bp.push(...v);bi.push(b)}}
+ const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(bp,3));bg.setAttribute('birdIndex',new T.Float32BufferAttribute(bi,1));bg.boundingSphere=new T.Sphere(new T.Vector3(0,23,0),54);const birds=new T.Mesh(bg,new T.ShaderMaterial({uniforms:{uTime:atmo.u.uTime},vertexShader:birdVertex,fragmentShader:birdFrag,side:T.DoubleSide}));birds.name='Coastal gull-like silhouettes';birds.visible=false;group.add(birds);
+ const mp=new Float32Array(48*3),ms=new Float32Array(48*3),rand=rng(122319);for(let i=0;i<ms.length;i++)ms[i]=rand();const mg=new T.BufferGeometry();mg.setAttribute('position',new T.BufferAttribute(mp,3));mg.setAttribute('seed',new T.BufferAttribute(ms,3));mg.boundingSphere=new T.Sphere(new T.Vector3(),11);const mu={uTime:atmo.u.uTime,uType:{value:0},uDpr:{value:1},uAmount:{value:0}},motes=new T.Points(mg,new T.ShaderMaterial({uniforms:mu,vertexShader:moteVertex,fragmentShader:moteFrag,transparent:true,depthWrite:false}));motes.name='Near forest leaves or sunlit motes';motes.visible=false;group.add(motes);
+ let cx=NaN,cz=NaN,quality='',vert=0,blades=0,moss=0,lastBuild=-Infinity,buildMs=0,coastX=NaN,coastZ=NaN,foundBird=false;const dir=new T.Vector3(),frustum=new T.Frustum(),vp=new T.Matrix4();
+ const cover=(x,z)=>{if(inAirfield(x,z,-16))return 0;const m=nearCover(x,z);if(!m)return 0;const kind=mappedSurface(x,z).kind;return (kind===1||kind===4)?m:0};
+ const cardGrass=makeGrassCards({surfaceHeight,obstacleTop,atmo,cover,isExactLand});group.add(cardGrass.group);group.userData.cards=cardGrass;
+ function addVert(x,y,z,col,rootX,rootY,rootZ,f,nx,ny,nz){if(vert>=maxVerts)return;let k=vert*3;positions[k]=x;positions[k+1]=y;positions[k+2]=z;colors[k]=col[0];colors[k+1]=col[1];colors[k+2]=col[2];roots[k]=rootX;roots[k+1]=rootY;roots[k+2]=rootZ;normals[k]=nx;normals[k+1]=ny;normals[k+2]=nz;flex[vert++]=f;}
+ function rebuild(x,z,detail){vert=blades=moss=0;const range=detail==='high'?7:5,cap=detail==='high'?100:45,step=.82,span=Math.ceil(range/step),ox=Math.floor(x/step),oz=Math.floor(z/step);let candidates=[];
+  for(let i=ox-span;i<=ox+span;i++)for(let j=oz-span;j<=oz+span;j++){const rs=rng(key(i,j)),px=i*step+(rs()-.5)*step*.85,pz=j*step+(rs()-.5)*step*.85,dist=Math.hypot(px-x,pz-z);if(dist>range||rs()<.2)continue;candidates.push([px,pz,dist]);}candidates.sort((a,b)=>a[2]-b[2]);
+  let clumps=0;for(const [px,pz] of candidates){if(clumps>=cap||vert>maxVerts-30)break;const k=cover(px,pz);if(!k||obstacleTop(px,pz)>1)continue;const h=surfaceHeight(px,pz);if(!(h>2&&h<190))continue;const dx=(surfaceHeight(px+2,pz)-surfaceHeight(px-2,pz))/4,dz=(surfaceHeight(px,pz+2)-surfaceHeight(px,pz-2))/4,slope=Math.hypot(dx,dz);if(!Number.isFinite(slope)||slope>.48)continue;
+   const rand=rng(key(Math.round(px*4),Math.round(pz*4))),base=terrainColor(px,pz,h,Math.min(.4,slope));const green=clamp(base[1]*.87+.04,.055,.25);const root=[clamp(base[0]*.8+.012,.028,.19),green,clamp(base[2]*.75+.01,.025,.13)];const n=detail==='high'?4:3;
+   if(slope>.17&&rand()<.14&&k!==3){ // small moisture-shaded moss pad, sampled to actual surface slope.
+    const col=[root[0]*.65,root[1]*.86,root[2]*.61],r=.20+rand()*.36;let theta=rand()*Math.PI*2;for(let l=0;l<3;l++){const a=theta+l*Math.PI*2/3,b=theta+(l+1)*Math.PI*2/3,ax=px+Math.cos(a)*r,az=pz+Math.sin(a)*r,bx=px+Math.cos(b)*r,bz=pz+Math.sin(b)*r;if(!cover(ax,az)||!cover(bx,bz))continue;addVert(px,h+.045,pz,col,px,h,pz,0,-dx,1,-dz);addVert(ax,surfaceHeight(ax,az)+.045,az,col,px,h,pz,0,-dx,1,-dz);addVert(bx,surfaceHeight(bx,bz)+.045,bz,col,px,h,pz,0,-dx,1,-dz);moss++;}
+   }
+   for(let i=0;i<n;i++){const a=rand()*Math.PI*2,bx=px+(rand()-.5)*.28,bz=pz+(rand()-.5)*.28,gy=surfaceHeight(bx,bz),len=(.18+rand()*.32)*(k===3?1.24:.95),wid=.032+rand()*.045,ux=Math.cos(a),uz=Math.sin(a),tip=[root[0]*1.19,root[1]*1.16,root[2]*1.13];if(!cover(bx,bz))continue;addVert(bx-ux*wid,gy-.005,bz-uz*wid,root,bx,gy,bz,0,-uz,.4,ux);addVert(bx+ux*wid,gy-.005,bz+uz*wid,root,bx,gy,bz,0,-uz,.4,ux);addVert(bx+uz*len*.19,gy+len,bz-ux*len*.19,tip,bx,gy,bz,1,-uz,.4,ux);blades++;}
+   clumps++;
+  }
+  geo.setDrawRange(0,vert);let ax=Infinity,ay=Infinity,az=Infinity,bx=-Infinity,by=-Infinity,bz=-Infinity;for(let i=0;i<vert*3;i+=3){ax=Math.min(ax,positions[i]);ay=Math.min(ay,positions[i+1]);az=Math.min(az,positions[i+2]);bx=Math.max(bx,positions[i]);by=Math.max(by,positions[i+1]);bz=Math.max(bz,positions[i+2]);}if(vert){geo.boundingSphere.center.set((ax+bx)/2,(ay+by)/2,(az+bz)/2);geo.boundingSphere.radius=Math.hypot(bx-ax,by-ay,bz-az)/2+.25;}else{geo.boundingSphere.center.set(x,surfaceHeight(x,z),z);geo.boundingSphere.radius=1;}for(const a of Object.values(geo.attributes))a.needsUpdate=true;
+ }
+ function findCoast(x,z){if(foundBird&&Math.hypot(x-birds.position.x,z-birds.position.z)<390)return;const tx=Math.round(x/240)*240,tz=Math.round(z/240)*240;if(tx===coastX&&tz===coastZ)return;coastX=tx;coastZ=tz;foundBird=false;
+  for(let rad of [65,120,200,330])for(let i=0;i<12;i++){const a=i*Math.PI/6,px=tx+Math.cos(a)*rad,pz=tz+Math.sin(a)*rad;if(mappedSurface(px,pz).kind!==2)continue; // exact mapped sea, near dry ground not arbitrary ocean
+   let land=false;for(let j=0;j<8;j++){const b=j*Math.PI/4,kind=mappedSurface(px+Math.cos(b)*120,pz+Math.sin(b)*120).kind;if(kind===1||kind===4){land=true;break;}}if(!land)continue;
+   birds.position.set(px,1,pz);foundBird=true;return;}
+ }
+ const stats={grass:0,mossTriangles:0,leavesOrMotes:'off',birds:0,draws:0,rebuildMs:0};group.userData.stats=stats;
+ group.userData.update=(camera,detail,{light='day',weather='clear',dpr=1,speed=0,flight=null,dt=0,quality:requested=detail,season='auto',terrainState={}}={})=>{
+  const p=camera.position,x=p.x,z=p.z,h=surfaceHeight(x,z),agl=p.y-h;
+  camera.getWorldDirection(dir);const half=Math.atan(Math.tan(camera.fov*Math.PI/360)/Math.max(.1,camera.zoom||1)*Math.hypot(1,camera.aspect));const canDown=dir.y<Math.sin(half),day=light!=='night',snow=weather==='snow';
+  grass.visible=false;motes.visible=false;birds.visible=false;
+  cardGrass.update(camera,detail,{light,weather,dpr,speed,flight,dt,quality:requested,season,terrainState});
+  if(day&&canDown&&agl<7&&agl>-1&&!snow&&speed<(detail==='high'?22:14)){const ax=Math.round(x/8)*8,az=Math.round(z/8)*8;const now=performance.now();if((ax!==cx||az!==cz||quality!==detail)&&now-lastBuild>(detail==='high'?190:260)){cx=ax;cz=az;quality=detail;rebuild(ax,az,detail);buildMs=performance.now()-now;lastBuild=now;}gu.uRange.value=detail==='high'?7:5;grass.visible=vert>0&&Math.hypot(x-cx,z-cz)<(detail==='high'?22:14);
+   if(agl<9&&weather==='clear'&&detail==='high'&&day){const m=cover(x,z);if(m===2||(m===1&&light==='golden'&&atmo.u.uSun.value.y>.08)){mu.uType.value=m===2?1:0;mu.uAmount.value=m===2?.50:.17;mu.uDpr.value=dpr;motes.position.set(x,h+2.8,z);motes.visible=true;mg.setDrawRange(0,m===2?20:30);}}
+  }
+  if(day&&weather!=='storm'&&weather!=='snow'&&p.y<170){findCoast(x,z);if(foundBird&&Math.hypot(x-birds.position.x,z-birds.position.z)<(detail==='high'?350:210)){bg.setDrawRange(0,(detail==='high'?6:3)*9);birds.visible=true;}}
+  if(grass.visible||motes.visible||birds.visible){camera.updateMatrixWorld();group.updateMatrixWorld(true);frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));for(const o of [grass,motes,birds])if(o.visible&&!frustum.intersectsObject(o))o.visible=false;}
+  stats.grass=(grass.visible?blades:0)+cardGrass.stats.blades;stats.singleBlades=grass.visible?blades:0;stats.grassCards={...cardGrass.stats};stats.mossTriangles=grass.visible?moss:0;stats.leavesOrMotes=motes.visible?(mu.uType.value?'leaves':'sunlit dust'):'off';stats.birds=birds.visible?(detail==='high'?6:3):0;stats.draws=Number(grass.visible)+Number(motes.visible)+Number(birds.visible)+cardGrass.stats.draws;stats.rebuildMs=Math.round((buildMs+cardGrass.stats.rebuildMs)*100)/100;
+ };
+ return group;
+}

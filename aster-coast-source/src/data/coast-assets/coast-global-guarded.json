@@ -1,0 +1,68 @@
+{
+  "width": 2760,
+  "height": 2000,
+  "east": 415215,
+  "north": 7588185,
+  "step": 30,
+  "padding": 15,
+  "source": "Kartverket N50 near/wide/region composite, same native raster precedence as runtime, square support erosion + exact V47 shore positive polygon bounds + verified full DTM center conflict exclusions",
+  "orientation": "north-down",
+  "codes": {
+    "UNKNOWN": 0,
+    "UNCERTAIN": 32,
+    "DRY": 128,
+    "SEA": 255,
+    "LAKE": 64
+  },
+  "sha256": "5b9efa1ff51cecb77105f7114ef01699aed3c70c63d846c5152a67284df7703a",
+  "gzipSha256": "fe7bf484ebd30268571178dbb5071a8a3924b6a71eb925a042370ca5d2ddd383",
+  "bytes": 5520000,
+  "gzipBytes": 79459,
+  "global": {
+    "0": 795242,
+    "32": 391747,
+    "64": 21504,
+    "128": 971128,
+    "255": 3340379
+  },
+  "guardedExact": 1112,
+  "guardedSource": 1,
+  "guardedAirport": 0,
+  "maskMismatch": 0,
+  "exactPolygonCount": 50895,
+  "conflicts": [
+    [
+      464685,
+      7568445,
+      "source"
+    ]
+  ],
+  "fullTerrain": {
+    "mode": "full",
+    "complete": true,
+    "verified": true,
+    "readyTiles": 86,
+    "zeroTiles": 118,
+    "decodedBytes": 45337227,
+    "packBytes": 7543543,
+    "coreCells": 500,
+    "quantum": 0.25,
+    "sourceCells": 49680000,
+    "mappedDrySourcePercent": 100,
+    "active10mCells": 7287889,
+    "changedCells": 8047054,
+    "ridgePatch": {
+      "active": true,
+      "source": "Kartverket NHM DTM",
+      "step": 4.9975,
+      "compressedBytes": 164272,
+      "decodedBytes": 321602,
+      "bounds": {
+        "minE": 490450.5,
+        "maxE": 492449.5,
+        "minN": 7581600.5,
+        "maxN": 7583599.5
+      }
+    }
+  }
+}

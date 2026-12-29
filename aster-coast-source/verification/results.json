@@ -1,0 +1,1378 @@
+{
+  "frames": {
+    "01_below": {
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "day",
+        "solarAltitude": 21.8,
+        "celestialAltitude": 21.8,
+        "aurora": false,
+        "precipitation": "rain",
+        "particles": 700,
+        "wetness": 0.850925513283534,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 1,
+        "mist": {
+          "enabled": true,
+          "tier": "medium",
+          "slices": 18,
+          "draws": 1,
+          "local": 0,
+          "adapted": 0,
+          "strength": 0.61,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 103.91780410362149,
+          "relativeSpeed": 101.70442036940764,
+          "shutter": 0.02,
+          "instances": 700,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment with geometric cloud integration",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true,
+          "localCloudDensity": 0,
+          "localOvercast": 0.799085784609731,
+          "cloudCoverBias": -0.03189486523011906,
+          "hazeDensity": 7.892307930140563e-05,
+          "cloudTime": 40,
+          "sunIntensity": 1.0757879342916323,
+          "mode": "ordered-four-sample"
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata V\u00e5gan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestv\u00e5g\u00f8y, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 6.0081463743699715e-05,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "camera": [
+        -44751.6657693445,
+        350.3255063384786,
+        21651.44836299919
+      ],
+      "uSky": [
+        0.040278511674919304,
+        0.10285614750513274,
+        0.2078150675003019
+      ],
+      "uHorizon": [
+        0.3239726588064795,
+        0.394794599975846,
+        0.45863021174197266
+      ],
+      "uLocalFog": 0,
+      "sun": 1.0757879342916323,
+      "gl": 0,
+      "render": {
+        "frame": 39,
+        "calls": 212,
+        "triangles": 344674,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "02_inside": {
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "day",
+        "solarAltitude": 21.8,
+        "celestialAltitude": 21.8,
+        "aurora": false,
+        "precipitation": "rain",
+        "particles": 700,
+        "wetness": 0.850925513283534,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 1,
+        "mist": {
+          "enabled": true,
+          "tier": "medium",
+          "slices": 18,
+          "draws": 1,
+          "local": 0,
+          "adapted": 0,
+          "strength": 0.61,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 103.91780410362149,
+          "relativeSpeed": 101.70442036940764,
+          "shutter": 0.02,
+          "instances": 700,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment with geometric cloud integration",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true,
+          "localCloudDensity": 1,
+          "localOvercast": 0.799085784609731,
+          "cloudCoverBias": -0.03189486523011906,
+          "hazeDensity": 0.0005588931551613768,
+          "cloudTime": 40,
+          "sunIntensity": 1.0757879342916323,
+          "mode": "ordered-four-sample"
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata V\u00e5gan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestv\u00e5g\u00f8y, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 6.0081463743699715e-05,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "camera": [
+        -44751.657620564874,
+        665.1524390876293,
+        21651.45336244859
+      ],
+      "uSky": [
+        0.040278511674919304,
+        0.10285614750513274,
+        0.2078150675003019
+      ],
+      "uHorizon": [
+        0.3239726588064795,
+        0.394794599975846,
+        0.45863021174197266
+      ],
+      "uLocalFog": 1,
+      "sun": 1.0757879342916323,
+      "gl": 0,
+      "render": {
+        "frame": 41,
+        "calls": 210,
+        "triangles": 334678,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "03_above_low": {
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "day",
+        "solarAltitude": 21.8,
+        "celestialAltitude": 21.8,
+        "aurora": false,
+        "precipitation": "off",
+        "particles": 0,
+        "wetness": 0.850925513283534,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 0,
+        "mist": {
+          "enabled": true,
+          "tier": "medium",
+          "slices": 18,
+          "draws": 1,
+          "local": 0,
+          "adapted": 0,
+          "strength": 0.61,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 103.91780410362149,
+          "relativeSpeed": 101.70442036940764,
+          "shutter": 0.02,
+          "instances": 0,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment with geometric cloud integration",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true,
+          "localCloudDensity": 0,
+          "localOvercast": 0.29388787597484567,
+          "cloudCoverBias": -0.03189486523011906,
+          "hazeDensity": 6.279411864801288e-05,
+          "cloudTime": 40,
+          "sunIntensity": 1.7265445820398164,
+          "mode": "ordered-four-sample"
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata V\u00e5gan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestv\u00e5g\u00f8y, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 6.0081463743699715e-05,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "camera": [
+        -44751.663090940354,
+        1049.719310534734,
+        21651.45000625703
+      ],
+      "uSky": [
+        0.026193593982178697,
+        0.09409601576940382,
+        0.20729976563349434
+      ],
+      "uHorizon": [
+        0.3530720583438489,
+        0.4360187493204526,
+        0.4974294111251319
+      ],
+      "uLocalFog": 0,
+      "sun": 1.7265445820398164,
+      "gl": 0,
+      "render": {
+        "frame": 42,
+        "calls": 206,
+        "triangles": 331730,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "04_inside_upper": {
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "day",
+        "solarAltitude": 21.8,
+        "celestialAltitude": 21.8,
+        "aurora": false,
+        "precipitation": "off",
+        "particles": 0,
+        "wetness": 0.850925513283534,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 0,
+        "mist": {
+          "enabled": true,
+          "tier": "medium",
+          "slices": 18,
+          "draws": 1,
+          "local": 0,
+          "adapted": 0,
+          "strength": 0.61,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 103.91780410362149,
+          "relativeSpeed": 101.70442036940764,
+          "shutter": 0.02,
+          "instances": 0,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment with geometric cloud integration",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true,
+          "localCloudDensity": 0.019228798943775778,
+          "localOvercast": 0.19977144615243275,
+          "cloudCoverBias": -0.03189486523011906,
+          "hazeDensity": 3.1985977659475775e-05,
+          "cloudTime": 40,
+          "sunIntensity": 1.8477780458416722,
+          "mode": "ordered-four-sample"
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata V\u00e5gan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestv\u00e5g\u00f8y, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 6.0081463743699715e-05,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "camera": [
+        -44751.657620564874,
+        1680.1524390876293,
+        21651.45336244859
+      ],
+      "uSky": [
+        0.023569627918729824,
+        0.09246403687628318,
+        0.20720376687507547
+      ],
+      "uHorizon": [
+        0.35849316470161985,
+        0.4436986499939615,
+        0.5046575529354932
+      ],
+      "uLocalFog": 0.019228798943775778,
+      "sun": 1.8477780458416722,
+      "gl": 0,
+      "render": {
+        "frame": 43,
+        "calls": 200,
+        "triangles": 323301,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "05_above_all": {
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "day",
+        "solarAltitude": 21.8,
+        "celestialAltitude": 21.8,
+        "aurora": false,
+        "precipitation": "off",
+        "particles": 0,
+        "wetness": 0.850925513283534,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 0,
+        "mist": {
+          "enabled": true,
+          "tier": "medium",
+          "slices": 18,
+          "draws": 1,
+          "local": 0,
+          "adapted": 0,
+          "strength": 0.61,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 103.91780410362149,
+          "relativeSpeed": 101.70442036940764,
+          "shutter": 0.02,
+          "instances": 0,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment with geometric cloud integration",
+          "environmentAltitude": 2800,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true,
+          "localCloudDensity": 0,
+          "localOvercast": 0.019977144615243272,
+          "cloudCoverBias": -0.03189486523011906,
+          "hazeDensity": 2.1e-05,
+          "cloudTime": 40,
+          "sunIntensity": 2.065518846535273,
+          "mode": "ordered-four-sample"
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata V\u00e5gan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestv\u00e5g\u00f8y, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 6.0081463743699715e-05,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "camera": [
+        -44751.663090940354,
+        2649.7193105347337,
+        21651.45000625703
+      ],
+      "uSky": [
+        0.01855696279187298,
+        0.08934640368762832,
+        0.20702037668750753
+      ],
+      "uHorizon": [
+        0.368849316470162,
+        0.4583698649993962,
+        0.5184657552935493
+      ],
+      "uLocalFog": 0,
+      "sun": 2.065518846535273,
+      "gl": 0,
+      "render": {
+        "frame": 59,
+        "calls": 190,
+        "triangles": 319559,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "06_break": {
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "day",
+        "solarAltitude": 21.8,
+        "celestialAltitude": 21.8,
+        "aurora": false,
+        "precipitation": "rain",
+        "particles": 700,
+        "wetness": 0.6822320744576567,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 1,
+        "mist": {
+          "enabled": true,
+          "tier": "medium",
+          "slices": 18,
+          "draws": 1,
+          "local": 0,
+          "adapted": 0,
+          "strength": 0.61,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 103.91780410362149,
+          "relativeSpeed": 101.70442036940764,
+          "shutter": 0.02,
+          "instances": 700,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment with geometric cloud integration",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true,
+          "localCloudDensity": 0,
+          "localOvercast": 0.5405617336926385,
+          "cloudCoverBias": 0.017032436087446996,
+          "hazeDensity": 5.258861134523167e-05,
+          "cloudTime": 300,
+          "sunIntensity": 1.5691173740791313,
+          "mode": "ordered-four-sample"
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata V\u00e5gan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestv\u00e5g\u00f8y, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 6.0081463743699715e-05,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "camera": [
+        -44751.6657693445,
+        350.3255063384786,
+        21651.44836299919
+      ],
+      "uSky": [
+        0.033070861135350765,
+        0.09837334046223035,
+        0.20755137296836648
+      ],
+      "uHorizon": [
+        0.33886364413930403,
+        0.41589016253068073,
+        0.4784848588524054
+      ],
+      "uLocalFog": 0,
+      "sun": 1.5691173740791313,
+      "gl": 0,
+      "render": {
+        "frame": 60,
+        "calls": 212,
+        "triangles": 344674,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "07_clear": {
+      "weather": {
+        "preset": "clear",
+        "region": "lofoten",
+        "light": "day",
+        "solarAltitude": 21.8,
+        "celestialAltitude": 21.8,
+        "aurora": false,
+        "precipitation": "off",
+        "particles": 0,
+        "wetness": 0,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 0,
+        "mist": {
+          "enabled": true,
+          "tier": "medium",
+          "slices": 18,
+          "draws": 1,
+          "local": 0,
+          "adapted": 0,
+          "strength": 0.5002,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 103.91780410362149,
+          "relativeSpeed": 101.70442036940764,
+          "shutter": 0.02,
+          "instances": 0,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment with geometric cloud integration",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true,
+          "localCloudDensity": 0,
+          "localOvercast": 0,
+          "cloudCoverBias": 0.095,
+          "hazeDensity": 2.1e-05,
+          "cloudTime": 300,
+          "sunIntensity": 2.065518846535273,
+          "mode": "ordered-four-sample"
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata V\u00e5gan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestv\u00e5g\u00f8y, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 6.0081463743699715e-05,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "camera": [
+        -44751.6657693445,
+        350.3255063384786,
+        21651.44836299919
+      ],
+      "uSky": [
+        0.018,
+        0.089,
+        0.207
+      ],
+      "uHorizon": [
+        0.37,
+        0.46,
+        0.52
+      ],
+      "uLocalFog": 0,
+      "sun": 2.065518846535273,
+      "gl": 0,
+      "render": {
+        "frame": 61,
+        "calls": 215,
+        "triangles": 344598,
+        "points": 0,
+        "lines": 0
+      }
+    }
+  },
+  "errors": [],
+  "requests": [],
+  "dense": {
+    "x": -44755.457701676816,
+    "y": 665,
+    "z": 21649.365527440095,
+    "density": 1,
+    "distance": 1615.5494421403514
+  }
+}

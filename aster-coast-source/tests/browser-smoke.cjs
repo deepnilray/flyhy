@@ -1,0 +1,41 @@
+const assert=require('node:assert/strict'),{spawn}=require('node:child_process'),path=require('node:path'),fs=require('node:fs');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const port=Number(process.env.ENGINE_TEST_PORT||8912);
+(async()=>{
+ const server=spawn('python',['-m','http.server',String(port),'--bind','127.0.0.1'],{cwd:path.resolve(__dirname,'../dist'),stdio:'ignore'});
+ let browser;
+ try{
+  await new Promise(r=>setTimeout(r,500));
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY||'/tmp/chromium',headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+  const ctx=await browser.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:1});
+  const errors=[],failed=[];
+  const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  p.on('requestfailed',r=>failed.push(r.url()+': '+r.failure()?.errorText));
+  await p.goto('http://127.0.0.1:'+port+'/?quality=low&departure=coast&mode=full');
+  await p.waitForFunction(()=>typeof window.engineRebuildStatus==='function'||!document.querySelector('#retry').hidden,null,{timeout:180000});
+  const ready=await p.evaluate(()=>({ready:typeof window.engineRebuildStatus==='function',error:document.querySelector('#loading-text').textContent}));
+  assert(ready.ready,JSON.stringify({ready,errors,failed}));
+  const status=()=>p.evaluate(()=>window.engineRebuildStatus());
+  let before=await status();
+  console.log('BOOT',JSON.stringify({renderer:before.renderer.mode,coverage:before.renderer.terrainCoverage,terrain:before.terrain,phase:before.state.phase,cam:before.state.cam,errors,failed}));
+  assert.equal(before.renderer.mode,'WebGL2');assert.equal(before.state.cam,'cockpit');assert.equal(before.terrain.mode,'full');assert(before.terrain.verified&&before.terrain.ridgePatch.active);assert.equal(before.renderer.terrainCoverage.landTiles,954);assert.equal(before.renderer.terrainCoverage.surveyTiles,954);assert.equal(before.renderer.terrainCoverage.missingKnown,0);assert(before.renderer.terrainCoverage.safety);
+  await p.screenshot({path:path.resolve(__dirname,'../Engine_Rebuild_Ready.png'),timeout:90000});
+  await p.locator('#start').click();await p.waitForFunction(()=>window.engineRebuildStatus().clock.tick>=12,null,{timeout:90000});
+  const start=await status();
+  await p.keyboard.down('ArrowDown');await p.waitForFunction(t=>window.engineRebuildStatus().clock.tick>=t+20,start.clock.tick,{timeout:90000});await p.keyboard.up('ArrowDown');
+  const moving=await status();assert(moving.clock.tick>start.clock.tick&&moving.state.dist>start.state.dist);
+  assert(moving.state.controlPitch>0||moving.state.pitch>start.state.pitch,'held pitch did not change model');
+  const mobile=p.locator('[data-control=powerUp]');
+  const box=await mobile.boundingBox();assert(box.width>=44&&box.height>=44);
+  const center={x:box.x+box.width/2,y:box.y+box.height/2};
+  const cdp=await ctx.newCDPSession(p);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[center]});
+  await p.waitForFunction(t=>window.engineRebuildStatus().clock.tick>=t+12,moving.clock.tick,{timeout:90000});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  const powered=await status();assert(powered.state.throttle>moving.state.throttle,'held touch throttle did not change state');
+  await p.locator('#pause').click();await p.waitForFunction(()=>window.engineRebuildStatus().paused===true);
+  const pause=await status();await p.waitForTimeout(400);await p.screenshot({path:path.resolve(__dirname,'../Engine_Rebuild_Flight.png'),timeout:90000});assert.equal((await status()).clock.tick,pause.clock.tick);
+  await p.locator('#camera').click();assert.equal((await status()).state.cam,'chase');
+  await p.screenshot({path:path.resolve(__dirname,'../Engine_Rebuild_Chase.png')});
+  assert(errors.length===0,JSON.stringify(errors));console.log('PASS',JSON.stringify({startTick:start.clock.tick,endTick:powered.clock.tick,distance:powered.state.dist,power:powered.state.throttle,phase:powered.state.phase,paused:pause.paused}));
+ }finally{await browser?.close();server.kill();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

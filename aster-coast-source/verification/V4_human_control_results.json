@@ -1,0 +1,39 @@
+{
+  "neutralReleaseCases": 16,
+  "originalCrashes": 4,
+  "candidateCrashes": 0,
+  "candidateMinAltitudeGain": 93.4,
+  "candidateMaxBank": 29.2,
+  "candidateMaxPitch": 11.07,
+  "actualLandings": [
+    {
+      "airport": "airport",
+      "aircraft": "prop",
+      "sinkRate": 0.6730733122740102,
+      "stopSpeed": 0.5894473129107833,
+      "finalRunwayZ": -440.72904232842427
+    },
+    {
+      "airport": "airport",
+      "aircraft": "jet",
+      "sinkRate": 0.7763356151790581,
+      "stopSpeed": 0.5447002510554434,
+      "finalRunwayZ": -463.8759543959412
+    },
+    {
+      "airport": "leknes",
+      "aircraft": "prop",
+      "sinkRate": 0.9696370359428961,
+      "stopSpeed": 0.6317948159665916,
+      "finalRunwayZ": -315.73647395040865
+    },
+    {
+      "airport": "leknes",
+      "aircraft": "jet",
+      "sinkRate": 1.1623455320623586,
+      "stopSpeed": 0.5512290329414478,
+      "finalRunwayZ": -335.8561284409894
+    }
+  ],
+  "powerOnlyStillRequiresRotation": true
+}

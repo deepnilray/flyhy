@@ -1,0 +1,39 @@
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.story-mode-selector{display:flex;gap:6px;padding:0;border:0;margin:0 0 7px}
+.story-mode-btn{flex:1;min-height:44px;letter-spacing:.08em}
+.story-mode-btn[aria-pressed=true]{background:#c5edf4;color:#102a36;border-color:#c5edf4}
+.story-briefing{color:#e6f2f4;max-height:clamp(95px,30vh,230px);overflow:auto;overscroll-behavior:contain;padding:2px 0 4px;scrollbar-width:thin}
+.story-day{font:700 10px ui-monospace,monospace;color:#a6c5d0;letter-spacing:.1em}
+.story-briefing h1{font-size:clamp(17px,3.2vh,28px);font-weight:600;margin:5px 0;line-height:1.1;color:#f7fcfe}
+.story-briefing p{font-size:12px;line-height:1.38;margin:5px 0}
+.story-route{font-family:ui-monospace,monospace;font-weight:700;color:#c5edf4}
+.story-cargo{color:#d4e1e7}
+.story-teaser{color:#d7e9eb;font-weight:500}
+.story-detail{margin:5px 0;color:#c9dce4;font-size:12px;line-height:1.35}
+.story-detail summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.5rem}
+.story-detail summary:before{content:'+'}.story-detail[open] summary:before{content:'−'}
+.story-memory{color:#a5b9c3;font-style:italic}
+.story-handover{color:#b7eadb}.story-reason,.story-save-notice{color:#ffdf9a;font-size:11px;line-height:1.25}
+.story-save-notice{margin:4px 0;max-height:44px;overflow:auto}
+body[data-play-mode=story] .setup{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-running=true] .story-mode-selector,body[data-running=true] .story-briefing,body[data-running=true] .launch .story-save-notice{display:none!important}
+.story-cue{position:fixed;top:max(52px,env(safe-area-inset-top));right:max(9px,env(safe-area-inset-right));color:#e7f6fa;background:#102734d5;border-left:2px solid #8ac8d9;font:600 11px ui-monospace,monospace;padding:7px 8px;min-width:100px;max-width:140px;pointer-events:none;text-align:right;line-height:1.3}
+.story-cue strong{font:700 14px ui-monospace,monospace}.story-cue span{display:block;margin-top:4px;color:#c6dfe6}
+body[data-running=false][data-play-mode=story] .launch{max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain}
+body[data-running=false] #start{min-height:44px}
+body[data-running=false] .launch select{min-height:44px}
+body[data-running=false][data-play-mode=story] .instruments,body[data-running=false][data-play-mode=story] .phase{opacity:0;pointer-events:none}
+body[data-running=true][data-play-mode=free] .launch{max-width:none}
+body[data-running=true][data-play-mode=free] .flight-actions{grid-template-columns:repeat(5,minmax(44px,max-content))}
+@media(max-height:430px){.story-briefing{max-height:130px;min-height:60px}.story-briefing h1{font-size:17px}.story-mode-btn{padding:4px}.story-mode-selector{margin-bottom:4px}.story-briefing p{font-size:11px;margin:3px 0}.launch:has(.story-briefing:not([hidden])){padding:8px 12px}.story-cue{top:47px;right:8px;padding:4px 6px}}
+@media(max-width:480px) and (orientation:portrait){.story-cue{top:105px}.story-briefing{max-height:28vh}body[data-running=true] .launch{top:105px;bottom:auto;left:8px;transform:none}}
+/* On the narrowest landscape phones the destination card remains below
+   SOUND/MAP and to the left of the independent power/configuration bank. */
+@media(max-height:430px) and (orientation:landscape){
+ .story-cue{top:57px;right:68px;max-width:128px}
+}
+@media(max-width:720px) and (orientation:landscape){
+ .pilot-cue,.warning{top:108px}
+}
+@media(max-height:430px) and (orientation:landscape){.story-cue{right:120px}}
+@media(max-height:430px) and (orientation:landscape){.story-cue strong{font-size:12px;white-space:nowrap}.story-cue{max-width:144px}}

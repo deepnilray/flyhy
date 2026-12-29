@@ -1,0 +1,37 @@
+import {bindRenderTerrain} from '../data/render-terrain-binding.js';
+import {prepareCoastalRenderContract,installCoastalRenderContract} from '../data/coastal-render-contract.js';
+const DEFAULTS=Object.freeze({quality:'low',postQuality:'low',light:'day',weather:'clear',skyGuides:'off',season:'auto',toneCurve:'aces',aoMode:'off',giMode:'off',renderPath:'forward',ssrMode:'off',antiAlias:'taa',shadowMode:'pcf',waterModel:'classic',skylineMode:'cards',skylineCurvature:'on',atmosphere:'auto',mistQuality:'auto'});
+async function readRows(baseURL){
+ const r=await fetch(new URL('data/full-terrain-errors.json',baseURL));if(!r.ok)throw Error('Required terrain survey data unavailable');
+ const bytes=await r.arrayBuffer(),sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');
+ if(sha!=='886585a9678802a78f8e4ef38db1072d4bd3bdce0637071dba917cc309ca7503')throw Error('Terrain survey table integrity failed');
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+export async function createRenderer({canvas,state,terrain,baseURL=document.baseURI,onLost=()=>{},settings={}}){
+ if(!terrain.terrainInfo().verified)throw Error('Finalize terrain before visual allocation');
+ bindRenderTerrain({rawHeight:terrain.rawHeight,mappedSurface:terrain.mappedSurface,detailResolution:terrain.detailResolution});
+ const [{installTerrainErrorRows},{WebGLView},{loadFlyhyAssets}]=await Promise.all([
+  import('../../source-v19/terrain-stream.js'),import('../../source-v19/visual.js'),import('../../source-v19/flyhy-assets.js')
+ ]);
+ installTerrainErrorRows(await readRows(baseURL));
+ // Actual original, licensed and independently digest-checked assets.
+ const [assets,coastData]=await Promise.all([loadFlyhyAssets(),prepareCoastalRenderContract({quality:settings.quality})]);
+ const view=new WebGLView(canvas,state,{...DEFAULTS,...settings},assets);
+ const coast=installCoastalRenderContract(view,coastData,terrain);
+ view.frame(state,0,true);
+ if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
+ const lost=e=>{e.preventDefault();onLost(Error('WebGL context was lost. Retry the engine startup.'));};
+ canvas.addEventListener('webglcontextlost',lost,{once:true}); 
+ const resize=()=>view.resize();window.addEventListener('resize',resize);
+ return Object.freeze({
+  name:'V19 editable Three.js renderer + V48 authoritative terrain binding',
+  draw:(pose,dt,force=false,metrics)=>view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force),
+  surfaceHeight:(x,z)=>coast.surfaceHeight(x,z),
+  coastCode:(x,z)=>coast.sampleCode(x,z),
+  prepareSafety:(state,dt,force=false)=>view.terrain.prepareSafety(state,dt,force),
+  obstacleTop:(x,z)=>view.coastalRoofHeight?.(x,z)??-Infinity,
+  setEnvironment:environment=>view.applySettings({...view.settings,...environment}),
+  resize,info:()=>({...view.info(),coastalRender:coast.info()}),
+  dispose(){window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);coast.dispose();view.renderer.dispose()}
+ });
+}

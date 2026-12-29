@@ -1,0 +1,51 @@
+import {createFullFlightDynamics} from '../core/full-flight-dynamics.js';
+import {instrumentReadout} from "../core/instruments.js";
+// Transitional opaque V48 / FLY-017 solver; all callers see the named contract.
+// This module is deliberately the only caller of minified release exports.
+import * as release from './release-physics/chunk-Z7LI7W3I.js';
+import {MAP_SCALE} from './release-physics/world-units.js';
+import {toProjected,toWorld} from '../data/world-frame.js';
+const EXPECTED_MANIFEST_HASH='346c6b4c598f60ab3e4cb60a1c1a63816becd5f17b899d543a0959405cf24a50';
+async function getJson(url){const r=await fetch(url);if(!r.ok)throw Error('Required data '+r.status+' '+url);return r.json();}
+async function sha(b){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('')}
+export function makeFlightRelease(){
+ if(MAP_SCALE!==1||release.a(1)!==1||release.b(1)!==1)throw Error('Solver coordinate contract mismatch');
+ let initialized=false,campaignSurface=null;const fullFlight=createFullFlightDynamics(release);
+ const adapter={
+  name:'Editable full-flight dynamics + V48 geometry/accessible bridge',
+  async prepare({baseURL=document.baseURI,manifest,pack,onProgress}={}){
+   if(initialized)throw Error('World is already finalized');
+   manifest??=await getJson(new URL('data/full-terrain-manifest.json',baseURL));
+   if(await sha(new TextEncoder().encode(JSON.stringify(manifest)))!==EXPECTED_MANIFEST_HASH)throw Error('Terrain manifest provenance check failed');
+   await release.c({manifest,pack,baseURL,version:'engine-rebuild-48',onProgress});
+   const info=release.d();
+   if(info.mode!=='full'||!info.complete||!info.verified||!info.ridgePatch?.active)throw Error('Verified full terrain with ridge is required for engine prototype');
+   initialized=true;
+   return info;
+  },
+  terrainInfo:()=>release.d(),
+  rawHeight:(x,z)=>release.o.lofotenHeight(x,z),
+  surfaceHeight:(x,z)=>release.E(x,z),
+  mappedSurface:(x,z)=>release.n(x,z),
+  detailResolution:(x,z)=>release.l(x,z),
+  sampleProjected(e,n){const p=toWorld(e,n);return release.o.lofotenHeight(p.x,p.z)},
+  worldToProjected:(x,z)=>toProjected(x,z),
+  spawn({departure='coast',aircraft='jet',mode='accessible'}={}){
+   if(!initialized)throw Error('Prepare terrain before spawning aircraft');
+   return mode==='full'?fullFlight.initialize(release.seedFlight(departure,aircraft),release.geometryPolicy):release.N(departure,aircraft,mode);
+  },
+  step(state,cmd,dt){if(!initialized)throw Error('Prepare terrain before stepping');return state.physicsMode==='full'?fullFlight.step(state,cmd,dt,release.geometryPolicy):release.P(state,cmd,dt);},
+  instruments:state=>instrumentReadout(state,state.physicsMode==='full'?fullFlight.instruments(state.tas??state.speed,state.y):release.L(state)),
+  setCampaignSurface:sample=>{if(typeof sample!=='function')throw TypeError('Campaign surface sampler required');campaignSurface=sample},
+  campaignWorld:()=>Object.freeze({terrainHeight:(x,z)=>campaignSurface?campaignSurface(x,z):release.E(x,z),safeBeacon:release.G,beacons:release.s,
+   physicalMetres:release.b,sourceUnits:release.a,inAirfield:release.B,onRunway:release.C,
+   surfaceElevation:release.D,nearestAirfield:release.z,aircraftProfiles:release.J,helle:release.x,leknes:release.p}),
+  maritimeWeather:state=>release.f({time:state.time,x:state.x,z:state.z}),
+  environmentCommand(state,environment){const weather=environment?.weather??'clear';
+   const maritime=weather==='maritime'?release.f({time:state.time,x:state.x,z:state.z}):null;
+   return {weather,...(maritime?{wind:maritime.wind,wetness:maritime.wet}:{})};
+  },
+  airfields: Object.freeze([release.x,release.p]), points:()=>release.s
+ };
+ return Object.freeze(adapter);
+}

@@ -1,0 +1,73 @@
+{
+  "registry": {
+    "assets": {
+      "red-cottage": {
+        "status": "ready",
+        "id": "red-cottage",
+        "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+        "license": "CC0-1.0",
+        "author": "Tevy",
+        "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+        "url": null,
+        "embedded": true
+      }
+    },
+    "uniqueSources": 1,
+    "sourceBytes": 155268,
+    "parses": 1
+  },
+  "sourceBounds": {
+    "min": [
+      -4.824999809265137,
+      -0.2003256846758763,
+      -3.6148937977924334
+    ],
+    "max": [
+      4.824999809265137,
+      7.212624551782314,
+      5.199893597520827
+    ]
+  },
+  "original": {
+    "buildings": 9608,
+    "plinths": 103869,
+    "contactStrips": 93268,
+    "obstacles": 9608,
+    "obstacleHash": "9466a4dde9d2869f5fa151b4d9f1e6c317a00b04f4671fb9ad0ab21daae8f871"
+  },
+  "modified": {
+    "buildings": 9608,
+    "plinths": 103869,
+    "contactStrips": 93268,
+    "obstacles": 9608,
+    "obstacleHash": "9466a4dde9d2869f5fa151b4d9f1e6c317a00b04f4671fb9ad0ab21daae8f871"
+  },
+  "cabins": {
+    "id": "red-cottage",
+    "placed": 41,
+    "batches": 11,
+    "visible": 0,
+    "instanceTriangles": 38212,
+    "perSectorCap": 6,
+    "source": {
+      "id": "red-cottage",
+      "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+      "license": "CC0-1.0",
+      "author": "Tevy",
+      "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+      "url": null,
+      "embedded": true
+    },
+    "footprint": "mapped rectangle, 2% inner clearance; no mapped geometry/collision change"
+  },
+  "placements": 41,
+  "elapsedMs": 11756.189535,
+  "fit": {
+    "outside": 0,
+    "checked": 328,
+    "maxBaseError": 4.440892098500626e-16,
+    "maxRoofError": 1.7763568394002505e-15
+  },
+  "nearVisible": 9,
+  "farVisible": 0
+}

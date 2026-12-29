@@ -1,0 +1,65 @@
+{
+  "width": 2280,
+  "height": 2300,
+  "east": 439002.5,
+  "north": 7558097.5,
+  "step": 5,
+  "orientation": "north-down",
+  "codes": {
+    "UNKNOWN": 0,
+    "UNCERTAIN": 32,
+    "DRY": 128,
+    "SEA": 255,
+    "LAKE": 64
+  },
+  "bounds": [
+    439000,
+    7546600,
+    450400,
+    7558100
+  ],
+  "source": "V47 exact positive N50 polygons, holes respected, 0.15m conservative boundary guard + raw native N50 marine class and negative complete verified source DTM. Global guarded mask fallback for stable dry; no unproven sea inferred from absent vector.",
+  "sha256": "15d80b81dc893488c5b461e8492832dd1210a8fa3447ecddd6b379181628c382",
+  "gzipSha256": "2310c4316fe390c27e981ca8bbab0e41fc9b4a362e74d4d142ef3e5e710f83bb",
+  "bytes": 5244000,
+  "gzipBytes": 65065,
+  "globalCounts": {
+    "32": 104386,
+    "64": 8053,
+    "128": 1326507,
+    "255": 3805054
+  },
+  "considered": 5736,
+  "boundChecked": 664010,
+  "checks": 432867,
+  "blockedSource": 37001,
+  "seaVectorConflicts": 0,
+  "full": {
+    "mode": "full",
+    "complete": true,
+    "verified": true,
+    "readyTiles": 86,
+    "zeroTiles": 118,
+    "decodedBytes": 45337227,
+    "packBytes": 7543543,
+    "coreCells": 500,
+    "quantum": 0.25,
+    "sourceCells": 49680000,
+    "mappedDrySourcePercent": 100,
+    "active10mCells": 7287889,
+    "changedCells": 8047054,
+    "ridgePatch": {
+      "active": true,
+      "source": "Kartverket NHM DTM",
+      "step": 4.9975,
+      "compressedBytes": 164272,
+      "decodedBytes": 321602,
+      "bounds": {
+        "minE": 490450.5,
+        "maxE": 492449.5,
+        "minN": 7581600.5,
+        "maxN": 7583599.5
+      }
+    }
+  }
+}

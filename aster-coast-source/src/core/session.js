@@ -1,0 +1,62 @@
+import {SimulationClock} from './clock.js';
+import {pilotCommand} from './pilot-command.js';
+import {createAccessibleController} from './accessible-command.js';
+import {departureAdvisory} from './departure-advisory.js';
+// A session owns authoritative motion; view renders a sampled read-only pose.
+export function createSession({flight,view,input,hud,initialState,onError=()=>{},onStep=()=>{},audio=null,chart=null}){
+ let state=initialState,running=false,paused=true,raf=0,lastFrame=0,lastDraw=-Infinity,dirty=true,failed=false;
+ const views=['wide','clear','panel'];let cockpitView='wide';
+ try{const saved=globalThis.localStorage?.getItem('aster-coast-cockpit-view');if(views.includes(saved))cockpitView=saved}catch{}
+ let environment={weather:'clear',light:'day'};state.cockpitView=cockpitView;
+ const profiles=flight.campaignWorld?.()?.aircraftProfiles??{};
+ const accessibleCommand=createAccessibleController(name=>profiles[name]);
+ let priorPhase=state.phase,departedAt=null;
+ const clock=new SimulationClock({
+  state,
+  readCommand:()=>pilotCommand(input.read()),
+  step:(current,command,dt)=>flight.step(current,{...flight.environmentCommand?.(current,environment),...accessibleCommand(current,command),
+    ...(Number.isFinite(command.throttleSet)?{}:Number.isFinite(command.powerNudge)?{throttleSet:Math.max(0,Math.min(1,current.throttle+command.powerNudge))}:{}),
+    ...(command.gearToggle&&current.physicsMode==="full"&&current.aircraft==="jet"?{gear:current.gearTarget===0?1:0}:{}),
+    ...(command.flapsToggle&&current.physicsMode==="full"&&current.aircraft!=="concorde"?{flaps:((Math.round((current.flapTarget??0)*2)+1)%3)/2}:{}),
+    surfaceHeight:view.surfaceHeight,obstacleTop:view.obstacleTop
+  },dt),
+  onStep:(committed,tick,command)=>{if(priorPhase!=='airborne'&&committed.phase==='airborne')departedAt=committed.time;if(committed.phase!=='airborne')departedAt=null;priorPhase=committed.phase;onStep(committed,tick,command)}
+ });
+ function fail(e,ms=performance.now()){
+  if(failed)return;failed=true;running=false;paused=true;clock.setPaused(true,ms);input.releaseAll();cancelAnimationFrame(raf);audio?.pause(true);hud.setRunning(false);onError(e);
+ }
+ function frame(ms){
+  if(failed)return;
+  try{
+   const frameDt=Math.min(.05,Math.max(0,(ms-lastFrame)/1000));lastFrame=ms;
+   if(!paused)view.prepareSafety?.(state,frameDt);
+   clock.advance(ms);
+   const metrics=flight.instruments(state);if(dirty||!paused&&ms-lastDraw>=1000/30){view.draw(clock.renderPose(),paused?0:frameDt,dirty,metrics);lastDraw=ms;dirty=false}
+   hud.update(state,metrics,clock.telemetry(),{departureAdvisory:departureAdvisory(state,view,departedAt)});
+   audio?.update(state,{dt:frameDt,active:running&&!paused,hidden:document.hidden,weather:environment.weather,rainStrength:environment.weather==='maritime'?flight.maritimeWeather?.(state)?.rain:undefined,gear:state.physicsMode==="full"?state.gear:null});
+   if(running)chart?.update(state,ms);
+   raf=requestAnimationFrame(frame);
+  }catch(e){fail(e,ms);}
+ }
+ function setPaused(value,now=performance.now()){
+  value=Boolean(value);if(value===paused)return;paused=value;dirty=true;clock.setPaused(value,now);input.releaseAll();if(value)audio?.pause();
+ }
+ // Visibility pauses simulation without catching up elapsed hidden wall time.
+ const blur=()=>{input.releaseAll();if(running)setPaused(true)};
+ const hidden=()=>{if(document.hidden)blur()};
+ document.addEventListener('visibilitychange',hidden);window.addEventListener('blur',blur);
+ const resize=()=>{dirty=true};window.addEventListener('resize',resize);
+ clock.setPaused(true,performance.now());raf=requestAnimationFrame(frame);
+ return Object.freeze({
+  start(){if(running||failed)return;running=true;hud.setRunning(true);setPaused(false)},
+  togglePause(){if(running)setPaused(!paused)},
+  stop(){if(failed)return;running=false;setPaused(true);hud.setRunning(false);dirty=true;input.releaseAll()},
+  setEnvironment(next){if(failed)return;environment={...next};view.setEnvironment?.(environment);dirty=true},
+  cycleCockpitView(){if(failed||!running)return cockpitView;cockpitView=views[(views.indexOf(cockpitView)+1)%views.length];state.cockpitView=cockpitView;try{globalThis.localStorage?.setItem('aster-coast-cockpit-view',cockpitView)}catch{}state.cam='cockpit';dirty=true;try{view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}return cockpitView},
+  toggleCamera(){if(failed||!running)return;try{state.cam=state.cam==="cockpit"?"chase":"cockpit";view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}},
+  reset(next){if(failed)return;if(!next)throw Error('Reset requires a new aircraft state');try{state=next;priorPhase=state.phase;departedAt=null;state.cam='cockpit';state.cockpitView=cockpitView;clock.reset(performance.now(),state);clock.setPaused(paused,performance.now());input.releaseAll();view.prepareSafety?.(state,0,true);view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}},
+  abort:fail,
+  dispose(){cancelAnimationFrame(raf);document.removeEventListener('visibilitychange',hidden);window.removeEventListener('blur',blur);window.removeEventListener('resize',resize);input.dispose();audio?.dispose();chart?.dispose();view.dispose()},
+  snapshot:()=>({state:structuredClone(state),clock:clock.telemetry(),running,paused,failed,renderer:view.info(),terrain:flight.terrainInfo(),audio:audio?.info()})
+ });
+}

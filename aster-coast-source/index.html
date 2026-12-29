@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aster Coast</title>
+</head>
+<body>
+<canvas id="scene" aria-label="First person real-terrain cockpit"></canvas>
+<header class="instruments" aria-label="Primary instruments">
+ <div><small id="speed-kind">SPD · KT</small><strong id="ias">—</strong></div>
+ <div><small id="heading-kind">HDG · °</small><strong id="hdg">—</strong></div>
+ <div><small>ALT · FT</small><strong id="alt">—</strong></div>
+ <div><small>V/S · FPM</small><strong id="vs">—</strong></div>
+</header>
+<div class="phase" id="phase">PREFLIGHT</div>
+<div id="warning" class="warning" role="status" hidden></div>
+<div id="pilot-cue" class="pilot-cue" hidden></div>
+<section class="input-bank left" aria-label="Primary flight controls">
+ <div class="stick" data-joystick aria-label="Flight stick; pull back to raise nose, push forward to lower nose" role="group"><i></i></div>
+ <div class="digital-flight">
+ <span id="bank-readout" class="bank-readout">LEVEL</span>
+ <button data-control="pitchDown" aria-label="Push forward, nose down">↑</button>
+ <div class="roll-buttons"><button data-control="rollLeft" aria-label="Roll left">←</button><button data-control="rollRight" aria-label="Roll right">→</button></div>
+ <button data-control="pitchUp" aria-label="Pull back, nose up">↓</button>
+ <div class="rudder-buttons"><button data-control="rudderLeft" aria-label="Rudder left">YAW L</button><button data-control="rudderRight" aria-label="Rudder right">YAW R</button></div>
+ </div>
+</section>
+<section class="input-bank right" aria-label="Power and configuration">
+ <div class="power-bank">
+  <button data-control="powerUp" aria-label="Increase throttle by five percent">+</button>
+  <div class="throttle-lever" data-throttle role="slider" tabindex="0" aria-label="Throttle power" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+   <span class="throttle-fill"></span><span class="throttle-handle"></span>
+  </div>
+  <output id="power">0%</output><button data-control="powerDown" aria-label="Decrease throttle by five percent">−</button>
+ </div>
+ <div class="configuration-bank">
+  <button data-control="gear" aria-label="Toggle gear">GEAR <output id="gear-state">DN</output></button>
+  <button data-control="flaps" aria-label="Cycle flaps">FLAP <output id="flap-state">0%</output></button>
+  <button data-control="trimUp" aria-label="Hold nose up trim">TRIM+</button><output id="trim-state" class="trim-state">0.0°</output><button data-control="trimDown" aria-label="Hold nose down trim">TRIM−</button>
+  <button data-control="brake" aria-label="Wheel brakes">BRK</button>
+ </div>
+</section>
+<section class="launch" aria-label="Flight setup">
+ <div class="eyebrow">ASTER COAST</div>
+ <div class="setup">
+  <label><span>DEPARTURE</span><select id="departure"><option value="coast">Coast • airborne</option><option value="airport">Svolvær Helle</option><option value="leknes">Leknes</option></select></label>
+  <label><span>AIRCRAFT</span><select id="aircraft"><option value="jet">J-12</option><option value="prop">Touring prop</option><option value="concorde">Concorde</option></select></label>
+  <label><span>SIMULATION</span><select id="flight-mode"><option value="accessible">Accessible</option><option value="full">Full physics</option></select></label>
+  <label id="weather-choice"><span>WEATHER</span><select id="weather-select"><option value="clear">Clear</option><option value="maritime">Variable coastal</option><option value="overcast">Overcast</option><option value="rain">Rain</option></select></label>
+  <label id="light-choice"><span>TIME</span><select id="light-select"><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
+ </div>
+ <button id="start" disabled>TAKE FLIGHT</button>
+ <button id="fullscreen" type="button" hidden>FULLSCREEN</button>
+ <div class="flight-actions"><button id="pause" disabled>PAUSE</button><button id="reset" disabled>RESET</button><button id="camera">VIEW</button><button id="look-view" aria-label="Wide cockpit. Switch to clear forward view">WIDE</button></div>
+</section>
+<section id="loading" class="loading" aria-live="polite"><div><h1>ASTER COAST</h1><p id="loading-text">Preparing verified region…</p><button id="retry" hidden>RETRY</button></div></section>
+<script type="module" src="./src/main.js"></script>
+</body></html>

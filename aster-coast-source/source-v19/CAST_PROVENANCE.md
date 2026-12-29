@@ -1,0 +1,4 @@
+# Flyhy V6 original airport cast
+Character design, garment modeling, materials, animation, staging and LOD: original Flyhy project by Deepnil Ray. The realistic low-poly reference reels are art-direction references only and are not included in the game.
+Generic anatomical face and hand topology adapted from MakeHuman project's official bundled base mesh, CC0 1.0 Universal (released September 2020). Copyright holders at release: Data Collection AB, Joel Palmius, Jonas Hauquier. Source: https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj and asset licence https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md. Only CC0 asset geometry was adapted, not AGPL application code.
+Five fictional adult roles retain the existing names and authored costume variations. No copied real person or social-media character likeness, texture, graphic or audio is used.

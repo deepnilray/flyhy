@@ -1,0 +1,6113 @@
+{
+  "qaOnly": true,
+  "actualProductionSessionStep": true,
+  "actualCampaign": true,
+  "actualStorage": true,
+  "actualWebGL2": true,
+  "errors": [],
+  "checkpoints": [
+    {
+      "frame": 0,
+      "tick": 2,
+      "time": 0.03333333333333333,
+      "phase": "parked",
+      "x": 0,
+      "y": 10.09145287551464,
+      "z": 462.5,
+      "warning": "",
+      "near": 0,
+      "speed": 0
+    },
+    {
+      "frame": 15,
+      "tick": 17,
+      "time": 0.2833333333333333,
+      "phase": "taxi",
+      "x": 0,
+      "y": 10.091429744732423,
+      "z": 462.49592049696344,
+      "warning": "",
+      "near": 0,
+      "speed": 0.05349072334977053
+    },
+    {
+      "frame": 431,
+      "tick": 433,
+      "time": 7.216666666666646,
+      "phase": "takeoff",
+      "x": 0,
+      "y": 9.649363904842026,
+      "z": 384.53016390253725,
+      "warning": "",
+      "near": 0,
+      "speed": 24.025487949015936
+    },
+    {
+      "frame": 799,
+      "tick": 801,
+      "time": 13.350000000000243,
+      "phase": "airborne",
+      "x": 0,
+      "y": 8.563719199662952,
+      "z": 171.21376633622722,
+      "warning": "",
+      "near": 0,
+      "speed": 40.49302747360172
+    },
+    {
+      "frame": 3600,
+      "tick": 3602,
+      "time": 60.03333333333121,
+      "phase": "airborne",
+      "x": 47.460089898692445,
+      "y": 184.34284735403415,
+      "z": -2448.4274992522646,
+      "warning": "",
+      "near": 183.14507046481964,
+      "speed": 60.09655615135837
+    },
+    {
+      "frame": 7200,
+      "tick": 7202,
+      "time": 120.0333333333278,
+      "phase": "airborne",
+      "x": -2228.1354594153977,
+      "y": 466.6152861718332,
+      "z": -2762.306002200476,
+      "warning": "",
+      "near": 427.96681292295284,
+      "speed": 61.17518844606803
+    },
+    {
+      "frame": 10800,
+      "tick": 10802,
+      "time": 180.03333333336874,
+      "phase": "airborne",
+      "x": -4684.985039873723,
+      "y": 745.1505450305717,
+      "z": -785.2058159253988,
+      "warning": "",
+      "near": 367.5164496774953,
+      "speed": 61.38392326695737
+    },
+    {
+      "frame": 14400,
+      "tick": 14402,
+      "time": 240.0333333334165,
+      "phase": "airborne",
+      "x": -7211.802718356067,
+      "y": 1017.8326408734545,
+      "z": 1249.8423107326255,
+      "warning": "",
+      "near": 717.0699436043512,
+      "speed": 61.811900691880545
+    },
+    {
+      "frame": 18000,
+      "tick": 18002,
+      "time": 300.0333333333891,
+      "phase": "airborne",
+      "x": -9991.61170844232,
+      "y": 1098.0529553895672,
+      "z": 3490.962100011471,
+      "warning": "",
+      "near": 810.1124179334907,
+      "speed": 68.86476464686854
+    },
+    {
+      "frame": 21600,
+      "tick": 21602,
+      "time": 360.03333333333455,
+      "phase": "airborne",
+      "x": -12891.728138307686,
+      "y": 1102.993344482404,
+      "z": 5832.2229156874,
+      "warning": "",
+      "near": 1033.8992353838014,
+      "speed": 69.43431437248628
+    },
+    {
+      "frame": 25200,
+      "tick": 25202,
+      "time": 420.03333333328,
+      "phase": "airborne",
+      "x": -15842.6814652633,
+      "y": 1103.28610310847,
+      "z": 8206.861128211256,
+      "warning": "",
+      "near": 808.0298586572616,
+      "speed": 69.46757471615778
+    },
+    {
+      "frame": 28800,
+      "tick": 28802,
+      "time": 480.0333333332254,
+      "phase": "airborne",
+      "x": -18847.520392705923,
+      "y": 1103.3034176462763,
+      "z": 10628.97438090782,
+      "warning": "",
+      "near": 1102.0310796114777,
+      "speed": 69.46954482418084
+    },
+    {
+      "frame": 32400,
+      "tick": 32402,
+      "time": 540.0333333331708,
+      "phase": "airborne",
+      "x": -21823.15139139539,
+      "y": 1078.704700702678,
+      "z": 13040.561369103387,
+      "warning": "",
+      "near": 1077.2703672819607,
+      "speed": 71.44740542899024
+    },
+    {
+      "frame": 36000,
+      "tick": 36002,
+      "time": 600.0333333331163,
+      "phase": "airborne",
+      "x": -24842.773951312487,
+      "y": 923.408046897341,
+      "z": 15486.714112224869,
+      "warning": "",
+      "near": 921.8855805345311,
+      "speed": 73.26281221419337
+    },
+    {
+      "frame": 39600,
+      "tick": 39602,
+      "time": 660.0333333330617,
+      "phase": "airborne",
+      "x": -27864.511536582006,
+      "y": 750.2049277316919,
+      "z": 17923.449870585704,
+      "warning": "",
+      "near": 748.6720366333608,
+      "speed": 73.25359477221832
+    },
+    {
+      "frame": 43200,
+      "tick": 43202,
+      "time": 720.0333333330071,
+      "phase": "airborne",
+      "x": -30897.491590029793,
+      "y": 575.6444935132855,
+      "z": 20368.80939939378,
+      "warning": "",
+      "near": 574.1043063173847,
+      "speed": 73.16608776459583
+    },
+    {
+      "frame": 46800,
+      "tick": 46802,
+      "time": 780.0333333329526,
+      "phase": "airborne",
+      "x": -33894.562218342566,
+      "y": 402.0720973038282,
+      "z": 22790.746566126956,
+      "warning": "",
+      "near": 400.52825594448336,
+      "speed": 73.01882615980293
+    },
+    {
+      "frame": 50400,
+      "tick": 50402,
+      "time": 840.033333332898,
+      "phase": "airborne",
+      "x": -36775.875428085346,
+      "y": 352.66900451762586,
+      "z": 25112.077666311427,
+      "warning": "",
+      "near": 176.47825963056582,
+      "speed": 69.09030707985177
+    },
+    {
+      "frame": 54000,
+      "tick": 54002,
+      "time": 900.0333333328434,
+      "phase": "airborne",
+      "x": -39767.430990722525,
+      "y": 198.42260170659648,
+      "z": 24811.601609835874,
+      "warning": "",
+      "near": 197.15786321574132,
+      "speed": 55.207262206532576
+    },
+    {
+      "frame": 57600,
+      "tick": 57602,
+      "time": 960.0333333327889,
+      "phase": "airborne",
+      "x": -41599.89660959345,
+      "y": 161.6560856457603,
+      "z": 23101.81003761861,
+      "warning": "",
+      "near": 155.2530779959202,
+      "speed": 42.68419485891549
+    },
+    {
+      "frame": 61200,
+      "tick": 61202,
+      "time": 1020.0333333327343,
+      "phase": "airborne",
+      "x": -41285.12305374037,
+      "y": 103.37832644095988,
+      "z": 20429.32472143954,
+      "warning": "",
+      "near": 101.94456832613305,
+      "speed": 47.40124857091554
+    },
+    {
+      "frame": 63791,
+      "tick": 63793,
+      "time": 1063.2166666660285,
+      "phase": "landed",
+      "x": -40737.21281084428,
+      "y": 22.956373144713705,
+      "z": 18518.48191982966,
+      "warning": "",
+      "near": 0,
+      "speed": 43.025274714525544
+    }
+  ],
+  "initial": {
+    "state": {
+      "x": 0,
+      "y": 10.09145287551464,
+      "z": 462.5,
+      "heading": 0,
+      "speed": 0,
+      "throttle": 0,
+      "aircraft": "prop",
+      "roll": 0,
+      "pitch": 0.19,
+      "vertical": 0,
+      "gamma": 0,
+      "rpm": 850,
+      "propPhase": 0,
+      "rollRate": 0,
+      "pitchRate": 0,
+      "yawRate": 0,
+      "load": 1,
+      "alpha": 0,
+      "dist": 0,
+      "time": 0,
+      "stall": false,
+      "stallGuard": false,
+      "controlRoll": 0,
+      "controlPitch": 0,
+      "near": 0,
+      "discovered": [],
+      "warning": "",
+      "collided": false,
+      "crashes": 0,
+      "cam": "cockpit",
+      "zoom": 1,
+      "pause": false,
+      "phase": "parked",
+      "departed": false,
+      "landings": 0,
+      "brake": false,
+      "landingSample": null
+    },
+    "clock": {
+      "tick": 0,
+      "time": 0,
+      "alpha": 0,
+      "totalDroppedSeconds": 0,
+      "paused": true,
+      "steps": 0,
+      "simulated": 0,
+      "dropped": 0,
+      "lagged": false
+    },
+    "running": false,
+    "paused": true,
+    "failed": false,
+    "renderer": {
+      "apronCloth": {
+        "active": false,
+        "vertices": 247,
+        "constraints": 1324,
+        "steps": 0,
+        "scope": "actual pinned Verlet cloth; optional decorative apron fixture"
+      },
+      "briefing": {
+        "enabled": true,
+        "active": false,
+        "loaded": false,
+        "mappedApron": null,
+        "characters": 0,
+        "hair": [],
+        "grounding": null
+      },
+      "frustum": {
+        "enabled": true,
+        "active": 9,
+        "visible": 6,
+        "culled": 3,
+        "terrainTriangles": 17408,
+        "visibleTerrainTriangles": 10496
+      },
+      "aircraft": "prop",
+      "jetGear": null,
+      "jetAsset": {
+        "name": "J-12",
+        "asset": {
+          "id": "citation-x-paf",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+          "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+          "url": "http://127.0.0.1:8930/assets/aircraft/citationx-paf.glb",
+          "embedded": false
+        },
+        "bindings": 49,
+        "gear": 1,
+        "publishedGeometry": true
+      },
+      "concordeAsset": {
+        "name": "Concorde",
+        "asset": {
+          "id": "concorde",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+          "url": "http://127.0.0.1:8930/assets/aircraft/concorde.glb",
+          "embedded": false
+        },
+        "bindings": 24,
+        "gear": 0,
+        "publishedGeometry": true
+      },
+      "concordeCockpit": {
+        "available": true,
+        "gauges": 16,
+        "drawsAdded": 2,
+        "sharedPower": true,
+        "source": "FGMEMBERS static shell; original live arcade indicators",
+        "updates": 1,
+        "ias": 355.9460395532805,
+        "mach": 0.6000382075992418,
+        "altitude": 5905.512,
+        "verticalSpeed": 0,
+        "power": 40
+      },
+      "activeAircraft": "prop",
+      "assetRegistry": {
+        "assets": {
+          "citation-x-cockpit": {
+            "status": "ready",
+            "id": "citation-x-cockpit",
+            "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+            "license": "GPL-2.0",
+            "author": "Syd Adams and PAF Team contributors",
+            "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+            "url": "http://127.0.0.1:8930/assets/aircraft/citationx-cockpit.glb",
+            "embedded": false
+          },
+          "citation-x-paf": {
+            "status": "ready",
+            "id": "citation-x-paf",
+            "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+            "license": "GPL-2.0",
+            "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+            "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+            "url": "http://127.0.0.1:8930/assets/aircraft/citationx-paf.glb",
+            "embedded": false
+          },
+          "red-cottage": {
+            "status": "ready",
+            "id": "red-cottage",
+            "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "tevy.dev",
+            "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+            "url": "http://127.0.0.1:8930/assets/scenery/red-cottage.glb",
+            "embedded": false
+          },
+          "concorde": {
+            "status": "ready",
+            "id": "concorde",
+            "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+            "license": "GPL-2.0",
+            "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+            "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+            "url": "http://127.0.0.1:8930/assets/aircraft/concorde.glb",
+            "embedded": false
+          },
+          "concorde-cockpit": {
+            "status": "ready",
+            "id": "concorde-cockpit",
+            "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+            "license": "GPL-2.0",
+            "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+            "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2",
+            "url": "http://127.0.0.1:8930/assets/aircraft/concorde-cockpit.glb",
+            "embedded": false
+          },
+          "young-spruce": {
+            "status": "ready",
+            "id": "young-spruce",
+            "source": "https://tevy.dev/models/young-spruce/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+            "url": "http://127.0.0.1:8930/assets/scenery/young-spruce.glb",
+            "embedded": false
+          },
+          "silver-birch": {
+            "status": "ready",
+            "id": "silver-birch",
+            "source": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+            "url": "http://127.0.0.1:8930/assets/scenery/silver-birch.glb",
+            "embedded": false
+          },
+          "wooden-jetty": {
+            "status": "ready",
+            "id": "wooden-jetty",
+            "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+            "url": "http://127.0.0.1:8930/assets/scenery/wooden-jetty.glb",
+            "embedded": false
+          }
+        },
+        "uniqueSources": 8,
+        "sourceBytes": 7976504,
+        "parses": 8
+      },
+      "contrails": {
+        "active": false,
+        "points": 0,
+        "temperature": 2.9344055563091547,
+        "strength": 0,
+        "model": "bounded world-fixed engine ice ribbons with 3D curl advection",
+        "nodeLimit": 144,
+        "maxWidth": 13.13
+      },
+      "jetOptics": {
+        "enabled": true,
+        "cabinMaterials": 0,
+        "displays": 8,
+        "wet": false,
+        "wetness": 0,
+        "detail": "low"
+      },
+      "jetMotion": {
+        "available": true,
+        "sourcePivotAnimation": true,
+        "bindings": 49,
+        "gear": 1,
+        "rollDeflection": 0,
+        "pitchDeflection": 0,
+        "yawDeflection": 0,
+        "flap": 0
+      },
+      "aircraftEffects": {
+        "enabled": false,
+        "total": 0,
+        "wing": 0,
+        "heat": 0,
+        "cold": 0,
+        "spray": 0,
+        "dust": 0,
+        "strengths": null
+      },
+      "landingScatter": {
+        "active": false,
+        "sampledFog": 0,
+        "model": "local world mist point samples, depth-tested feathered lamp beam"
+      },
+      "touchdownSmoke": {
+        "active": false,
+        "puffs": 0,
+        "events": 0,
+        "draws": 0
+      },
+      "propeller": {
+        "rpm": 850,
+        "displayPhase": 0,
+        "physicalPhase": 0
+      },
+      "cameraZoom": 1,
+      "landingLight": false,
+      "waterLOD": {
+        "detail": "low",
+        "altitude": 11.192806009255374
+      },
+      "cloudShadows": {
+        "enabled": true,
+        "quality": "low",
+        "time": 0
+      },
+      "staticCompression": [
+        {
+          "geometry": 288,
+          "vertices": 157458,
+          "bytesBefore": 3778992,
+          "bytesAfter": 1889496,
+          "bytesSaved": 1889496,
+          "converted": 184
+        },
+        {
+          "geometry": 1096,
+          "vertices": 2403855,
+          "bytesBefore": 57649512,
+          "bytesAfter": 28824756,
+          "bytesSaved": 28824756,
+          "converted": 618
+        }
+      ],
+      "skyLighting": {
+        "active": true,
+        "coefficients": 9,
+        "updates": 2,
+        "groundUsed": true,
+        "lastGround": [
+          0.24061793521884933,
+          0.30577241902356167,
+          0.20914522556036008
+        ],
+        "up": [
+          0.39599972917538523,
+          0.5130987347251713,
+          0.7171303626146162
+        ],
+        "down": [
+          0.1976251388922024,
+          0.20166738562014472,
+          0.20192835131887713
+        ],
+        "drawsAdded": 0,
+        "palette": {
+          "sun": "#d0d1d1",
+          "sky": "#afcbf1",
+          "ground": "#655f51"
+        },
+        "pmrem": {
+          "active": true,
+          "builds": 1,
+          "cache": 1,
+          "ms": 24.4000000001397,
+          "reason": "cached prefiltered procedural sky"
+        }
+      },
+      "ultraShadows": {
+        "active": false,
+        "reason": "quality",
+        "size": 0,
+        "span": 0,
+        "updates": 0
+      },
+      "cascadedShadows": {
+        "active": false,
+        "cascades": 0,
+        "updates": 0,
+        "reason": "disabled"
+      },
+      "indirectLighting": {
+        "mode": "off",
+        "active": false,
+        "updates": 0,
+        "receiverMaterials": 0,
+        "captureMeshes": 0,
+        "reason": "disabled",
+        "restorePending": 0,
+        "surfels": 0,
+        "occupied": 0,
+        "emitting": 0,
+        "maxFlux": 0,
+        "activeLPV": 0,
+        "activeProbe": 0,
+        "probeRays": 0,
+        "probeHits": 0,
+        "ms": 0
+      },
+      "advancedPaths": {
+        "supported": {
+          "mrt": true,
+          "fp16": true,
+          "blend": true
+        },
+        "deferred": {
+          "active": false,
+          "reason": "forward-bypass"
+        },
+        "oit": {
+          "active": false,
+          "reason": "forward-bypass"
+        }
+      },
+      "planarSea": {
+        "active": false,
+        "reason": "software-warmup",
+        "profile": "low",
+        "waterKind": "sea",
+        "planeY": 0,
+        "frames": 0,
+        "draws": 0,
+        "tris": 0,
+        "target": [
+          0,
+          0
+        ],
+        "allocation": false,
+        "error": null,
+        "weight": 0,
+        "renderedThisFrame": false,
+        "ageMs": 0,
+        "frameIntervalMs": 16.7,
+        "submitMs": 0
+      },
+      "ocean": {
+        "mode": "classic",
+        "flow": false,
+        "fft": false,
+        "fftSize": [
+          64,
+          64
+        ],
+        "updates": 0,
+        "imaginaryResidual": 0,
+        "costMs": 0,
+        "geometryDisplacement": false
+      },
+      "warmup": null,
+      "mode": "WebGL2",
+      "detail": "low",
+      "renderScale": 1,
+      "farScale": 1,
+      "software": true,
+      "triangles": 197802,
+      "calls": 134,
+      "terrainTiles": 9,
+      "streamPending": 2,
+      "streamBudget": {
+        "sorts": 2,
+        "steps": 2,
+        "budgetMs": 2,
+        "frameIntervalMs": 16.7,
+        "workMs": 2.5,
+        "paddedFovDeg": 215
+      },
+      "terrainCoverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 1946,
+        "baseVisible": 30,
+        "baseTriangles": 152448,
+        "masked": 9,
+        "activeVisible": 6,
+        "activeTriangles": 10496,
+        "liveDetail": 9,
+        "pending": 2,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 4194304,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "projected-dem-error",
+          "targetPx": 5.6,
+          "peakSelectedErrorPx": 11.6,
+          "visibleAboveTarget": 1,
+          "recentKept": 0,
+          "enhanced128Tiles": 0,
+          "pixelScale": 312,
+          "visibleCandidates": 32,
+          "refinedVisible": 3,
+          "peakBaseErrorPx": 11.6,
+          "baseKept": 16,
+          "expandedDetail": 1,
+          "requestedTriangles": 20352,
+          "triangleBudget": 44000,
+          "candidates": 4
+        },
+        "built": 9,
+        "reused": 0,
+        "morphs": 2,
+        "morphCount": 2,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 24,
+          "maxGap": 3.4456723585847566,
+          "visibleGap": 0,
+          "ms": 0.3,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "volumetric": false,
+      "cloudVolumeVisible": false,
+      "gpuParticles": 0,
+      "photo": null,
+      "finishing": {
+        "active": false,
+        "reason": "low post-quality",
+        "pixels": 0,
+        "samples": 0,
+        "passes": 0,
+        "drawOverhead": 0,
+        "sceneDraws": 134,
+        "sceneTriangles": 197802,
+        "postQuality": "low",
+        "skinScatter": {
+          "active": false,
+          "reason": "low post-quality",
+          "passes": 0,
+          "pixels": 0
+        },
+        "ultra": false,
+        "depth": false,
+        "effects": [],
+        "hdr": true,
+        "maxSamples": 4,
+        "forced": false,
+        "contactAO": {
+          "active": false,
+          "reason": "low post-quality",
+          "width": 0,
+          "height": 0,
+          "samples": 0,
+          "passes": 0
+        },
+        "bloom": {
+          "threshold": 0.85,
+          "strength": 0.25
+        },
+        "smaa": {
+          "active": false,
+          "reason": "inactive",
+          "passes": 0,
+          "lookupTables": null
+        },
+        "ssr": {
+          "active": false,
+          "receivers": 0,
+          "receiverDraws": 0,
+          "passes": 0,
+          "raySteps": 48,
+          "hitSize": [
+            0,
+            0
+          ],
+          "reason": "direct/low path"
+        },
+        "visibilityHints": {
+          "supported": true,
+          "active": false,
+          "issued": 0,
+          "completed": 0,
+          "occluded": 0,
+          "hintUses": 0,
+          "fogHints": 0,
+          "discardedStale": 0,
+          "reason": "idle",
+          "policy": "refinement-only; coarse geometry never removed",
+          "pending": 0,
+          "eligibleOccludedSectors": 0
+        },
+        "advanced": {
+          "supported": {
+            "mrt": true,
+            "fp16": true,
+            "blend": true
+          },
+          "deferred": {
+            "active": false,
+            "reason": "forward-bypass"
+          },
+          "oit": {
+            "active": false,
+            "reason": "forward-bypass"
+          }
+        }
+      },
+      "gpuProfile": {
+        "enabled": false,
+        "supported": false,
+        "label": null,
+        "failed": false,
+        "samples": 0,
+        "gpuMedianMs": null,
+        "gpuP95Ms": null,
+        "cpuSubmitMs": 0,
+        "memory": {
+          "geometries": 131,
+          "textures": 71,
+          "programs": 30
+        },
+        "pending": 0
+      },
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "golden",
+        "solarAltitude": 5.136426457994177,
+        "celestialAltitude": 5.136426457994177,
+        "aurora": false,
+        "precipitation": "rain",
+        "particles": 700,
+        "wetness": 0.8174970751515843,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 1,
+        "mist": {
+          "enabled": true,
+          "tier": "low",
+          "slices": 12,
+          "draws": 1,
+          "local": 0.027475754622225297,
+          "adapted": 0.027475754622225297,
+          "strength": 1.18,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0.23,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 0,
+          "relativeSpeed": 18.406792224611,
+          "shutter": 0.02,
+          "instances": 700,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata Vågan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestvågøy, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 0.000060081463743699715,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "celestial": {
+        "enabled": true,
+        "starCount": 0,
+        "night": false,
+        "moonFraction": null,
+        "moonAltitude": null,
+        "simulationUTC": null,
+        "starDraws": 0,
+        "constellationLinks": 0,
+        "constellations": false
+      },
+      "scenery": {
+        "shore": {
+          "triangles": 155532,
+          "vertices": 237207,
+          "polygons": 40763,
+          "omitted": 10100,
+          "bad": 0,
+          "chunks": 288,
+          "minFloor": 0.18,
+          "maxFloor": 0.85
+        },
+        "lakes": {
+          "known": 864,
+          "unknown": 326,
+          "polys": 864,
+          "triangles": 18871,
+          "skipped": 0,
+          "chunks": 225
+        },
+        "geographic": {
+          "footprints": 12109,
+          "buildings": 11970,
+          "skipped": 139,
+          "roadSegments": 5747,
+          "piers": 142,
+          "airway": 8,
+          "waterPolygons": 745,
+          "shoreMismatch": 0,
+          "groundEstimate": "dry perimeter quantile",
+          "farMesh": true,
+          "contactStrips": 116796,
+          "terrainAnchoredPlinths": 127455,
+          "inferredEaves": 4294,
+          "framedWindows": 2139,
+          "mappedConcreteAprons": 8,
+          "aoDecal": "alpha-faded terrain/apron-grounding strips, actual barycentric apron heights",
+          "pbrAtlas": "256x192 shared color/normal/roughness",
+          "materialKinds": 11,
+          "proceduralFloorWindows": true,
+          "facadeWindowDetail": "all walls shader-local frames; physical reveal/trim limited to mapped courtyard and central hillside district",
+          "roadTracks": true,
+          "wetSpecular": true,
+          "puddlePattern": true,
+          "rainSplashRings": true,
+          "windowDepthApproximation": true,
+          "concreteWorldJoints": true,
+          "wetPavementRoofRoughness": [
+            0.12,
+            0.235
+          ],
+          "wetNormalFlattening": true,
+          "dryPolishedRoadTracks": true,
+          "glassDielectricRoughness": 0.1,
+          "threeVisualTiers": true,
+          "lodHysteresis": true,
+          "mappedLandmarks": {
+            "football": 1,
+            "bridge": [
+              {
+                "length": 260.16786912999754,
+                "ends": [
+                  11.030837153484503,
+                  3.440733767175116
+                ],
+                "crest": 15.721961166471104,
+                "piers": 2,
+                "profile": "source-constrained inferred, terrain-end calibrated"
+              }
+            ],
+            "rorbuStyle": 211,
+            "pierSupports": 14,
+            "dryingRackLocations": 0
+          },
+          "cabinAsset": {
+            "id": "red-cottage",
+            "placed": 61,
+            "batches": 16,
+            "visible": 0,
+            "instanceTriangles": 56852,
+            "perSectorCap": 6,
+            "source": {
+              "id": "red-cottage",
+              "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+              "license": "CC0-1.0",
+              "author": "tevy.dev",
+              "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+              "url": "http://127.0.0.1:8930/assets/scenery/red-cottage.glb",
+              "embedded": false
+            },
+            "footprint": "mapped rectangle, 2% inner clearance; no mapped geometry/collision change"
+          },
+          "flatRoofTrimEdges": 1672,
+          "groundRejected": 2,
+          "jettyAsset": {
+            "placed": 5,
+            "visible": 0,
+            "batches": 4,
+            "triangles": 2065,
+            "source": {
+              "id": "wooden-jetty",
+              "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+              "license": "CC0-1.0",
+              "author": "Tevy",
+              "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+              "url": "http://127.0.0.1:8930/assets/scenery/wooden-jetty.glb",
+              "embedded": false
+            }
+          },
+          "inferredStreetLamps": 2543,
+          "lighting": {
+            "inferredLamps": 2543,
+            "visible": 0,
+            "activeRealLights": 0
+          }
+        },
+        "visibleSectors": 23,
+        "candidateTriangles": 40678
+      },
+      "textureQuality": {
+        "cap": 16,
+        "requested": 2,
+        "applied": 100
+      },
+      "terrainEffects": {
+        "skyline": {
+          "active": false,
+          "reason": "baking",
+          "alpha": 0,
+          "panoramas": 0,
+          "storedPixels": 0,
+          "terrainSamples": 0,
+          "resolution": [
+            960,
+            192
+          ],
+          "distances": [
+            [
+              14500,
+              24000
+            ],
+            [
+              24000,
+              36500
+            ],
+            [
+              36500,
+              58000
+            ]
+          ],
+          "eligibleSectors": 0,
+          "built": 0,
+          "progress": 2,
+          "bakeMs": 0,
+          "elapsedMs": 0,
+          "workMs": 2.3,
+          "curvature": false,
+          "curvatureDrop40km": 125.5688110178093,
+          "collisionUnchanged": true
+        },
+        "parallax": {
+          "mode": "off",
+          "atlas": 128,
+          "geometryDisplacement": false
+        },
+        "nearGround": {
+          "grass": 0,
+          "mossTriangles": 0,
+          "leavesOrMotes": "off",
+          "birds": 3,
+          "draws": 1,
+          "rebuildMs": 3.9,
+          "singleBlades": 0,
+          "grassCards": {
+            "cards": 0,
+            "blades": 0,
+            "triangles": 0,
+            "draws": 0,
+            "variants": 8,
+            "cache": 5,
+            "built": 5,
+            "pending": 11,
+            "rebuildMs": 3.3,
+            "maxBuildMs": 3.3,
+            "roads": 27545,
+            "excludedRoad": 0,
+            "excludedBuilding": 0,
+            "mode": "low",
+            "touch": {
+              "stamps": 0,
+              "peak": 0,
+              "resolution": [
+                64,
+                64
+              ],
+              "span": 24
+            },
+            "visibleChunks": 0,
+            "clumps": 0,
+            "reused": 0,
+            "rootContacts": 0,
+            "rootContactDraws": 0,
+            "groundedChunks": 0,
+            "maxRootCorrection": 0,
+            "nearFlowerClumps": 0
+          }
+        },
+        "airborneShadow": false,
+        "shore": {
+          "shown": 0,
+          "hidden": 0
+        },
+        "forestLOD": {
+          "visible": 100,
+          "detailed": 0,
+          "middle": 0,
+          "impostors": 100,
+          "clusters": 10,
+          "triangles": 400,
+          "authored": {
+            "trees": 0,
+            "triangles": 0,
+            "draws": 0,
+            "species": {
+              "spruce": 0,
+              "birch": 0
+            },
+            "available": [
+              "spruce",
+              "birch"
+            ]
+          },
+          "maxSubmittedDistance": 2499.821258506383,
+          "lodHandoff": [
+            410,
+            490,
+            2150,
+            2500
+          ],
+          "total": 94930,
+          "pool": 10,
+          "culledClusters": 1449,
+          "rootContacts": 0,
+          "rootTriangles": 0,
+          "contactDraws": 0,
+          "rootBuildMs": 0,
+          "groundedClusters": 7,
+          "maxAlignment": 0.001,
+          "alignmentMs": 2.2
+        }
+      }
+    },
+    "terrain": {
+      "mode": "full",
+      "complete": true,
+      "verified": true,
+      "readyTiles": 86,
+      "zeroTiles": 118,
+      "decodedBytes": 45337227,
+      "packBytes": 7543543,
+      "coreCells": 500,
+      "quantum": 0.25,
+      "sourceCells": 49680000,
+      "mappedDrySourcePercent": 100,
+      "active10mCells": 7287889,
+      "changedCells": 8047054,
+      "ridgePatch": {
+        "active": true,
+        "source": "Kartverket NHM DTM",
+        "step": 4.9975,
+        "compressedBytes": 164272,
+        "decodedBytes": 321602,
+        "bounds": {
+          "minE": 490450.5,
+          "maxE": 492449.5,
+          "minN": 7581600.5,
+          "maxN": 7583599.5
+        }
+      }
+    },
+    "playMode": "story",
+    "active": false,
+    "mission": {
+      "id": "letters-1",
+      "day": 1,
+      "totalDays": 7,
+      "leg": 0,
+      "legNumber": 1,
+      "legCount": 1,
+      "title": "A letter with no stamp",
+      "note": "Ingrid · operations manager",
+      "story": "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid checks the manifest and leaves tomorrow’s line blank.",
+      "briefing": "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid checks the manifest and leaves tomorrow’s line blank.",
+      "arrival": "Marta calls from the quay. Anders got his letter. Ingrid puts your name in pencil on tomorrow’s roster.",
+      "handoverWho": "Ingrid",
+      "handoverLine": "Post signed for. I’ve put you down for tomorrow. In pencil.",
+      "dispatcher": "Ingrid",
+      "dispatch": "“Eight parcels. One letter. One aircraft. I expect all three back in the records.”",
+      "decision": "Direct to Leknes, or log the optional Kabelvåg checkpoint if visibility allows. Both count.",
+      "routeOutcome": "",
+      "memory": "",
+      "cargo": "Island post and small parcels",
+      "departure": "airport",
+      "destination": "leknes",
+      "fromId": "airport",
+      "toId": "leknes",
+      "fromName": "Svolvær Airport (ENSH)",
+      "toName": "Leknes Airport (ENLK)",
+      "from": {
+        "id": "airport",
+        "icao": "ENSH",
+        "name": "Svolvær Airport (ENSH)",
+        "x": 0,
+        "z": 0
+      },
+      "to": {
+        "id": "leknes",
+        "icao": "ENLK",
+        "name": "Leknes Airport (ENLK)",
+        "x": -40834.08626009946,
+        "z": 18858.484896538335
+      },
+      "aircraft": "prop",
+      "recommendedAircraft": "prop",
+      "allowedAircraft": [
+        "prop",
+        "jet"
+      ],
+      "weather": "maritime",
+      "light": "golden",
+      "waypoints": [
+        {
+          "id": "beacon-2",
+          "index": 2,
+          "name": "Kabelvåg",
+          "x": -6951.993529177928,
+          "z": 5235.097549336223,
+          "y": 240,
+          "radius": 1500,
+          "vertical": 650,
+          "minClearance": 125,
+          "required": false
+        }
+      ],
+      "distance": 44978.49545383002,
+      "physicalDistanceMeters": 44978.49545383002,
+      "sourceDistanceMeters": 44978.49545383002,
+      "mapScale": 1,
+      "coordinateUnits": "source metres",
+      "status": "ready",
+      "attemptsThisLeg": 0,
+      "reason": ""
+    },
+    "campaign": {
+      "version": 1,
+      "day": 1,
+      "leg": 0,
+      "status": "ready",
+      "attempts": 0,
+      "attemptsThisLeg": 0,
+      "retries": 0,
+      "completed": [],
+      "attempt": null,
+      "reason": "",
+      "resumeNotice": ""
+    },
+    "journal": {
+      "seen": [],
+      "completed": {},
+      "history": []
+    },
+    "storyLock": false
+  },
+  "started": {
+    "state": {
+      "x": 0,
+      "y": 10.09145287551464,
+      "z": 462.5,
+      "heading": 0,
+      "speed": 0,
+      "throttle": 0,
+      "aircraft": "prop",
+      "roll": 0,
+      "pitch": 0.19,
+      "vertical": 0,
+      "gamma": 0,
+      "rpm": 850,
+      "propPhase": 1.48352986419518,
+      "rollRate": 0,
+      "pitchRate": 0,
+      "yawRate": 0,
+      "load": 1,
+      "alpha": 0,
+      "dist": 0,
+      "time": 0.016666666666666666,
+      "stall": false,
+      "stallGuard": false,
+      "controlRoll": 0,
+      "controlPitch": 0,
+      "near": 0,
+      "discovered": [],
+      "warning": "",
+      "collided": false,
+      "crashes": 0,
+      "cam": "cockpit",
+      "zoom": 1,
+      "pause": false,
+      "phase": "parked",
+      "departed": false,
+      "landings": 0,
+      "brake": false,
+      "landingSample": null,
+      "vx": 0,
+      "vz": 0,
+      "vy": 0,
+      "groundSpeed": 0,
+      "track": 0
+    },
+    "clock": {
+      "tick": 1,
+      "time": 0.016666666666666666,
+      "alpha": 0.9140000000000873,
+      "totalDroppedSeconds": 0,
+      "paused": false,
+      "steps": 1,
+      "simulated": 0.016666666666666666,
+      "dropped": 0,
+      "lagged": false
+    },
+    "running": true,
+    "paused": false,
+    "failed": false,
+    "renderer": {
+      "apronCloth": {
+        "active": false,
+        "vertices": 247,
+        "constraints": 1324,
+        "steps": 0,
+        "scope": "actual pinned Verlet cloth; optional decorative apron fixture"
+      },
+      "briefing": {
+        "enabled": true,
+        "active": false,
+        "loaded": false,
+        "mappedApron": null,
+        "characters": 0,
+        "hair": [],
+        "grounding": null
+      },
+      "frustum": {
+        "enabled": true,
+        "active": 10,
+        "visible": 7,
+        "culled": 3,
+        "terrainTriangles": 18048,
+        "visibleTerrainTriangles": 11136
+      },
+      "aircraft": "prop",
+      "jetGear": null,
+      "jetAsset": {
+        "name": "J-12",
+        "asset": {
+          "id": "citation-x-paf",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+          "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+          "url": "http://127.0.0.1:8930/assets/aircraft/citationx-paf.glb",
+          "embedded": false
+        },
+        "bindings": 49,
+        "gear": 1,
+        "publishedGeometry": true
+      },
+      "concordeAsset": {
+        "name": "Concorde",
+        "asset": {
+          "id": "concorde",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+          "url": "http://127.0.0.1:8930/assets/aircraft/concorde.glb",
+          "embedded": false
+        },
+        "bindings": 24,
+        "gear": 0,
+        "publishedGeometry": true
+      },
+      "concordeCockpit": {
+        "available": true,
+        "gauges": 16,
+        "drawsAdded": 2,
+        "sharedPower": true,
+        "source": "FGMEMBERS static shell; original live arcade indicators",
+        "updates": 1,
+        "ias": 355.9460395532805,
+        "mach": 0.6000382075992418,
+        "altitude": 5905.512,
+        "verticalSpeed": 0,
+        "power": 40
+      },
+      "activeAircraft": "prop",
+      "assetRegistry": {
+        "assets": {
+          "citation-x-cockpit": {
+            "status": "ready",
+            "id": "citation-x-cockpit",
+            "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+            "license": "GPL-2.0",
+            "author": "Syd Adams and PAF Team contributors",
+            "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+            "url": "http://127.0.0.1:8930/assets/aircraft/citationx-cockpit.glb",
+            "embedded": false
+          },
+          "citation-x-paf": {
+            "status": "ready",
+            "id": "citation-x-paf",
+            "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+            "license": "GPL-2.0",
+            "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+            "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+            "url": "http://127.0.0.1:8930/assets/aircraft/citationx-paf.glb",
+            "embedded": false
+          },
+          "red-cottage": {
+            "status": "ready",
+            "id": "red-cottage",
+            "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "tevy.dev",
+            "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+            "url": "http://127.0.0.1:8930/assets/scenery/red-cottage.glb",
+            "embedded": false
+          },
+          "concorde": {
+            "status": "ready",
+            "id": "concorde",
+            "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+            "license": "GPL-2.0",
+            "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+            "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+            "url": "http://127.0.0.1:8930/assets/aircraft/concorde.glb",
+            "embedded": false
+          },
+          "concorde-cockpit": {
+            "status": "ready",
+            "id": "concorde-cockpit",
+            "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+            "license": "GPL-2.0",
+            "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+            "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2",
+            "url": "http://127.0.0.1:8930/assets/aircraft/concorde-cockpit.glb",
+            "embedded": false
+          },
+          "young-spruce": {
+            "status": "ready",
+            "id": "young-spruce",
+            "source": "https://tevy.dev/models/young-spruce/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+            "url": "http://127.0.0.1:8930/assets/scenery/young-spruce.glb",
+            "embedded": false
+          },
+          "silver-birch": {
+            "status": "ready",
+            "id": "silver-birch",
+            "source": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+            "url": "http://127.0.0.1:8930/assets/scenery/silver-birch.glb",
+            "embedded": false
+          },
+          "wooden-jetty": {
+            "status": "ready",
+            "id": "wooden-jetty",
+            "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+            "url": "http://127.0.0.1:8930/assets/scenery/wooden-jetty.glb",
+            "embedded": false
+          }
+        },
+        "uniqueSources": 8,
+        "sourceBytes": 7976504,
+        "parses": 8
+      },
+      "contrails": {
+        "active": false,
+        "points": 0,
+        "temperature": 2.9344055563091547,
+        "strength": 0,
+        "model": "bounded world-fixed engine ice ribbons with 3D curl advection",
+        "nodeLimit": 144,
+        "maxWidth": 13.13
+      },
+      "jetOptics": {
+        "enabled": true,
+        "cabinMaterials": 0,
+        "displays": 8,
+        "wet": false,
+        "wetness": 0,
+        "detail": "low"
+      },
+      "jetMotion": {
+        "available": true,
+        "sourcePivotAnimation": true,
+        "bindings": 49,
+        "gear": 1,
+        "rollDeflection": 0,
+        "pitchDeflection": 0,
+        "yawDeflection": 0,
+        "flap": 0
+      },
+      "aircraftEffects": {
+        "enabled": false,
+        "total": 0,
+        "wing": 0,
+        "heat": 0,
+        "cold": 0,
+        "spray": 0,
+        "dust": 0,
+        "strengths": null
+      },
+      "landingScatter": {
+        "active": false,
+        "sampledFog": 0,
+        "model": "local world mist point samples, depth-tested feathered lamp beam"
+      },
+      "touchdownSmoke": {
+        "active": false,
+        "puffs": 0,
+        "events": 0,
+        "draws": 0
+      },
+      "propeller": {
+        "rpm": 850,
+        "displayPhase": 0.3895280000000042,
+        "physicalPhase": 0
+      },
+      "cameraZoom": 1,
+      "landingLight": false,
+      "waterLOD": {
+        "detail": "low",
+        "altitude": 11.192806009255374
+      },
+      "cloudShadows": {
+        "enabled": true,
+        "quality": "low",
+        "time": 0.06670000000000073
+      },
+      "staticCompression": [
+        {
+          "geometry": 288,
+          "vertices": 157458,
+          "bytesBefore": 3778992,
+          "bytesAfter": 1889496,
+          "bytesSaved": 1889496,
+          "converted": 184
+        },
+        {
+          "geometry": 1096,
+          "vertices": 2403855,
+          "bytesBefore": 57649512,
+          "bytesAfter": 28824756,
+          "bytesSaved": 28824756,
+          "converted": 618
+        }
+      ],
+      "skyLighting": {
+        "active": true,
+        "coefficients": 9,
+        "updates": 3,
+        "groundUsed": true,
+        "lastGround": [
+          0.24061793521884933,
+          0.30577241902356167,
+          0.20914522556036008
+        ],
+        "up": [
+          0.3961684937432086,
+          0.5130916912318121,
+          0.7167031903061841
+        ],
+        "down": [
+          0.19762438556273004,
+          0.20166719696642627,
+          0.20193243834083244
+        ],
+        "drawsAdded": 0,
+        "palette": {
+          "sun": "#d0d1d1",
+          "sky": "#afcbf1",
+          "ground": "#655f51"
+        },
+        "pmrem": {
+          "active": true,
+          "builds": 1,
+          "cache": 1,
+          "ms": 24.4000000001397,
+          "reason": "cached prefiltered procedural sky"
+        }
+      },
+      "ultraShadows": {
+        "active": false,
+        "reason": "quality",
+        "size": 0,
+        "span": 0,
+        "updates": 0
+      },
+      "cascadedShadows": {
+        "active": false,
+        "cascades": 0,
+        "updates": 0,
+        "reason": "disabled"
+      },
+      "indirectLighting": {
+        "mode": "off",
+        "active": false,
+        "updates": 0,
+        "receiverMaterials": 0,
+        "captureMeshes": 0,
+        "reason": "disabled",
+        "restorePending": 0,
+        "surfels": 0,
+        "occupied": 0,
+        "emitting": 0,
+        "maxFlux": 0,
+        "activeLPV": 0,
+        "activeProbe": 0,
+        "probeRays": 0,
+        "probeHits": 0,
+        "ms": 0
+      },
+      "advancedPaths": {
+        "supported": {
+          "mrt": true,
+          "fp16": true,
+          "blend": true
+        },
+        "deferred": {
+          "active": false,
+          "reason": "forward-bypass"
+        },
+        "oit": {
+          "active": false,
+          "reason": "forward-bypass"
+        }
+      },
+      "planarSea": {
+        "active": false,
+        "reason": "software-warmup",
+        "profile": "low",
+        "waterKind": "sea",
+        "planeY": 0,
+        "frames": 0,
+        "draws": 0,
+        "tris": 0,
+        "target": [
+          0,
+          0
+        ],
+        "allocation": false,
+        "error": null,
+        "weight": 0,
+        "renderedThisFrame": false,
+        "ageMs": 0,
+        "frameIntervalMs": 20.7,
+        "submitMs": 0
+      },
+      "ocean": {
+        "mode": "classic",
+        "flow": false,
+        "fft": false,
+        "fftSize": [
+          64,
+          64
+        ],
+        "updates": 0,
+        "imaginaryResidual": 0,
+        "costMs": 0,
+        "geometryDisplacement": false
+      },
+      "warmup": null,
+      "mode": "WebGL2",
+      "detail": "low",
+      "renderScale": 1,
+      "farScale": 1,
+      "software": true,
+      "triangles": 198250,
+      "calls": 135,
+      "terrainTiles": 10,
+      "streamPending": 1,
+      "streamBudget": {
+        "sorts": 3,
+        "steps": 5,
+        "budgetMs": 1.55,
+        "frameIntervalMs": 20,
+        "workMs": 1.8,
+        "paddedFovDeg": 215
+      },
+      "terrainCoverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 1946,
+        "baseVisible": 30,
+        "baseTriangles": 152256,
+        "masked": 10,
+        "activeVisible": 7,
+        "activeTriangles": 11136,
+        "liveDetail": 10,
+        "pending": 0,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 4194304,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "projected-dem-error",
+          "targetPx": 5.6,
+          "peakSelectedErrorPx": 11.6,
+          "visibleAboveTarget": 1,
+          "recentKept": 0,
+          "enhanced128Tiles": 0,
+          "pixelScale": 312,
+          "visibleCandidates": 32,
+          "refinedVisible": 3,
+          "peakBaseErrorPx": 11.6,
+          "baseKept": 16,
+          "expandedDetail": 1,
+          "requestedTriangles": 20352,
+          "triangleBudget": 44000,
+          "candidates": 4
+        },
+        "built": 10,
+        "reused": 0,
+        "morphs": 3,
+        "morphCount": 3,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 24,
+          "maxGap": 3.4456723585847566,
+          "visibleGap": 0,
+          "ms": 0,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "volumetric": false,
+      "cloudVolumeVisible": false,
+      "gpuParticles": 0,
+      "photo": null,
+      "finishing": {
+        "active": false,
+        "reason": "low post-quality",
+        "pixels": 0,
+        "samples": 0,
+        "passes": 0,
+        "drawOverhead": 0,
+        "sceneDraws": 135,
+        "sceneTriangles": 198250,
+        "postQuality": "low",
+        "skinScatter": {
+          "active": false,
+          "reason": "low post-quality",
+          "passes": 0,
+          "pixels": 0
+        },
+        "ultra": false,
+        "depth": false,
+        "effects": [],
+        "hdr": true,
+        "maxSamples": 4,
+        "forced": false,
+        "contactAO": {
+          "active": false,
+          "reason": "low post-quality",
+          "width": 0,
+          "height": 0,
+          "samples": 0,
+          "passes": 0
+        },
+        "bloom": {
+          "threshold": 0.85,
+          "strength": 0.25
+        },
+        "smaa": {
+          "active": false,
+          "reason": "inactive",
+          "passes": 0,
+          "lookupTables": null
+        },
+        "ssr": {
+          "active": false,
+          "receivers": 0,
+          "receiverDraws": 0,
+          "passes": 0,
+          "raySteps": 48,
+          "hitSize": [
+            0,
+            0
+          ],
+          "reason": "direct/low path"
+        },
+        "visibilityHints": {
+          "supported": true,
+          "active": false,
+          "issued": 0,
+          "completed": 0,
+          "occluded": 0,
+          "hintUses": 0,
+          "fogHints": 0,
+          "discardedStale": 0,
+          "reason": "idle",
+          "policy": "refinement-only; coarse geometry never removed",
+          "pending": 0,
+          "eligibleOccludedSectors": 0
+        },
+        "advanced": {
+          "supported": {
+            "mrt": true,
+            "fp16": true,
+            "blend": true
+          },
+          "deferred": {
+            "active": false,
+            "reason": "forward-bypass"
+          },
+          "oit": {
+            "active": false,
+            "reason": "forward-bypass"
+          }
+        }
+      },
+      "gpuProfile": {
+        "enabled": false,
+        "supported": false,
+        "label": null,
+        "failed": false,
+        "samples": 0,
+        "gpuMedianMs": null,
+        "gpuP95Ms": null,
+        "cpuSubmitMs": 0,
+        "memory": {
+          "geometries": 132,
+          "textures": 73,
+          "programs": 30
+        },
+        "pending": 0
+      },
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "golden",
+        "solarAltitude": 5.136426457994177,
+        "celestialAltitude": 5.136426457994177,
+        "aurora": false,
+        "precipitation": "rain",
+        "particles": 700,
+        "wetness": 0.8174970751515843,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 1,
+        "mist": {
+          "enabled": true,
+          "tier": "low",
+          "slices": 12,
+          "draws": 1,
+          "local": 0.02746399786584009,
+          "adapted": 0.02747552095515284,
+          "strength": 1.18,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0.23,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 0,
+          "relativeSpeed": 18.406792224611,
+          "shutter": 0.02,
+          "instances": 700,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata Vågan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestvågøy, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 0.000060081463743699715,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "celestial": {
+        "enabled": true,
+        "starCount": 0,
+        "night": false,
+        "moonFraction": null,
+        "moonAltitude": null,
+        "simulationUTC": null,
+        "starDraws": 0,
+        "constellationLinks": 0,
+        "constellations": false
+      },
+      "scenery": {
+        "shore": {
+          "triangles": 155532,
+          "vertices": 237207,
+          "polygons": 40763,
+          "omitted": 10100,
+          "bad": 0,
+          "chunks": 288,
+          "minFloor": 0.18,
+          "maxFloor": 0.85
+        },
+        "lakes": {
+          "known": 864,
+          "unknown": 326,
+          "polys": 864,
+          "triangles": 18871,
+          "skipped": 0,
+          "chunks": 225
+        },
+        "geographic": {
+          "footprints": 12109,
+          "buildings": 11970,
+          "skipped": 139,
+          "roadSegments": 5747,
+          "piers": 142,
+          "airway": 8,
+          "waterPolygons": 745,
+          "shoreMismatch": 0,
+          "groundEstimate": "dry perimeter quantile",
+          "farMesh": true,
+          "contactStrips": 116796,
+          "terrainAnchoredPlinths": 127455,
+          "inferredEaves": 4294,
+          "framedWindows": 2139,
+          "mappedConcreteAprons": 8,
+          "aoDecal": "alpha-faded terrain/apron-grounding strips, actual barycentric apron heights",
+          "pbrAtlas": "256x192 shared color/normal/roughness",
+          "materialKinds": 11,
+          "proceduralFloorWindows": true,
+          "facadeWindowDetail": "all walls shader-local frames; physical reveal/trim limited to mapped courtyard and central hillside district",
+          "roadTracks": true,
+          "wetSpecular": true,
+          "puddlePattern": true,
+          "rainSplashRings": true,
+          "windowDepthApproximation": true,
+          "concreteWorldJoints": true,
+          "wetPavementRoofRoughness": [
+            0.12,
+            0.235
+          ],
+          "wetNormalFlattening": true,
+          "dryPolishedRoadTracks": true,
+          "glassDielectricRoughness": 0.1,
+          "threeVisualTiers": true,
+          "lodHysteresis": true,
+          "mappedLandmarks": {
+            "football": 1,
+            "bridge": [
+              {
+                "length": 260.16786912999754,
+                "ends": [
+                  11.030837153484503,
+                  3.440733767175116
+                ],
+                "crest": 15.721961166471104,
+                "piers": 2,
+                "profile": "source-constrained inferred, terrain-end calibrated"
+              }
+            ],
+            "rorbuStyle": 211,
+            "pierSupports": 14,
+            "dryingRackLocations": 0
+          },
+          "cabinAsset": {
+            "id": "red-cottage",
+            "placed": 61,
+            "batches": 16,
+            "visible": 0,
+            "instanceTriangles": 56852,
+            "perSectorCap": 6,
+            "source": {
+              "id": "red-cottage",
+              "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+              "license": "CC0-1.0",
+              "author": "tevy.dev",
+              "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+              "url": "http://127.0.0.1:8930/assets/scenery/red-cottage.glb",
+              "embedded": false
+            },
+            "footprint": "mapped rectangle, 2% inner clearance; no mapped geometry/collision change"
+          },
+          "flatRoofTrimEdges": 1672,
+          "groundRejected": 2,
+          "jettyAsset": {
+            "placed": 5,
+            "visible": 0,
+            "batches": 4,
+            "triangles": 2065,
+            "source": {
+              "id": "wooden-jetty",
+              "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+              "license": "CC0-1.0",
+              "author": "Tevy",
+              "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+              "url": "http://127.0.0.1:8930/assets/scenery/wooden-jetty.glb",
+              "embedded": false
+            }
+          },
+          "inferredStreetLamps": 2543,
+          "lighting": {
+            "inferredLamps": 2543,
+            "visible": 0,
+            "activeRealLights": 0
+          }
+        },
+        "visibleSectors": 23,
+        "candidateTriangles": 40678
+      },
+      "textureQuality": {
+        "cap": 16,
+        "requested": 2,
+        "applied": 100
+      },
+      "terrainEffects": {
+        "skyline": {
+          "active": false,
+          "reason": "baking",
+          "alpha": 0,
+          "panoramas": 0,
+          "storedPixels": 0,
+          "terrainSamples": 0,
+          "resolution": [
+            960,
+            192
+          ],
+          "distances": [
+            [
+              14500,
+              24000
+            ],
+            [
+              24000,
+              36500
+            ],
+            [
+              36500,
+              58000
+            ]
+          ],
+          "eligibleSectors": 0,
+          "built": 0,
+          "progress": 9,
+          "bakeMs": 0,
+          "elapsedMs": 0,
+          "workMs": 2.2,
+          "curvature": false,
+          "curvatureDrop40km": 125.5688110178093,
+          "collisionUnchanged": true
+        },
+        "parallax": {
+          "mode": "off",
+          "atlas": 128,
+          "geometryDisplacement": false
+        },
+        "nearGround": {
+          "grass": 0,
+          "mossTriangles": 0,
+          "leavesOrMotes": "off",
+          "birds": 3,
+          "draws": 1,
+          "rebuildMs": 0.6,
+          "singleBlades": 0,
+          "grassCards": {
+            "cards": 0,
+            "blades": 0,
+            "triangles": 0,
+            "draws": 0,
+            "variants": 8,
+            "cache": 11,
+            "built": 11,
+            "pending": 5,
+            "rebuildMs": 0,
+            "maxBuildMs": 3.3,
+            "roads": 27545,
+            "excludedRoad": 0,
+            "excludedBuilding": 0,
+            "mode": "low",
+            "touch": {
+              "stamps": 0,
+              "peak": 0,
+              "resolution": [
+                64,
+                64
+              ],
+              "span": 24
+            },
+            "visibleChunks": 0,
+            "clumps": 0,
+            "reused": 0,
+            "rootContacts": 0,
+            "rootContactDraws": 0,
+            "groundedChunks": 0,
+            "maxRootCorrection": 0,
+            "nearFlowerClumps": 0
+          }
+        },
+        "airborneShadow": false,
+        "shore": {
+          "shown": 0,
+          "hidden": 0
+        },
+        "forestLOD": {
+          "visible": 100,
+          "detailed": 0,
+          "middle": 0,
+          "impostors": 100,
+          "clusters": 10,
+          "triangles": 400,
+          "authored": {
+            "trees": 0,
+            "triangles": 0,
+            "draws": 0,
+            "species": {
+              "spruce": 0,
+              "birch": 0
+            },
+            "available": [
+              "spruce",
+              "birch"
+            ]
+          },
+          "maxSubmittedDistance": 2499.82090084436,
+          "lodHandoff": [
+            410,
+            490,
+            2150,
+            2500
+          ],
+          "total": 94930,
+          "pool": 10,
+          "culledClusters": 1449,
+          "rootContacts": 0,
+          "rootTriangles": 0,
+          "contactDraws": 0,
+          "rootBuildMs": 0,
+          "groundedClusters": 3,
+          "maxAlignment": 1.329,
+          "alignmentMs": 0.7
+        }
+      }
+    },
+    "terrain": {
+      "mode": "full",
+      "complete": true,
+      "verified": true,
+      "readyTiles": 86,
+      "zeroTiles": 118,
+      "decodedBytes": 45337227,
+      "packBytes": 7543543,
+      "coreCells": 500,
+      "quantum": 0.25,
+      "sourceCells": 49680000,
+      "mappedDrySourcePercent": 100,
+      "active10mCells": 7287889,
+      "changedCells": 8047054,
+      "ridgePatch": {
+        "active": true,
+        "source": "Kartverket NHM DTM",
+        "step": 4.9975,
+        "compressedBytes": 164272,
+        "decodedBytes": 321602,
+        "bounds": {
+          "minE": 490450.5,
+          "maxE": 492449.5,
+          "minN": 7581600.5,
+          "maxN": 7583599.5
+        }
+      }
+    },
+    "playMode": "story",
+    "active": true,
+    "mission": {
+      "id": "letters-1",
+      "day": 1,
+      "totalDays": 7,
+      "leg": 0,
+      "legNumber": 1,
+      "legCount": 1,
+      "title": "A letter with no stamp",
+      "note": "Ingrid · operations manager",
+      "story": "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid checks the manifest and leaves tomorrow’s line blank.",
+      "briefing": "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid checks the manifest and leaves tomorrow’s line blank.",
+      "arrival": "Marta calls from the quay. Anders got his letter. Ingrid puts your name in pencil on tomorrow’s roster.",
+      "handoverWho": "Ingrid",
+      "handoverLine": "Post signed for. I’ve put you down for tomorrow. In pencil.",
+      "dispatcher": "Ingrid",
+      "dispatch": "“Eight parcels. One letter. One aircraft. I expect all three back in the records.”",
+      "decision": "Direct to Leknes, or log the optional Kabelvåg checkpoint if visibility allows. Both count.",
+      "routeOutcome": "",
+      "memory": "",
+      "cargo": "Island post and small parcels",
+      "departure": "airport",
+      "destination": "leknes",
+      "fromId": "airport",
+      "toId": "leknes",
+      "fromName": "Svolvær Airport (ENSH)",
+      "toName": "Leknes Airport (ENLK)",
+      "from": {
+        "id": "airport",
+        "icao": "ENSH",
+        "name": "Svolvær Airport (ENSH)",
+        "x": 0,
+        "z": 0
+      },
+      "to": {
+        "id": "leknes",
+        "icao": "ENLK",
+        "name": "Leknes Airport (ENLK)",
+        "x": -40834.08626009946,
+        "z": 18858.484896538335
+      },
+      "aircraft": "prop",
+      "recommendedAircraft": "prop",
+      "allowedAircraft": [
+        "prop",
+        "jet"
+      ],
+      "weather": "maritime",
+      "light": "golden",
+      "waypoints": [
+        {
+          "id": "beacon-2",
+          "index": 2,
+          "name": "Kabelvåg",
+          "x": -6951.993529177928,
+          "z": 5235.097549336223,
+          "y": 240,
+          "radius": 1500,
+          "vertical": 650,
+          "minClearance": 125,
+          "required": false
+        }
+      ],
+      "distance": 44978.49545383002,
+      "physicalDistanceMeters": 44978.49545383002,
+      "sourceDistanceMeters": 44978.49545383002,
+      "mapScale": 1,
+      "coordinateUnits": "source metres",
+      "status": "active",
+      "attemptsThisLeg": 1,
+      "reason": ""
+    },
+    "campaign": {
+      "version": 1,
+      "day": 1,
+      "leg": 0,
+      "status": "active",
+      "attempts": 1,
+      "attemptsThisLeg": 1,
+      "retries": 0,
+      "completed": [],
+      "attempt": {
+        "missionId": "letters-1",
+        "aircraft": "prop",
+        "initialized": true,
+        "departed": false,
+        "visited": [],
+        "last": {
+          "x": 0,
+          "y": 10.09145287551464,
+          "z": 462.5,
+          "speed": 0,
+          "time": 0.016666666666666666,
+          "dist": 0,
+          "phase": "parked",
+          "landings": 0,
+          "crashes": 0
+        },
+        "startTime": 0,
+        "distance": 0,
+        "airborneTime": 0,
+        "touchdown": null,
+        "brakingSeen": false,
+        "baselineLandings": 0,
+        "baselineCrashes": 0
+      },
+      "reason": "",
+      "resumeNotice": ""
+    },
+    "journal": {
+      "seen": [],
+      "completed": {},
+      "history": []
+    },
+    "storyLock": true
+  },
+  "replay": {
+    "ticks": 64248,
+    "phase": "landed",
+    "remainingRunning": false,
+    "clock": {
+      "tick": 64249,
+      "time": 1070.8166666666666,
+      "alpha": 0,
+      "totalDroppedSeconds": 0,
+      "paused": true,
+      "steps": 1,
+      "simulated": 0.016666666666666666,
+      "dropped": 0,
+      "lagged": false
+    }
+  },
+  "completed": {
+    "state": {
+      "x": -40693.354607398556,
+      "y": 22.80098138034817,
+      "z": 18362.709864132376,
+      "heading": 0.3154299649765375,
+      "speed": 0.5662514692736665,
+      "throttle": 0,
+      "aircraft": "prop",
+      "roll": -2.661596819306111e-19,
+      "pitch": 0.18999999999999984,
+      "vertical": 0,
+      "gamma": 0,
+      "rpm": 850.0000316497399,
+      "propPhase": 5.217441530787976,
+      "rollRate": 0,
+      "pitchRate": 0,
+      "yawRate": -1.5505204868501904e-7,
+      "load": 1,
+      "alpha": 0,
+      "dist": 61375.748883580665,
+      "time": 1070.8166666660215,
+      "stall": false,
+      "stallGuard": false,
+      "controlRoll": -4.135796867143338e-56,
+      "controlPitch": -1.2295239453706536e-41,
+      "near": 0,
+      "discovered": [],
+      "warning": "",
+      "collided": false,
+      "crashes": 0,
+      "cam": "cockpit",
+      "zoom": 1,
+      "pause": false,
+      "phase": "landed",
+      "departed": true,
+      "landings": 1,
+      "brake": true,
+      "landingSample": {
+        "time": 1063.2166666660285,
+        "x": -40737.21281084428,
+        "y": 22.951781425441077,
+        "z": 18518.48191982966,
+        "aircraft": "prop",
+        "runway": "leknes",
+        "runwayName": "Leknes Airport",
+        "speed": 43.025274714525544,
+        "tas": 40.91891388573092,
+        "sinkRate": 1.2211847152450037,
+        "trackError": 0.0039327758241824995,
+        "vertical": -1.2493498425567744,
+        "bank": -0.008478764664076462,
+        "pitch": 0.12937391393399933,
+        "heading": 0.13083047644009796,
+        "headingError": -0.15040343201788722,
+        "lateralOffset": -1.2972147897874464,
+        "thresholdDistance": 843.9849298241805
+      },
+      "vx": 0.1756655045921818,
+      "vz": -0.5383143662869868,
+      "vy": -0.00037046466581412,
+      "groundSpeed": 0.5662514692736665,
+      "track": 0.3154299649765375,
+      "boundaryLimited": false,
+      "forwardWarningAt": 1063.0666666660286,
+      "forwardRisk": true,
+      "boundaryWarning": false,
+      "boundaryDistance": 27248.341938986443,
+      "boundarySeconds": 699.2030647095434,
+      "touchdownControls": {
+        "target": 0.1946914385402357,
+        "pitchReleased": true,
+        "armed": false
+      }
+    },
+    "clock": {
+      "tick": 64249,
+      "time": 1070.8166666666666,
+      "alpha": 0,
+      "totalDroppedSeconds": 0,
+      "paused": true,
+      "steps": 0,
+      "simulated": 0,
+      "dropped": 0,
+      "lagged": false
+    },
+    "running": false,
+    "paused": true,
+    "failed": false,
+    "renderer": {
+      "apronCloth": {
+        "active": false,
+        "vertices": 247,
+        "constraints": 1324,
+        "steps": 0,
+        "scope": "actual pinned Verlet cloth; optional decorative apron fixture"
+      },
+      "briefing": {
+        "enabled": true,
+        "active": false,
+        "loaded": false,
+        "mappedApron": null,
+        "characters": 0,
+        "hair": [],
+        "grounding": null
+      },
+      "frustum": {
+        "enabled": true,
+        "active": 0,
+        "visible": 0,
+        "culled": 0,
+        "terrainTriangles": 0,
+        "visibleTerrainTriangles": 0
+      },
+      "aircraft": "prop",
+      "jetGear": null,
+      "jetAsset": {
+        "name": "J-12",
+        "asset": {
+          "id": "citation-x-paf",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+          "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+          "url": "http://127.0.0.1:8930/assets/aircraft/citationx-paf.glb",
+          "embedded": false
+        },
+        "bindings": 49,
+        "gear": 1,
+        "publishedGeometry": true
+      },
+      "concordeAsset": {
+        "name": "Concorde",
+        "asset": {
+          "id": "concorde",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+          "url": "http://127.0.0.1:8930/assets/aircraft/concorde.glb",
+          "embedded": false
+        },
+        "bindings": 24,
+        "gear": 0,
+        "publishedGeometry": true
+      },
+      "concordeCockpit": {
+        "available": true,
+        "gauges": 16,
+        "drawsAdded": 2,
+        "sharedPower": true,
+        "source": "FGMEMBERS static shell; original live arcade indicators",
+        "updates": 1,
+        "ias": 355.9460395532805,
+        "mach": 0.6000382075992418,
+        "altitude": 5905.512,
+        "verticalSpeed": 0,
+        "power": 40
+      },
+      "activeAircraft": "prop",
+      "assetRegistry": {
+        "assets": {
+          "citation-x-cockpit": {
+            "status": "ready",
+            "id": "citation-x-cockpit",
+            "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+            "license": "GPL-2.0",
+            "author": "Syd Adams and PAF Team contributors",
+            "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+            "url": "http://127.0.0.1:8930/assets/aircraft/citationx-cockpit.glb",
+            "embedded": false
+          },
+          "citation-x-paf": {
+            "status": "ready",
+            "id": "citation-x-paf",
+            "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+            "license": "GPL-2.0",
+            "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+            "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+            "url": "http://127.0.0.1:8930/assets/aircraft/citationx-paf.glb",
+            "embedded": false
+          },
+          "red-cottage": {
+            "status": "ready",
+            "id": "red-cottage",
+            "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "tevy.dev",
+            "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+            "url": "http://127.0.0.1:8930/assets/scenery/red-cottage.glb",
+            "embedded": false
+          },
+          "concorde": {
+            "status": "ready",
+            "id": "concorde",
+            "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+            "license": "GPL-2.0",
+            "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+            "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+            "url": "http://127.0.0.1:8930/assets/aircraft/concorde.glb",
+            "embedded": false
+          },
+          "concorde-cockpit": {
+            "status": "ready",
+            "id": "concorde-cockpit",
+            "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+            "license": "GPL-2.0",
+            "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+            "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2",
+            "url": "http://127.0.0.1:8930/assets/aircraft/concorde-cockpit.glb",
+            "embedded": false
+          },
+          "young-spruce": {
+            "status": "ready",
+            "id": "young-spruce",
+            "source": "https://tevy.dev/models/young-spruce/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+            "url": "http://127.0.0.1:8930/assets/scenery/young-spruce.glb",
+            "embedded": false
+          },
+          "silver-birch": {
+            "status": "ready",
+            "id": "silver-birch",
+            "source": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+            "url": "http://127.0.0.1:8930/assets/scenery/silver-birch.glb",
+            "embedded": false
+          },
+          "wooden-jetty": {
+            "status": "ready",
+            "id": "wooden-jetty",
+            "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+            "url": "http://127.0.0.1:8930/assets/scenery/wooden-jetty.glb",
+            "embedded": false
+          }
+        },
+        "uniqueSources": 8,
+        "sourceBytes": 7976504,
+        "parses": 8
+      },
+      "contrails": {
+        "active": false,
+        "points": 0,
+        "temperature": 2.851793621027737,
+        "strength": 0,
+        "model": "bounded world-fixed engine ice ribbons with 3D curl advection",
+        "nodeLimit": 144,
+        "maxWidth": 13.13
+      },
+      "jetOptics": {
+        "enabled": true,
+        "cabinMaterials": 0,
+        "displays": 8,
+        "wet": false,
+        "wetness": 0,
+        "detail": "low"
+      },
+      "jetMotion": {
+        "available": true,
+        "sourcePivotAnimation": true,
+        "bindings": 49,
+        "gear": 1,
+        "rollDeflection": 0,
+        "pitchDeflection": 0,
+        "yawDeflection": 0,
+        "flap": 0
+      },
+      "aircraftEffects": {
+        "enabled": false,
+        "total": 0,
+        "wing": 0,
+        "heat": 0,
+        "cold": 0,
+        "spray": 0,
+        "dust": 0,
+        "strengths": null
+      },
+      "landingScatter": {
+        "active": false,
+        "sampledFog": 0,
+        "model": "local world mist point samples, depth-tested feathered lamp beam"
+      },
+      "touchdownSmoke": {
+        "active": false,
+        "puffs": 0,
+        "events": 0,
+        "draws": 0
+      },
+      "propeller": {
+        "rpm": 850.0000316497399,
+        "displayPhase": 0.3895280000000042,
+        "physicalPhase": 5.217441530787976
+      },
+      "cameraZoom": 1,
+      "landingLight": false,
+      "waterLOD": {
+        "detail": "low",
+        "altitude": 23.902334514088903
+      },
+      "cloudShadows": {
+        "enabled": true,
+        "quality": "low",
+        "time": 0.06670000000000073
+      },
+      "staticCompression": [
+        {
+          "geometry": 288,
+          "vertices": 157458,
+          "bytesBefore": 3778992,
+          "bytesAfter": 1889496,
+          "bytesSaved": 1889496,
+          "converted": 184
+        },
+        {
+          "geometry": 1096,
+          "vertices": 2403855,
+          "bytesBefore": 57649512,
+          "bytesAfter": 28824756,
+          "bytesSaved": 28824756,
+          "converted": 618
+        }
+      ],
+      "skyLighting": {
+        "active": true,
+        "coefficients": 9,
+        "updates": 22,
+        "groundUsed": true,
+        "lastGround": [
+          0.23568373246568317,
+          0.299604665582104,
+          0.20456346586099153
+        ],
+        "up": [
+          0.3957210818411312,
+          0.5131134056185507,
+          0.7178055399043327
+        ],
+        "down": [
+          0.1976269339103553,
+          0.2016684438033306,
+          0.20191258354223193
+        ],
+        "drawsAdded": 0,
+        "palette": {
+          "sun": "#d0d1d1",
+          "sky": "#afcbf1",
+          "ground": "#655f51"
+        },
+        "pmrem": {
+          "active": true,
+          "builds": 1,
+          "cache": 1,
+          "ms": 24.4000000001397,
+          "reason": "cached prefiltered procedural sky"
+        }
+      },
+      "ultraShadows": {
+        "active": false,
+        "reason": "quality",
+        "size": 0,
+        "span": 0,
+        "updates": 0
+      },
+      "cascadedShadows": {
+        "active": false,
+        "cascades": 0,
+        "updates": 0,
+        "reason": "disabled"
+      },
+      "indirectLighting": {
+        "mode": "off",
+        "active": false,
+        "updates": 0,
+        "receiverMaterials": 0,
+        "captureMeshes": 0,
+        "reason": "disabled",
+        "restorePending": 0,
+        "surfels": 0,
+        "occupied": 0,
+        "emitting": 0,
+        "maxFlux": 0,
+        "activeLPV": 0,
+        "activeProbe": 0,
+        "probeRays": 0,
+        "probeHits": 0,
+        "ms": 0
+      },
+      "advancedPaths": {
+        "supported": {
+          "mrt": true,
+          "fp16": true,
+          "blend": true
+        },
+        "deferred": {
+          "active": false,
+          "reason": "forward-bypass"
+        },
+        "oit": {
+          "active": false,
+          "reason": "forward-bypass"
+        }
+      },
+      "planarSea": {
+        "active": false,
+        "reason": "software-warmup",
+        "profile": "low",
+        "waterKind": "sea",
+        "planeY": 0,
+        "frames": 0,
+        "draws": 0,
+        "tris": 0,
+        "target": [
+          0,
+          0
+        ],
+        "allocation": false,
+        "error": null,
+        "weight": 0,
+        "renderedThisFrame": false,
+        "ageMs": 0,
+        "frameIntervalMs": 20.7,
+        "submitMs": 0
+      },
+      "ocean": {
+        "mode": "classic",
+        "flow": false,
+        "fft": false,
+        "fftSize": [
+          64,
+          64
+        ],
+        "updates": 0,
+        "imaginaryResidual": 0,
+        "costMs": 0,
+        "geometryDisplacement": false
+      },
+      "warmup": null,
+      "mode": "WebGL2",
+      "detail": "low",
+      "renderScale": 1,
+      "farScale": 1,
+      "software": true,
+      "triangles": 475468,
+      "calls": 211,
+      "terrainTiles": 0,
+      "streamPending": 16,
+      "streamBudget": {
+        "sorts": 26,
+        "steps": 28,
+        "budgetMs": 1.55,
+        "frameIntervalMs": 20,
+        "workMs": 1.6,
+        "paddedFovDeg": 215
+      },
+      "terrainCoverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 1946,
+        "baseVisible": 83,
+        "baseTriangles": 360832,
+        "masked": 0,
+        "activeVisible": 0,
+        "activeTriangles": 0,
+        "liveDetail": 0,
+        "pending": 15,
+        "cache": 11,
+        "cacheBytes": 616911,
+        "cacheBudgetBytes": 4194304,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "projected-dem-error",
+          "targetPx": 5.6,
+          "peakSelectedErrorPx": 6.2,
+          "visibleAboveTarget": 0,
+          "recentKept": 7,
+          "enhanced128Tiles": 0,
+          "pixelScale": 312,
+          "visibleCandidates": 32,
+          "refinedVisible": 0,
+          "peakBaseErrorPx": 6.2,
+          "baseKept": 28,
+          "expandedDetail": 5,
+          "requestedTriangles": 33536,
+          "triangleBudget": 44000,
+          "candidates": 7
+        },
+        "built": 13,
+        "reused": 0,
+        "morphs": 0,
+        "morphCount": 10,
+        "preemptions": 0,
+        "safety": {
+          "built": 38,
+          "evicted": 33,
+          "probes": 24,
+          "maxGap": 8.190817681201636,
+          "visibleGap": 0,
+          "ms": 0.1,
+          "active": 5,
+          "revision": 71
+        }
+      },
+      "volumetric": false,
+      "cloudVolumeVisible": false,
+      "gpuParticles": 0,
+      "photo": null,
+      "finishing": {
+        "active": false,
+        "reason": "low post-quality",
+        "pixels": 0,
+        "samples": 0,
+        "passes": 0,
+        "drawOverhead": 0,
+        "sceneDraws": 211,
+        "sceneTriangles": 475468,
+        "postQuality": "low",
+        "skinScatter": {
+          "active": false,
+          "reason": "low post-quality",
+          "passes": 0,
+          "pixels": 0
+        },
+        "ultra": false,
+        "depth": false,
+        "effects": [],
+        "hdr": true,
+        "maxSamples": 4,
+        "forced": false,
+        "contactAO": {
+          "active": false,
+          "reason": "low post-quality",
+          "width": 0,
+          "height": 0,
+          "samples": 0,
+          "passes": 0
+        },
+        "bloom": {
+          "threshold": 0.85,
+          "strength": 0.25
+        },
+        "smaa": {
+          "active": false,
+          "reason": "inactive",
+          "passes": 0,
+          "lookupTables": null
+        },
+        "ssr": {
+          "active": false,
+          "receivers": 0,
+          "receiverDraws": 0,
+          "passes": 0,
+          "raySteps": 48,
+          "hitSize": [
+            0,
+            0
+          ],
+          "reason": "direct/low path"
+        },
+        "visibilityHints": {
+          "supported": true,
+          "active": false,
+          "issued": 0,
+          "completed": 0,
+          "occluded": 0,
+          "hintUses": 0,
+          "fogHints": 0,
+          "discardedStale": 0,
+          "reason": "idle",
+          "policy": "refinement-only; coarse geometry never removed",
+          "pending": 0,
+          "eligibleOccludedSectors": 0
+        },
+        "advanced": {
+          "supported": {
+            "mrt": true,
+            "fp16": true,
+            "blend": true
+          },
+          "deferred": {
+            "active": false,
+            "reason": "forward-bypass"
+          },
+          "oit": {
+            "active": false,
+            "reason": "forward-bypass"
+          }
+        }
+      },
+      "gpuProfile": {
+        "enabled": false,
+        "supported": false,
+        "label": null,
+        "failed": false,
+        "samples": 0,
+        "gpuMedianMs": null,
+        "gpuP95Ms": null,
+        "cpuSubmitMs": 0,
+        "memory": {
+          "geometries": 673,
+          "textures": 74,
+          "programs": 31
+        },
+        "pending": 0
+      },
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "golden",
+        "solarAltitude": 5.136426457994177,
+        "celestialAltitude": 5.136426457994177,
+        "aurora": false,
+        "precipitation": "rain",
+        "particles": 700,
+        "wetness": 0.6535696463216112,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 1,
+        "mist": {
+          "enabled": true,
+          "tier": "low",
+          "slices": 12,
+          "draws": 1,
+          "local": 0.12663782149942995,
+          "adapted": 0.02747552095515284,
+          "strength": 1.18,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0.23,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 0.5662514692736665,
+          "relativeSpeed": 18.428879189099582,
+          "shutter": 0.02,
+          "instances": 700,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata Vågan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestvågøy, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 0.000060081463743699715,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "celestial": {
+        "enabled": true,
+        "starCount": 0,
+        "night": false,
+        "moonFraction": null,
+        "moonAltitude": null,
+        "simulationUTC": null,
+        "starDraws": 0,
+        "constellationLinks": 0,
+        "constellations": false
+      },
+      "scenery": {
+        "shore": {
+          "triangles": 155532,
+          "vertices": 237207,
+          "polygons": 40763,
+          "omitted": 10100,
+          "bad": 0,
+          "chunks": 288,
+          "minFloor": 0.18,
+          "maxFloor": 0.85
+        },
+        "lakes": {
+          "known": 864,
+          "unknown": 326,
+          "polys": 864,
+          "triangles": 18871,
+          "skipped": 0,
+          "chunks": 225
+        },
+        "geographic": {
+          "footprints": 12109,
+          "buildings": 11970,
+          "skipped": 139,
+          "roadSegments": 5747,
+          "piers": 142,
+          "airway": 8,
+          "waterPolygons": 745,
+          "shoreMismatch": 0,
+          "groundEstimate": "dry perimeter quantile",
+          "farMesh": true,
+          "contactStrips": 116796,
+          "terrainAnchoredPlinths": 127455,
+          "inferredEaves": 4294,
+          "framedWindows": 2139,
+          "mappedConcreteAprons": 8,
+          "aoDecal": "alpha-faded terrain/apron-grounding strips, actual barycentric apron heights",
+          "pbrAtlas": "256x192 shared color/normal/roughness",
+          "materialKinds": 11,
+          "proceduralFloorWindows": true,
+          "facadeWindowDetail": "all walls shader-local frames; physical reveal/trim limited to mapped courtyard and central hillside district",
+          "roadTracks": true,
+          "wetSpecular": true,
+          "puddlePattern": true,
+          "rainSplashRings": true,
+          "windowDepthApproximation": true,
+          "concreteWorldJoints": true,
+          "wetPavementRoofRoughness": [
+            0.12,
+            0.235
+          ],
+          "wetNormalFlattening": true,
+          "dryPolishedRoadTracks": true,
+          "glassDielectricRoughness": 0.1,
+          "threeVisualTiers": true,
+          "lodHysteresis": true,
+          "mappedLandmarks": {
+            "football": 1,
+            "bridge": [
+              {
+                "length": 260.16786912999754,
+                "ends": [
+                  11.030837153484503,
+                  3.440733767175116
+                ],
+                "crest": 15.721961166471104,
+                "piers": 2,
+                "profile": "source-constrained inferred, terrain-end calibrated"
+              }
+            ],
+            "rorbuStyle": 211,
+            "pierSupports": 14,
+            "dryingRackLocations": 0
+          },
+          "cabinAsset": {
+            "id": "red-cottage",
+            "placed": 61,
+            "batches": 16,
+            "visible": 0,
+            "instanceTriangles": 56852,
+            "perSectorCap": 6,
+            "source": {
+              "id": "red-cottage",
+              "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+              "license": "CC0-1.0",
+              "author": "tevy.dev",
+              "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+              "url": "http://127.0.0.1:8930/assets/scenery/red-cottage.glb",
+              "embedded": false
+            },
+            "footprint": "mapped rectangle, 2% inner clearance; no mapped geometry/collision change"
+          },
+          "flatRoofTrimEdges": 1672,
+          "groundRejected": 2,
+          "jettyAsset": {
+            "placed": 5,
+            "visible": 0,
+            "batches": 4,
+            "triangles": 2065,
+            "source": {
+              "id": "wooden-jetty",
+              "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+              "license": "CC0-1.0",
+              "author": "Tevy",
+              "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+              "url": "http://127.0.0.1:8930/assets/scenery/wooden-jetty.glb",
+              "embedded": false
+            }
+          },
+          "inferredStreetLamps": 2543,
+          "lighting": {
+            "inferredLamps": 2543,
+            "visible": 0,
+            "activeRealLights": 0
+          }
+        },
+        "visibleSectors": 73,
+        "candidateTriangles": 159518
+      },
+      "textureQuality": {
+        "cap": 16,
+        "requested": 2,
+        "applied": 100
+      },
+      "terrainEffects": {
+        "skyline": {
+          "active": false,
+          "reason": "baking",
+          "alpha": 0,
+          "panoramas": 0,
+          "storedPixels": 0,
+          "terrainSamples": 0,
+          "resolution": [
+            960,
+            192
+          ],
+          "distances": [
+            [
+              14500,
+              24000
+            ],
+            [
+              24000,
+              36500
+            ],
+            [
+              36500,
+              58000
+            ]
+          ],
+          "eligibleSectors": 0,
+          "built": 0,
+          "progress": 62,
+          "bakeMs": 0,
+          "elapsedMs": 0,
+          "workMs": 2.3,
+          "curvature": false,
+          "curvatureDrop40km": 125.5688110178093,
+          "collisionUnchanged": true
+        },
+        "parallax": {
+          "mode": "off",
+          "atlas": 128,
+          "geometryDisplacement": false
+        },
+        "nearGround": {
+          "grass": 0,
+          "mossTriangles": 0,
+          "leavesOrMotes": "off",
+          "birds": 0,
+          "draws": 0,
+          "rebuildMs": 0.8,
+          "singleBlades": 0,
+          "grassCards": {
+            "cards": 0,
+            "blades": 0,
+            "triangles": 0,
+            "draws": 0,
+            "variants": 8,
+            "cache": 31,
+            "built": 31,
+            "pending": 12,
+            "rebuildMs": 0.2,
+            "maxBuildMs": 3.3,
+            "roads": 27545,
+            "excludedRoad": 0,
+            "excludedBuilding": 0,
+            "mode": "low",
+            "touch": {
+              "stamps": 0,
+              "peak": 0,
+              "resolution": [
+                64,
+                64
+              ],
+              "span": 24
+            },
+            "visibleChunks": 0,
+            "clumps": 0,
+            "reused": 0,
+            "rootContacts": 0,
+            "rootContactDraws": 0,
+            "groundedChunks": 0,
+            "maxRootCorrection": 0,
+            "nearFlowerClumps": 0
+          }
+        },
+        "airborneShadow": false,
+        "shore": {
+          "shown": 0,
+          "hidden": 0
+        },
+        "forestLOD": {
+          "visible": 129,
+          "detailed": 0,
+          "middle": 0,
+          "impostors": 129,
+          "clusters": 14,
+          "triangles": 516,
+          "authored": {
+            "trees": 0,
+            "triangles": 0,
+            "draws": 0,
+            "species": {
+              "spruce": 0,
+              "birch": 0
+            },
+            "available": [
+              "spruce",
+              "birch"
+            ]
+          },
+          "maxSubmittedDistance": 2499.9446813680047,
+          "lodHandoff": [
+            410,
+            490,
+            2150,
+            2500
+          ],
+          "total": 94930,
+          "pool": 18,
+          "culledClusters": 1448,
+          "rootContacts": 0,
+          "rootTriangles": 0,
+          "contactDraws": 0,
+          "rootBuildMs": 0,
+          "groundedClusters": 2,
+          "maxAlignment": 15.561,
+          "alignmentMs": 1.7
+        }
+      }
+    },
+    "terrain": {
+      "mode": "full",
+      "complete": true,
+      "verified": true,
+      "readyTiles": 86,
+      "zeroTiles": 118,
+      "decodedBytes": 45337227,
+      "packBytes": 7543543,
+      "coreCells": 500,
+      "quantum": 0.25,
+      "sourceCells": 49680000,
+      "mappedDrySourcePercent": 100,
+      "active10mCells": 7287889,
+      "changedCells": 8047054,
+      "ridgePatch": {
+        "active": true,
+        "source": "Kartverket NHM DTM",
+        "step": 4.9975,
+        "compressedBytes": 164272,
+        "decodedBytes": 321602,
+        "bounds": {
+          "minE": 490450.5,
+          "maxE": 492449.5,
+          "minN": 7581600.5,
+          "maxN": 7583599.5
+        }
+      }
+    },
+    "playMode": "story",
+    "active": false,
+    "mission": {
+      "id": "letters-1",
+      "day": 1,
+      "totalDays": 7,
+      "leg": 0,
+      "legNumber": 1,
+      "legCount": 1,
+      "title": "A letter with no stamp",
+      "note": "Ingrid · operations manager",
+      "story": "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid checks the manifest and leaves tomorrow’s line blank.",
+      "briefing": "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid checks the manifest and leaves tomorrow’s line blank.",
+      "arrival": "Marta calls from the quay. Anders got his letter. Ingrid puts your name in pencil on tomorrow’s roster.",
+      "handoverWho": "Ingrid",
+      "handoverLine": "Post signed for. I’ve put you down for tomorrow. In pencil.",
+      "dispatcher": "Ingrid",
+      "dispatch": "“Eight parcels. One letter. One aircraft. I expect all three back in the records.”",
+      "decision": "Direct to Leknes, or log the optional Kabelvåg checkpoint if visibility allows. Both count.",
+      "routeOutcome": "A straight line in the log. Marta says Kabelvåg will probably be there tomorrow.",
+      "memory": "",
+      "cargo": "Island post and small parcels",
+      "departure": "airport",
+      "destination": "leknes",
+      "fromId": "airport",
+      "toId": "leknes",
+      "fromName": "Svolvær Airport (ENSH)",
+      "toName": "Leknes Airport (ENLK)",
+      "from": {
+        "id": "airport",
+        "icao": "ENSH",
+        "name": "Svolvær Airport (ENSH)",
+        "x": 0,
+        "z": 0
+      },
+      "to": {
+        "id": "leknes",
+        "icao": "ENLK",
+        "name": "Leknes Airport (ENLK)",
+        "x": -40834.08626009946,
+        "z": 18858.484896538335
+      },
+      "aircraft": "prop",
+      "recommendedAircraft": "prop",
+      "allowedAircraft": [
+        "prop",
+        "jet"
+      ],
+      "weather": "maritime",
+      "light": "golden",
+      "waypoints": [
+        {
+          "id": "beacon-2",
+          "index": 2,
+          "name": "Kabelvåg",
+          "x": -6951.993529177928,
+          "z": 5235.097549336223,
+          "y": 240,
+          "radius": 1500,
+          "vertical": 650,
+          "minClearance": 125,
+          "required": false
+        }
+      ],
+      "distance": 44978.49545383002,
+      "physicalDistanceMeters": 44978.49545383002,
+      "sourceDistanceMeters": 44978.49545383002,
+      "mapScale": 1,
+      "coordinateUnits": "source metres",
+      "status": "day-complete",
+      "attemptsThisLeg": 1,
+      "reason": ""
+    },
+    "campaign": {
+      "version": 1,
+      "day": 1,
+      "leg": 0,
+      "status": "day-complete",
+      "attempts": 1,
+      "attemptsThisLeg": 1,
+      "retries": 0,
+      "completed": [
+        {
+          "id": "letters-1",
+          "day": 1,
+          "leg": 0,
+          "from": "airport",
+          "to": "leknes",
+          "aircraft": "prop",
+          "time": 1070.82,
+          "distance": 60923.1,
+          "airborneTime": 1049.88,
+          "sinkRate": 1.22,
+          "mapScale": 1,
+          "optionalWaypoints": []
+        }
+      ],
+      "attempt": null,
+      "reason": "",
+      "resumeNotice": ""
+    },
+    "journal": {
+      "seen": [],
+      "completed": {},
+      "history": [
+        {
+          "route": "free",
+          "outcome": "landed",
+          "time": 1071,
+          "distance": 61376,
+          "altitude": 1103,
+          "mapScale": 1,
+          "landings": 1,
+          "discovered": 0
+        }
+      ]
+    },
+    "storyLock": false
+  },
+  "saved": {
+    "version": 1,
+    "day": 1,
+    "leg": 0,
+    "status": "day-complete",
+    "attempts": 1,
+    "attemptsThisLeg": 1,
+    "retries": 0,
+    "completed": [
+      {
+        "id": "letters-1",
+        "day": 1,
+        "leg": 0,
+        "from": "airport",
+        "to": "leknes",
+        "aircraft": "prop",
+        "time": 1070.82,
+        "distance": 60923.1,
+        "airborneTime": 1049.88,
+        "sinkRate": 1.22,
+        "mapScale": 1,
+        "optionalWaypoints": []
+      }
+    ],
+    "reason": ""
+  },
+  "reload": {
+    "state": {
+      "x": 0,
+      "y": 10.09145287551464,
+      "z": 462.5,
+      "heading": 0,
+      "speed": 0,
+      "throttle": 0,
+      "aircraft": "prop",
+      "roll": 0,
+      "pitch": 0.19,
+      "vertical": 0,
+      "gamma": 0,
+      "rpm": 850,
+      "propPhase": 0,
+      "rollRate": 0,
+      "pitchRate": 0,
+      "yawRate": 0,
+      "load": 1,
+      "alpha": 0,
+      "dist": 0,
+      "time": 0,
+      "stall": false,
+      "stallGuard": false,
+      "controlRoll": 0,
+      "controlPitch": 0,
+      "near": 0,
+      "discovered": [],
+      "warning": "",
+      "collided": false,
+      "crashes": 0,
+      "cam": "cockpit",
+      "zoom": 1,
+      "pause": false,
+      "phase": "parked",
+      "departed": false,
+      "landings": 0,
+      "brake": false,
+      "landingSample": null
+    },
+    "clock": {
+      "tick": 0,
+      "time": 0,
+      "alpha": 0,
+      "totalDroppedSeconds": 0,
+      "paused": true,
+      "steps": 0,
+      "simulated": 0,
+      "dropped": 0,
+      "lagged": false
+    },
+    "running": false,
+    "paused": true,
+    "failed": false,
+    "renderer": {
+      "apronCloth": {
+        "active": false,
+        "vertices": 247,
+        "constraints": 1324,
+        "steps": 0,
+        "scope": "actual pinned Verlet cloth; optional decorative apron fixture"
+      },
+      "briefing": {
+        "enabled": true,
+        "active": false,
+        "loaded": false,
+        "mappedApron": null,
+        "characters": 0,
+        "hair": [],
+        "grounding": null
+      },
+      "frustum": {
+        "enabled": true,
+        "active": 8,
+        "visible": 5,
+        "culled": 3,
+        "terrainTriangles": 16768,
+        "visibleTerrainTriangles": 9856
+      },
+      "aircraft": "prop",
+      "jetGear": null,
+      "jetAsset": {
+        "name": "J-12",
+        "asset": {
+          "id": "citation-x-paf",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+          "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+          "url": "http://127.0.0.1:8930/assets/aircraft/citationx-paf.glb",
+          "embedded": false
+        },
+        "bindings": 49,
+        "gear": 1,
+        "publishedGeometry": true
+      },
+      "concordeAsset": {
+        "name": "Concorde",
+        "asset": {
+          "id": "concorde",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+          "url": "http://127.0.0.1:8930/assets/aircraft/concorde.glb",
+          "embedded": false
+        },
+        "bindings": 24,
+        "gear": 0,
+        "publishedGeometry": true
+      },
+      "concordeCockpit": {
+        "available": true,
+        "gauges": 16,
+        "drawsAdded": 2,
+        "sharedPower": true,
+        "source": "FGMEMBERS static shell; original live arcade indicators",
+        "updates": 1,
+        "ias": 355.9460395532805,
+        "mach": 0.6000382075992418,
+        "altitude": 5905.512,
+        "verticalSpeed": 0,
+        "power": 40
+      },
+      "activeAircraft": "prop",
+      "assetRegistry": {
+        "assets": {
+          "citation-x-cockpit": {
+            "status": "ready",
+            "id": "citation-x-cockpit",
+            "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+            "license": "GPL-2.0",
+            "author": "Syd Adams and PAF Team contributors",
+            "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+            "url": "http://127.0.0.1:8930/assets/aircraft/citationx-cockpit.glb",
+            "embedded": false
+          },
+          "citation-x-paf": {
+            "status": "ready",
+            "id": "citation-x-paf",
+            "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+            "license": "GPL-2.0",
+            "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+            "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+            "url": "http://127.0.0.1:8930/assets/aircraft/citationx-paf.glb",
+            "embedded": false
+          },
+          "red-cottage": {
+            "status": "ready",
+            "id": "red-cottage",
+            "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "tevy.dev",
+            "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+            "url": "http://127.0.0.1:8930/assets/scenery/red-cottage.glb",
+            "embedded": false
+          },
+          "concorde": {
+            "status": "ready",
+            "id": "concorde",
+            "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+            "license": "GPL-2.0",
+            "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+            "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+            "url": "http://127.0.0.1:8930/assets/aircraft/concorde.glb",
+            "embedded": false
+          },
+          "concorde-cockpit": {
+            "status": "ready",
+            "id": "concorde-cockpit",
+            "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+            "license": "GPL-2.0",
+            "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+            "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2",
+            "url": "http://127.0.0.1:8930/assets/aircraft/concorde-cockpit.glb",
+            "embedded": false
+          },
+          "young-spruce": {
+            "status": "ready",
+            "id": "young-spruce",
+            "source": "https://tevy.dev/models/young-spruce/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+            "url": "http://127.0.0.1:8930/assets/scenery/young-spruce.glb",
+            "embedded": false
+          },
+          "silver-birch": {
+            "status": "ready",
+            "id": "silver-birch",
+            "source": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+            "url": "http://127.0.0.1:8930/assets/scenery/silver-birch.glb",
+            "embedded": false
+          },
+          "wooden-jetty": {
+            "status": "ready",
+            "id": "wooden-jetty",
+            "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+            "url": "http://127.0.0.1:8930/assets/scenery/wooden-jetty.glb",
+            "embedded": false
+          }
+        },
+        "uniqueSources": 8,
+        "sourceBytes": 7976504,
+        "parses": 8
+      },
+      "contrails": {
+        "active": false,
+        "points": 0,
+        "temperature": 2.9344055563091547,
+        "strength": 0,
+        "model": "bounded world-fixed engine ice ribbons with 3D curl advection",
+        "nodeLimit": 144,
+        "maxWidth": 13.13
+      },
+      "jetOptics": {
+        "enabled": true,
+        "cabinMaterials": 0,
+        "displays": 8,
+        "wet": false,
+        "wetness": 0,
+        "detail": "low"
+      },
+      "jetMotion": {
+        "available": true,
+        "sourcePivotAnimation": true,
+        "bindings": 49,
+        "gear": 1,
+        "rollDeflection": 0,
+        "pitchDeflection": 0,
+        "yawDeflection": 0,
+        "flap": 0
+      },
+      "aircraftEffects": {
+        "enabled": false,
+        "total": 0,
+        "wing": 0,
+        "heat": 0,
+        "cold": 0,
+        "spray": 0,
+        "dust": 0,
+        "strengths": null
+      },
+      "landingScatter": {
+        "active": false,
+        "sampledFog": 0,
+        "model": "local world mist point samples, depth-tested feathered lamp beam"
+      },
+      "touchdownSmoke": {
+        "active": false,
+        "puffs": 0,
+        "events": 0,
+        "draws": 0
+      },
+      "propeller": {
+        "rpm": 850,
+        "displayPhase": 0,
+        "physicalPhase": 0
+      },
+      "cameraZoom": 1,
+      "landingLight": false,
+      "waterLOD": {
+        "detail": "low",
+        "altitude": 11.192806009255374
+      },
+      "cloudShadows": {
+        "enabled": true,
+        "quality": "low",
+        "time": 0
+      },
+      "staticCompression": [
+        {
+          "geometry": 288,
+          "vertices": 157458,
+          "bytesBefore": 3778992,
+          "bytesAfter": 1889496,
+          "bytesSaved": 1889496,
+          "converted": 184
+        },
+        {
+          "geometry": 1096,
+          "vertices": 2403855,
+          "bytesBefore": 57649512,
+          "bytesAfter": 28824756,
+          "bytesSaved": 28824756,
+          "converted": 618
+        }
+      ],
+      "skyLighting": {
+        "active": true,
+        "coefficients": 9,
+        "updates": 2,
+        "groundUsed": true,
+        "lastGround": [
+          0.24061793521884933,
+          0.30577241902356167,
+          0.20914522556036008
+        ],
+        "up": [
+          0.39599972917538523,
+          0.5130987347251713,
+          0.7171303626146162
+        ],
+        "down": [
+          0.1976251388922024,
+          0.20166738562014472,
+          0.20192835131887713
+        ],
+        "drawsAdded": 0,
+        "palette": {
+          "sun": "#d0d1d1",
+          "sky": "#afcbf1",
+          "ground": "#655f51"
+        },
+        "pmrem": {
+          "active": true,
+          "builds": 1,
+          "cache": 1,
+          "ms": 34.10000000009313,
+          "reason": "cached prefiltered procedural sky"
+        }
+      },
+      "ultraShadows": {
+        "active": false,
+        "reason": "quality",
+        "size": 0,
+        "span": 0,
+        "updates": 0
+      },
+      "cascadedShadows": {
+        "active": false,
+        "cascades": 0,
+        "updates": 0,
+        "reason": "disabled"
+      },
+      "indirectLighting": {
+        "mode": "off",
+        "active": false,
+        "updates": 0,
+        "receiverMaterials": 0,
+        "captureMeshes": 0,
+        "reason": "disabled",
+        "restorePending": 0,
+        "surfels": 0,
+        "occupied": 0,
+        "emitting": 0,
+        "maxFlux": 0,
+        "activeLPV": 0,
+        "activeProbe": 0,
+        "probeRays": 0,
+        "probeHits": 0,
+        "ms": 0
+      },
+      "advancedPaths": {
+        "supported": {
+          "mrt": true,
+          "fp16": true,
+          "blend": true
+        },
+        "deferred": {
+          "active": false,
+          "reason": "forward-bypass"
+        },
+        "oit": {
+          "active": false,
+          "reason": "forward-bypass"
+        }
+      },
+      "planarSea": {
+        "active": false,
+        "reason": "software-warmup",
+        "profile": "low",
+        "waterKind": "sea",
+        "planeY": 0,
+        "frames": 0,
+        "draws": 0,
+        "tris": 0,
+        "target": [
+          0,
+          0
+        ],
+        "allocation": false,
+        "error": null,
+        "weight": 0,
+        "renderedThisFrame": false,
+        "ageMs": 0,
+        "frameIntervalMs": 16.7,
+        "submitMs": 0
+      },
+      "ocean": {
+        "mode": "classic",
+        "flow": false,
+        "fft": false,
+        "fftSize": [
+          64,
+          64
+        ],
+        "updates": 0,
+        "imaginaryResidual": 0,
+        "costMs": 0,
+        "geometryDisplacement": false
+      },
+      "warmup": null,
+      "mode": "WebGL2",
+      "detail": "low",
+      "renderScale": 1,
+      "farScale": 1,
+      "software": true,
+      "triangles": 197354,
+      "calls": 133,
+      "terrainTiles": 8,
+      "streamPending": 3,
+      "streamBudget": {
+        "sorts": 2,
+        "steps": 2,
+        "budgetMs": 2,
+        "frameIntervalMs": 16.7,
+        "workMs": 2.1,
+        "paddedFovDeg": 215
+      },
+      "terrainCoverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 1945,
+        "baseVisible": 30,
+        "baseTriangles": 152640,
+        "masked": 8,
+        "activeVisible": 5,
+        "activeTriangles": 9856,
+        "liveDetail": 8,
+        "pending": 2,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 4194304,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "projected-dem-error",
+          "targetPx": 5.6,
+          "peakSelectedErrorPx": 11.6,
+          "visibleAboveTarget": 1,
+          "recentKept": 0,
+          "enhanced128Tiles": 0,
+          "pixelScale": 312,
+          "visibleCandidates": 32,
+          "refinedVisible": 3,
+          "peakBaseErrorPx": 11.6,
+          "baseKept": 16,
+          "expandedDetail": 1,
+          "requestedTriangles": 20352,
+          "triangleBudget": 44000,
+          "candidates": 4
+        },
+        "built": 8,
+        "reused": 0,
+        "morphs": 1,
+        "morphCount": 1,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 24,
+          "maxGap": 3.4456723585847566,
+          "visibleGap": 0,
+          "ms": 0.2,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "volumetric": false,
+      "cloudVolumeVisible": false,
+      "gpuParticles": 0,
+      "photo": null,
+      "finishing": {
+        "active": false,
+        "reason": "low post-quality",
+        "pixels": 0,
+        "samples": 0,
+        "passes": 0,
+        "drawOverhead": 0,
+        "sceneDraws": 133,
+        "sceneTriangles": 197354,
+        "postQuality": "low",
+        "skinScatter": {
+          "active": false,
+          "reason": "low post-quality",
+          "passes": 0,
+          "pixels": 0
+        },
+        "ultra": false,
+        "depth": false,
+        "effects": [],
+        "hdr": true,
+        "maxSamples": 4,
+        "forced": false,
+        "contactAO": {
+          "active": false,
+          "reason": "low post-quality",
+          "width": 0,
+          "height": 0,
+          "samples": 0,
+          "passes": 0
+        },
+        "bloom": {
+          "threshold": 0.85,
+          "strength": 0.25
+        },
+        "smaa": {
+          "active": false,
+          "reason": "inactive",
+          "passes": 0,
+          "lookupTables": null
+        },
+        "ssr": {
+          "active": false,
+          "receivers": 0,
+          "receiverDraws": 0,
+          "passes": 0,
+          "raySteps": 48,
+          "hitSize": [
+            0,
+            0
+          ],
+          "reason": "direct/low path"
+        },
+        "visibilityHints": {
+          "supported": true,
+          "active": false,
+          "issued": 0,
+          "completed": 0,
+          "occluded": 0,
+          "hintUses": 0,
+          "fogHints": 0,
+          "discardedStale": 0,
+          "reason": "idle",
+          "policy": "refinement-only; coarse geometry never removed",
+          "pending": 0,
+          "eligibleOccludedSectors": 0
+        },
+        "advanced": {
+          "supported": {
+            "mrt": true,
+            "fp16": true,
+            "blend": true
+          },
+          "deferred": {
+            "active": false,
+            "reason": "forward-bypass"
+          },
+          "oit": {
+            "active": false,
+            "reason": "forward-bypass"
+          }
+        }
+      },
+      "gpuProfile": {
+        "enabled": false,
+        "supported": false,
+        "label": null,
+        "failed": false,
+        "samples": 0,
+        "gpuMedianMs": null,
+        "gpuP95Ms": null,
+        "cpuSubmitMs": 0,
+        "memory": {
+          "geometries": 130,
+          "textures": 71,
+          "programs": 30
+        },
+        "pending": 0
+      },
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "golden",
+        "solarAltitude": 5.136426457994177,
+        "celestialAltitude": 5.136426457994177,
+        "aurora": false,
+        "precipitation": "rain",
+        "particles": 700,
+        "wetness": 0.8174970751515843,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 1,
+        "mist": {
+          "enabled": true,
+          "tier": "low",
+          "slices": 12,
+          "draws": 1,
+          "local": 0.027475754622225297,
+          "adapted": 0.027475754622225297,
+          "strength": 1.18,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0.23,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 0,
+          "relativeSpeed": 18.406792224611,
+          "shutter": 0.02,
+          "instances": 700,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata Vågan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestvågøy, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 0.000060081463743699715,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "celestial": {
+        "enabled": true,
+        "starCount": 0,
+        "night": false,
+        "moonFraction": null,
+        "moonAltitude": null,
+        "simulationUTC": null,
+        "starDraws": 0,
+        "constellationLinks": 0,
+        "constellations": false
+      },
+      "scenery": {
+        "shore": {
+          "triangles": 155532,
+          "vertices": 237207,
+          "polygons": 40763,
+          "omitted": 10100,
+          "bad": 0,
+          "chunks": 288,
+          "minFloor": 0.18,
+          "maxFloor": 0.85
+        },
+        "lakes": {
+          "known": 864,
+          "unknown": 326,
+          "polys": 864,
+          "triangles": 18871,
+          "skipped": 0,
+          "chunks": 225
+        },
+        "geographic": {
+          "footprints": 12109,
+          "buildings": 11970,
+          "skipped": 139,
+          "roadSegments": 5747,
+          "piers": 142,
+          "airway": 8,
+          "waterPolygons": 745,
+          "shoreMismatch": 0,
+          "groundEstimate": "dry perimeter quantile",
+          "farMesh": true,
+          "contactStrips": 116796,
+          "terrainAnchoredPlinths": 127455,
+          "inferredEaves": 4294,
+          "framedWindows": 2139,
+          "mappedConcreteAprons": 8,
+          "aoDecal": "alpha-faded terrain/apron-grounding strips, actual barycentric apron heights",
+          "pbrAtlas": "256x192 shared color/normal/roughness",
+          "materialKinds": 11,
+          "proceduralFloorWindows": true,
+          "facadeWindowDetail": "all walls shader-local frames; physical reveal/trim limited to mapped courtyard and central hillside district",
+          "roadTracks": true,
+          "wetSpecular": true,
+          "puddlePattern": true,
+          "rainSplashRings": true,
+          "windowDepthApproximation": true,
+          "concreteWorldJoints": true,
+          "wetPavementRoofRoughness": [
+            0.12,
+            0.235
+          ],
+          "wetNormalFlattening": true,
+          "dryPolishedRoadTracks": true,
+          "glassDielectricRoughness": 0.1,
+          "threeVisualTiers": true,
+          "lodHysteresis": true,
+          "mappedLandmarks": {
+            "football": 1,
+            "bridge": [
+              {
+                "length": 260.16786912999754,
+                "ends": [
+                  11.030837153484503,
+                  3.440733767175116
+                ],
+                "crest": 15.721961166471104,
+                "piers": 2,
+                "profile": "source-constrained inferred, terrain-end calibrated"
+              }
+            ],
+            "rorbuStyle": 211,
+            "pierSupports": 14,
+            "dryingRackLocations": 0
+          },
+          "cabinAsset": {
+            "id": "red-cottage",
+            "placed": 61,
+            "batches": 16,
+            "visible": 0,
+            "instanceTriangles": 56852,
+            "perSectorCap": 6,
+            "source": {
+              "id": "red-cottage",
+              "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+              "license": "CC0-1.0",
+              "author": "tevy.dev",
+              "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+              "url": "http://127.0.0.1:8930/assets/scenery/red-cottage.glb",
+              "embedded": false
+            },
+            "footprint": "mapped rectangle, 2% inner clearance; no mapped geometry/collision change"
+          },
+          "flatRoofTrimEdges": 1672,
+          "groundRejected": 2,
+          "jettyAsset": {
+            "placed": 5,
+            "visible": 0,
+            "batches": 4,
+            "triangles": 2065,
+            "source": {
+              "id": "wooden-jetty",
+              "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+              "license": "CC0-1.0",
+              "author": "Tevy",
+              "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+              "url": "http://127.0.0.1:8930/assets/scenery/wooden-jetty.glb",
+              "embedded": false
+            }
+          },
+          "inferredStreetLamps": 2543,
+          "lighting": {
+            "inferredLamps": 2543,
+            "visible": 0,
+            "activeRealLights": 0
+          }
+        },
+        "visibleSectors": 23,
+        "candidateTriangles": 40678
+      },
+      "textureQuality": {
+        "cap": 16,
+        "requested": 2,
+        "applied": 100
+      },
+      "terrainEffects": {
+        "skyline": {
+          "active": false,
+          "reason": "baking",
+          "alpha": 0,
+          "panoramas": 0,
+          "storedPixels": 0,
+          "terrainSamples": 0,
+          "resolution": [
+            960,
+            192
+          ],
+          "distances": [
+            [
+              14500,
+              24000
+            ],
+            [
+              24000,
+              36500
+            ],
+            [
+              36500,
+              58000
+            ]
+          ],
+          "eligibleSectors": 0,
+          "built": 0,
+          "progress": 4,
+          "bakeMs": 0,
+          "elapsedMs": 0,
+          "workMs": 2.3,
+          "curvature": false,
+          "curvatureDrop40km": 125.5688110178093,
+          "collisionUnchanged": true
+        },
+        "parallax": {
+          "mode": "off",
+          "atlas": 128,
+          "geometryDisplacement": false
+        },
+        "nearGround": {
+          "grass": 0,
+          "mossTriangles": 0,
+          "leavesOrMotes": "off",
+          "birds": 3,
+          "draws": 1,
+          "rebuildMs": 6.3,
+          "singleBlades": 0,
+          "grassCards": {
+            "cards": 0,
+            "blades": 0,
+            "triangles": 0,
+            "draws": 0,
+            "variants": 8,
+            "cache": 5,
+            "built": 5,
+            "pending": 11,
+            "rebuildMs": 5.5,
+            "maxBuildMs": 5.5,
+            "roads": 27545,
+            "excludedRoad": 0,
+            "excludedBuilding": 0,
+            "mode": "low",
+            "touch": {
+              "stamps": 0,
+              "peak": 0,
+              "resolution": [
+                64,
+                64
+              ],
+              "span": 24
+            },
+            "visibleChunks": 0,
+            "clumps": 0,
+            "reused": 0,
+            "rootContacts": 0,
+            "rootContactDraws": 0,
+            "groundedChunks": 0,
+            "maxRootCorrection": 0,
+            "nearFlowerClumps": 0
+          }
+        },
+        "airborneShadow": false,
+        "shore": {
+          "shown": 0,
+          "hidden": 0
+        },
+        "forestLOD": {
+          "visible": 100,
+          "detailed": 0,
+          "middle": 0,
+          "impostors": 100,
+          "clusters": 10,
+          "triangles": 400,
+          "authored": {
+            "trees": 0,
+            "triangles": 0,
+            "draws": 0,
+            "species": {
+              "spruce": 0,
+              "birch": 0
+            },
+            "available": [
+              "spruce",
+              "birch"
+            ]
+          },
+          "maxSubmittedDistance": 2499.821258506383,
+          "lodHandoff": [
+            410,
+            490,
+            2150,
+            2500
+          ],
+          "total": 94930,
+          "pool": 10,
+          "culledClusters": 1449,
+          "rootContacts": 0,
+          "rootTriangles": 0,
+          "contactDraws": 0,
+          "rootBuildMs": 0,
+          "groundedClusters": 0,
+          "maxAlignment": 0,
+          "alignmentMs": 4.3
+        }
+      }
+    },
+    "terrain": {
+      "mode": "full",
+      "complete": true,
+      "verified": true,
+      "readyTiles": 86,
+      "zeroTiles": 118,
+      "decodedBytes": 45337227,
+      "packBytes": 7543543,
+      "coreCells": 500,
+      "quantum": 0.25,
+      "sourceCells": 49680000,
+      "mappedDrySourcePercent": 100,
+      "active10mCells": 7287889,
+      "changedCells": 8047054,
+      "ridgePatch": {
+        "active": true,
+        "source": "Kartverket NHM DTM",
+        "step": 4.9975,
+        "compressedBytes": 164272,
+        "decodedBytes": 321602,
+        "bounds": {
+          "minE": 490450.5,
+          "maxE": 492449.5,
+          "minN": 7581600.5,
+          "maxN": 7583599.5
+        }
+      }
+    },
+    "playMode": "story",
+    "active": false,
+    "mission": {
+      "id": "letters-1",
+      "day": 1,
+      "totalDays": 7,
+      "leg": 0,
+      "legNumber": 1,
+      "legCount": 1,
+      "title": "A letter with no stamp",
+      "note": "Ingrid · operations manager",
+      "story": "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid checks the manifest and leaves tomorrow’s line blank.",
+      "briefing": "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid checks the manifest and leaves tomorrow’s line blank.",
+      "arrival": "Marta calls from the quay. Anders got his letter. Ingrid puts your name in pencil on tomorrow’s roster.",
+      "handoverWho": "Ingrid",
+      "handoverLine": "Post signed for. I’ve put you down for tomorrow. In pencil.",
+      "dispatcher": "Ingrid",
+      "dispatch": "“Eight parcels. One letter. One aircraft. I expect all three back in the records.”",
+      "decision": "Direct to Leknes, or log the optional Kabelvåg checkpoint if visibility allows. Both count.",
+      "routeOutcome": "A straight line in the log. Marta says Kabelvåg will probably be there tomorrow.",
+      "memory": "",
+      "cargo": "Island post and small parcels",
+      "departure": "airport",
+      "destination": "leknes",
+      "fromId": "airport",
+      "toId": "leknes",
+      "fromName": "Svolvær Airport (ENSH)",
+      "toName": "Leknes Airport (ENLK)",
+      "from": {
+        "id": "airport",
+        "icao": "ENSH",
+        "name": "Svolvær Airport (ENSH)",
+        "x": 0,
+        "z": 0
+      },
+      "to": {
+        "id": "leknes",
+        "icao": "ENLK",
+        "name": "Leknes Airport (ENLK)",
+        "x": -40834.08626009946,
+        "z": 18858.484896538335
+      },
+      "aircraft": "prop",
+      "recommendedAircraft": "prop",
+      "allowedAircraft": [
+        "prop",
+        "jet"
+      ],
+      "weather": "maritime",
+      "light": "golden",
+      "waypoints": [
+        {
+          "id": "beacon-2",
+          "index": 2,
+          "name": "Kabelvåg",
+          "x": -6951.993529177928,
+          "z": 5235.097549336223,
+          "y": 240,
+          "radius": 1500,
+          "vertical": 650,
+          "minClearance": 125,
+          "required": false
+        }
+      ],
+      "distance": 44978.49545383002,
+      "physicalDistanceMeters": 44978.49545383002,
+      "sourceDistanceMeters": 44978.49545383002,
+      "mapScale": 1,
+      "coordinateUnits": "source metres",
+      "status": "day-complete",
+      "attemptsThisLeg": 1,
+      "reason": ""
+    },
+    "campaign": {
+      "version": 1,
+      "day": 1,
+      "leg": 0,
+      "status": "day-complete",
+      "attempts": 1,
+      "attemptsThisLeg": 1,
+      "retries": 0,
+      "completed": [
+        {
+          "id": "letters-1",
+          "day": 1,
+          "leg": 0,
+          "from": "airport",
+          "to": "leknes",
+          "aircraft": "prop",
+          "time": 1070.82,
+          "distance": 60923.1,
+          "airborneTime": 1049.88,
+          "sinkRate": 1.22,
+          "mapScale": 1,
+          "optionalWaypoints": []
+        }
+      ],
+      "attempt": null,
+      "reason": "",
+      "resumeNotice": ""
+    },
+    "journal": {
+      "seen": [],
+      "completed": {},
+      "history": [
+        {
+          "route": "free",
+          "outcome": "landed",
+          "time": 1071,
+          "distance": 61376,
+          "altitude": 1103,
+          "mapScale": 1,
+          "landings": 1,
+          "discovered": 0
+        }
+      ]
+    },
+    "storyLock": false
+  },
+  "next": {
+    "state": {
+      "x": -40979.3660895781,
+      "y": 23.481010388595482,
+      "z": 19361.373395349132,
+      "heading": 0.2812339084579852,
+      "speed": 0,
+      "throttle": 0,
+      "aircraft": "prop",
+      "roll": 0,
+      "pitch": 0.19,
+      "vertical": 0,
+      "gamma": 0,
+      "rpm": 850,
+      "propPhase": 0,
+      "rollRate": 0,
+      "pitchRate": 0,
+      "yawRate": 0,
+      "load": 1,
+      "alpha": 0,
+      "dist": 0,
+      "time": 0,
+      "stall": false,
+      "stallGuard": false,
+      "controlRoll": 0,
+      "controlPitch": 0,
+      "near": 0,
+      "discovered": [],
+      "warning": "",
+      "collided": false,
+      "crashes": 0,
+      "cam": "cockpit",
+      "zoom": 1,
+      "pause": false,
+      "phase": "parked",
+      "departed": false,
+      "landings": 0,
+      "brake": false,
+      "landingSample": null
+    },
+    "clock": {
+      "tick": 0,
+      "time": 0,
+      "alpha": 0.3,
+      "totalDroppedSeconds": 0,
+      "paused": false,
+      "steps": 0,
+      "simulated": 0,
+      "dropped": 0,
+      "lagged": false
+    },
+    "running": true,
+    "paused": false,
+    "failed": false,
+    "renderer": {
+      "apronCloth": {
+        "active": false,
+        "vertices": 247,
+        "constraints": 1324,
+        "steps": 0,
+        "scope": "actual pinned Verlet cloth; optional decorative apron fixture"
+      },
+      "briefing": {
+        "enabled": true,
+        "active": false,
+        "loaded": false,
+        "mappedApron": null,
+        "characters": 0,
+        "hair": [],
+        "grounding": null
+      },
+      "frustum": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "aircraft": "prop",
+      "jetGear": null,
+      "jetAsset": {
+        "name": "J-12",
+        "asset": {
+          "id": "citation-x-paf",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+          "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+          "url": "http://127.0.0.1:8930/assets/aircraft/citationx-paf.glb",
+          "embedded": false
+        },
+        "bindings": 49,
+        "gear": 1,
+        "publishedGeometry": true
+      },
+      "concordeAsset": {
+        "name": "Concorde",
+        "asset": {
+          "id": "concorde",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+          "url": "http://127.0.0.1:8930/assets/aircraft/concorde.glb",
+          "embedded": false
+        },
+        "bindings": 24,
+        "gear": 0,
+        "publishedGeometry": true
+      },
+      "concordeCockpit": {
+        "available": true,
+        "gauges": 16,
+        "drawsAdded": 2,
+        "sharedPower": true,
+        "source": "FGMEMBERS static shell; original live arcade indicators",
+        "updates": 1,
+        "ias": 355.9460395532805,
+        "mach": 0.6000382075992418,
+        "altitude": 5905.512,
+        "verticalSpeed": 0,
+        "power": 40
+      },
+      "activeAircraft": "prop",
+      "assetRegistry": {
+        "assets": {
+          "citation-x-cockpit": {
+            "status": "ready",
+            "id": "citation-x-cockpit",
+            "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+            "license": "GPL-2.0",
+            "author": "Syd Adams and PAF Team contributors",
+            "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+            "url": "http://127.0.0.1:8930/assets/aircraft/citationx-cockpit.glb",
+            "embedded": false
+          },
+          "citation-x-paf": {
+            "status": "ready",
+            "id": "citation-x-paf",
+            "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+            "license": "GPL-2.0",
+            "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+            "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+            "url": "http://127.0.0.1:8930/assets/aircraft/citationx-paf.glb",
+            "embedded": false
+          },
+          "red-cottage": {
+            "status": "ready",
+            "id": "red-cottage",
+            "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "tevy.dev",
+            "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+            "url": "http://127.0.0.1:8930/assets/scenery/red-cottage.glb",
+            "embedded": false
+          },
+          "concorde": {
+            "status": "ready",
+            "id": "concorde",
+            "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+            "license": "GPL-2.0",
+            "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+            "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+            "url": "http://127.0.0.1:8930/assets/aircraft/concorde.glb",
+            "embedded": false
+          },
+          "concorde-cockpit": {
+            "status": "ready",
+            "id": "concorde-cockpit",
+            "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+            "license": "GPL-2.0",
+            "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+            "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2",
+            "url": "http://127.0.0.1:8930/assets/aircraft/concorde-cockpit.glb",
+            "embedded": false
+          },
+          "young-spruce": {
+            "status": "ready",
+            "id": "young-spruce",
+            "source": "https://tevy.dev/models/young-spruce/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+            "url": "http://127.0.0.1:8930/assets/scenery/young-spruce.glb",
+            "embedded": false
+          },
+          "silver-birch": {
+            "status": "ready",
+            "id": "silver-birch",
+            "source": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+            "url": "http://127.0.0.1:8930/assets/scenery/silver-birch.glb",
+            "embedded": false
+          },
+          "wooden-jetty": {
+            "status": "ready",
+            "id": "wooden-jetty",
+            "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+            "license": "CC0-1.0",
+            "author": "Tevy",
+            "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+            "url": "http://127.0.0.1:8930/assets/scenery/wooden-jetty.glb",
+            "embedded": false
+          }
+        },
+        "uniqueSources": 8,
+        "sourceBytes": 7976504,
+        "parses": 8
+      },
+      "contrails": {
+        "active": false,
+        "points": 0,
+        "temperature": 2.8473734324741296,
+        "strength": 0,
+        "model": "bounded world-fixed engine ice ribbons with 3D curl advection",
+        "nodeLimit": 144,
+        "maxWidth": 13.13
+      },
+      "jetOptics": {
+        "enabled": true,
+        "cabinMaterials": 0,
+        "displays": 8,
+        "wet": false,
+        "wetness": 0,
+        "detail": "low"
+      },
+      "jetMotion": {
+        "available": true,
+        "sourcePivotAnimation": true,
+        "bindings": 49,
+        "gear": 1,
+        "rollDeflection": 0,
+        "pitchDeflection": 0,
+        "yawDeflection": 0,
+        "flap": 0
+      },
+      "aircraftEffects": {
+        "enabled": false,
+        "total": 0,
+        "wing": 0,
+        "heat": 0,
+        "cold": 0,
+        "spray": 0,
+        "dust": 0,
+        "strengths": null
+      },
+      "landingScatter": {
+        "active": false,
+        "sampledFog": 0,
+        "model": "local world mist point samples, depth-tested feathered lamp beam"
+      },
+      "touchdownSmoke": {
+        "active": false,
+        "puffs": 0,
+        "events": 0,
+        "draws": 0
+      },
+      "propeller": {
+        "rpm": 850,
+        "displayPhase": 0.3889440000000127,
+        "physicalPhase": 0
+      },
+      "cameraZoom": 1,
+      "landingLight": false,
+      "waterLOD": {
+        "detail": "low",
+        "altitude": 24.582363522336216
+      },
+      "cloudShadows": {
+        "enabled": true,
+        "quality": "low",
+        "time": 0.06660000000000219
+      },
+      "staticCompression": [
+        {
+          "geometry": 288,
+          "vertices": 157458,
+          "bytesBefore": 3778992,
+          "bytesAfter": 1889496,
+          "bytesSaved": 1889496,
+          "converted": 184
+        },
+        {
+          "geometry": 1096,
+          "vertices": 2403855,
+          "bytesBefore": 57649512,
+          "bytesAfter": 28824756,
+          "bytesSaved": 28824756,
+          "converted": 618
+        }
+      ],
+      "skyLighting": {
+        "active": true,
+        "coefficients": 9,
+        "updates": 3,
+        "groundUsed": true,
+        "lastGround": [
+          0.22832945806177565,
+          0.2904118225772196,
+          0.19773449677164884
+        ],
+        "up": [
+          0.5066853142420717,
+          0.6709177164200415,
+          0.9108977965894395
+        ],
+        "down": [
+          0.245603734989482,
+          0.2565463306518921,
+          0.261309525557611
+        ],
+        "drawsAdded": 0,
+        "palette": {
+          "sun": "#d0d7dd",
+          "sky": "#afcbf1",
+          "ground": "#655f51"
+        },
+        "pmrem": {
+          "active": true,
+          "builds": 2,
+          "cache": 2,
+          "ms": 0.6999999999534339,
+          "reason": "cached prefiltered procedural sky"
+        }
+      },
+      "ultraShadows": {
+        "active": false,
+        "reason": "quality",
+        "size": 0,
+        "span": 0,
+        "updates": 0
+      },
+      "cascadedShadows": {
+        "active": false,
+        "cascades": 0,
+        "updates": 0,
+        "reason": "disabled"
+      },
+      "indirectLighting": {
+        "mode": "off",
+        "active": false,
+        "updates": 0,
+        "receiverMaterials": 0,
+        "captureMeshes": 0,
+        "reason": "disabled",
+        "restorePending": 0,
+        "surfels": 0,
+        "occupied": 0,
+        "emitting": 0,
+        "maxFlux": 0,
+        "activeLPV": 0,
+        "activeProbe": 0,
+        "probeRays": 0,
+        "probeHits": 0,
+        "ms": 0
+      },
+      "advancedPaths": {
+        "supported": {
+          "mrt": true,
+          "fp16": true,
+          "blend": true
+        },
+        "deferred": {
+          "active": false,
+          "reason": "forward-bypass"
+        },
+        "oit": {
+          "active": false,
+          "reason": "forward-bypass"
+        }
+      },
+      "planarSea": {
+        "active": false,
+        "reason": "software-warmup",
+        "profile": "low",
+        "waterKind": "sea",
+        "planeY": 0,
+        "frames": 0,
+        "draws": 0,
+        "tris": 0,
+        "target": [
+          0,
+          0
+        ],
+        "allocation": false,
+        "error": null,
+        "weight": 0,
+        "renderedThisFrame": false,
+        "ageMs": 0,
+        "frameIntervalMs": 20.7,
+        "submitMs": 0
+      },
+      "ocean": {
+        "mode": "classic",
+        "flow": false,
+        "fft": false,
+        "fftSize": [
+          64,
+          64
+        ],
+        "updates": 0,
+        "imaginaryResidual": 0,
+        "costMs": 0,
+        "geometryDisplacement": false
+      },
+      "warmup": null,
+      "mode": "WebGL2",
+      "detail": "low",
+      "renderScale": 1,
+      "farScale": 1,
+      "software": true,
+      "triangles": 570439,
+      "calls": 221,
+      "terrainTiles": 6,
+      "streamPending": 9,
+      "streamBudget": {
+        "sorts": 3,
+        "steps": 5,
+        "budgetMs": 1.55,
+        "frameIntervalMs": 20,
+        "workMs": 5.4,
+        "paddedFovDeg": 215
+      },
+      "terrainCoverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 1945,
+        "baseVisible": 82,
+        "baseTriangles": 357248,
+        "masked": 6,
+        "activeVisible": 6,
+        "activeTriangles": 13824,
+        "liveDetail": 6,
+        "pending": 8,
+        "cache": 2,
+        "cacheBytes": 90362,
+        "cacheBudgetBytes": 4194304,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "projected-dem-error",
+          "targetPx": 5.6,
+          "peakSelectedErrorPx": 4.8,
+          "visibleAboveTarget": 0,
+          "recentKept": 0,
+          "enhanced128Tiles": 0,
+          "pixelScale": 312,
+          "visibleCandidates": 31,
+          "refinedVisible": 0,
+          "peakBaseErrorPx": 4.8,
+          "baseKept": 35,
+          "expandedDetail": 0,
+          "requestedTriangles": 20736,
+          "triangleBudget": 44000,
+          "candidates": 0
+        },
+        "built": 8,
+        "reused": 0,
+        "morphs": 6,
+        "morphCount": 7,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 24,
+          "maxGap": 2.0400603627146694,
+          "visibleGap": 0,
+          "ms": 0.1,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "volumetric": false,
+      "cloudVolumeVisible": false,
+      "gpuParticles": 0,
+      "photo": null,
+      "finishing": {
+        "active": false,
+        "reason": "low post-quality",
+        "pixels": 0,
+        "samples": 0,
+        "passes": 0,
+        "drawOverhead": 0,
+        "sceneDraws": 221,
+        "sceneTriangles": 570439,
+        "postQuality": "low",
+        "skinScatter": {
+          "active": false,
+          "reason": "low post-quality",
+          "passes": 0,
+          "pixels": 0
+        },
+        "ultra": false,
+        "depth": false,
+        "effects": [],
+        "hdr": true,
+        "maxSamples": 4,
+        "forced": false,
+        "contactAO": {
+          "active": false,
+          "reason": "low post-quality",
+          "width": 0,
+          "height": 0,
+          "samples": 0,
+          "passes": 0
+        },
+        "bloom": {
+          "threshold": 0.85,
+          "strength": 0.25
+        },
+        "smaa": {
+          "active": false,
+          "reason": "inactive",
+          "passes": 0,
+          "lookupTables": null
+        },
+        "ssr": {
+          "active": false,
+          "receivers": 0,
+          "receiverDraws": 0,
+          "passes": 0,
+          "raySteps": 48,
+          "hitSize": [
+            0,
+            0
+          ],
+          "reason": "direct/low path"
+        },
+        "visibilityHints": {
+          "supported": true,
+          "active": false,
+          "issued": 0,
+          "completed": 0,
+          "occluded": 0,
+          "hintUses": 0,
+          "fogHints": 0,
+          "discardedStale": 0,
+          "reason": "idle",
+          "policy": "refinement-only; coarse geometry never removed",
+          "pending": 0,
+          "eligibleOccludedSectors": 0
+        },
+        "advanced": {
+          "supported": {
+            "mrt": true,
+            "fp16": true,
+            "blend": true
+          },
+          "deferred": {
+            "active": false,
+            "reason": "forward-bypass"
+          },
+          "oit": {
+            "active": false,
+            "reason": "forward-bypass"
+          }
+        }
+      },
+      "gpuProfile": {
+        "enabled": false,
+        "supported": false,
+        "label": null,
+        "failed": false,
+        "samples": 0,
+        "gpuMedianMs": null,
+        "gpuP95Ms": null,
+        "cpuSubmitMs": 0,
+        "memory": {
+          "geometries": 274,
+          "textures": 76,
+          "programs": 30
+        },
+        "pending": 0
+      },
+      "weather": {
+        "preset": "overcast",
+        "region": "lofoten",
+        "light": "day",
+        "solarAltitude": 21.8,
+        "celestialAltitude": 21.8,
+        "aurora": false,
+        "precipitation": "off",
+        "particles": 0,
+        "wetness": 0,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 0,
+        "mist": {
+          "enabled": true,
+          "tier": "low",
+          "slices": 12,
+          "draws": 1,
+          "local": 0.034519341997669,
+          "adapted": 0.027814453805137276,
+          "strength": 0.7625,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 0,
+          "relativeSpeed": 18.406792224611,
+          "shutter": 0.02,
+          "instances": 0,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata Vågan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestvågøy, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 0.000060081463743699715,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "celestial": {
+        "enabled": true,
+        "starCount": 0,
+        "night": false,
+        "moonFraction": null,
+        "moonAltitude": null,
+        "simulationUTC": null,
+        "starDraws": 0,
+        "constellationLinks": 0,
+        "constellations": false
+      },
+      "scenery": {
+        "shore": {
+          "triangles": 155532,
+          "vertices": 237207,
+          "polygons": 40763,
+          "omitted": 10100,
+          "bad": 0,
+          "chunks": 288,
+          "minFloor": 0.18,
+          "maxFloor": 0.85
+        },
+        "lakes": {
+          "known": 864,
+          "unknown": 326,
+          "polys": 864,
+          "triangles": 18871,
+          "skipped": 0,
+          "chunks": 225
+        },
+        "geographic": {
+          "footprints": 12109,
+          "buildings": 11970,
+          "skipped": 139,
+          "roadSegments": 5747,
+          "piers": 142,
+          "airway": 8,
+          "waterPolygons": 745,
+          "shoreMismatch": 0,
+          "groundEstimate": "dry perimeter quantile",
+          "farMesh": true,
+          "contactStrips": 116796,
+          "terrainAnchoredPlinths": 127455,
+          "inferredEaves": 4294,
+          "framedWindows": 2139,
+          "mappedConcreteAprons": 8,
+          "aoDecal": "alpha-faded terrain/apron-grounding strips, actual barycentric apron heights",
+          "pbrAtlas": "256x192 shared color/normal/roughness",
+          "materialKinds": 11,
+          "proceduralFloorWindows": true,
+          "facadeWindowDetail": "all walls shader-local frames; physical reveal/trim limited to mapped courtyard and central hillside district",
+          "roadTracks": true,
+          "wetSpecular": true,
+          "puddlePattern": true,
+          "rainSplashRings": true,
+          "windowDepthApproximation": true,
+          "concreteWorldJoints": true,
+          "wetPavementRoofRoughness": [
+            0.12,
+            0.235
+          ],
+          "wetNormalFlattening": true,
+          "dryPolishedRoadTracks": true,
+          "glassDielectricRoughness": 0.1,
+          "threeVisualTiers": true,
+          "lodHysteresis": true,
+          "mappedLandmarks": {
+            "football": 1,
+            "bridge": [
+              {
+                "length": 260.16786912999754,
+                "ends": [
+                  11.030837153484503,
+                  3.440733767175116
+                ],
+                "crest": 15.721961166471104,
+                "piers": 2,
+                "profile": "source-constrained inferred, terrain-end calibrated"
+              }
+            ],
+            "rorbuStyle": 211,
+            "pierSupports": 14,
+            "dryingRackLocations": 0
+          },
+          "cabinAsset": {
+            "id": "red-cottage",
+            "placed": 61,
+            "batches": 16,
+            "visible": 0,
+            "instanceTriangles": 56852,
+            "perSectorCap": 6,
+            "source": {
+              "id": "red-cottage",
+              "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+              "license": "CC0-1.0",
+              "author": "tevy.dev",
+              "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+              "url": "http://127.0.0.1:8930/assets/scenery/red-cottage.glb",
+              "embedded": false
+            },
+            "footprint": "mapped rectangle, 2% inner clearance; no mapped geometry/collision change"
+          },
+          "flatRoofTrimEdges": 1672,
+          "groundRejected": 2,
+          "jettyAsset": {
+            "placed": 5,
+            "visible": 1,
+            "batches": 4,
+            "triangles": 2065,
+            "source": {
+              "id": "wooden-jetty",
+              "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+              "license": "CC0-1.0",
+              "author": "Tevy",
+              "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+              "url": "http://127.0.0.1:8930/assets/scenery/wooden-jetty.glb",
+              "embedded": false
+            }
+          },
+          "inferredStreetLamps": 2543,
+          "lighting": {
+            "inferredLamps": 2543,
+            "visible": 0,
+            "activeRealLights": 0
+          }
+        },
+        "visibleSectors": 79,
+        "candidateTriangles": 191210
+      },
+      "textureQuality": {
+        "cap": 16,
+        "requested": 2,
+        "applied": 100
+      },
+      "terrainEffects": {
+        "skyline": {
+          "active": false,
+          "reason": "baking",
+          "alpha": 0,
+          "panoramas": 0,
+          "storedPixels": 0,
+          "terrainSamples": 0,
+          "resolution": [
+            960,
+            192
+          ],
+          "distances": [
+            [
+              14500,
+              24000
+            ],
+            [
+              24000,
+              36500
+            ],
+            [
+              36500,
+              58000
+            ]
+          ],
+          "eligibleSectors": 0,
+          "built": 0,
+          "progress": 11,
+          "bakeMs": 0,
+          "elapsedMs": 0,
+          "workMs": 2.2,
+          "curvature": false,
+          "curvatureDrop40km": 125.5688110178093,
+          "collisionUnchanged": true
+        },
+        "parallax": {
+          "mode": "off",
+          "atlas": 128,
+          "geometryDisplacement": false
+        },
+        "nearGround": {
+          "grass": 0,
+          "mossTriangles": 0,
+          "leavesOrMotes": "off",
+          "birds": 0,
+          "draws": 0,
+          "rebuildMs": 0.2,
+          "singleBlades": 0,
+          "grassCards": {
+            "cards": 0,
+            "blades": 0,
+            "triangles": 0,
+            "draws": 0,
+            "variants": 8,
+            "cache": 13,
+            "built": 13,
+            "pending": 9,
+            "rebuildMs": 0.1,
+            "maxBuildMs": 5.5,
+            "roads": 27545,
+            "excludedRoad": 0,
+            "excludedBuilding": 0,
+            "mode": "low",
+            "touch": {
+              "stamps": 0,
+              "peak": 0,
+              "resolution": [
+                64,
+                64
+              ],
+              "span": 24
+            },
+            "visibleChunks": 0,
+            "clumps": 0,
+            "reused": 0,
+            "rootContacts": 0,
+            "rootContactDraws": 0,
+            "groundedChunks": 0,
+            "maxRootCorrection": 0,
+            "nearFlowerClumps": 0
+          }
+        },
+        "airborneShadow": false,
+        "shore": {
+          "shown": 0,
+          "hidden": 0
+        },
+        "forestLOD": {
+          "visible": 15,
+          "detailed": 0,
+          "middle": 0,
+          "impostors": 15,
+          "clusters": 5,
+          "triangles": 60,
+          "authored": {
+            "trees": 0,
+            "triangles": 0,
+            "draws": 0,
+            "species": {
+              "spruce": 0,
+              "birch": 0
+            },
+            "available": [
+              "spruce",
+              "birch"
+            ]
+          },
+          "maxSubmittedDistance": 1940.9834683367903,
+          "lodHandoff": [
+            410,
+            490,
+            2150,
+            2500
+          ],
+          "total": 94930,
+          "pool": 10,
+          "culledClusters": 1457,
+          "rootContacts": 0,
+          "rootTriangles": 0,
+          "contactDraws": 0,
+          "rootBuildMs": 0,
+          "groundedClusters": 0,
+          "maxAlignment": 0,
+          "alignmentMs": 0.6
+        }
+      }
+    },
+    "terrain": {
+      "mode": "full",
+      "complete": true,
+      "verified": true,
+      "readyTiles": 86,
+      "zeroTiles": 118,
+      "decodedBytes": 45337227,
+      "packBytes": 7543543,
+      "coreCells": 500,
+      "quantum": 0.25,
+      "sourceCells": 49680000,
+      "mappedDrySourcePercent": 100,
+      "active10mCells": 7287889,
+      "changedCells": 8047054,
+      "ridgePatch": {
+        "active": true,
+        "source": "Kartverket NHM DTM",
+        "step": 4.9975,
+        "compressedBytes": 164272,
+        "decodedBytes": 321602,
+        "bounds": {
+          "minE": 490450.5,
+          "maxE": 492449.5,
+          "minN": 7581600.5,
+          "maxN": 7583599.5
+        }
+      }
+    },
+    "playMode": "story",
+    "active": true,
+    "mission": {
+      "id": "cooler-1",
+      "day": 2,
+      "totalDays": 7,
+      "leg": 0,
+      "legNumber": 1,
+      "legCount": 1,
+      "title": "Keep the blue side up",
+      "note": "Asta · community nurse",
+      "story": "Asta has sent a blue cooler to Leknes with a strip of yellow tape across the lid. Routine clinic supplies. The clouds have settled on the hills, and Eirik is waiting at Helle. The tape reads: BLUE SIDE UP, PLEASE.",
+      "briefing": "Asta has sent a blue cooler to Leknes with a strip of yellow tape across the lid. Routine clinic supplies. The clouds have settled on the hills, and Eirik is waiting at Helle. The tape reads: BLUE SIDE UP, PLEASE.",
+      "arrival": "The yellow tape is unbroken. Eirik sends the cooler onward and offers you the coffee he promised. Over the radio Ingrid uses your name, not your call sign.",
+      "handoverWho": "Eirik",
+      "handoverLine": "Tape’s unbroken. Asta has the ferry crew waiting. Coffee?",
+      "dispatcher": "Eirik",
+      "dispatch": "“I’ve got a kettle and a dry apron jacket. Neither is going anywhere.”",
+      "decision": "Keep the direct route if visibility is poor; Ørsvågvær is an optional checkpoint, never a requirement.",
+      "routeOutcome": "",
+      "memory": "A straight line in the log. Marta says Kabelvåg will probably be there tomorrow.",
+      "cargo": "Sealed routine clinic supplies",
+      "departure": "leknes",
+      "destination": "airport",
+      "fromId": "leknes",
+      "toId": "airport",
+      "fromName": "Leknes Airport (ENLK)",
+      "toName": "Svolvær Airport (ENSH)",
+      "from": {
+        "id": "leknes",
+        "icao": "ENLK",
+        "name": "Leknes Airport (ENLK)",
+        "x": -40834.08626009946,
+        "z": 18858.484896538335
+      },
+      "to": {
+        "id": "airport",
+        "icao": "ENSH",
+        "name": "Svolvær Airport (ENSH)",
+        "x": 0,
+        "z": 0
+      },
+      "aircraft": "prop",
+      "recommendedAircraft": "prop",
+      "allowedAircraft": [
+        "prop",
+        "jet"
+      ],
+      "weather": "overcast",
+      "light": "day",
+      "waypoints": [
+        {
+          "id": "beacon-4",
+          "index": 4,
+          "name": "Ørsvågvær",
+          "x": -8919.795825238254,
+          "z": 6094.173056447793,
+          "y": 240,
+          "radius": 1500,
+          "vertical": 650,
+          "minClearance": 125,
+          "required": false
+        }
+      ],
+      "distance": 44978.49545383002,
+      "physicalDistanceMeters": 44978.49545383002,
+      "sourceDistanceMeters": 44978.49545383002,
+      "mapScale": 1,
+      "coordinateUnits": "source metres",
+      "status": "active",
+      "attemptsThisLeg": 1,
+      "reason": ""
+    },
+    "campaign": {
+      "version": 1,
+      "day": 2,
+      "leg": 0,
+      "status": "active",
+      "attempts": 2,
+      "attemptsThisLeg": 1,
+      "retries": 0,
+      "completed": [
+        {
+          "id": "letters-1",
+          "day": 1,
+          "leg": 0,
+          "from": "airport",
+          "to": "leknes",
+          "aircraft": "prop",
+          "time": 1070.82,
+          "distance": 60923.1,
+          "airborneTime": 1049.88,
+          "sinkRate": 1.22,
+          "mapScale": 1,
+          "optionalWaypoints": []
+        }
+      ],
+      "attempt": {
+        "missionId": "cooler-1",
+        "aircraft": "prop",
+        "initialized": true,
+        "departed": false,
+        "visited": [],
+        "last": {
+          "x": -40979.3660895781,
+          "y": 23.481010388595482,
+          "z": 19361.373395349132,
+          "speed": 0,
+          "time": 0,
+          "dist": 0,
+          "phase": "parked",
+          "landings": 0,
+          "crashes": 0
+        },
+        "startTime": 0,
+        "distance": 0,
+        "airborneTime": 0,
+        "touchdown": null,
+        "brakingSeen": false,
+        "baselineLandings": 0,
+        "baselineCrashes": 0
+      },
+      "reason": "",
+      "resumeNotice": ""
+    },
+    "journal": {
+      "seen": [],
+      "completed": {},
+      "history": [
+        {
+          "route": "free",
+          "outcome": "landed",
+          "time": 1071,
+          "distance": 61376,
+          "altitude": 1103,
+          "mapScale": 1,
+          "landings": 1,
+          "discovered": 0
+        }
+      ]
+    },
+    "storyLock": true
+  },
+  "pass": true
+}

@@ -1,0 +1,298 @@
+[
+  {
+    "slug": "red-cottage",
+    "ok": true,
+    "file": "converted/red-cottage.glb",
+    "sourceBytes": 110648,
+    "sourceSHA256": "e90ff39ebd2f2ea775964ef8c6a31c2d7cf43de3f4ec6161a5dc2747f3dd5480",
+    "geometryViews": 5,
+    "images": 3,
+    "dimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "convertedBytes": 155268,
+    "convertedSHA256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+    "extensionsRequired": [
+      "KHR_mesh_quantization"
+    ],
+    "meshes": 1,
+    "materials": 1
+  },
+  {
+    "slug": "wooden-jetty",
+    "ok": true,
+    "file": "converted/wooden-jetty.glb",
+    "sourceBytes": 112168,
+    "sourceSHA256": "e4c4afecfcf8974cd997b529bca079810802ab1b42470f80b1acc2f2b3e497d7",
+    "geometryViews": 5,
+    "images": 3,
+    "dimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "convertedBytes": 138872,
+    "convertedSHA256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+    "extensionsRequired": [
+      "KHR_mesh_quantization"
+    ],
+    "meshes": 1,
+    "materials": 1
+  },
+  {
+    "slug": "young-spruce",
+    "ok": true,
+    "file": "converted/young-spruce.glb",
+    "sourceBytes": 100776,
+    "sourceSHA256": "e5cff7768bc0debd6173bb5363723d64165e5befee041d5eea79127c862ec164",
+    "geometryViews": 11,
+    "images": 4,
+    "dimensions": [
+      [
+        128,
+        128
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        16,
+        64
+      ],
+      [
+        16,
+        64
+      ]
+    ],
+    "convertedBytes": 146748,
+    "convertedSHA256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+    "extensionsRequired": [
+      "KHR_mesh_quantization"
+    ],
+    "meshes": 2,
+    "materials": 2
+  },
+  {
+    "slug": "silver-birch",
+    "ok": true,
+    "file": "converted/silver-birch.glb",
+    "sourceBytes": 567360,
+    "sourceSHA256": "a6ae6b4384feeb955fdd5e23d21fa5d1feb821ddda1dd1d95892b82a1728bb92",
+    "geometryViews": 21,
+    "images": 4,
+    "dimensions": [
+      [
+        128,
+        256
+      ],
+      [
+        128,
+        256
+      ],
+      [
+        512,
+        512
+      ],
+      [
+        512,
+        512
+      ]
+    ],
+    "convertedBytes": 845792,
+    "convertedSHA256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+    "extensionsRequired": [
+      "KHR_mesh_quantization"
+    ],
+    "meshes": 3,
+    "materials": 3
+  },
+  {
+    "slug": "aircraft-hangar",
+    "ok": true,
+    "file": "converted/aircraft-hangar.glb",
+    "sourceBytes": 311580,
+    "sourceSHA256": "bbb3e8bb5cebd6b7d99460a345880dc45070670de1cfb63b7b8abf78774b1cc7",
+    "geometryViews": 71,
+    "images": 18,
+    "dimensions": [
+      [
+        128,
+        128
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "convertedBytes": 358136,
+    "convertedSHA256": "46c0220024aa7968e5db04e340af5635adef88c9a7782865ded8adf2be90f301",
+    "extensionsRequired": [
+      "KHR_mesh_quantization"
+    ],
+    "meshes": 9,
+    "materials": 8
+  },
+  {
+    "slug": "fishing-trawler",
+    "ok": true,
+    "file": "converted/fishing-trawler.glb",
+    "sourceBytes": 246492,
+    "sourceSHA256": "9545fc565a582a84db0b00069239ef12b6ee8c4dbd74765b0321974dc312d87a",
+    "geometryViews": 41,
+    "images": 2,
+    "dimensions": [
+      [
+        512,
+        512
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "convertedBytes": 418388,
+    "convertedSHA256": "5bd4c3d2b8461dfa870ce21fd9173acd70ba77ead04c41925b16f9c6496ba372",
+    "extensionsRequired": [
+      "KHR_mesh_quantization"
+    ],
+    "meshes": 14,
+    "materials": 7
+  },
+  {
+    "slug": "tugboat",
+    "ok": true,
+    "file": "converted/tugboat.glb",
+    "sourceBytes": 215712,
+    "sourceSHA256": "d12e9dda3931a22e5a4397e892be276bd89013d47fc27ac76d6bc0bb8964be1b",
+    "geometryViews": 35,
+    "images": 2,
+    "dimensions": [
+      [
+        512,
+        512
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "convertedBytes": 346836,
+    "convertedSHA256": "72215fc3970ea41dc539e21b18b86e1672136cd99739f96a89392f25c694cdb4",
+    "extensionsRequired": [
+      "KHR_mesh_quantization"
+    ],
+    "meshes": 12,
+    "materials": 7
+  },
+  {
+    "slug": "lawn-tufts",
+    "ok": true,
+    "file": "converted/lawn-tufts.glb",
+    "sourceBytes": 25664,
+    "sourceSHA256": "c9045d310a448b8c6c8b288e3e4cea26f6e13c86bd20f1ea36e5be172787acb1",
+    "geometryViews": 6,
+    "images": 2,
+    "dimensions": [
+      [
+        64,
+        32
+      ],
+      [
+        128,
+        64
+      ]
+    ],
+    "convertedBytes": 38992,
+    "convertedSHA256": "82b9804ee1229371aa76b3d4a355b7efdeb5dda03ff3362196044a9607a70d93",
+    "extensionsRequired": [
+      "KHR_mesh_quantization"
+    ],
+    "meshes": 1,
+    "materials": 1
+  }
+]

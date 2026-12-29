@@ -1,0 +1,190 @@
+{
+  "Helle_clear": {
+    "base": {
+      "median_luma": 81.02,
+      "contrast_p90-p10": 29.71,
+      "green_minus_blue": 4.59,
+      "green_minus_red": 12.46,
+      "rgb_median": [
+        70.0,
+        84.0,
+        82.0
+      ]
+    },
+    "candidate": {
+      "median_luma": 92.75,
+      "contrast_p90-p10": 38.47,
+      "green_minus_blue": 4.15,
+      "green_minus_red": 18.28,
+      "rgb_median": [
+        77.0,
+        98.0,
+        93.0
+      ]
+    }
+  },
+  "Helle_overcast": {
+    "base": {
+      "median_luma": 83.61,
+      "contrast_p90-p10": 20.71,
+      "green_minus_blue": -10.93,
+      "green_minus_red": 20.07,
+      "rgb_median": [
+        67.0,
+        87.0,
+        99.0
+      ]
+    },
+    "candidate": {
+      "median_luma": 94.4,
+      "contrast_p90-p10": 29.42,
+      "green_minus_blue": -6.98,
+      "green_minus_red": 24.99,
+      "rgb_median": [
+        73.0,
+        99.0,
+        106.0
+      ]
+    },
+    "refined": {
+      "median_luma": 90.4,
+      "contrast_p90-p10": 30.92,
+      "green_minus_blue": -3.05,
+      "green_minus_red": 22.22,
+      "rgb_median": [
+        72.0,
+        95.0,
+        97.0
+      ]
+    }
+  },
+  "Helle_maritime": {
+    "base": {
+      "median_luma": 86.62,
+      "contrast_p90-p10": 12.22,
+      "green_minus_blue": -15.78,
+      "green_minus_red": 20.33,
+      "rgb_median": [
+        69.0,
+        90.0,
+        106.0
+      ]
+    },
+    "candidate": {
+      "median_luma": 105.56,
+      "contrast_p90-p10": 17.22,
+      "green_minus_blue": -15.63,
+      "green_minus_red": 25.93,
+      "rgb_median": [
+        84.0,
+        110.0,
+        125.0
+      ]
+    },
+    "refined": {
+      "median_luma": 97.26,
+      "contrast_p90-p10": 19.56,
+      "green_minus_blue": -10.01,
+      "green_minus_red": 21.6,
+      "rgb_median": [
+        79.0,
+        101.0,
+        111.0
+      ]
+    }
+  },
+  "Leknes_clear": {
+    "base": {
+      "median_luma": 75.18,
+      "contrast_p90-p10": 24.71,
+      "green_minus_blue": -1.4,
+      "green_minus_red": 24.82,
+      "rgb_median": [
+        56.0,
+        81.0,
+        82.0
+      ]
+    },
+    "candidate": {
+      "median_luma": 88.19,
+      "contrast_p90-p10": 24.78,
+      "green_minus_blue": 6.06,
+      "green_minus_red": 32.36,
+      "rgb_median": [
+        62.0,
+        96.0,
+        89.0
+      ]
+    }
+  },
+  "Leknes_overcast": {
+    "base": {
+      "median_luma": 106.13,
+      "contrast_p90-p10": 16.14,
+      "green_minus_blue": -12.52,
+      "green_minus_red": 25.72,
+      "rgb_median": [
+        84.0,
+        111.0,
+        123.0
+      ]
+    },
+    "candidate": {
+      "median_luma": 108.07,
+      "contrast_p90-p10": 20.0,
+      "green_minus_blue": -6.29,
+      "green_minus_red": 33.53,
+      "rgb_median": [
+        80.0,
+        115.0,
+        120.0
+      ]
+    },
+    "refined": {
+      "median_luma": 100.77,
+      "contrast_p90-p10": 21.22,
+      "green_minus_blue": -2.33,
+      "green_minus_red": 32.75,
+      "rgb_median": [
+        73.0,
+        108.0,
+        109.0
+      ]
+    }
+  },
+  "Leknes_maritime": {
+    "base": {
+      "median_luma": 115.05,
+      "contrast_p90-p10": 12.79,
+      "green_minus_blue": -16.01,
+      "green_minus_red": 24.35,
+      "rgb_median": [
+        94.0,
+        119.0,
+        135.0
+      ]
+    },
+    "candidate": {
+      "median_luma": 129.14,
+      "contrast_p90-p10": 14.57,
+      "green_minus_blue": -16.09,
+      "green_minus_red": 29.6,
+      "rgb_median": [
+        104.0,
+        134.0,
+        150.0
+      ]
+    },
+    "refined": {
+      "median_luma": 118.48,
+      "contrast_p90-p10": 16.48,
+      "green_minus_blue": -11.15,
+      "green_minus_red": 26.77,
+      "rgb_median": [
+        96.0,
+        124.0,
+        134.0
+      ]
+    }
+  }
+}

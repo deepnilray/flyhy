@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {createAccessibleController} from '../src/core/accessible-command.js';
+const p={stall:35,cruise:67,rollAuthority:1.3,pitchAuthority:.71},controller=createAccessibleController(()=>p);
+const direct={pitch:.4,roll:-.5,rudder:.3,throttle:-1,throttleSet:.623,powerNudge:.05,brake:true,gearToggle:true,flapsToggle:true,temp:4};
+const common={phase:'airborne',aircraft:'prop',y:360,speed:67,roll:0,pitch:-.02,gamma:0,rollRate:0,pitchRate:0,near:360,time:0};
+for(const s of [{...common,physicsMode:'full'},{...common,aircraft:'concorde'},{...common,phase:'crashed'}])assert.strictEqual(controller(s,direct),direct);
+const frozen=Object.freeze({...common});const output=controller(frozen,direct);assert.notEqual(output,direct);
+for(const k of Object.keys(direct))if(!['pitch','roll'].includes(k))assert.equal(output[k],direct[k],k);
+assert.equal(controller({...common,phase:'parked'},direct),direct);
+assert(Number.isFinite(output.pitch+output.roll));assert(Math.sign(output.roll)===Math.sign(direct.roll));
+console.log('PASS full, Concorde and crashed bypass by identity; ground explicit pilot commands; all direct throttle/rudder/brake/edge fields unchanged; immutable physics input state.');

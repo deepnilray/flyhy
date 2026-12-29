@@ -1,0 +1,24 @@
+# Aster Coast — engine rebuild
+Separate browser flight simulator source stage. Existing public Flyhy release is preserved.
+## Build
+Node 20.19+ or 22.12+, npm ci, npm test, npm run build, npm run preview. The browser requires WebGL2 and a secure context for SHA-256 validation; there is no hidden Canvas2D downgrade. The GitHub main release remains independent.
+## Core
+- 60 Hz deterministic simulation clock; simulation and visual sampling separate.
+- Native projected metre coordinate frame with measured full Kartverket DTM pack, SHA-verified native residuals, separate signed shoreline class from N50, optical Sentinel imagery, shared collision/render classification; uncertain cells conservatively retain measured geometry.
+- Editable full-body solver and compatibility accessible solver, manual gear and flap controls where supported. UI intention right/left converted to solver coordinate convention explicitly. First-person campaign, optional chase in free flight. Real licensed sourced J-12 scenic airframe/cockpit (underlying Citation X artwork), no claim of authentic Citation X flight dynamics.
+- Actual original campaign mission/receipt identities and durable per-flight journal events. Cross-tab lock, canonical/legacy migration, chapter briefing and explicit sortie start. Chart uses the same signed coast classification as terrain and water.
+- Original procedural engine/wind/runway/alert/controls audio, a single gesture-unlocked audio context; optional mute.
+## Data and asset credit
+See public/data/FULL_TERRAIN_PROVENANCE.md, source-v19/*PROVENANCE.md, public/assets/aircraft/*NOTICE*, corresponding GPLv2 source archives, src/adapters/release-physics/licenses and source-v19/vendor license. Contains modified Copernicus Sentinel data (2025); Kartverket N50 Kartdata CC BY 4.0. Source data/map resolution and uncertainty are documented, not field-survey fidelity claims. This browser game is not a training simulator.
+## Verification
+Source regression suites: node tests/pilot-command.mjs, node tests/camera-contracts.mjs, node source-v19/test-flight-audio.mjs. Browser tests require a Chromium/WebGL2 environment and Playwright. The complete independent automated first mission uses the same simulation, weather, collision and story acceptance; it is not a human-device performance certification. Do not release to main until actual phone playability and remaining story/visual gates are accepted.
+
+## Visibility and illumination revision (V2)
+The first-person WIDE view leans slightly forward to expand the usable windscreen, with CLEAR preserving the virtual pilot eye and aircraft attitude without interior masking, and PANEL returning to the traditional instrument framing. View preference persists locally. Fullscreen is an explicit user gesture on compatible browsers. Story remains first-person.
+Daylight uses a representative summer solar elevation consistent with green-season imagery, with physically motivated neutral diffuse light under overcast and lower precipitation-dependent aerial veil. Actual weather transitions, precipitation and cloud geometry/inside-cloud extinction are retained. Verification includes matched-position scene frames, opaque cockpit mask and viewport/control hit tests. Neither rendering QA nor simulated flight proves physical-phone FPS.
+
+## Human-control revision (V4)
+Independent direct input audit reproduced weak accessible departure after pitch release, excessive 62° bank commands, and approach failures. The accessible prop/J-12 layer now targets bounded bank angle and flight-path response through the same aerodynamic solver; pilot still determines throttle, rotation, steering and brake. The established FlightGear JSBSim control architecture informed this independent adapter (see verification/V4_human_control_audit.md). Full/manual solver and Concorde remain unchanged; the licensed JSBSim WASM prototype is privately evaluated and not substituted for this game's model.
+Touch power is an absolute lever with deterministic ±5-point tap nudges and keyboard continuous adjustment. Full mode has direct trim controls; heading card identifies track drift, stick shows actual bank. All terrain, weather and collision requirements remain active. Numeric tests and actual browser touch verification cover direct player sequences; actual physical-phone performance is still device-dependent.
+
+Conventional pilot control direction: pulling the on-screen stick backward/down (ArrowDown or S) raises the nose; pushing forward/up (ArrowUp or W) lowers it. The on-screen stick remains visually uncluttered; its accessible description states the direction.
