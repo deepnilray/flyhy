@@ -4,6 +4,8 @@ import {createAccessibleController} from './accessible-command.js';
 import {departureAdvisory} from './departure-advisory.js';
 // A session owns authoritative motion; view renders a sampled read-only pose.
 export function createSession({flight,view,input,hud,initialState,onError=()=>{},onStep=()=>{},audio=null,chart=null}){
+ let groundScene=null,groundUpdate=null,groundChanged=false;
+ const reduceGroundMotion=view.groundAnimated===false||(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
  let state=initialState,running=false,paused=true,raf=0,lastFrame=0,lastDraw=-Infinity,dirty=true,failed=false,hudDirty=true;
  const views=['wide','clear','panel'];let cockpitView='wide';
  try{const saved=globalThis.localStorage?.getItem('aster-coast-cockpit-view');if(views.includes(saved))cockpitView=saved}catch{}
@@ -28,16 +30,18 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
  function frame(ms){
   if(failed)return;
   try{
-   const frameDt=Math.min(.05,Math.max(0,(ms-lastFrame)/1000));lastFrame=ms;
+   const elapsed=Math.max(0,(ms-lastFrame)/1000),frameDt=Math.min(.05,elapsed);lastFrame=ms;
    if(!paused)view.prepareSafety?.(state,frameDt);
    clock.advance(ms);
-   const draw=dirty||!paused&&ms-lastDraw>=1000/30,updateHud=!paused||dirty||hudDirty;
+   if(!document.hidden)groundUpdate?.(Math.min(.25,elapsed));
+   const groundDraw=groundScene&&!document.hidden&&(groundChanged||!reduceGroundMotion),groundCadence=groundScene&&!groundScene.walking?18:30;
+   const draw=dirty||(!paused||groundDraw)&&ms-lastDraw>=1000/groundCadence,updateHud=!paused||dirty||hudDirty;
    if(draw||updateHud){
     const metrics=flight.instruments(state);
-    if(draw){view.draw(clock.renderPose(),paused?0:frameDt,dirty,metrics);lastDraw=ms;dirty=false}
+    if(draw){view.draw({...clock.renderPose(),groundScene},paused&&!groundScene?0:frameDt,dirty,metrics);lastDraw=ms;dirty=false;groundChanged=false}
     if(updateHud){hud.update(state,metrics,clock.telemetry(),{departureAdvisory:departureAdvisory(state,view,departedAt)});hudDirty=false}
    }
-   audio?.update(state,{dt:frameDt,active:running&&!paused,hidden:document.hidden,weather:environment.weather,rainStrength:environment.weather==='maritime'?flight.maritimeWeather?.(state)?.rain:undefined,gear:state.physicsMode==="full"?state.gear:null});
+   audio?.update(state,{dt:frameDt,active:running&&!paused||!!groundScene,storyGround:groundScene,hidden:document.hidden,weather:environment.weather,rainStrength:environment.weather==='maritime'?flight.maritimeWeather?.(state)?.rain:undefined,gear:state.physicsMode==="full"?state.gear:null});
    if(running)chart?.update(state,ms);
    raf=requestAnimationFrame(frame);
   }catch(e){fail(e,ms);}
@@ -53,6 +57,10 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
  clock.setPaused(true,performance.now());raf=requestAnimationFrame(frame);
  return Object.freeze({
   prepareAircraft:name=>view.prepareAircraft?.(name),
+  groundAvailable:()=>view.groundAvailable?.(),
+  groundValid:(x,z)=>view.groundValid?.(x,z),
+  setGroundScene(next){if(!groundScene!==!next){dirty=true;input.releaseAll()}else if(next&&['x','z','yaw','pitch','bob','action','character','collected','walking'].some(k=>next[k]!==groundScene[k]))groundChanged=true;groundScene=next},
+  setGroundUpdate(fn){groundUpdate=fn},
   start(){if(running||failed)return;running=true;hud.setRunning(true);setPaused(false)},
   togglePause(){if(running)setPaused(!paused)},
   stop(){if(failed)return;running=false;setPaused(true);hud.setRunning(false);dirty=true;input.releaseAll()},

@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "bytes": 9773,
-    "sha256": "e18c47358a7f1b8d606524e8c40ffdbbde4e5fe34b81513a67362ec44d84b4c1"
+    "bytes": 10949,
+    "sha256": "59cf3306fc5734858983c906f6c8acbe6fdce5a235b771acc2b2a3ffab60ec25"
   },
   {
     "path": "index.html",
@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 964,
-    "sha256": "90721338e0e030d298175c75e3d1a3eec773777a2602ec56e4a7e33f7eb76e68"
+    "bytes": 1004,
+    "sha256": "f4401e6f2b52b5bf52e79ddebadfac000b52ac02c20f96f213a80cf5373c73c7"
   },
   {
     "path": "public/assets/README.md",
@@ -316,8 +316,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 4498,
-    "sha256": "9cfbe43c3d15714e44ec3736a71762d8f2fa1b5d5913b2dd7d71d1ed3c6575d0"
+    "bytes": 4565,
+    "sha256": "675d3938e65c8ddc5aa3fde8d461223bd4c33dc875cc159985f18f83f7c695f6"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -386,8 +386,8 @@
   },
   {
     "path": "source-v19/airport_cast.js",
-    "bytes": 45403,
-    "sha256": "469f5b2336b98c8ecd9d2d8071ba99f2a444c93075f5519641f66439744a0c98"
+    "bytes": 45430,
+    "sha256": "b2db42c2d6f60381a85f577e97ce154ad4a58e4c3c8f09af65f3c196d6906098"
   },
   {
     "path": "source-v19/airport_intro.js",
@@ -443,6 +443,11 @@
     "path": "source-v19/camera-bank.js",
     "bytes": 501,
     "sha256": "41747d0649bdd515c7bdb228d12ebfcdc59c439bde2cfaa79e1994f1665b5fa2"
+  },
+  {
+    "path": "source-v19/campaign-apron.js",
+    "bytes": 3965,
+    "sha256": "ce887c8192fd6469c16ada5878da5c0878a338bcc7bee6df547c35c720aaa370"
   },
   {
     "path": "source-v19/cascaded-shadows.js",
@@ -571,8 +576,8 @@
   },
   {
     "path": "source-v19/flight-audio.js",
-    "bytes": 17252,
-    "sha256": "dcbbc78a62e540cfcfb60c40188bec497027d948cbd9104ebdf71bc15866679c"
+    "bytes": 18125,
+    "sha256": "5f51f94db39a49fa455a092069a3c3ccbeaa424f74a7ffae91be97c2fdf6f697"
   },
   {
     "path": "source-v19/flight-lighting.js",
@@ -701,8 +706,8 @@
   },
   {
     "path": "source-v19/lofoten-scenery.js",
-    "bytes": 52173,
-    "sha256": "9a04a624231a8118f9f65c25774cc0358ce93dbb4abaaa66ad0ebc02d5033ea1"
+    "bytes": 52690,
+    "sha256": "3cb10f62aa4ed62e7f3c9f2020c378b366a1d46981c55a5b565bb57567e7fb16"
   },
   {
     "path": "source-v19/lofoten-terrain.js",
@@ -753,6 +758,11 @@
     "path": "source-v19/render-paths.js",
     "bytes": 19381,
     "sha256": "0e9905a5bd988fcc8264cbb170b77760f0a40cc73f7bfd017bce86eb68faac48"
+  },
+  {
+    "path": "source-v19/road-follow.js",
+    "bytes": 3964,
+    "sha256": "ac298e303582145d3243f421d03970860cf6da47e3830013a856bf0c84b0fa78"
   },
   {
     "path": "source-v19/runtime-render-budget.js",
@@ -951,8 +961,8 @@
   },
   {
     "path": "source-v19/visual.js",
-    "bytes": 39396,
-    "sha256": "951e6ad75d74339bdfbd167206b814590571f7a917a5ae89cceba55f590b67e0"
+    "bytes": 40187,
+    "sha256": "d3d2326abd8af507f5e45c2b19caf4c18a7f279def0b5e2fa0c956a1380efd92"
   },
   {
     "path": "source-v19/west-coast-distance-data.js",
@@ -981,8 +991,8 @@
   },
   {
     "path": "src/adapters/release-physics/chunk-Z7LI7W3I.js",
-    "bytes": 330204,
-    "sha256": "95d7b6eb8f4b751c0c771433b38bf7742ea6bc58ce144cf42fd197d590ea03d2"
+    "bytes": 330414,
+    "sha256": "186d98782ae5c3753b17cb5759405df8e8b991396f9bb96f522399d6234d09a0"
   },
   {
     "path": "src/adapters/release-physics/licenses/FlightCraft-LICENSE.txt",
@@ -1016,13 +1026,13 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 4482,
-    "sha256": "e1a3bd1cbcf4f93a4d18197dc8a3c9098915782d4fd52da423ea7b2f7e579469"
+    "bytes": 4619,
+    "sha256": "73b7ef173a6acf2746c9d6c246bb7f8c3863cb3a1dfa3c0ca44ca0a161c7d4f3"
   },
   {
     "path": "src/core/accessible-command.js",
-    "bytes": 4315,
-    "sha256": "2af2c15aca348976b735994a7c1e7572d2631d5356cafdd113c7b40cb3ed083b"
+    "bytes": 4575,
+    "sha256": "74c62d7e960c5f9d38b6c852db81a03148c9761ec85652e6d22fb53b8da79a77"
   },
   {
     "path": "src/core/adaptive-render-quality.js",
@@ -1046,8 +1056,8 @@
   },
   {
     "path": "src/core/full-flight-dynamics.js",
-    "bytes": 49262,
-    "sha256": "ea8bf5c9c254d1546dd8e06413a20f6a2b05697eff39137ee175dc67ce11f769"
+    "bytes": 49515,
+    "sha256": "817d8bc9a2b1a9e556a1d5da1dfc264edb65935523ad1732fd6c29c19cab5b9d"
   },
   {
     "path": "src/core/input.js",
@@ -1066,8 +1076,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 5669,
-    "sha256": "fedc588e2e9a4212400ef189dcfa750cbb86006cbcd4c83a8def2e1e723ab13c"
+    "bytes": 6570,
+    "sha256": "8387c09500bce1ab168b38db39f5311c681b291c0656a6103389443b429a6fbe"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -1160,6 +1170,16 @@
     "sha256": "46f32074ffb9bbc6cbee34e5ae412eed10a60b4eedc25f4298b088a3c13020ea"
   },
   {
+    "path": "src/story/ground-motion.js",
+    "bytes": 2452,
+    "sha256": "9c16f9dff1c4a5a4b6b9f31df007eb72a54201625552f23c3dab8c333c66971a"
+  },
+  {
+    "path": "src/story/ground-sequence.js",
+    "bytes": 10323,
+    "sha256": "08cd2ec1a9e23d3cd6e625063464d06cc5cabd283c0d8407accca063632509bc"
+  },
+  {
     "path": "src/story/journal.js",
     "bytes": 3465,
     "sha256": "92c6322160fc7cff23c57d5460b2f9a5f882088aa7d18f1f092e4a9f96eabd71"
@@ -1171,8 +1191,8 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 9036,
-    "sha256": "7935c089d3798d8d2d30ce977ff77b123831c6b709fa2e321b2fb1af2f7d517e"
+    "bytes": 9740,
+    "sha256": "49c43d33a46017eea7894028c466bb511784dd6b5bbebafea559dca47c31de17"
   },
   {
     "path": "src/style.css",
@@ -1188,6 +1208,11 @@
     "path": "src/ui/flight-chart.js",
     "bytes": 4405,
     "sha256": "5f87cebc0aed7d5e05d5e2c96835be0f4c4e3e978ad98a81268d6ed36b1ad5e6"
+  },
+  {
+    "path": "src/ui/ground-story.css",
+    "bytes": 3719,
+    "sha256": "da786e1d730b04f53f2e1d0c9a3433d8b59fbbfd229c9db1a737b6a4ca8af51b"
   },
   {
     "path": "src/ui/hud.js",
@@ -1250,6 +1275,11 @@
     "sha256": "68e3f41ed73c286d50923e8c4cf671cbe01f54dcdbd95040884dc36294ef0536"
   },
   {
+    "path": "tests/ground-story-contract.mjs",
+    "bytes": 2079,
+    "sha256": "d97aa12dfc0ccd49b3fec0cfbaf4763be6257ed6a40432002fa251aebea5c025"
+  },
+  {
     "path": "tests/input-regression.cjs",
     "bytes": 9434,
     "sha256": "f54e8458c429aa163579af58a68a7414ca6c1e1fcf0bb1092cbae19feff9357f"
@@ -1291,18 +1321,23 @@
   },
   {
     "path": "tests/story-flight-regression.mjs",
-    "bytes": 4258,
-    "sha256": "5a2652e84a733bc79625f5e69b44f8db3970fcadcb9b3a6f465a83a91ad222ce"
+    "bytes": 4570,
+    "sha256": "c67f3787c58fba095e3682e7c2cc8e8f7e070ca14f99408acc7694205f8685a8"
+  },
+  {
+    "path": "tests/story-ground-browser.cjs",
+    "bytes": 6942,
+    "sha256": "c7b2656826e1ce0cfb8c3f205dcb5317a56f511d2c44fd869daf149b8e3b5581"
   },
   {
     "path": "tests/terrain-parity.mjs",
-    "bytes": 4253,
-    "sha256": "22eb29e0799763c37390b874fd98b2e0482e39fb9f17018f1c5c60b61c515914"
+    "bytes": 4873,
+    "sha256": "78ac7106a217eb3b8506e568c65ab5dbefa8125f48b13d5475f857731a26f938"
   },
   {
     "path": "tests/terrain-warning-audio.mjs",
-    "bytes": 1092,
-    "sha256": "21f4f886899fac501431b571c4ee97d573213ab3b88d531250220e102eca3c96"
+    "bytes": 1294,
+    "sha256": "f72a5856d21483c085f054981fb691059d8e3c23c55c2d171d8f4e6acab43ccb"
   },
   {
     "path": "tests/terrain-warning-regression.mjs",

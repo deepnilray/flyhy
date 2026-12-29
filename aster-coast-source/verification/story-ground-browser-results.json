@@ -1,0 +1,389 @@
+{
+  "errors": [
+    "locator.boundingBox: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-throttle]')\u001b[22m\n\n    at /workspace/scratch/6f44971decdf/github-flyhy/story-experience-qa/shipping-browser.cjs:36:52"
+  ],
+  "boot": {
+    "scene": {
+      "phase": "idle",
+      "mission": null,
+      "index": 0,
+      "dialogue": -1,
+      "position": null
+    },
+    "running": false,
+    "paused": true,
+    "tick": 0,
+    "render": {
+      "available": true,
+      "active": false,
+      "loaded": false,
+      "characters": 0,
+      "cargoVisible": false,
+      "propsKind": null
+    },
+    "view": {
+      "mode": "cockpit",
+      "cockpitView": "wide",
+      "interior": true,
+      "verticalFov": 73,
+      "position": [
+        -0.28,
+        11.508561956778344,
+        462.65033912265255
+      ]
+    },
+    "profile": {
+      "mode": "portable",
+      "units": 16,
+      "reason": "fragment sampler budget",
+      "emergency": false,
+      "shaderFailure": null,
+      "emergencyFailed": false
+    },
+    "phase": "parked",
+    "power": 0
+  },
+  "initial": {
+    "scene": {
+      "phase": "ground",
+      "mission": "letters-1",
+      "index": 0,
+      "dialogue": -1,
+      "position": {
+        "x": -95.4,
+        "z": -267.3,
+        "yaw": -1.345195082958876,
+        "pitch": 0,
+        "bob": 0,
+        "elapsed": 0.31669999999999343,
+        "collected": false
+      }
+    },
+    "running": false,
+    "paused": true,
+    "tick": 0,
+    "render": {
+      "available": true,
+      "active": true,
+      "loaded": true,
+      "characters": 2,
+      "cargoVisible": true,
+      "propsKind": "letters"
+    },
+    "view": {
+      "mode": "story-ground",
+      "cockpitView": "wide",
+      "interior": false,
+      "verticalFov": 56,
+      "position": [
+        -95.4,
+        6.34,
+        -267.3
+      ]
+    },
+    "profile": {
+      "mode": "portable",
+      "units": 16,
+      "reason": "fragment sampler budget",
+      "emergency": false,
+      "shaderFailure": null,
+      "emergencyFailed": false
+    },
+    "phase": "parked",
+    "power": 0
+  },
+  "walkControl": {
+    "x": 60,
+    "y": 264,
+    "width": 44,
+    "height": 44
+  },
+  "manual": {
+    "scene": {
+      "phase": "ground",
+      "mission": "letters-1",
+      "index": 0,
+      "dialogue": -1,
+      "position": {
+        "x": -96.150380825385,
+        "z": -267.1277814499118,
+        "yaw": -1.345195082958876,
+        "pitch": 0,
+        "bob": 0,
+        "elapsed": 0.9999999999999966,
+        "collected": false
+      }
+    },
+    "running": false,
+    "paused": true,
+    "tick": 0,
+    "render": {
+      "available": true,
+      "active": true,
+      "loaded": true,
+      "characters": 2,
+      "cargoVisible": true,
+      "propsKind": "letters"
+    },
+    "view": {
+      "mode": "story-ground",
+      "cockpitView": "wide",
+      "interior": false,
+      "verticalFov": 56,
+      "position": [
+        -96.12368489374893,
+        6.34,
+        -267.1339083850414
+      ]
+    },
+    "profile": {
+      "mode": "portable",
+      "units": 16,
+      "reason": "fragment sampler budget",
+      "emergency": false,
+      "shaderFailure": null,
+      "emergencyFailed": false
+    },
+    "phase": "parked",
+    "power": 0
+  },
+  "interactions": [
+    {
+      "scene": {
+        "phase": "ground",
+        "mission": "letters-1",
+        "index": 0,
+        "dialogue": 0,
+        "position": {
+          "x": -96.74434536826858,
+          "z": -266.9914617187583,
+          "yaw": -1.3451950829587502,
+          "pitch": 0,
+          "bob": 0,
+          "elapsed": 2.3167,
+          "collected": false
+        }
+      },
+      "running": false,
+      "paused": true,
+      "tick": 0,
+      "render": {
+        "available": true,
+        "active": true,
+        "loaded": true,
+        "characters": 2,
+        "cargoVisible": true,
+        "propsKind": "letters"
+      },
+      "view": {
+        "mode": "story-ground",
+        "cockpitView": "wide",
+        "interior": false,
+        "verticalFov": 44,
+        "position": [
+          -96.74434536826858,
+          6.34,
+          -266.9914617187583
+        ]
+      },
+      "profile": {
+        "mode": "portable",
+        "units": 16,
+        "reason": "fragment sampler budget",
+        "emergency": false,
+        "shaderFailure": null,
+        "emergencyFailed": false
+      },
+      "phase": "parked",
+      "power": 0
+    },
+    {
+      "scene": {
+        "phase": "ground",
+        "mission": "letters-1",
+        "index": 1,
+        "dialogue": 0,
+        "position": {
+          "x": -96.0215379673342,
+          "z": -265.39432837323284,
+          "yaw": 0.42498532247502613,
+          "pitch": -0.3898700000000114,
+          "bob": 0,
+          "elapsed": 6.083200000000001,
+          "collected": false
+        }
+      },
+      "running": false,
+      "paused": true,
+      "tick": 0,
+      "render": {
+        "available": true,
+        "active": true,
+        "loaded": true,
+        "characters": 2,
+        "cargoVisible": true,
+        "propsKind": "letters"
+      },
+      "view": {
+        "mode": "story-ground",
+        "cockpitView": "wide",
+        "interior": false,
+        "verticalFov": 50,
+        "position": [
+          -96.0215379673342,
+          6.34,
+          -265.39432837323284
+        ]
+      },
+      "profile": {
+        "mode": "portable",
+        "units": 16,
+        "reason": "fragment sampler budget",
+        "emergency": false,
+        "shaderFailure": null,
+        "emergencyFailed": false
+      },
+      "phase": "parked",
+      "power": 0
+    },
+    {
+      "scene": {
+        "phase": "ground",
+        "mission": "letters-1",
+        "index": 2,
+        "dialogue": 0,
+        "position": {
+          "x": -97.86754174876127,
+          "z": -260.63171583323816,
+          "yaw": -0.3697739981143932,
+          "pitch": 0,
+          "bob": 0,
+          "elapsed": 11.666600000000049,
+          "collected": true
+        }
+      },
+      "running": false,
+      "paused": true,
+      "tick": 0,
+      "render": {
+        "available": true,
+        "active": true,
+        "loaded": true,
+        "characters": 2,
+        "cargoVisible": false,
+        "propsKind": "letters"
+      },
+      "view": {
+        "mode": "story-ground",
+        "cockpitView": "wide",
+        "interior": false,
+        "verticalFov": 44,
+        "position": [
+          -97.86754174876127,
+          6.34,
+          -260.63171583323816
+        ]
+      },
+      "profile": {
+        "mode": "portable",
+        "units": 16,
+        "reason": "fragment sampler budget",
+        "emergency": false,
+        "shaderFailure": null,
+        "emergencyFailed": false
+      },
+      "phase": "parked",
+      "power": 0
+    }
+  ],
+  "ready": {
+    "scene": {
+      "phase": "ground",
+      "mission": "letters-1",
+      "index": 3,
+      "dialogue": -1,
+      "position": {
+        "x": -97.86754174876127,
+        "z": -260.63171583323816,
+        "yaw": -0.3697739981143932,
+        "pitch": 0,
+        "bob": 0,
+        "elapsed": 12.766500000000041,
+        "collected": true
+      }
+    },
+    "running": false,
+    "paused": true,
+    "tick": 0,
+    "render": {
+      "available": true,
+      "active": true,
+      "loaded": true,
+      "characters": 2,
+      "cargoVisible": false,
+      "propsKind": "letters"
+    },
+    "view": {
+      "mode": "story-ground",
+      "cockpitView": "wide",
+      "interior": false,
+      "verticalFov": 56,
+      "position": [
+        -97.86754174876127,
+        6.34,
+        -260.63171583323816
+      ]
+    },
+    "profile": {
+      "mode": "portable",
+      "units": 16,
+      "reason": "fragment sampler budget",
+      "emergency": false,
+      "shaderFailure": null,
+      "emergencyFailed": false
+    },
+    "phase": "parked",
+    "power": 0
+  },
+  "flight": {
+    "scene": {
+      "phase": "idle",
+      "mission": null,
+      "index": 3,
+      "dialogue": -1,
+      "position": null
+    },
+    "running": true,
+    "paused": false,
+    "tick": 30,
+    "render": {
+      "available": true,
+      "active": false,
+      "loaded": true,
+      "characters": 2,
+      "cargoVisible": false,
+      "propsKind": "letters"
+    },
+    "view": {
+      "mode": "cockpit",
+      "cockpitView": "wide",
+      "interior": true,
+      "verticalFov": 73,
+      "position": [
+        -0.28,
+        11.508561956778344,
+        462.65033912265255
+      ]
+    },
+    "profile": {
+      "mode": "portable",
+      "units": 16,
+      "reason": "fragment sampler budget",
+      "emergency": false,
+      "shaderFailure": null,
+      "emergencyFailed": false
+    },
+    "phase": "parked",
+    "power": 0
+  }
+}

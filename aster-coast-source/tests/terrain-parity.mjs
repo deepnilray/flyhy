@@ -42,9 +42,14 @@ const mesh=[...safety.patches.values()][0].mesh;assert(mesh.geometry.attributes.
 console.log('PASS measured ridge safety '+JSON.stringify({originalGap:target.gap,correctedGap:error,active:safety.stats.active,probe:target}));
 
 import * as reference from '../src/adapters/release-physics/chunk-Z7LI7W3I.js';
+// The corrected Full prop RPM is an instrument/rotor value from the
+// actual prop solve rather than the archived throttle estimate. Preserve
+// exact equality for every other field, and retain exact jet equality.
+const withoutPropDisplay=o=>{const {rpm,propPhase,...physical}=o;return physical};
+const compare=(a,b,aircraft)=>{if(aircraft==='prop'){assert.deepEqual(withoutPropDisplay(a),withoutPropDisplay(b));assert(Number.isFinite(b.rpm)&&b.rpm>=0&&b.rpm<5000);assert(Number.isFinite(b.propPhase)&&b.propPhase>=0&&b.propPhase<=Math.PI*2)}else assert.deepEqual(a,b)};
 for(const departure of ['airport','leknes','coast','ridge'])for(const aircraft of ['prop','jet']){
  const a=reference.N(departure,aircraft,'full'),b=bridge.spawn({departure,aircraft,mode:'full'});
- assert.deepEqual(a,b);
- for(let i=0;i<120;i++){const input={throttleSet:.72,pitch:.1,roll:.03,wind:{x:2,y:0,z:-1}};reference.P(a,input,1/60);bridge.step(b,input,1/60);assert.deepEqual(a,b);}
+ compare(a,b,aircraft);
+ for(let i=0;i<120;i++){const input={throttleSet:.72,pitch:.1,roll:.03,wind:{x:2,y:0,z:-1}};reference.P(a,input,1/60);bridge.step(b,input,1/60);compare(a,b,aircraft);}
 }
-console.log('PASS integrated editable full solver 960 actual full-DEM state comparisons');
+console.log('PASS integrated editable full solver 960 exact full-DEM physics state comparisons (prop display values separately bounded)');

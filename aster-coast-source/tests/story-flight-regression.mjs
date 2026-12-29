@@ -22,11 +22,20 @@ if(phase==='transit'||phase==='intercept'||phase==='approach'){
  if(phase==='intercept'&&along<6900&&Math.abs(cross)<300&&Math.abs(wrap(s.heading-A.heading))<18*D){phase='approach';events.push({switch:phase,time:s.time,along,cross});}
  if(phase==='approach')head=A.heading+Math.atan2(-cross,Math.max(330,Math.min(1100,along+400)))+wrap(s.heading-(s.track??s.heading));
  roll=-clamp(wrap(head-s.heading)/(.32),-1,1);
- let wanted=phase==='transit'?1100:phase==='intercept'?Math.max(310,(along-420)*.050+A.height):Math.max(A.height+.5,(along-150)*.043+A.height+.5);
- let targetSpeed=phase==='approach'?49:phase==='intercept'?52:70;
+ let wanted=1100;
+ if(phase!=='transit'){
+  // Game test path: crest clearance, energy stabilization before final, then committed descent.
+  if(along>10500)wanted=Math.max(475,(along-420)*.050+A.height);
+  else if(along>2500)wanted=65+(along-2500)*.055;
+  else if(along>1400)wanted=65;
+  else wanted=A.height+1.35+Math.max(0,along-150)*.035;
+ }
+ let targetSpeed=phase==='approach'?46:phase==='intercept'?52:70;if(along<4500&&phase!=='transit')targetSpeed=46;
  let error=targetSpeed-s.speed;t=clamp(.45+error*.045,0,1);
- let vDemand=clamp((wanted-s.y)*.055,-6,5);if(phase==='approach'){vDemand=clamp((wanted-s.y)*.12-2.9,-5.5,2);if(s.y<A.height+10&&along<450)vDemand=clamp(-.9+(A.height+1.0-s.y)*.14,-2.3,-.7)}
- pitch=clamp(Math.asin(clamp(vDemand/Math.max(20,s.speed),-.35,.35))/(8*D),-1,1)
+ let vDemand=clamp((wanted-s.y)*.09,-6,5);
+ if(phase!=='transit'&&along<10500&&along>2500)vDemand=clamp((wanted-s.y)*.12-3.2,-6,2);
+ if(phase==='approach'&&along<1400)vDemand=clamp((wanted-s.y)*.14-1.5,-3.0,-.75);
+ pitch=clamp(Math.asin(clamp(vDemand/Math.max(20,s.speed),-.35,.35))/(8*D),-1,1);if(phase==='approach'&&s.near<.35)pitch=0;
 }
 if(s.phase==='landed'){phase='rollout';brake=true;t=0;roll=0;pitch=0}
 return {pitch,roll,brake,throttleSet:t};

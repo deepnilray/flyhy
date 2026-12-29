@@ -6,4 +6,5 @@ let flicker=0;for(let i=0;i<10;i++){flicker+=tick('').length;flicker+=tick('TERR
 assert.equal(tick('PULL UP').length,1,'urgent escalation immediate');
 let sustained=0;for(let i=0;i<65;i++)sustained+=tick('PULL UP').length;assert(sustained>=2&&sustained<=3,'sustained genuine alert continues at normal cadence');
 for(let i=0;i<40;i++)tick('');assert.equal(tick('TERRAIN AHEAD').length,1,'new alert after clear period immediate');
+for(let i=0;i<40;i++)tick('');assert.equal(tick('TERRAIN · CLIMB').length,1,'Full-mode climb warning immediate');assert.equal(tick('TERRAIN · CLIMB').length,0,'Full-mode warning preserves cooldown');
 console.log('PASS immediate genuine caution, urgent escalation, sustained warning and no flicker spam');

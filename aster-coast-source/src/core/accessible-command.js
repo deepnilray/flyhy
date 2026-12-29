@@ -4,6 +4,9 @@
 // https://github.com/JSBSim-Team/jsbsim/blob/master/systems/Autopilot.xml
 // The original Flyhy aerodynamic/energy/ground/contact solver is unchanged.
 // This optional human control layer applies ONLY to Accessible prop/J-12.
+// Fictional AC-07 Accessible lift calibration, not a real aircraft rating.
+// Full force/moment and native JSBSim retain their own aerodynamic models.
+export const AC07_ACCESSIBLE_STALL_MPS=31.5;
 const DEG=Math.PI/180,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),finite=x=>Number.isFinite(x)?x:0;
 const ground=s=>['parked','taxi','takeoff','landed'].includes(s.phase);
 const shape=x=>x*(.76+.24*x*x); // inverse of existing solver's own input curve
@@ -41,7 +44,8 @@ export function createAccessibleController(profileFor){
   const density=clamp(Math.exp(-(state.y-445)/8700),.38,1.12);
   const q=density*(state.speed/profile.cruise)**2, dynamic=clamp(q,.32,1);
   const bankCos=Math.max(.34,Math.cos(state.roll));
-  const stallSpeed=profile.stall/Math.sqrt(density*bankCos);
+  const stall=state.aircraft==='prop'?AC07_ACCESSIBLE_STALL_MPS:profile.stall;
+  const stallSpeed=stall/Math.sqrt(density*bankCos);
   const margin=state.speed/stallSpeed;
   const bankLimit=(margin<1.11?15:30)*DEG;
   const targetBank=roll*bankLimit;
@@ -59,7 +63,7 @@ export function createAccessibleController(profileFor){
   // As lift margin disappears, avoid requesting impossible climb. The
   // actual solver can still stall/descent/crash at insufficient energy.
   if(margin<1.03)gammaDemand=Math.min(gammaDemand,-3*DEG*clamp((1.03-margin)/.12,0,1));
-  const liftQ=density*(state.speed/profile.stall)**2*.46/1.44;
+  const liftQ=density*(state.speed/stall)**2*.46/1.44;
   const trimAlpha=clamp((.46/Math.max(.33,liftQ*bankCos)-.46)/3.2,-.135,.178);
   const pitchNeutral=clamp((.46/Math.max(.33,liftQ*bankCos)-.46)/3.2+state.gamma*.25,-.135,.16);
   const desiredAlpha=clamp(trimAlpha+1.6*(gammaDemand-state.gamma),-9*DEG,11*DEG);

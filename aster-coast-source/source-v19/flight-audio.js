@@ -8,7 +8,7 @@ const approach=(a,b,dt,tau)=>mix(a,b,1-Math.exp(-clamp(dt,0,.25)/tau));
 const ground=p=>['parked','taxi','takeoff','landed'].includes(p);
 const enabledValue=v=>!(v===false||v==='off'||v==='0'||v===0);
 const volumeValue=v=>{let x=num(v,.65);return clamp(x>1?x/100:x);};
-export function createFlightSoundState(){return {jetSpool:.14,propRPM:850,gear:1,prevPhase:null,prevTime:null,prevGear:null,prevWarning:'',prevLandings:null,prevCrashes:null,stallClock:0,terrainClock:0,terrainSeverity:0,runwayClock:0,prevSpeed:0,events:[],initialized:false};}
+export function createFlightSoundState(){return {jetSpool:.14,propRPM:850,gear:1,prevPhase:null,prevTime:null,prevGear:null,prevWarning:'',prevLandings:null,prevCrashes:null,stallClock:0,terrainClock:0,terrainSeverity:0,runwayClock:0,groundStepClock:0,prevSpeed:0,events:[],initialized:false};}
 export function flightSoundFrame(state,f={},o={}){
  const dt=clamp(num(o.dt,.05),0,.25),jet=f.aircraft!=='prop',classic=f.aircraft==='concorde',phase=f.phase||'parked',onGround=ground(phase),crashed=phase==='crashed',active=o.active!==false&&!o.hidden&&enabledValue(o.enabled??true)&&!f.pause;
  const speed=clamp(num(f.speed),0,classic?350:260),throttle=clamp(num(classic?f.engineSpool??f.throttle:f.throttle)),rpm=clamp(num(f.rpm,850),0,3600),height=Math.max(0,num(f.y)),air=clamp(Math.exp(-height/11000),.35,1),cockpit=(o.cam||f.cam)==='cockpit';
@@ -27,7 +27,7 @@ export function flightSoundFrame(state,f={},o={}){
  const impact=state.prevPhase!=='crashed'&&crashed||crashes>state.prevCrashes;
  if(active&&!initial){if(landing)events.push({type:'touchdown',strength:clamp(.42+speed/150+Math.abs(num(f.vertical))*.035,.4,.94)});if(impact)events.push({type:'impact',strength:.8});
  // Nonverbal caution tones, not an attempt at real avionics voice/copyrighted recording.
- const warning=String(f.warning||'');const stall=!!f.stall||/STALL|LOW AIRSPEED/.test(warning);const terrain=/PULL UP|TERRAIN AHEAD/.test(warning)&&!stall;
+ const warning=String(f.warning||'');const stall=!!f.stall||/STALL|LOW AIRSPEED/.test(warning);const terrain=/PULL UP|TERRAIN AHEAD|TERRAIN · CLIMB/.test(warning)&&!stall;
  if(stall&&!crashed){state.stallClock-=dt;if(state.stallClock<=0){events.push({type:'stall',strength:.55});state.stallClock=.82;}}else state.stallClock=0;
  // Keep a genuine warning immediate and a sustained warning audible, but
  // do not restart the tone on every brief boundary flicker. PULL UP outranks caution.
@@ -58,6 +58,15 @@ export function flightSoundFrame(state,f={},o={}){
   cabinCutoff:cockpit?1800:14000,master:active?volumeValue(o.volume??.65):0,
   events
  };
+ if(o.storyGround){
+  // Same graph, no running engine in the apron. Wind/rain and restrained
+  // footsteps follow actual player movement, not a prerecorded loop.
+  for(const k of ['jetFanGain','jetTurbineGain','jetRoarGain','jetHissGain','propGain','propHarmonicGain','propNoiseGain','rollGain','brakeGain','gearGain','cabinGain','buffetGain'])values[k]=0;
+  values.cabinCutoff=14000;values.windGain=.018;values.windHz=720;values.rainGain=rain*.035;values.rainHz=2900;
+  events.length=0;
+  if(active&&o.storyGround.walking){state.groundStepClock-=dt;if(state.groundStepClock<=0){events.push({type:'footstep',strength:.46});state.groundStepClock=.43}}
+  else state.groundStepClock=0;
+ }else state.groundStepClock=0;
  state.prevPhase=phase;state.prevTime=rawTime;state.prevGear=state.gear;state.prevWarning=String(f.warning||'');state.prevLandings=landings;state.prevCrashes=crashes;state.prevSpeed=speed;state.events=events;
  return values;
 }
@@ -104,6 +113,7 @@ export function createFlightAudioGraph(ctx,{destination=ctx.destination,seed=170
    case 'impact':eventNoise('lowpass',240,.58,.22*k,when);eventTone(78,.37,.075*k,when,27,'sine',false);break;
    case 'stall':eventTone(580,.14,.085*k,when,610);eventTone(690,.14,.073*k,when+.20,665);break;
    case 'terrain':eventTone(445,.16,.075*k,when,445);eventTone(445,.12,.058*k,when+.25,445);break;
+   case 'footstep':eventNoise('lowpass',420,.12,.07*k,when);eventNoise('bandpass',1300,.062,.024*k,when+.025,1.2);break;
    case 'runwayTick':eventNoise('lowpass',225,.075,.037*k,when);break;
   }
  }

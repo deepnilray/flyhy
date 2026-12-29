@@ -1,3 +1,4 @@
+import {createGroundStory} from './ground-sequence.js';
 import {createCampaignEngine} from './campaign-engine.js';
 import {createCampaignStore} from './campaign-storage.js';
 import {createJournal} from './journal.js';
@@ -5,6 +6,7 @@ import {createStoryUI} from '../ui/story-ui.js';
 
 export function createPlayController({flight,root=document,query=new URLSearchParams(location.search),onStart=()=>{}}){
  const engine=createCampaignEngine(flight.campaignWorld());
+ const scenes=createGroundStory(root);let scenePlayed=null;
  let ui,session,current=null,active=false,restartArmed=false,busy=false,pendingNotice='';
  const notice=m=>{pendingNotice=m;ui?.notice(m)};
  const local=(()=>{try{return globalThis.localStorage}catch{return null}})();
@@ -22,7 +24,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const makeState=async opts=>{await session?.prepareAircraft?.(opts.aircraft);const f=opts.fdm==='jsbsim'?await flight.spawnAc07(opts):flight.spawn(opts);f.cam='cockpit';f.zoom=1;return f};
  const env=opts=>({weather:opts.weather??'clear',light:opts.light??'day'});
  async function preview(){
-  limitFdm();if(!session||active||busy)return;
+  limitFdm();if(!session||active||busy||scenes.active)return;
   const seq=++previewSeq,opts=choice();$('start').disabled=true;ui.notice('Preparing selected aircraft…');try{const next=await makeState(opts);if(seq!==previewSeq||busy||active){flight.disposeState(next);return}current=next;session.setEnvironment(env(opts));session.reset(current);ui.notice(pendingNotice)}catch(err){if(seq===previewSeq)ui.notice('Aircraft unavailable. Retry with Take Flight or select another aircraft. '+err.message)}finally{if(seq===previewSeq&&!active&&!busy)$('start').disabled=false}
  }
  function stop(outcome='ended'){
@@ -37,19 +39,23 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   stop();if(store.owned)store.relinquish();ui.updateMenu();void preview();
  }
  async function start(){
-  if(!session||active||busy)return;
+  if(!session||active||busy||scenes.active)return;
   // AudioContext unlock must be invoked on the click stack, before Web Locks.
   try{onStart()}catch{}
   busy=true;++previewSeq;$('start').disabled=true;let retryPreview=false;const initialKey=choiceKey();
   try{
    if(!ui.story){const opts=freeChoice(),key=choiceKey(),next=await makeState(opts);if(choiceKey()!==key){flight.disposeState(next);retryPreview=true;return}current=next;session.setEnvironment(env(opts));session.reset(current);journal.start();active=true;ui.setRunning(true);session.start();return}
    if(store.state.status==='finished'&&!restartArmed){restartArmed=true;notice('Restart clears the saved story. Select RESTART STORY once more to confirm.');return}
+   const pending=engine.currentMission(store.state);
+   if(['ready','failed','active'].includes(store.state.status)&&pending&&scenePlayed!==pending.id){
+    if(scenes.opening(pending,session,result=>{if(result==='menu'){scenePlayed=null;return;}scenePlayed=pending.id;void start()}))return;
+   }
    if(!await store.acquire()){ui.updateMenu();return}
    if(!ui.story){store.relinquish();retryPreview=true;return}
    if(!store.check()){store.relinquish();ui.updateMenu();return}
    if(store.state.status==='finished'){
     if(!store.restart()){store.relinquish();return}
-    restartArmed=false;store.relinquish();ui.updateMenu();retryPreview=true;return
+    restartArmed=false;scenePlayed=null;store.relinquish();ui.updateMenu();retryPreview=true;return
    }
    const s=store.state;
    if(s.status==='day-complete'||s.status==='leg-complete'){
@@ -82,7 +88,9 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
     const saved=store.save();
     if(!saved)notice('This sortie could not be saved because the stored story changed.');
     stop(result.legCompleted?'landed':state.phase==='crashed'?'crashed':'ended');
-    store.relinquish();ui.updateMenu();void preview();return
+    store.relinquish();ui.updateMenu();
+    if(result.legCompleted&&saved){const mission=engine.currentMission(store.state);if(scenes.arrival(mission,session,()=>void preview()))return;}
+    void preview();return
    }
    ui.observe(state);
   }else if(state.phase==='crashed'){journal.finalize(state,'crashed')}
@@ -94,7 +102,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);if(!wasPaused)session.togglePause()}catch(e){notice('Reset failed: '+e.message)}finally{busy=false}}
  }
  const defaultStory=query.get('play')==='story'||(!query.has('play')&&!query.has('departure')&&!query.has('aircraft')&&!query.has('mode'));
- ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
+ ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{scenePlayed=null;restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
  if(pendingNotice)ui.notice(pendingNotice);else ui.notice('');
  const changed=()=>{if(!active){store.reload();ui.updateMenu();preview()}else if(ui.story&&!store.check()){stop();store.relinquish();ui.updateMenu()}};
  globalThis.addEventListener('storage',e=>{if(e.key===null||e.key==='flyhy-island-link-campaign-v2-scale100'||e.key==='flyhy-island-link-campaign-v2-scale060')changed()});
@@ -104,7 +112,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   async initialState(){limitFdm();current=await makeState(choice());return current},
   initialEnvironment(){return env(choice())},
   attachSession(next){
-   session=next;
+   session=next;session.setGroundUpdate(dt=>scenes.update(dt));
    $('start').addEventListener('click',()=>void start());
    $('reset').addEventListener('click',reset);
    $('pause').addEventListener('click',()=>session.togglePause());
@@ -114,6 +122,6 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   },
   observe,
   navigation:()=>ui.story&&current?engine.navigationTarget(store.state,current):null,
-  snapshot:()=>({playMode:ui.story?'story':'free',active,mission:engine.currentMission(store.state),campaign:structuredClone(store.state),journal:journal.snapshot(),storyLock:store.owned})
+  snapshot:()=>({playMode:ui.story?'story':'free',active,mission:engine.currentMission(store.state),campaign:structuredClone(store.state),journal:journal.snapshot(),storyLock:store.owned,storyScene:scenes.snapshot()})
  });
 }

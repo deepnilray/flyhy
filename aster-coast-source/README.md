@@ -14,6 +14,13 @@ See public/data/FULL_TERRAIN_PROVENANCE.md, source-v19/*PROVENANCE.md, public/as
 Source regression suites: node tests/pilot-command.mjs, node tests/camera-contracts.mjs, node source-v19/test-flight-audio.mjs. Browser tests require a Chromium/WebGL2 environment and Playwright. The complete independent automated first mission uses the same simulation, weather, collision and story acceptance; it is not a human-device performance certification. Do not release to main until actual phone playability and remaining story/visual gates are accepted.
 
 ## Visibility and illumination revision (V2)
+## Story gameplay
+Story starts with a mapped-apron walk at Helle: speak to Ingrid, check the physical parcels and letter, then speak to Eirik before boarding. Move with WASD, the four touch buttons, or the guided approach button; drag to look. The aircraft's simulation clock stays stopped until boarding. Subsequent Helle missions adapt the dispatch and manifest; Leknes uses a parked-cockpit dispatch, so an unverified walkable apron is never invented. Landing and braking to the existing campaign acceptance criteria reveals a handover. Skip opening proceeds to the aircraft; Escape returns to the menu.
+
+These are interactive in-world gameplay and subtitle exchanges, not separately directed voiced cinematics. Actual character animation and rendering quality on the user's physical device are not inferred from software WebGL testing.
+
+Ground motion/audio contracts: `npm test`. For actual mobile story entry, serve the built `dist` locally and run `CHROMIUM_BINARY=/path/to/chromium node tests/story-ground-browser.cjs /path/to/evidence http://127.0.0.1:8795/`. Optional `QA_SCREENSHOTS=1` records visible scenes; screenshots do not replace the interaction assertions.
+
 The first-person WIDE view leans slightly forward to expand the usable windscreen, with CLEAR preserving the virtual pilot eye and aircraft attitude without interior masking, and PANEL returning to the traditional instrument framing. View preference persists locally. Fullscreen is an explicit user gesture on compatible browsers. Story remains first-person.
 Daylight uses a representative summer solar elevation consistent with green-season imagery, with physically motivated neutral diffuse light under overcast and lower precipitation-dependent aerial veil. Actual weather transitions, precipitation and cloud geometry/inside-cloud extinction are retained. Verification includes matched-position scene frames, opaque cockpit mask and viewport/control hit tests. Neither rendering QA nor simulated flight proves physical-phone FPS.
 

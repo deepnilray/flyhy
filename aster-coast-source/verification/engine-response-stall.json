@@ -1,0 +1,58 @@
+[
+  {
+    "test": "low-energy",
+    "firstStall": 0.016666666666666666,
+    "recover": 4.099999999999991,
+    "altitudeLoss": 38.642816787338234,
+    "finalPhase": "airborne",
+    "finalSpeed": 96.21720255937721,
+    "finalAltitude": 1463.9040944583116,
+    "phaseTransitions": [
+      [
+        0.016666666666666666,
+        true,
+        28.01185260308298,
+        1499.9987715263644
+      ],
+      [
+        4.099999999999991,
+        false,
+        36.531682536426764,
+        1479.1263147925843
+      ]
+    ]
+  },
+  {
+    "test": "power-off",
+    "firstStall": 0.016666666666666666,
+    "recover": 7.033333333333314,
+    "altitudeLoss": 80.80529409088922,
+    "finalPhase": "airborne",
+    "finalSpeed": 94.78707216184462,
+    "finalAltitude": 1421.5359578175094,
+    "phaseTransitions": [
+      [
+        0.016666666666666666,
+        true,
+        29.98258178925021,
+        1499.9979746074443
+      ],
+      [
+        7.033333333333314,
+        false,
+        36.47421899318793,
+        1444.2831325381187
+      ]
+    ]
+  },
+  {
+    "test": "normal-climb",
+    "firstStall": null,
+    "recover": null,
+    "altitudeLoss": 0.2398969919324827,
+    "finalPhase": "airborne",
+    "finalSpeed": 70.65224803600299,
+    "finalAltitude": 1792.5241928797147,
+    "phaseTransitions": []
+  }
+]

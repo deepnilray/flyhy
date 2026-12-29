@@ -1,0 +1,430 @@
+{
+  "errors": [],
+  "boot": {
+    "scene": {
+      "phase": "idle",
+      "mission": null,
+      "index": 0,
+      "dialogue": -1,
+      "position": null
+    },
+    "running": false,
+    "paused": true,
+    "tick": 0,
+    "view": {
+      "mode": "cockpit",
+      "cockpitView": "wide",
+      "interior": true,
+      "verticalFov": 73,
+      "position": [
+        -0.28,
+        11.508561956778344,
+        462.65033912265255
+      ]
+    },
+    "ground": {
+      "available": true,
+      "active": false,
+      "loaded": false,
+      "characters": 0,
+      "cargoVisible": false,
+      "propsKind": null
+    },
+    "profile": {
+      "mode": "portable",
+      "units": 16,
+      "reason": "fragment sampler budget",
+      "emergency": false,
+      "shaderFailure": null,
+      "emergencyFailed": false
+    },
+    "coverage": {
+      "domainTiles": 3564,
+      "landTiles": 954,
+      "sectors": 140,
+      "baseLOD": 8,
+      "adaptiveIslandTiles": 374,
+      "surveyTiles": 954,
+      "recovered": 0,
+      "missingKnown": 0,
+      "buildMs": 2454,
+      "baseVisible": 33,
+      "baseTriangles": 162304,
+      "masked": 9,
+      "activeVisible": 6,
+      "activeTriangles": 10496,
+      "liveDetail": 9,
+      "pending": 1,
+      "cache": 0,
+      "cacheBytes": 0,
+      "cacheBudgetBytes": 4194304,
+      "cacheEvictions": 0,
+      "lod": {
+        "mode": "projected-dem-error",
+        "targetPx": 5.6,
+        "peakSelectedErrorPx": 9.2,
+        "visibleAboveTarget": 1,
+        "recentKept": 0,
+        "enhanced128Tiles": 0,
+        "pixelScale": 247,
+        "visibleCandidates": 36,
+        "refinedVisible": 2,
+        "peakBaseErrorPx": 9.2,
+        "baseKept": 17,
+        "expandedDetail": 1,
+        "requestedTriangles": 19712,
+        "triangleBudget": 44000,
+        "candidates": 3
+      },
+      "built": 9,
+      "reused": 0,
+      "morphs": 2,
+      "morphCount": 2,
+      "preemptions": 0,
+      "safety": {
+        "built": 0,
+        "evicted": 0,
+        "probes": 24,
+        "maxGap": 3.4456723585847566,
+        "visibleGap": 0,
+        "ms": 0.4,
+        "active": 0,
+        "revision": 0
+      }
+    },
+    "phase": "parked",
+    "speed": 0,
+    "power": 0
+  },
+  "ground": {
+    "scene": {
+      "phase": "ground",
+      "mission": "letters-1",
+      "index": 0,
+      "dialogue": -1,
+      "position": {
+        "x": -95.4,
+        "z": -267.3,
+        "yaw": -1.345195082958876,
+        "pitch": 0,
+        "bob": 0,
+        "elapsed": 0.31650000000000733,
+        "collected": false
+      }
+    },
+    "running": false,
+    "paused": true,
+    "tick": 0,
+    "view": {
+      "mode": "story-ground",
+      "cockpitView": "wide",
+      "interior": false,
+      "verticalFov": 56,
+      "position": [
+        -95.4,
+        6.34,
+        -267.3
+      ]
+    },
+    "ground": {
+      "available": true,
+      "active": true,
+      "loaded": true,
+      "characters": 2,
+      "cargoVisible": true,
+      "propsKind": "letters"
+    },
+    "profile": {
+      "mode": "portable",
+      "units": 16,
+      "reason": "fragment sampler budget",
+      "emergency": false,
+      "shaderFailure": null,
+      "emergencyFailed": false
+    },
+    "coverage": {
+      "domainTiles": 3564,
+      "landTiles": 954,
+      "sectors": 140,
+      "baseLOD": 8,
+      "adaptiveIslandTiles": 374,
+      "surveyTiles": 954,
+      "recovered": 0,
+      "missingKnown": 0,
+      "buildMs": 2454,
+      "baseVisible": 96,
+      "baseTriangles": 393984,
+      "masked": 9,
+      "activeVisible": 6,
+      "activeTriangles": 10496,
+      "liveDetail": 9,
+      "pending": 5,
+      "cache": 0,
+      "cacheBytes": 0,
+      "cacheBudgetBytes": 4194304,
+      "cacheEvictions": 0,
+      "lod": {
+        "mode": "projected-dem-error",
+        "targetPx": 5.6,
+        "peakSelectedErrorPx": 6.3,
+        "visibleAboveTarget": 0,
+        "recentKept": 0,
+        "enhanced128Tiles": 0,
+        "pixelScale": 344,
+        "visibleCandidates": 30,
+        "refinedVisible": 2,
+        "peakBaseErrorPx": 8,
+        "baseKept": 21,
+        "expandedDetail": 2,
+        "requestedTriangles": 23040,
+        "triangleBudget": 44000,
+        "candidates": 2
+      },
+      "built": 9,
+      "reused": 0,
+      "morphs": 3,
+      "morphCount": 5,
+      "preemptions": 0,
+      "safety": {
+        "built": 0,
+        "evicted": 0,
+        "probes": 24,
+        "maxGap": 3.4456723585847566,
+        "visibleGap": 0,
+        "ms": 0.4,
+        "active": 0,
+        "revision": 0
+      }
+    },
+    "phase": "parked",
+    "speed": 0,
+    "power": 0
+  },
+  "boarded": {
+    "scene": {
+      "phase": "idle",
+      "mission": null,
+      "index": 0,
+      "dialogue": -1,
+      "position": null
+    },
+    "running": true,
+    "paused": false,
+    "tick": 24,
+    "view": {
+      "mode": "cockpit",
+      "cockpitView": "wide",
+      "interior": true,
+      "verticalFov": 73,
+      "position": [
+        -0.28,
+        11.508561956778344,
+        462.65033912265255
+      ]
+    },
+    "ground": {
+      "available": true,
+      "active": false,
+      "loaded": true,
+      "characters": 2,
+      "cargoVisible": false,
+      "propsKind": "letters"
+    },
+    "profile": {
+      "mode": "portable",
+      "units": 16,
+      "reason": "fragment sampler budget",
+      "emergency": false,
+      "shaderFailure": null,
+      "emergencyFailed": false
+    },
+    "coverage": {
+      "domainTiles": 3564,
+      "landTiles": 954,
+      "sectors": 140,
+      "baseLOD": 8,
+      "adaptiveIslandTiles": 374,
+      "surveyTiles": 954,
+      "recovered": 0,
+      "missingKnown": 0,
+      "buildMs": 2454,
+      "baseVisible": 33,
+      "baseTriangles": 162304,
+      "masked": 9,
+      "activeVisible": 6,
+      "activeTriangles": 12160,
+      "liveDetail": 9,
+      "pending": 3,
+      "cache": 1,
+      "cacheBytes": 21197,
+      "cacheBudgetBytes": 4194304,
+      "cacheEvictions": 0,
+      "lod": {
+        "mode": "projected-dem-error",
+        "targetPx": 5.6,
+        "peakSelectedErrorPx": 9.2,
+        "visibleAboveTarget": 1,
+        "recentKept": 1,
+        "enhanced128Tiles": 0,
+        "pixelScale": 247,
+        "visibleCandidates": 36,
+        "refinedVisible": 3,
+        "peakBaseErrorPx": 9.2,
+        "baseKept": 17,
+        "expandedDetail": 5,
+        "requestedTriangles": 27648,
+        "triangleBudget": 44000,
+        "candidates": 5
+      },
+      "built": 10,
+      "reused": 0,
+      "morphs": 1,
+      "morphCount": 6,
+      "preemptions": 0,
+      "safety": {
+        "built": 0,
+        "evicted": 0,
+        "probes": 24,
+        "maxGap": 3.4456723585847566,
+        "visibleGap": 0,
+        "ms": 0,
+        "active": 0,
+        "revision": 0
+      }
+    },
+    "phase": "parked",
+    "speed": 0,
+    "power": 0
+  },
+  "controls": [
+    {
+      "key": "stick",
+      "x": 12,
+      "y": 192,
+      "width": 164,
+      "height": 164,
+      "hit": true
+    },
+    {
+      "key": "throttle",
+      "x": 857,
+      "y": 185.234375,
+      "width": 46,
+      "height": 120.765625,
+      "hit": true
+    },
+    {
+      "key": "brake",
+      "x": 757,
+      "y": 312,
+      "width": 44,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "key": "rudder",
+      "x": 806,
+      "y": 312,
+      "width": 106,
+      "height": 44,
+      "hit": true
+    }
+  ],
+  "power": {
+    "scene": {
+      "phase": "idle",
+      "mission": null,
+      "index": 0,
+      "dialogue": -1,
+      "position": null
+    },
+    "running": true,
+    "paused": false,
+    "tick": 29,
+    "view": {
+      "mode": "cockpit",
+      "cockpitView": "wide",
+      "interior": true,
+      "verticalFov": 73,
+      "position": [
+        -0.28,
+        11.508556073529025,
+        462.64930151254333
+      ]
+    },
+    "ground": {
+      "available": true,
+      "active": false,
+      "loaded": true,
+      "characters": 2,
+      "cargoVisible": false,
+      "propsKind": "letters"
+    },
+    "profile": {
+      "mode": "portable",
+      "units": 16,
+      "reason": "fragment sampler budget",
+      "emergency": false,
+      "shaderFailure": null,
+      "emergencyFailed": false
+    },
+    "coverage": {
+      "domainTiles": 3564,
+      "landTiles": 954,
+      "sectors": 140,
+      "baseLOD": 8,
+      "adaptiveIslandTiles": 374,
+      "surveyTiles": 954,
+      "recovered": 0,
+      "missingKnown": 0,
+      "buildMs": 2454,
+      "baseVisible": 33,
+      "baseTriangles": 162304,
+      "masked": 9,
+      "activeVisible": 6,
+      "activeTriangles": 13824,
+      "liveDetail": 9,
+      "pending": 3,
+      "cache": 2,
+      "cacheBytes": 42394,
+      "cacheBudgetBytes": 4194304,
+      "cacheEvictions": 0,
+      "lod": {
+        "mode": "projected-dem-error",
+        "targetPx": 5.6,
+        "peakSelectedErrorPx": 9.2,
+        "visibleAboveTarget": 1,
+        "recentKept": 1,
+        "enhanced128Tiles": 0,
+        "pixelScale": 247,
+        "visibleCandidates": 36,
+        "refinedVisible": 3,
+        "peakBaseErrorPx": 9.2,
+        "baseKept": 17,
+        "expandedDetail": 5,
+        "requestedTriangles": 27648,
+        "triangleBudget": 44000,
+        "candidates": 5
+      },
+      "built": 11,
+      "reused": 0,
+      "morphs": 2,
+      "morphCount": 7,
+      "preemptions": 0,
+      "safety": {
+        "built": 0,
+        "evicted": 0,
+        "probes": 24,
+        "maxGap": 3.4456723585847566,
+        "visibleGap": 0,
+        "ms": 0.1,
+        "active": 0,
+        "revision": 0
+      }
+    },
+    "phase": "taxi",
+    "speed": 0.18675858463030054,
+    "power": 0.9834389959891319
+  },
+  "pass": true
+}

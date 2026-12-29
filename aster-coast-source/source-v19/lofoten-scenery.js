@@ -1,4 +1,5 @@
 import {prepareJetty,fitJetty} from './environment-assets.js';
+import {makeRoadFollowers,syncRoadFollowers} from './road-follow.js';
 // Original renderer for actual OSM-derived geometry. Data is separate ODbL-1.0.
 import * as T from './vendor/three.module.min.js';
 import {terrainHeight,terrainColor,inAirfield,mappedSurface} from './world.js';
@@ -158,12 +159,12 @@ function makeGeoMaterial(wet){
  mat.customProgramCacheKey=()=> 'lofoten-geo-atlas-v17-wet-film-vertex-soffit';
  mat.userData.wet=wetU;mat.userData.night=nightU;mat.userData.time=timeU;mat.userData.rain=rainU;return mat;
 }
-function batch(){let p=[],c=[],uv=[],kinds=[],roads=[],facades=[],idx=[],builtCount=0;const col=(v)=>v?.isColor?v:new T.Color(v);
+function batch(){let p=[],c=[],uv=[],kinds=[],roads=[],facades=[],idx=[],followers=[],builtCount=0;const col=(v)=>v?.isColor?v:new T.Color(v);
  function add(a,k,kind,axis){p.push(...a);let q=col(k);c.push(q.r,q.g,q.b);const scale=repeats[Math.floor(kind+.5)]||4;if(axis===1||Math.floor(kind+.5)===G_KIND.concrete)uv.push(a[0]/scale,a[2]/scale);else if(axis===0)uv.push(a[2]/scale,a[1]/scale);else uv.push(a[0]/scale,a[1]/scale);kinds.push(kind);roads.push(0,0);facades.push(0,0,0,0);return p.length/3-1;}
  function axis(a,b,d){let u=b.map((v,i)=>v-a[i]),v=d.map((x,i)=>x-a[i]),x=Math.abs(u[1]*v[2]-u[2]*v[1]),y=Math.abs(u[2]*v[0]-u[0]*v[2]),z=Math.abs(u[0]*v[1]-u[1]*v[0]);return y>=x&&y>=z?1:x>z?0:2}
  const tri=(a,b,d,k,kind=0)=>{let e=axis(a,b,d),v=Array.isArray(k)?k:[k,k,k];idx.push(add(a,v[0],kind,e),add(b,v[1],kind,e),add(d,v[2],kind,e));};
- const quad=(a,b,d,e,k,kind=0,road=null,face=null)=>{let x=axis(a,b,d),v=Array.isArray(k)?k:[k,k,k,k],i=add(a,v[0],kind,x),j=add(b,v[1],kind,x),l=add(d,v[2],kind,x),m=add(e,v[3],kind,x);if(road){for(const [ix,rj] of [[i,0],[j,1],[l,2],[m,3]]){roads[ix*2]=road[rj];roads[ix*2+1]=1;}}if(face){let [w,h,y0=0,y1=h]=face;for(const [ix,u,y]of[[i,0,y0],[j,w,y0],[l,w,y1],[m,0,y1]]){facades[ix*4]=u;facades[ix*4+1]=y;facades[ix*4+2]=w;facades[ix*4+3]=h;}}idx.push(i,j,l,i,l,m);};
- function mesh(mat){if(!idx.length)return null;let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('geoKind',new T.Float32BufferAttribute(kinds,1));g.setAttribute('geoRoad',new T.Float32BufferAttribute(roads,2));if(mat.userData?.wet)g.setAttribute('geoFacade',new T.Float32BufferAttribute(facades,4));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();let m=new T.Mesh(g,mat);m.frustumCulled=true;builtCount=idx.length/3;p=[];c=[];uv=[];kinds=[];roads=[];facades=[];idx=[];return m}
+ const quad=(a,b,d,e,k,kind=0,road=null,face=null,followOffset=null)=>{let x=axis(a,b,d),v=Array.isArray(k)?k:[k,k,k,k],i=add(a,v[0],kind,x),j=add(b,v[1],kind,x),l=add(d,v[2],kind,x),m=add(e,v[3],kind,x);if(road){for(const [ix,rj] of [[i,0],[j,1],[l,2],[m,3]]){roads[ix*2]=road[rj];roads[ix*2+1]=1;}}if(face){let [w,h,y0=0,y1=h]=face;for(const [ix,u,y]of[[i,0,y0],[j,w,y0],[l,w,y1],[m,0,y1]]){facades[ix*4]=u;facades[ix*4+1]=y;facades[ix*4+2]=w;facades[ix*4+3]=h;}}idx.push(i,j,l,i,l,m);if(followOffset!==null)followers.push(i,followOffset);};
+ function mesh(mat){if(!idx.length)return null;let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('geoKind',new T.Float32BufferAttribute(kinds,1));g.setAttribute('geoRoad',new T.Float32BufferAttribute(roads,2));if(mat.userData?.wet)g.setAttribute('geoFacade',new T.Float32BufferAttribute(facades,4));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();let m=new T.Mesh(g,mat);m.frustumCulled=true;m.userData.roadFollowers=makeRoadFollowers(g,followers);followers=[];builtCount=idx.length/3;p=[];c=[];uv=[];kinds=[];roads=[];facades=[];idx=[];return m}
  return{tri,quad,mesh,count:()=>builtCount||idx.length/3};}
 const point=(p,y)=>[p[0],y,p[1]];
 const hash=id=>{let h=0;for(let ch of String(id))h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
@@ -200,8 +201,8 @@ function drape(b,line,width,height,color,kind='',mark=false,maxStep=14){
  if(kind==='pier'||kind==='bridge'){hy=hy.map(y=>Math.max(1.8,y));if(hi>5)hy=hy.map(y=>Math.max(y,hi*.92))}
  else if(lo<-.15||hi-lo>Math.max(8,l*.75))continue;
  const yoff=kind==='pier'?1.3:.55;
- b.quad(...pts.map((p,k)=>point(p,hy[k]+yoff)),color,kind==='pier'?G_KIND.pier:G_KIND.road,kind==='pier'?null:[-1,-1,1,1]);
- if(mark&&j%2===0&&width>5){let v=(t+u)/2,ss=.023,r=[p(t,-ss),p(v,-ss),p(v,ss),p(t,ss)];b.quad(...r.map(q=>point(q,Math.max(kind==='bridge'?1.8:-.1,height(...q))+yoff+.05)),0xd1c9aa,G_KIND.paint)}
+ b.quad(...pts.map((p,k)=>point(p,hy[k]+yoff)),color,kind==='pier'?G_KIND.pier:G_KIND.road,kind==='pier'?null:[-1,-1,1,1],null,kind===''?yoff:null);
+ if(mark&&j%2===0&&width>5){let v=(t+u)/2,ss=.023,r=[p(t,-ss),p(v,-ss),p(v,ss),p(t,ss)];b.quad(...r.map(q=>point(q,Math.max(kind==='bridge'?1.8:-.1,height(...q))+yoff+.05)),0xd1c9aa,G_KIND.paint,null,null,kind===''?yoff+.05:null)}
  }
  }
 }
@@ -343,7 +344,7 @@ function mappedCabinFit(ring,box,base,roof,id){
  orient.multiply(new T.Matrix4().makeScale(sx,sy,sz)).multiply(new T.Matrix4().makeTranslation(-center.x,-box.min.y,-center.z));
  return orient;
 }
-export function makeGeographicScenery({height=terrainHeight,land=defaultLand,registry=null}={}){
+export function makeGeographicScenery({height=terrainHeight,land=defaultLand,registry=null,roadShoreFloor=()=>-Infinity}={}){
  const root=new T.Group();root.name='Lofoten real OpenStreetMap geometry';
  const mat=makeGeoMaterial(),aoMat=makeContactMaterial(),farMat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.91,metalness:0}),nightMat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
  const nightPhase={value:0};nightMat.onBeforeCompile=shader=>{shader.uniforms.uNightPhase=nightPhase;shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute float geoKind; varying float vGeoOnset;').replace('#include <begin_vertex>','#include <begin_vertex>\nvGeoOnset=geoKind;');shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform float uNightPhase; varying float vGeoOnset;').replace('#include <color_fragment>','#include <color_fragment>\nif(vGeoOnset>uNightPhase)discard;');};nightMat.customProgramCacheKey=()=> 'lofoten-night-onset-v1';
@@ -489,7 +490,7 @@ export function makeGeographicScenery({height=terrainHeight,land=defaultLand,reg
  root.userData.jettyPlacements=jettyPlacements;
  const lighting=makeTownLighting(lampSectors,height);root.add(lighting);counts.inferredStreetLamps=lighting.userData.stats.inferredLamps;counts.lighting=lighting.userData.stats;
  root.userData.obstacles=obstacles;root.userData.counts=counts;if(cottageBox)root.userData.cabinPlacements=cabinPlacements;root.userData.obstacleTop=(x,z)=>{const p=[x,z];let top=-Infinity;for(const o of index.get(Math.floor(x/128)+','+Math.floor(z/128))||[]){if(Math.abs(x-o.x)>o.w/2||Math.abs(z-o.z)>o.l/2)continue;if(inside(p,o.polygon[0])&&!o.polygon.slice(1).some(r=>inside(p,r)))top=Math.max(top,o.y)}return top};
- root.userData.update=(camera,detail='low',light='day',wetness=0,time=0,rain=0,bounce=null)=>{mat.userData.time.value=time;mat.userData.rain.value=rain;mat.userData.wet.value=Math.max(0,Math.min(1,Number(wetness)||0));nightPhase.value=light==='night'||light==='polar'?.94:light==='dusk'?.52:0;mat.userData.night.value=nightPhase.value;const pos=camera.position||camera,near=detail==='high'?1500:450,r=detail==='high'?9600:4800,fullDistance=detail==='high'?2300:900;let sectorsVisible=0,tri=0;if(counts.cabinAsset)counts.cabinAsset.visible=0;
+ root.userData.update=(camera,detail='low',light='day',wetness=0,time=0,rain=0,bounce=null,terrain=null)=>{const roadFollow={},roadStampCache=new Map();mat.userData.time.value=time;mat.userData.rain.value=rain;mat.userData.wet.value=Math.max(0,Math.min(1,Number(wetness)||0));nightPhase.value=light==='night'||light==='polar'?.94:light==='dusk'?.52:0;mat.userData.night.value=nightPhase.value;const pos=camera.position||camera,near=detail==='high'?1500:450,r=detail==='high'?9600:4800,fullDistance=detail==='high'?2300:900;let sectorsVisible=0,tri=0;if(counts.cabinAsset)counts.cabinAsset.visible=0;
  counts.jettyAsset.visible=0;
  for(const s of sectors.values()){
   let b=(s.m||s.fm)?.geometry.boundingSphere;if(!b)continue;
@@ -501,10 +502,10 @@ export function makeGeographicScenery({height=terrainHeight,land=defaultLand,reg
   if(s.lod===1&&distance>fullDistance+hys)s.lod=2;
   if(s.lod===2&&distance<fullDistance-hys)s.lod=1;
   const full=s.lod<2||!s.fm;
-  for(let [m,on]of[[s.m,full&&distance<r],[s.fm,!full&&distance<r],[s.dm,s.lod===0&&distance<r],[s.am,s.lod===0&&distance<r],[s.nm,['dusk','night','polar'].includes(light)&&s.lod===0&&distance<r]])if(m){m.visible=on;if(on){sectorsVisible++;tri+=m.geometry.index.count/3}}
+  for(let [m,on]of[[s.m,full&&distance<r],[s.fm,!full&&distance<r],[s.dm,s.lod===0&&distance<r],[s.am,s.lod===0&&distance<r],[s.nm,['dusk','night','polar'].includes(light)&&s.lod===0&&distance<r]])if(m){m.visible=on;if(on){if(terrain)syncRoadFollowers(m,terrain,{shoreFloor:roadShoreFloor,stats:roadFollow,stampCache:roadStampCache});sectorsVisible++;tri+=m.geometry.index.count/3}}
   if(s.jm){s.jm.visible=full&&distance<r;if(s.jm.visible){sectorsVisible++;tri+=s.jm.userData.triangles;counts.jettyAsset.visible+=s.jm.userData.placements;}}
   if(s.cm){s.cm.visible=full&&distance<r;if(s.cm.visible){sectorsVisible++;tri+=s.cm.userData.triangles;counts.cabinAsset.visible+=s.cottages.length;}}
  }
- lighting.userData.update(camera,detail,light,wetness,bounce);root.userData.visibleSectors=sectorsVisible;root.userData.candidateTriangles=tri};
+ lighting.userData.update(camera,detail,light,wetness,bounce);root.userData.roadFollow=roadFollow;root.userData.visibleSectors=sectorsVisible;root.userData.candidateTriangles=tri};
  return root;
 }

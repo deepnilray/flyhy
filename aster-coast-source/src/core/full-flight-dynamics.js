@@ -633,8 +633,9 @@ export function createFullFlightDynamics(world) {
       P = aeroCoefficients(model, x, flapFraction(state), state.gear || 0, V / Z.speedOfSound, n),
       W = d * model.area * P.cl,
       a = d * model.area * P.cd,
-      l = model.power
-        ? propellerThrust(model, V, state.engineSpool || 0, Z.density).thrust
+      prop = model.power ? propellerThrust(model, V, state.engineSpool || 0, Z.density) : null,
+      l = prop
+        ? prop.thrust
         : availableThrust(model, V, Z) * (0.025 + 0.975 * clamp(state.engineSpool || 0, 0, 1)),
       q = normalizeOr(subtract(e.u, scaleVector(X, dot(e.u, X))), e.u),
       m = normalizeOr(subtract(e.r, scaleVector(X, dot(e.r, X))), e.r),
@@ -657,6 +658,7 @@ export function createFullFlightDynamics(world) {
       lift: W,
       drag: a,
       thrust: l,
+      propRPM: prop?.rpm,
       force: c,
       available: availableThrust(model, V, Z),
       height: n,
@@ -687,6 +689,7 @@ export function createFullFlightDynamics(world) {
       (state.groundEffect = b.groundEffect),
       (state.cl = b.cl),
       (state.cd = b.cd));
+    if(Number.isFinite(forces.propRPM)) state.rpm=forces.propRPM;
   }
   function updateControls(state, input, dt, model, onGround) {
     ((state.controlRoll = damp(
@@ -737,10 +740,11 @@ export function createFullFlightDynamics(world) {
           : input.gear !== void 0 && (state.gearTarget = input.gear ? 1 : 0),
       (state.flaps = damp(state.flaps || 0, state.flapTarget || 0, 1.35, dt)),
       (state.gear = damp(state.gear || 0, state.gearTarget || 0, 1.4, dt)),
-      Math.abs(state.gear - state.gearTarget) < 0.001 && (state.gear = state.gearTarget),
-      (state.rpm = damp(state.rpm || 850, 850 + 2050 * state.engineSpool, 2, dt)),
-      (state.propPhase =
-        ((state.propPhase || 0) + ((state.rpm * Math.PI) / 30) * dt) % (Math.PI * 2)));
+      Math.abs(state.gear - state.gearTarget) < 0.001 && (state.gear = state.gearTarget));
+    if(!model.power) {
+      state.rpm = damp(state.rpm || 850, 850 + 2050 * state.engineSpool, 2, dt);
+      state.propPhase=((state.propPhase||0)+(state.rpm*Math.PI/30)*dt)%(Math.PI*2);
+    }
   }
   function initializeFullFlight(state, geometry, input = {}) {
     let t = AIRCRAFT_MODELS[state.aircraft] || AIRCRAFT_MODELS.prop,
@@ -1319,12 +1323,13 @@ export function createFullFlightDynamics(world) {
       v = AIRCRAFT_MODELS[state.aircraft] || AIRCRAFT_MODELS.prop;
     for (let b = 0; b < e; b++) {
       let V = geometry.isGround(state);
-      if (
-        (updateControls(state, input, s, v, V),
-        V ? stepGround(state, input, s, v, geometry) : stepAirborne(state, input, s, v, geometry),
-        state.phase === "crashed" || state.phase === "boundary")
-      )
-        break;
+      updateControls(state, input, s, v, V);
+      V ? stepGround(state, input, s, v, geometry) : stepAirborne(state, input, s, v, geometry);
+      if(v.power) {
+        if(state.phase==="crashed")state.rpm=0;
+        state.propPhase=((state.propPhase||0)+(state.rpm*Math.PI/30)*s)%(Math.PI*2);
+      }
+      if(state.phase === "crashed" || state.phase === "boundary")break;
     }
     return state;
   }

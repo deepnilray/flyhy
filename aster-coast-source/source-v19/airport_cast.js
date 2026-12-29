@@ -389,10 +389,10 @@ export function makeAirportCast(A,{apron,places=LOFOTEN_CAST_PLACES,valid=()=>tr
  const shadowMat=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'varying vec2 uv0;void main(){uv0=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 uv0;void main(){vec2 p=(uv0-.5)*2.;float r=dot(p,p);gl_FragColor=vec4(.045,.052,.055,(1.-smoothstep(.08,1.,r))*.32);}'}),shadowGeo=new T.PlaneGeometry(.58,.54);
  let cast=places.map(([role,x,z,heading],i)=>{const y=apron.at(x,z)+.01;let a=makeNPC(role);const expression=installCastExpression(a),hairDetail=installHairDetail(a,C[role]);a.root.position.set(x,y,z);a.root.rotation.y=heading;root.add(a.root);let shadow=new T.Mesh(shadowGeo,shadowMat);shadow.rotation.x=-Math.PI/2;shadow.position.set(0,.002,.028);a.root.add(shadow);return{...a,x,z,y,heading,i,shadow,expression,hairDetail}});
  const grounding=createFootGrounding(root,cast,apron);
- function update(t,cameraPosition,quality='high',intro=true){
-  setCastLight(intro);const dmax=quality==='low'?65:125,groundOn=grounding.info().enabled;
+ function update(t,cameraPosition,quality='high',intro=true,story=null){
+  setCastLight(intro&&!story);const dmax=quality==='low'?65:125,groundOn=grounding.info().enabled;
   for(let a of cast){let dx=cameraPosition.x-a.x,dz=cameraPosition.z-a.z;const dy=cameraPosition.y-(a.y+1);const dist2=dx*dx+dy*dy+dz*dz;a.root.visible=dist2<dmax*dmax;if(!a.root.visible){a.hairDetail?.set('low',1e6);continue;}a.hairDetail?.set(quality,Math.sqrt(dist2));a.setNear(dist2<(intro?8:quality==='low'?9:16)**2);let walk=!intro&&a.role==='crew',p=t*.3,xx=a.x+(walk?Math.sin(p)*2:0),zz=a.z+(walk?Math.cos(p)*1.5:0);if(!valid(xx,zz)||!Number.isFinite(apron.at(xx,zz))){xx=a.x;zz=a.z;}
-   a.root.position.set(xx,apron.at(xx,zz)+.01,zz);a.root.rotation.y=intro?Math.atan2(dx,dz)+(a.role==='instructor'?.25:-.12):walk?Math.atan2(Math.cos(p)*2,-Math.sin(p)*1.5):a.heading;a.shadow.visible=!groundOn&&!a.distant.visible;if(!a.distant.visible){a.update(t,walk?'walk':(intro&&a.role==='instructor'?'wave':'idle'),a.i*.8);a.expression?.update(t,a.i*.8);a.shadow.position.x=a.poseRoot.position.x;a.shadow.position.z=.028+a.poseRoot.position.z;}}
+   a.root.position.set(xx,apron.at(xx,zz)+.01,zz);a.root.rotation.y=intro?Math.atan2(dx,dz)+(a.role==='instructor'?.25:-.12):walk?Math.atan2(Math.cos(p)*2,-Math.sin(p)*1.5):a.heading;a.shadow.visible=!groundOn&&!a.distant.visible;if(!a.distant.visible){a.update(t,walk?'walk':(intro&&a.role==='instructor'&&!story?'wave':'idle'),a.i*.8);a.expression?.update(t,a.i*.8);a.shadow.position.x=a.poseRoot.position.x;a.shadow.position.z=.028+a.poseRoot.position.z;}}
   grounding.update();
  }
  return{root,cast,update,apronId:apron.id,grounding};

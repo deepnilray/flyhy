@@ -1,0 +1,631 @@
+{
+  "url": "http://127.0.0.1:8769/?quality=low&aircraft=prop&departure=airport&weather=clear",
+  "max": 4096,
+  "units": 16,
+  "rows": [
+    {
+      "name": "before",
+      "follow": false,
+      "fixture": {
+        "x": -36529.49838702968,
+        "y": 198.1199936601602,
+        "z": 17893.715037381688,
+        "heading": 5.497787143782138,
+        "speed": 48,
+        "throttle": 0.65,
+        "aircraft": "prop",
+        "roll": 0,
+        "pitch": -0.2617993877991494,
+        "vertical": 0,
+        "gamma": 0,
+        "rpm": 850,
+        "propPhase": 0,
+        "rollRate": 0,
+        "pitchRate": 0,
+        "yawRate": 0,
+        "load": 1,
+        "alpha": 0,
+        "dist": 0,
+        "time": 0,
+        "stall": false,
+        "stallGuard": false,
+        "controlRoll": 0,
+        "controlPitch": 0,
+        "near": 0,
+        "discovered": [],
+        "warning": "",
+        "collided": false,
+        "crashes": 0,
+        "cam": "cockpit",
+        "zoom": 1,
+        "pause": false,
+        "phase": "airborne",
+        "departed": true,
+        "landings": 0,
+        "brake": false,
+        "landingSample": null,
+        "cockpitView": "clear"
+      },
+      "coverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 3444,
+        "baseVisible": 26,
+        "baseTriangles": 101696,
+        "masked": 6,
+        "activeVisible": 0,
+        "activeTriangles": 0,
+        "liveDetail": 6,
+        "pending": 39,
+        "cache": 1,
+        "cacheBytes": 69165,
+        "cacheBudgetBytes": 4194304,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "startup-distance",
+          "targetPx": 5.6,
+          "requestedTriangles": 39936,
+          "triangleBudget": 44000
+        },
+        "built": 7,
+        "reused": 0,
+        "morphs": 6,
+        "morphCount": 6,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 24,
+          "maxGap": 3.4456723585847566,
+          "visibleGap": 0,
+          "ms": 0.6,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "roadFollow": {},
+      "profile": {
+        "mode": "portable",
+        "units": 16,
+        "reason": "fragment sampler budget",
+        "emergency": false,
+        "shaderFailure": null,
+        "emergencyFailed": false
+      },
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -36529.64878593825,
+          199.30015692708588,
+          17893.564638473115
+        ]
+      },
+      "violations": [],
+      "programs": [
+        {
+          "terrain": true,
+          "link": true,
+          "n": 77,
+          "samplers": [
+            {
+              "name": "uCoastPacked",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uLeknesActualPhoto",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uTerrainAtlas",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uRockAtlas",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uOrganicGround",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uSatellite",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uSatelliteRegion",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uHorizonA",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uHorizonB",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uSurfaceTurf",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "envMap",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "spotLightMap",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            }
+          ],
+          "fragmentCount": 13,
+          "overBudget": false,
+          "log": "",
+          "sourceLengths": [
+            19294,
+            105834
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after",
+      "follow": true,
+      "fixture": {
+        "x": -36529.49838702968,
+        "y": 198.1199936601602,
+        "z": 17893.715037381688,
+        "heading": 5.497787143782138,
+        "speed": 48,
+        "throttle": 0.65,
+        "aircraft": "prop",
+        "roll": 0,
+        "pitch": -0.2617993877991494,
+        "vertical": 0,
+        "gamma": 0,
+        "rpm": 850,
+        "propPhase": 0,
+        "rollRate": 0,
+        "pitchRate": 0,
+        "yawRate": 0,
+        "load": 1,
+        "alpha": 0,
+        "dist": 0,
+        "time": 0,
+        "stall": false,
+        "stallGuard": false,
+        "controlRoll": 0,
+        "controlPitch": 0,
+        "near": 0,
+        "discovered": [],
+        "warning": "",
+        "collided": false,
+        "crashes": 0,
+        "cam": "cockpit",
+        "zoom": 1,
+        "pause": false,
+        "phase": "airborne",
+        "departed": true,
+        "landings": 0,
+        "brake": false,
+        "landingSample": null,
+        "cockpitView": "clear"
+      },
+      "coverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 3444,
+        "baseVisible": 26,
+        "baseTriangles": 101696,
+        "masked": 6,
+        "activeVisible": 0,
+        "activeTriangles": 0,
+        "liveDetail": 6,
+        "pending": 39,
+        "cache": 1,
+        "cacheBytes": 69165,
+        "cacheBudgetBytes": 4194304,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "startup-distance",
+          "targetPx": 5.6,
+          "requestedTriangles": 39936,
+          "triangleBudget": 44000
+        },
+        "built": 7,
+        "reused": 0,
+        "morphs": 6,
+        "morphCount": 6,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 24,
+          "maxGap": 3.4456723585847566,
+          "visibleGap": 0,
+          "ms": 0.6,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "roadFollow": {
+        "changedGroups": 164,
+        "sampled": 26684,
+        "changedQuads": 6665,
+        "uploadScalars": 160320
+      },
+      "profile": {
+        "mode": "portable",
+        "units": 16,
+        "reason": "fragment sampler budget",
+        "emergency": false,
+        "shaderFailure": null,
+        "emergencyFailed": false
+      },
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -36529.64878593825,
+          199.30015692708588,
+          17893.564638473115
+        ]
+      },
+      "violations": [],
+      "programs": [
+        {
+          "terrain": true,
+          "link": true,
+          "n": 77,
+          "samplers": [
+            {
+              "name": "uCoastPacked",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uLeknesActualPhoto",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uTerrainAtlas",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uRockAtlas",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uOrganicGround",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uSatellite",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uSatelliteRegion",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uHorizonA",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uHorizonB",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uSurfaceTurf",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "envMap",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "spotLightMap",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            }
+          ],
+          "fragmentCount": 13,
+          "overBudget": false,
+          "log": "",
+          "sourceLengths": [
+            19294,
+            105834
+          ]
+        }
+      ]
+    },
+    {
+      "name": "turn",
+      "follow": true,
+      "fixture": {
+        "x": -36529.49838702968,
+        "y": 198.1199936601602,
+        "z": 17893.715037381688,
+        "heading": 2.356194490192345,
+        "speed": 48,
+        "throttle": 0.65,
+        "aircraft": "prop",
+        "roll": 0,
+        "pitch": -0.2617993877991494,
+        "vertical": 0,
+        "gamma": 0,
+        "rpm": 850,
+        "propPhase": 0,
+        "rollRate": 0,
+        "pitchRate": 0,
+        "yawRate": 0,
+        "load": 1,
+        "alpha": 0,
+        "dist": 0,
+        "time": 0,
+        "stall": false,
+        "stallGuard": false,
+        "controlRoll": 0,
+        "controlPitch": 0,
+        "near": 0,
+        "discovered": [],
+        "warning": "",
+        "collided": false,
+        "crashes": 0,
+        "cam": "cockpit",
+        "zoom": 1,
+        "pause": false,
+        "phase": "airborne",
+        "departed": true,
+        "landings": 0,
+        "brake": false,
+        "landingSample": null,
+        "cockpitView": "clear"
+      },
+      "coverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 3444,
+        "baseVisible": 23,
+        "baseTriangles": 59392,
+        "masked": 6,
+        "activeVisible": 0,
+        "activeTriangles": 0,
+        "liveDetail": 6,
+        "pending": 39,
+        "cache": 1,
+        "cacheBytes": 69165,
+        "cacheBudgetBytes": 4194304,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "startup-distance",
+          "targetPx": 5.6,
+          "requestedTriangles": 39936,
+          "triangleBudget": 44000
+        },
+        "built": 7,
+        "reused": 0,
+        "morphs": 6,
+        "morphCount": 6,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 24,
+          "maxGap": 3.4456723585847566,
+          "visibleGap": 0,
+          "ms": 0.6,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "roadFollow": {},
+      "profile": {
+        "mode": "portable",
+        "units": 16,
+        "reason": "fragment sampler budget",
+        "emergency": false,
+        "shaderFailure": null,
+        "emergencyFailed": false
+      },
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -36529.34798812111,
+          199.30015692708588,
+          17893.86543629026
+        ]
+      },
+      "violations": [],
+      "programs": [
+        {
+          "terrain": true,
+          "link": true,
+          "n": 77,
+          "samplers": [
+            {
+              "name": "uCoastPacked",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uLeknesActualPhoto",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uTerrainAtlas",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uRockAtlas",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uOrganicGround",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uSatellite",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uSatelliteRegion",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uHorizonA",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uHorizonB",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "uSurfaceTurf",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "envMap",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            },
+            {
+              "name": "spotLightMap",
+              "size": 1,
+              "fragment": true,
+              "type": 35678
+            }
+          ],
+          "fragmentCount": 13,
+          "overBudget": false,
+          "log": "",
+          "sourceLengths": [
+            19294,
+            105834
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "boot": {
+    "profile": {
+      "mode": "portable",
+      "units": 16,
+      "reason": "fragment sampler budget",
+      "emergency": false,
+      "shaderFailure": null,
+      "emergencyFailed": false
+    },
+    "paused": true,
+    "violations": []
+  }
+}
