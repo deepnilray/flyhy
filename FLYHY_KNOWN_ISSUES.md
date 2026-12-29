@@ -155,3 +155,9 @@ The following new entries refer to the development branch `engineering/flight-re
 - R2 sampled 1,032 vertices at every bank angle. R3 computes a padded inverse viewport before sampling the visible columns, then rejects cells wholly above or below it. Two rows are reused. This preserves painter order, lakes, runway geometry, the safety grid and bank transitions. The meter now includes Canvas quads and skipped samples.
 - Level coastal frame at 1280 × 720 reduced paired terrain and water lookups to 792. Matched R2/R3 Canvas output had zero differing channels in 35 coastal and 75 rolling measured frames, plus five warmups per pass. The geometry harness verified 68,308 omitted cells across 240 fixtures. Browser throughput and display composition need separate measurement.
 - Check from `runtime-v48-r3` with `node tests/canvas-terrain.mjs`.
+
+## FLY-036 — Cull streamed terrain strips and large gaps inside indexed batches
+- R2 tested only permanent sectors and always rendered indices between the first and last visible tile. R3 also bounds each live grid by up to 16 row strips and four skirts. A changed position or index buffer falls back to native drawing until stable. The new bounds are cached per geometry and never rewrite its indices.
+- At most six extra calls per frame can skip a large hidden interval, once per drawn sector or grid. Smaller gaps stay inside the batch. Attribute only indices actually removed to ridges and frustum planes. Grouped, off-camera, wireframe and substitute materials retain the normal renderer.
+- The new 128-camera independent triangle oracle retained 144,832 triangles and proved 150,080 removed triangles outside the view. It exercised 29 splits, complete coverage, partial masks, changed geometry, skirts and ridge attribution. The existing 640-camera regression also passed.
+- Check from `runtime-v48-r3` with `node tests/detail-frustum.mjs`.
