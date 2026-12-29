@@ -1,0 +1,32 @@
+{
+  "sources": {
+    "ambientcg/Grass004/Grass004_1K-JPG_Color.jpg": "9e1c60da44b34a9738b1256ba827541f097dc583521b1d281e61b5f4b4217bc5",
+    "ambientcg/Grass004/Grass004_1K-JPG_Displacement.jpg": "8268bbb7075ea22714913ab3f38a9ff35a2c759cb7d4961a2e87d0ef29b1b849",
+    "polyhaven/rocky_terrain_02/rocky_terrain_02_diffuse_1k.jpg": "d570c10b1d5302f4fde9e0e94f4cbab0d5e112fc3fe2b3b91c38a98bd3ddaf4b",
+    "polyhaven/rocky_terrain_02/rocky_terrain_02_displacement_1k.jpg": "86283342d3faa7a5b6e67438b5c3de5a8eaab3139ee133404bcb6124093dd2d2",
+    "polyhaven/aerial_rocks_02/aerial_rocks_02_diffuse_1k.jpg": "708373b2af7fd07ac8de1500556006aaf904c41a99985a849cacc78874f38eac",
+    "polyhaven/aerial_rocks_02/aerial_rocks_02_displacement_1k.jpg": "f8df3ed278b28255935d90ef0927cae075445a3a761890df79d3c70b468210ef",
+    "polyhaven/aerial_rocks_02/aerial_rocks_02_ao_1k.jpg": "3e0138673c255b05159d818e2e7d3115e25d716ab1f3ea6d6aa43b31300939d2"
+  },
+  "license": "CC0-1.0",
+  "upstream": [
+    "https://ambientcg.com/a/Grass004",
+    "https://polyhaven.com/a/rocky_terrain_02",
+    "https://polyhaven.com/a/aerial_rocks_02"
+  ],
+  "mirror": "https://github.com/OmniTender-Systems/game-visual-assets/tree/8d5e1881b519d2f1f7573cebf9a86798067d149a",
+  "outputs": {
+    "turf-photo.webp": {
+      "bytes": 78886,
+      "sha256": "4dd4a918f11600837d57d499bf6d7838de94982618bae95d746aee538d3dbd29"
+    },
+    "moor-photo.webp": {
+      "bytes": 120882,
+      "sha256": "a7d89e599c7f59bdb35f6c0588aa810492595d299db7107e954aff2828ce5e72"
+    },
+    "rock-relief.png": {
+      "bytes": 190704,
+      "sha256": "bd5cdeca415a3219b816a73e7f510092a5bea77ca08d4851d0f33cd24ef907e6"
+    }
+  }
+}

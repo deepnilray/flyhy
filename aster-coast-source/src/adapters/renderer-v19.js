@@ -11,14 +11,14 @@ async function readRows(baseURL){
 export async function createRenderer({canvas,state,terrain,baseURL=document.baseURI,onLost=()=>{},settings={}}){
  if(!terrain.terrainInfo().verified)throw Error('Finalize terrain before visual allocation');
  bindRenderTerrain({rawHeight:terrain.rawHeight,mappedSurface:terrain.mappedSurface,detailResolution:terrain.detailResolution});
- const [{installTerrainErrorRows},{WebGLView},{loadFlyhyAssets}]=await Promise.all([
-  import('../../source-v19/terrain-stream.js'),import('../../source-v19/visual.js'),import('../../source-v19/flyhy-assets.js')
+ const [{installTerrainErrorRows},{WebGLView},{loadFlyhyAssets},{prepareTerrainPhotoMaterials}]=await Promise.all([
+  import('../../source-v19/terrain-stream.js'),import('../../source-v19/visual.js'),import('../../source-v19/flyhy-assets.js'),import('../../source-v19/terrain-photo-materials.js')
  ]);
  installTerrainErrorRows(await readRows(baseURL));
  // Actual original, licensed and independently digest-checked assets.
  const signals=readLocalQualitySignals(),auto=settings.quality==='auto',preflightPolicy=deviceQualityPolicy(signals);
  const startingTier=auto?preflightPolicy.initial:settings.quality;
- const [assets,coastData]=await Promise.all([loadFlyhyAssets(state.aircraft),prepareCoastalRenderContract({quality:startingTier})]);
+ const [assets,coastData]=await Promise.all([loadFlyhyAssets(state.aircraft),prepareCoastalRenderContract({quality:startingTier}),prepareTerrainPhotoMaterials()]);
  // Initialize camera, terrain and effects without submitting the not-yet-authoritative hidden frame.
  // The first presentation below occurs only after installing the measured coast/photo shaders.
  const view=new WebGLView(canvas,state,{...DEFAULTS,...settings,initialDetail:startingTier},assets,{deferFirstPresentation:true});
@@ -41,6 +41,6 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
   obstacleTop:(x,z)=>view.coastalRoofHeight?.(x,z)??-Infinity,
   setEnvironment:environment=>view.applySettings({...view.settings,...environment}),
   resize,info:()=>({...view.info(),coastalRender:coast.info(),qualityPolicy:quality?.info()??{tier:view.detail,reason:'explicit quality'}}),
-  dispose(){window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);coast.dispose();view.renderer.dispose()}
+  dispose(){window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);coast.dispose();view.cloudQuarter.dispose();view.renderer.dispose()}
  });
 }

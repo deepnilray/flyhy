@@ -127,7 +127,7 @@ function bakeSilhouette(g){
  const card=new T.BufferGeometry();card.setAttribute('position',new T.Float32BufferAttribute(verts,3));card.setAttribute('uv',new T.Float32BufferAttribute(cardUV,2));card.setIndex(inds);card.computeVertexNormals();card.computeBoundingSphere();return{card,texture,opaque:depth.reduce((n,z)=>n+Number.isFinite(z),0)};
 }
 export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null,registry=null}={}){
- const start=performance.now(),group=new T.Group(),{buckets,totals}=forestCandidates({obstacleTop});group.name='Kartverket N50 · Nordic woodland';const authored=makeAuthoredForest(registry,group);
+ const start=performance.now(),group=new T.Group(),{buckets,totals}=forestCandidates({obstacleTop});group.name='Kartverket N50 · Nordic woodland';const authored=makeAuthoredForest(registry,group,surfaceHeight);
  const g={birch:[geo('birch',false),geo('birch',true)],spruce:[geo('spruce',false),geo('spruce',true)]};
  const baked={birch:bakeSilhouette(g.birch[0]),spruce:bakeSilhouette(g.spruce[0])};
  const ranges={value:new T.Vector4(410,490,0,1)},limit={value:2500},tipTime={value:0},tipEnable={value:0};
@@ -190,9 +190,9 @@ export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null
  }
  // Soft forest contact/AO patches are one batched conforming mesh; each fan
  // follows the exact rendered terrain samples at centre and perimeter.
- const MAX_ROOTS=260,ROOT_SEG=8,rootPositions=new Float32Array(MAX_ROOTS*ROOT_SEG*9),rootRadius=new Float32Array(MAX_ROOTS*ROOT_SEG*3);
- const rootGeo=new T.BufferGeometry();rootGeo.setAttribute('position',new T.BufferAttribute(rootPositions,3).setUsage(T.DynamicDrawUsage));rootGeo.setAttribute('rootRadius',new T.BufferAttribute(rootRadius,1).setUsage(T.DynamicDrawUsage));rootGeo.setDrawRange(0,0);
- const rootMat=new T.ShaderMaterial({uniforms:{uDark:{value:new T.Vector3(.036,.054,.032)}},vertexShader:`attribute float rootRadius;varying float vR;void main(){vR=rootRadius;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform vec3 uDark;varying float vR;void main(){float a=.21*pow(max(0.,1.-vR),1.30);if(a<.003)discard;gl_FragColor=vec4(0.,0.,0.,a);
+ const MAX_ROOTS=260,MAX_SUN_SHADOWS=12,ROOT_SEG=8,rootPositions=new Float32Array((MAX_ROOTS+MAX_SUN_SHADOWS)*ROOT_SEG*9),rootRadius=new Float32Array((MAX_ROOTS+MAX_SUN_SHADOWS)*ROOT_SEG*3),rootKind=new Float32Array((MAX_ROOTS+MAX_SUN_SHADOWS)*ROOT_SEG*3);
+ const rootGeo=new T.BufferGeometry();rootGeo.setAttribute('position',new T.BufferAttribute(rootPositions,3).setUsage(T.DynamicDrawUsage));rootGeo.setAttribute('rootRadius',new T.BufferAttribute(rootRadius,1).setUsage(T.DynamicDrawUsage));rootGeo.setAttribute('rootKind',new T.BufferAttribute(rootKind,1).setUsage(T.DynamicDrawUsage));rootGeo.setDrawRange(0,0);
+ const rootMat=new T.ShaderMaterial({uniforms:{uDark:{value:new T.Vector3(.036,.054,.032)},uSunShadow:{value:0}},vertexShader:`attribute float rootRadius,rootKind;varying float vR,vKind;void main(){vR=rootRadius;vKind=rootKind;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform vec3 uDark;uniform float uSunShadow;varying float vR,vKind;void main(){float a=mix(.21,uSunShadow,vKind)*pow(max(0.,1.-vR),1.30);if(a<.003)discard;gl_FragColor=vec4(0.,0.,0.,a);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`,transparent:true,depthWrite:false,side:T.DoubleSide});
@@ -206,8 +206,11 @@ export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null
    if(used)parts.push(c.id+':'+c.version+':'+used);
   }
   selected.sort((a,b)=>a.distance-b.distance);selected.length=Math.min(cap,selected.length);
-  const id=parts.join('|')+'@'+Math.floor(camera.position.x/24)+','+Math.floor(camera.position.z/24);if(id===lastRootKey){rootContact.visible=rootCount>0;return;}lastRootKey=id;
-  const start=performance.now();let n=0;function vertex(x,y,z,r){const k=n*3;rootPositions[k]=x;rootPositions[k+1]=y;rootPositions[k+2]=z;rootRadius[n++]=r;}
+  const sun=atmo?.u?.uSun?.value,beam=atmo?.sun?.intensity??0,cast=surfaceHeight&&sun&&sun.y>.13&&beam>.04&&atmo?.weather==='clear';
+  rootMat.uniforms.uSunShadow.value=cast?Math.min(.38,.38*beam/(beam+.65))*Math.min(1,(sun.y-.13)/.23):0;
+  const sunKey=cast?[sun.x,sun.y,sun.z].map(v=>Math.round(v*32)).join(','):'off';
+  const id=parts.join('|')+'@'+Math.floor(camera.position.x/24)+','+Math.floor(camera.position.z/24)+'#'+sunKey;if(id===lastRootKey){rootContact.visible=rootCount>0;return;}lastRootKey=id;
+  const start=performance.now();let n=0;function vertex(x,y,z,r,knd=0){const k=n*3;rootPositions[k]=x;rootPositions[k+1]=y;rootPositions[k+2]=z;rootRadius[n]=r;rootKind[n++]=knd;}
   for(const {t,c,i} of selected){
    const rx=t.w*.56,rz=t.w*.48,h=surfaceHeight?surfaceHeight(t.x,t.z):c.matrices[i*16+13]+.10;if(!Number.isFinite(h))continue;
    for(let j=0;j<ROOT_SEG;j++){const a=j*Math.PI*2/ROOT_SEG,b=(j+1)*Math.PI*2/ROOT_SEG,ax=t.x+Math.cos(a)*rx,az=t.z+Math.sin(a)*rz,bx=t.x+Math.cos(b)*rx,bz=t.z+Math.sin(b)*rz;
@@ -216,7 +219,20 @@ export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null
     vertex(t.x,h+.055,t.z,0);vertex(ax,ay+.055,az,1);vertex(bx,by+.055,bz,1);
    }
   }
-  rootGeo.setDrawRange(0,n);rootGeo.attributes.position.needsUpdate=rootGeo.attributes.rootRadius.needsUpdate=true;rootContact.visible=n>0;rootCount=Math.round(n/(ROOT_SEG*3));rootMs=performance.now()-start;
+  rootCount=Math.round(n/(ROOT_SEG*3));
+  // Small, terrain-conforming penumbrae for the nearest sunlit tree canopies.
+  // Existing draw, no shadow-map pass. Skip water and steep displaced surfaces.
+  if(cast){const horiz=Math.hypot(sun.x,sun.z),ux=-sun.x/Math.max(.001,horiz),uz=-sun.z/Math.max(.001,horiz);let shadows=0;
+   for(const {t,distance} of selected){if(shadows>=MAX_SUN_SHADOWS||distance>120)break;
+    const shift=Math.min(18,t.h*.56*horiz/sun.y),cx=t.x+ux*shift,cz=t.z+uz*shift,h=surfaceHeight(cx,cz),base=surfaceHeight(t.x,t.z);
+    const dry=(x,z)=>[1,4].includes(mappedSurface(x,z).kind);
+    if(!Number.isFinite(h)||!Number.isFinite(base)||!dry(cx,cz)||Math.abs(h-base)>5)continue;
+    const major=Math.min(10,Math.max(t.w*.60,t.h*.23*horiz/sun.y+t.w*.35)),minor=t.w*.58;let ring=[];for(let j=0;j<ROOT_SEG;j++){const a=j*Math.PI*2/ROOT_SEG,x=cx+ux*Math.cos(a)*major-uz*Math.sin(a)*minor,z=cz+uz*Math.cos(a)*major+ux*Math.sin(a)*minor,y=surfaceHeight(x,z);if(!Number.isFinite(y)||!dry(x,z)||Math.abs(y-h)>3){ring=[];break;}ring.push([x,y+.058,z]);}
+    if(ring.length!==ROOT_SEG)continue;
+    for(let j=0;j<ROOT_SEG;j++){vertex(cx,h+.058,cz,0,1);vertex(...ring[j],1,1);vertex(...ring[(j+1)%ROOT_SEG],1,1);}shadows++;
+   }
+  }
+  rootGeo.setDrawRange(0,n);rootGeo.attributes.position.needsUpdate=rootGeo.attributes.rootRadius.needsUpdate=rootGeo.attributes.rootKind.needsUpdate=true;rootContact.visible=n>0;rootMs=performance.now()-start;
  }
  function allocate(){
   const mesh=new T.InstancedMesh(g.birch[0],midMat,maxCount);mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);

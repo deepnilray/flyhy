@@ -1,0 +1,50 @@
+{
+  "errors": [],
+  "boot": {
+    "quality": {
+      "tier": "low",
+      "maximum": "low",
+      "reason": "software WebGL",
+      "changes": 0,
+      "last": null,
+      "sampleCount": 0
+    },
+    "terrainVerified": true,
+    "phase": "airborne",
+    "cloud": {
+      "enabled": true,
+      "supported": true,
+      "calls": 2,
+      "triangles": 4,
+      "bytes": 680960,
+      "resolution": [
+        304,
+        140
+      ],
+      "samples": 12,
+      "reason": "forward quarter-area integration"
+    }
+  },
+  "control": {
+    "startTick": 12,
+    "endTick": 37,
+    "beforePitch": -0.02214375296797041,
+    "afterPitch": 0.029288028407975914,
+    "beforeDistance": 13.40000000045027,
+    "afterDistance": 41.31005739238207,
+    "phase": "airborne",
+    "cloud": {
+      "enabled": true,
+      "supported": true,
+      "calls": 2,
+      "triangles": 4,
+      "bytes": 680960,
+      "resolution": [
+        304,
+        140
+      ],
+      "samples": 12,
+      "reason": "forward quarter-area integration"
+    }
+  }
+}

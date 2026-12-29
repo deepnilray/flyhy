@@ -4,20 +4,37 @@ import * as T from './vendor/three.module.min.js';
 import {mappedSurface} from './world.js';
 const ids={spruce:'young-spruce',birch:'silver-birch'},caps={spruce:12,birch:2};
 const p=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3(),axis=new T.Vector3(0,1,0),m=new T.Matrix4(),tmp=new T.Matrix4(),offset=new T.Matrix4();
-export function makeAuthoredForest(registry,group){
- const models={},selected=new Map();let active=false;
+export function makeAuthoredForest(registry,group,surfaceHeight){
+ const models={},selected=new Map(),frustum=new T.Frustum(),pv=new T.Matrix4(),sphere=new T.Sphere();let active=false,nearLimit=170,currentQuality='high',eligibleSpecies=new Set();
  if(registry)for(const species of Object.keys(ids))try{
   const id=ids[species],source=registry.clone(id);source.updateMatrixWorld(true);const box=new T.Box3().setFromObject(source),dims=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());if(box.isEmpty()||dims.y<1||dims.y>25)continue;
   const cap=caps[species],holder=registry.instances(id,Array.from({length:cap},()=>new T.Matrix4()),{castShadow:false,receiveShadow:true,name:'Authored '+species+' · mapped near forest'}),meshes=[];let tris=0;
   holder.traverse(o=>{if(!o.isInstancedMesh)return;const per=o.count/cap;if(!Number.isInteger(per)||per<1)throw Error('bad group');const local=[];for(let j=0;j<per;j++){const a=new T.Matrix4();o.getMatrixAt(j,a);local.push(a);}o.instanceMatrix.setUsage(T.DynamicDrawUsage);o.count=0;o.visible=false;const t=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;tris+=t*per;meshes.push({o,local,per});});
   if(!meshes.length||tris>6000)continue;holder.visible=false;group.add(holder);models[species]={id,holder,meshes,box,dims,center,cap,tris,used:0,placements:[]};
  }catch{}
- function reserve(camera,quality,clusters){active=quality==='high'&&Object.keys(models).length>0&&clusters.some(c=>c.distance<210&&c.trees.some(t=>Math.hypot(t.x-camera.position.x,t.y-camera.position.y,t.z-camera.position.z)<170));return active?{triangles:15500,draws:Object.values(models).reduce((n,a)=>n+a.meshes.length,0)}:{triangles:0,draws:0};}
+ function visibleCandidate(t,h){sphere.center.set(t.x,h+t.h*.5,t.z);sphere.radius=Math.hypot(t.h*.62,t.w*1.35)+1.;return frustum.intersectsSphere(sphere);}
+ function reserve(camera,quality,clusters){camera.updateMatrixWorld();frustum.setFromProjectionMatrix(pv.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+  currentQuality=quality;nearLimit=quality==='high'?170:quality==='medium'?145:72;
+  // The licensed full model is used only when close enough to show actual leaves.
+  // Reserve from the EXISTING tier triangle/draw budget, never increase it.
+  const budget=quality==='high'?15500:quality==='medium'?12000:6000,eligible=new Set();
+  for(const c of clusters){if(c.distance>nearLimit||!models[c.species])continue;
+   if(c.trees.some(t=>Math.hypot(t.x-camera.position.x,t.y-camera.position.y,t.z-camera.position.z)<nearLimit&&visibleCandidate(t,t.y)))eligible.add(c.species);
+  }
+  eligibleSpecies=eligible;active=eligible.size>0;
+  return active?{triangles:budget,draws:[...eligible].reduce((n,k)=>n+models[k].meshes.length,0)}:{triangles:0,draws:0};
+ }
  // Called only after current terrain LOD alignment. Reserve from the existing near
  // budget; remove exact chosen candidate IDs from procedural plans, never duplicate.
- function replace(plans,camera,budget){selected.clear();for(const a of Object.values(models)){a.used=0;a.placements.length=0;}if(active){const choices=[];for(const plan of plans){if(plan.tier!==0||!models[plan.c.species])continue;const c=plan.c;for(const i of plan.indices){const t=c.trees[i],h=c.matrices[i*16+13];const distance=Math.hypot(t.x-camera.position.x,h-camera.position.y,t.z-camera.position.z);if(distance<170)choices.push({plan,c,i,t,h,distance});}}
-  choices.sort((a,b)=>a.distance-b.distance||a.c.id-b.c.id||a.i-b.i);let spent=0;for(const a of choices){const model=models[a.c.species];if(model.used>=model.cap||spent+model.tris>budget)continue;const h=a.t.h/model.dims.y;const sx=Math.min(h,2*a.t.w/Math.max(model.dims.x,model.dims.z));const sy=h;const scaleY=sy;const rootY=a.h+.10; // exact current rendered terrain, not a DEM-only root.
-    q.setFromAxisAngle(axis,a.t.a);s.set(sx,scaleY,sx);p.set(a.t.x,rootY,a.t.z);m.compose(p,q,s);offset.makeTranslation(-model.center.x,-model.box.min.y,-model.center.z);m.multiply(offset);model.placements.push(m.clone());model.used++;spent+=model.tris;let set=selected.get(a.plan);if(!set)selected.set(a.plan,set=new Set());set.add(a.i);
+ function replace(plans,camera,budget){selected.clear();for(const a of Object.values(models)){a.used=0;a.placements.length=0;}if(active){const choices=[];for(const plan of plans){if(plan.tier===2||!eligibleSpecies.has(plan.c.species))continue;const c=plan.c;for(const i of plan.indices){const t=c.trees[i],h=c.matrices[i*16+13];const distance=Math.hypot(t.x-camera.position.x,h-camera.position.y,t.z-camera.position.z);if(distance<nearLimit&&visibleCandidate(t,h))choices.push({plan,c,i,t,h,distance});}}
+  choices.sort((a,b)=>a.distance-b.distance||a.c.id-b.c.id||a.i-b.i);let spent=0;for(const a of choices){const model=models[a.c.species];if(model.used>=model.cap||spent+model.tris>budget)continue;const canPair=currentQuality==='medium'&&a.c.species==='birch'&&model.cap-model.used>=2&&spent+2*model.tris<=budget;
+    const local=canPair?[[-.32,-.07,.88,.58],[.36,.23,.73,.51]]:[[0,0,1,1]];
+    for(const [lx,lz,hs,ws] of local){
+     const h=a.t.h*hs/model.dims.y,sx=Math.min(h,2*a.t.w*ws/Math.max(model.dims.x,model.dims.z));
+     const ca=Math.cos(a.t.a),sa=Math.sin(a.t.a),x=a.t.x+(lx*ca+lz*sa)*a.t.w,z=a.t.z+(-lx*sa+lz*ca)*a.t.w;
+     const floor=surfaceHeight?.(x,z),rootY=Number.isFinite(floor)?floor:a.h+.10;
+     q.setFromAxisAngle(axis,a.t.a+lx*.8);s.set(sx,h,sx);p.set(x,rootY,z);m.compose(p,q,s);offset.makeTranslation(-model.center.x,-model.box.min.y,-model.center.z);m.multiply(offset);model.placements.push(m.clone());model.used++;spent+=model.tris;
+    }let set=selected.get(a.plan);if(!set)selected.set(a.plan,set=new Set());set.add(a.i);
   }}
  for(const [plan,set] of selected){plan.authoredIndices=[...set];plan.indices=plan.indices.filter(i=>!set.has(i));plan.count=plan.indices.length;}
  for(const a of Object.values(models)){a.holder.visible=a.used>0;for(const {o,local,per} of a.meshes){let n=0;for(const mat of a.placements)for(const b of local){tmp.multiplyMatrices(mat,b);o.setMatrixAt(n++,tmp);}o.count=n;o.visible=n>0;if(n){o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere();}}}

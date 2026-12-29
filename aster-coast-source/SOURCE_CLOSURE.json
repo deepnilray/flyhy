@@ -310,9 +310,14 @@
     "sha256": "cb6fe476eddaddea4b31af920af93d5e7e8a18e57ebaa879957bb3eb7ac29bd1"
   },
   {
+    "path": "scripts/pack-photo-materials.py",
+    "bytes": 2892,
+    "sha256": "310c4d3bfd8f843b56f467ca162f582007e1f84f8f50e2f373ab97d6c41a230f"
+  },
+  {
     "path": "scripts/source-closure.py",
-    "bytes": 4242,
-    "sha256": "c3ec1ef49d6213ee234e78315b547a6b0401d2538be562cfcb441e3851ff475e"
+    "bytes": 4322,
+    "sha256": "e7a9330c557a6b41a7d44106cd0ada287bd1793d6896a467af9bc66f24b61013"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -400,6 +405,26 @@
     "sha256": "ac5ddc69c1cf021853d06168565190b9dd274e4726c6a17ade6f0912cb6c8daf"
   },
   {
+    "path": "source-v19/assets/materials/PROVENANCE.json",
+    "bytes": 1667,
+    "sha256": "0f1d9a74cad2baa5a52f9273e67c0358006884ee7b4841f2006fabfd099c873d"
+  },
+  {
+    "path": "source-v19/assets/materials/moor-photo.webp",
+    "bytes": 120882,
+    "sha256": "a7d89e599c7f59bdb35f6c0588aa810492595d299db7107e954aff2828ce5e72"
+  },
+  {
+    "path": "source-v19/assets/materials/rock-relief.png",
+    "bytes": 190704,
+    "sha256": "bd5cdeca415a3219b816a73e7f510092a5bea77ca08d4851d0f33cd24ef907e6"
+  },
+  {
+    "path": "source-v19/assets/materials/turf-photo.webp",
+    "bytes": 78886,
+    "sha256": "4dd4a918f11600837d57d499bf6d7838de94982618bae95d746aee538d3dbd29"
+  },
+  {
     "path": "source-v19/atmosphere.js",
     "bytes": 67421,
     "sha256": "eafe8ed539033c4407054e259422b1133e10151860b725bcfacd221ee8d47e64"
@@ -453,6 +478,11 @@
     "path": "source-v19/citation-cockpit.js",
     "bytes": 11689,
     "sha256": "d571dd10763fbbcbd7d8bed42235c6ea89b3f4bfb5e8dc90abf70aa0fb7fe48d"
+  },
+  {
+    "path": "source-v19/cloud-quarter.js",
+    "bytes": 5664,
+    "sha256": "94caedbd0bede2b0d0fbea87023eb2599acf6e444a1eb3fa77e33d9ff267242f"
   },
   {
     "path": "source-v19/cloud-shafts.js",
@@ -531,8 +561,8 @@
   },
   {
     "path": "source-v19/environment-assets.js",
-    "bytes": 5920,
-    "sha256": "120882908772748540105a254860d2a841906f51d36ea61c5ec33e66fdc8fc6d"
+    "bytes": 7160,
+    "sha256": "77d7b982ea7f33b1c91d890cbba70abeb9d764c8af6ff2ca1faec7bdc7df8280"
   },
   {
     "path": "source-v19/finishing.js",
@@ -582,7 +612,7 @@
   {
     "path": "source-v19/grass-cards.js",
     "bytes": 25330,
-    "sha256": "c424dd732acd85481cc1e96da9fec35b99ce79003dddc786eed9fc405a8e1ef5"
+    "sha256": "0f3c3fdc1e7b93768c328512eb316e4996c629996961c8bf47c128645e833901"
   },
   {
     "path": "source-v19/head_geometry.js",
@@ -641,8 +671,8 @@
   },
   {
     "path": "source-v19/lofoten-forest.js",
-    "bytes": 29057,
-    "sha256": "1388b76dc47040b9620c3d5f5e88abe7e6d720b909e3a3f0eaea3cf60bfaa7fc"
+    "bytes": 30993,
+    "sha256": "65f99720aa2f70b9ae0b8a81ae74e787b7096bf02b2627172f1f3d3797deb0ca"
   },
   {
     "path": "source-v19/lofoten-horizons-region-blended.js",
@@ -775,9 +805,14 @@
     "sha256": "2e3600a63839fcdf9ad164cc1f7f55a656610325e32d0cc4c56d246c2d2eab7f"
   },
   {
+    "path": "source-v19/terrain-photo-materials.js",
+    "bytes": 956,
+    "sha256": "e5cc8abdd7b3ac8747ab74b35034579e5d81a78d50e515163aa80de8ac0381c5"
+  },
+  {
     "path": "source-v19/terrain-shading.js",
-    "bytes": 32866,
-    "sha256": "d40ff22c062f0c0a4c51448eaefb27a41abdbc8400c63ef9fd6ee1e167983fc2"
+    "bytes": 35443,
+    "sha256": "0bae4715294bc94332fe0f924e506ba7f9cd2841b51e810f2baeaa5e52873b05"
   },
   {
     "path": "source-v19/terrain-stream.js",
@@ -911,8 +946,8 @@
   },
   {
     "path": "source-v19/visual.js",
-    "bytes": 36759,
-    "sha256": "55cf7b95fae7687948ebfd5823be1a6a7f92e30b8492f4a28a63a41ad1ee01b7"
+    "bytes": 37105,
+    "sha256": "249afd51a8360d759d387e1d3379319373844dc484b8b426ed0bec5942a70c30"
   },
   {
     "path": "source-v19/west-coast-distance-data.js",
@@ -976,8 +1011,8 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 4338,
-    "sha256": "4fa6768ee5e1d4b070d54d447d5051022435e9606b89ae7d8cb8fd09e8bc5904"
+    "bytes": 4482,
+    "sha256": "e1a3bd1cbcf4f93a4d18197dc8a3c9098915782d4fd52da423ea7b2f7e579469"
   },
   {
     "path": "src/core/accessible-command.js",

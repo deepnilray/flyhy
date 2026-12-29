@@ -12,9 +12,9 @@ export function makeGrassAtlas(){
  const tile=128,W=tile*4,H=tile*2,data=new Uint8Array(W*H*4);
  for(let v=0;v<VARIANTS;v++){
   const r=rng(91727+v*17231),ox=(v%4)*tile,oy=Math.floor(v/4)*tile,blades=[];
-  const n=18+Math.floor(r()*10),type=v%4,flowers=[];
+  const n=23+Math.floor(r()*12),type=v%4,flowers=[];
   for(let i=0;i<n;i++){
-   const root=(.08+r()*.84)*(tile-1),height=(.24+r()*.69)*(tile-1)*(type===2?.93:1),lean=(r()-.5)*tile*.60,curve=(r()-.5)*tile*.39,width=.64+r()*1.02;
+   const root=(.08+r()*.84)*(tile-1),height=(.24+r()*.69)*(tile-1)*(type===2?.93:1),lean=(r()-.5)*tile*.60,curve=(r()-.5)*tile*.39,width=.78+r()*1.09;
    blades.push({root,height,lean,curve,width,tone:.34+r()*.38,tip:.10+r()*.19,seed:r()});
    if(v===7&&i<6&&height>tile*.43){const hh=.89+r()*.065;flowers.push({x:root+lean*hh+curve*hh*hh,y:3+height*hh,r:1.55+r()*1.85,w:i%3===0?1:0,phase:r()*TAU});}
   }
