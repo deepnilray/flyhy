@@ -40,3 +40,6 @@ The constructor initializes camera/world state without submitting an invisible f
 
 ## Automatic device-aware rendering
 Default quality is Auto. Local capability checks start known low-memory/software systems at Low; unspecified devices begin Medium. High is allowed only after sustained real render cadence and submission time meet the budget. Two slow windows downgrade; three fast windows promote, without changing physics or visible scene content beyond the selected quality profile. Small touch displays cap Auto at Medium; explicit quality query parameters remain available for controlled testing. Hardware signals stay local.
+
+## Effect 8: baked indirect mesh-corner light
+Static roof overhangs use a baked local vertex visibility factor derived from their actual geometry, reducing indirect light only near the eave. Independent ray integration and matched WebGL screenshots confirm localized shading (about 5–7% at the close visible eave). No extra draw objects or textures; full mapped scene geometry buffer size increases by about 0.95%. Dynamic sun and weather still apply.

@@ -10,6 +10,6 @@ The full 414-entry register is audited sequentially. An effect is never added ju
 | 5 | Nine-term spherical harmonics | Applied | 14,405 cache checks, two actual stationary WebGL cases |
 | 6 | Ambient cube | Skipped | Duplicates existing diffuse SH |
 | 7 | Baked light maps | Deferred | Current terminal exterior has no interior or secondary light-map UVs; fixed exterior light would double dynamic ambient |
-| 8 | Baked mesh-corner light | Under review | Local static occlusion only |
+| 8 | Baked mesh-corner light | Applied | Local roof-overhang indirect shade; actual Low context −5.52% eave luminance; no new draw objects |
 
 Independent optimization: Low direct cockpit terrain frustum culling verified in three actual views, bounded 4 MiB scratch index payload. Existing main-root R2 preserved.

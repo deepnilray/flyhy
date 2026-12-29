@@ -1,0 +1,26 @@
+{
+  "independent_rays": 1000000,
+  "distance_samples": 251,
+  "max_mc_error": 0.00028241618747665287,
+  "max_interpolation_error": 0.03373253853641808,
+  "occluded_fraction": [
+    {
+      "distance_m": 0.0,
+      "occlusion": 0.36
+    },
+    {
+      "distance_m": 0.11,
+      "occlusion": 0.1054415587728429
+    },
+    {
+      "distance_m": 0.33,
+      "occlusion": 0.018474012701815003
+    },
+    {
+      "distance_m": 4.85,
+      "occlusion": 9.25564921173505e-05
+    }
+  ],
+  "new_attribute_bytes": 0,
+  "added_draws": 0
+}

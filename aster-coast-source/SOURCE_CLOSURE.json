@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "bytes": 7641,
-    "sha256": "1d05fd36439fc7c15ea49ed5c5691f0eaaf4efd60c22a773bcafbf2005def648"
+    "bytes": 8096,
+    "sha256": "9179de70a0a8bd68d5fcd13b071f9357da375ce780a5f582b8eb2620dceb0785"
   },
   {
     "path": "index.html",
@@ -666,8 +666,8 @@
   },
   {
     "path": "source-v19/lofoten-scenery.js",
-    "bytes": 50336,
-    "sha256": "086f2ceb5c665a4229f4ca114ec253be5e9dd3189e91b7e23a254b2f6639a763"
+    "bytes": 52185,
+    "sha256": "68b0a0b4f37440597f283f5be06ec9dc79b6e69499f898ffedc14f842202f33f"
   },
   {
     "path": "source-v19/lofoten-terrain.js",

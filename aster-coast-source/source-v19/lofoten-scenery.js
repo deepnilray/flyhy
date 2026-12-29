@@ -16,6 +16,14 @@ const bbox=(pts)=>{let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;for(const [
 // 6 road paint, 7 pier timber, 8 concrete courtyard/apron, 9 architectural trim.
 const G_KIND={plaster:0,roof:1,road:2,stone:3,timber:4,glass:5,paint:6,pier:7,concrete:8,trim:9,turf:10};
 const repeats=[4.2,5.0,4.5,2.2,4.0,2.5,3.2,4.0,3.7,2.1,4.5];
+// View factor from a point on a vertical wall to a perpendicular, infinitely
+// long horizontal overhang of finite width. Derived by integrating the
+// cosine-weighted blocked hemisphere. The .72 scale conservatively allows
+// finite edge length and local reflected light; only indirect light is reduced.
+export function soffitOcclusion(distance,width){
+ const d=Math.max(0,distance),w=Math.max(0,width);
+ return w>0?.36*(1-d/Math.hypot(d,w)):0;
+}
 function geoAtlas(){
  const w=256,h=192,n=64,color=new Uint8Array(w*h*4),normal=new Uint8Array(w*h*4),rough=new Uint8Array(w*h*4);
  function hash(i,j,k){let x=Math.imul(i+31+386*k,374761393)^Math.imul(j+91,668265263);x=Math.imul(x^(x>>>13),1274126177);return((x^(x>>>16))>>>0)/4294967295}
@@ -101,7 +109,8 @@ function makeGeoMaterial(wet){
    // Footing shade is concentrated at the base and soffit shade under roof trim.
    float face=wallMask*step(.1,vGeoFacade.z)*step(.1,vGeoFacade.w);
    float plinthAO=(1.-smoothstep(.04,1.15,vGeoFacade.y))*face;
-   float soffitAO=(1.-smoothstep(.04,.48,vGeoFacade.w-vGeoFacade.y))*face;
+   float bakedSoffit=wallMask*step(.5,vGeoRoad.y);
+   float soffitAO=(1.-smoothstep(.04,.48,vGeoFacade.w-vGeoFacade.y))*face*(1.-bakedSoffit);
    float cornerAO=(1.-smoothstep(.00,.20,min(vGeoFacade.x,vGeoFacade.z-vGeoFacade.x)))*face;
    diffuseColor.rgb*=1.-.30*plinthAO-.21*soffitAO-.10*cornerAO;
    // Tall-building inferred glazed floor rhythm, framed and recessed by
@@ -137,16 +146,23 @@ function makeGeoMaterial(wet){
  `);
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',T.ShaderChunk.roughnessmap_fragment.replace('texture2D( roughnessMap, vRoughnessMapUv )','geoSample(roughnessMap,vRoughnessMapUv)')+'\nfloat wetTarget=.20+.035*geoIs(8.)-.02*roofMask;float wetSurface=uGeoWet*clamp(paving+roofMask+.40*geoIs(3.)+.42*geoIs(7.),0.,1.);roughnessFactor=mix(roughnessFactor,wetTarget,wetSurface);roughnessFactor*=mix(1.,.78,track*(1.-uGeoWet));roughnessFactor=mix(roughnessFactor,.12,puddle);roughnessFactor=max(roughnessFactor,min(.68,max(length(dFdx(vRoughnessMapUv)),length(dFdy(vRoughnessMapUv)))*.22));roughnessFactor=mix(roughnessFactor,.10,glassMask);');
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',T.ShaderChunk.normal_fragment_maps.replaceAll('texture2D( normalMap, vNormalMapUv )','geoSample(normalMap,vNormalMapUv)').replace('mapN.xy *= normalScale;','mapN.xy *= normalScale*mix(1.,.06,glassMask)*mix(1.,.58,wetSurface)*mix(1.,.24,puddle);'));
+  // Reuse the existing road metadata on non-road wall vertices: negative
+  // x is the baked occluded fraction, y=1 tags the real overhang case.
+  // No new attribute, texture, lights or draw calls. Preserve direct sunlight.
+  shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+   float cornerVisibility=1.+min(0.,vGeoRoad.x)*bakedSoffit;
+   reflectedLight.indirectDiffuse*=cornerVisibility;
+   reflectedLight.indirectSpecular*=cornerVisibility;`);
   shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=litColor*litWindow*(.55+.23*interiorBack);');
  };
- mat.customProgramCacheKey=()=> 'lofoten-geo-atlas-v17-wet-film';
+ mat.customProgramCacheKey=()=> 'lofoten-geo-atlas-v17-wet-film-vertex-soffit';
  mat.userData.wet=wetU;mat.userData.night=nightU;mat.userData.time=timeU;mat.userData.rain=rainU;return mat;
 }
 function batch(){let p=[],c=[],uv=[],kinds=[],roads=[],facades=[],idx=[],builtCount=0;const col=(v)=>v?.isColor?v:new T.Color(v);
  function add(a,k,kind,axis){p.push(...a);let q=col(k);c.push(q.r,q.g,q.b);const scale=repeats[Math.floor(kind+.5)]||4;if(axis===1||Math.floor(kind+.5)===G_KIND.concrete)uv.push(a[0]/scale,a[2]/scale);else if(axis===0)uv.push(a[2]/scale,a[1]/scale);else uv.push(a[0]/scale,a[1]/scale);kinds.push(kind);roads.push(0,0);facades.push(0,0,0,0);return p.length/3-1;}
  function axis(a,b,d){let u=b.map((v,i)=>v-a[i]),v=d.map((x,i)=>x-a[i]),x=Math.abs(u[1]*v[2]-u[2]*v[1]),y=Math.abs(u[2]*v[0]-u[0]*v[2]),z=Math.abs(u[0]*v[1]-u[1]*v[0]);return y>=x&&y>=z?1:x>z?0:2}
  const tri=(a,b,d,k,kind=0)=>{let e=axis(a,b,d),v=Array.isArray(k)?k:[k,k,k];idx.push(add(a,v[0],kind,e),add(b,v[1],kind,e),add(d,v[2],kind,e));};
- const quad=(a,b,d,e,k,kind=0,road=null,face=null)=>{let x=axis(a,b,d),v=Array.isArray(k)?k:[k,k,k,k],i=add(a,v[0],kind,x),j=add(b,v[1],kind,x),l=add(d,v[2],kind,x),m=add(e,v[3],kind,x);if(road){for(const [ix,rj] of [[i,0],[j,1],[l,2],[m,3]]){roads[ix*2]=road[rj];roads[ix*2+1]=1;}}if(face){let [w,h]=face;for(const [ix,u,y]of[[i,0,0],[j,w,0],[l,w,h],[m,0,h]]){facades[ix*4]=u;facades[ix*4+1]=y;facades[ix*4+2]=w;facades[ix*4+3]=h;}}idx.push(i,j,l,i,l,m);};
+ const quad=(a,b,d,e,k,kind=0,road=null,face=null)=>{let x=axis(a,b,d),v=Array.isArray(k)?k:[k,k,k,k],i=add(a,v[0],kind,x),j=add(b,v[1],kind,x),l=add(d,v[2],kind,x),m=add(e,v[3],kind,x);if(road){for(const [ix,rj] of [[i,0],[j,1],[l,2],[m,3]]){roads[ix*2]=road[rj];roads[ix*2+1]=1;}}if(face){let [w,h,y0=0,y1=h]=face;for(const [ix,u,y]of[[i,0,y0],[j,w,y0],[l,w,y1],[m,0,y1]]){facades[ix*4]=u;facades[ix*4+1]=y;facades[ix*4+2]=w;facades[ix*4+3]=h;}}idx.push(i,j,l,i,l,m);};
  function mesh(mat){if(!idx.length)return null;let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('geoKind',new T.Float32BufferAttribute(kinds,1));g.setAttribute('geoRoad',new T.Float32BufferAttribute(roads,2));if(mat.userData?.wet)g.setAttribute('geoFacade',new T.Float32BufferAttribute(facades,4));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();let m=new T.Mesh(g,mat);m.frustumCulled=true;builtCount=idx.length/3;p=[];c=[];uv=[];kinds=[];roads=[];facades=[];idx=[];return m}
  return{tri,quad,mesh,count:()=>builtCount||idx.length/3};}
 const point=(p,y)=>[p[0],y,p[1]];
@@ -400,7 +416,19 @@ export function makeGeographicScenery({height=terrainHeight,land=defaultLand,reg
    }
   }
   if(cottage)continue; // exact terrain-contact plinth above is retained; no double roof/walls/windows
-  s.b.quad(point(a,base),point(q,base),point(q,wallTop),point(a,wallTop),color,wallKind,null,[len,Math.max(.2,wallTop-base)]);
+  const wallHeight=Math.max(.2,wallTop-base);
+  if(trimRing&&wallKind!==G_KIND.road){
+   // Three narrow baked interpolation bands beneath the existing .11m trim.
+   // Full wall-local UV coordinates are retained across each split.
+   const underside=roof-.15,levels=[base,...[underside-.33,underside-.11,underside].filter(v=>v>base+.001&&v<wallTop-.001),wallTop];
+   const ao=y=>-soffitOcclusion(underside-y,.11);
+   for(let j=0;j<levels.length-1;j++){
+    const y0=levels[j],y1=levels[j+1],o0=ao(y0),o1=ao(y1);
+    s.b.quad(point(a,y0),point(q,y0),point(q,y1),point(a,y1),color,wallKind,[o0,o0,o1,o1],[len,wallHeight,y0-base,y1-base]);
+   }
+   counts.bakedSoffitWalls=(counts.bakedSoffitWalls||0)+1;
+   counts.bakedSoffitExtraTriangles=(counts.bakedSoffitExtraTriangles||0)+2*(levels.length-2);
+  }else s.b.quad(point(a,base),point(q,base),point(q,wallTop),point(a,wallTop),color,wallKind,null,[len,wallHeight]);
   // Actual geometry of trim and sill projecting by centimetres beyond a
   // dark pane, whose surface remains recessed relative to its frame.
   const tall=wallTop-base>5.3&&len>5;
