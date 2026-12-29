@@ -57,9 +57,6 @@
 ## FLY-016 — Business jet name and physics model dimensions disagree
 - P1 aircraft engineering. Existing Citation X converted exterior 12.15m length (documented scaled game asset); full jet profile span11.758m, mass5050kg and combined thrust26.7kN are not real 750 dimensions/mass/thrust. Official EASA type data supports much larger 22m/19m airframe and two 28.66/30.09kN engines. Real takeoff/landing field suitability depends on weight/conditions and real performance data. Avoid blind parameter tuning or airport operations claims. Research pinned licensed PAF model and JSBSim flight reference; coherent full model/gear/cockpit/controls/airport compatibility and independent validation needed. Accessible arcade separate. No real-aircraft training claim.
 
-## FLY-019 — Story uses third-person Chase
-- P1, player perspective. V47 Story launch and Continue explicitly force Chase; C/free camera cycling remains available in campaign. User requires first-person only in Story. Keep exterior camera choices for free flight, photo return and scripted story cinematics coherent. Actual WebGL2 reproduced; fix under independent testing.
-
 ## R1 validation scope
 The following new entries refer to the development branch `engineering/flight-reliability-r1` branched from 9b4aa40. Reproduce against the same-named V48 file by copying the relevant test into a disposable copy of runtime-v48. Browser checks and physical hardware results are separate from the numerical, VM and source tests here.
 
@@ -147,3 +144,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - Add `stats=1` to display scene buffer size, triangles, draws and the number trimmed by each visibility check. All counters come from the running renderer. No static demo figures. Turn the optional panel off by removing this parameter. It hides for Photo, menus and story cinematics.
 - The percent is the share of candidate permanent terrain indices trimmed after the original sphere test. It measures geometry, not FPS. Hidden tiles between surviving draws may be batched and submitted. Stale frames never reuse old savings.
 - Check from `runtime-v48-r2` with `node tests/render-meter.mjs`.
+
+## FLY-019 — Start Story at the pilot eye and restore the Free Flight camera on exit
+- The original Story launch entered Chase in WebKitGTK. Each Story launch now restores the pilot view, zoom and accessible control state. C cannot escape during Photo or gameplay. Cinematics still render from a separate state. Free Flight retains camera choice.
+- Actual WebKitGTK compatibility run passed Start, keyboard, Photo, Pause, Leave and the three Free Flight cameras. Ten isolated launch paths passed for prop and jet, including failed, active, next-leg and next-day states.
+- Check from `runtime-v48-r2` with `node tests/story-view.mjs`.
