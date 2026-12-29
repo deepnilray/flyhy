@@ -91,6 +91,8 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
   }
  }
  function setRunning(value){
+  const extra=root.querySelector('.flight-secondary');
+  if(extra)extra.open=false;
   running=value;cue.hidden=!running||!story;
   view.disabled=story&&running;view.hidden=story&&running;
   if(!running){aircraft.disabled=false;updateMenu()}

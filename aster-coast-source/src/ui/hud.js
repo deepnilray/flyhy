@@ -18,7 +18,7 @@ export function createHUD(root=document){
    text('trim-state',((state.trimAlpha??0)*180/Math.PI).toFixed(1)+'°');
    text('power',Math.round(state.throttle*100)+'%');
    if(lever){const value=Math.max(0,Math.min(1,state.throttle||0)),power=String(Math.round(value*100));if(lever.style.getPropertyValue('--lever-power')!==String(value))lever.style.setProperty('--lever-power',String(value));attr(lever,'aria-valuenow',power);attr(lever,'aria-valuetext',power+' percent')}
-   assign(root.body.dataset,'manualConfig',String(state.physicsMode==='full'));text('phase',state.phase.toUpperCase().replace('-',' '));
+   assign(root.body.dataset,'manualConfig',state.physicsMode==='full'?'true':state.fdmModel==='ac07-jsbsim'?'flaps':'false');text('phase',state.phase.toUpperCase().replace('-',' '));
    // Brief pilot-facing cues derived from actual state. They never alter physics.
    const cue=f('pilot-cue');
    if(cue){

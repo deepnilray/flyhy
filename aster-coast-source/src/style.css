@@ -80,7 +80,7 @@ body[data-manual-config=false] .configuration-bank [data-control=gear],body[data
  .story-cue{right:120px}
 }
 .bank-readout{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:700 9px ui-monospace,monospace;color:#cbe9ed;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px #041017}
-body[data-manual-config=false] .configuration-bank [data-control=trimUp],body[data-manual-config=false] .configuration-bank [data-control=trimDown],body[data-manual-config=false] .configuration-bank .trim-state{display:none}
+body[data-manual-config]:not([data-manual-config=true]) .configuration-bank [data-control=trimUp],body[data-manual-config]:not([data-manual-config=true]) .configuration-bank [data-control=trimDown],body[data-manual-config]:not([data-manual-config=true]) .configuration-bank .trim-state{display:none}
 .configuration-bank [data-control=trimUp],.configuration-bank [data-control=trimDown]{font-size:9px;padding:3px 2px}
 .instruments small{white-space:nowrap}
 @media(max-height:430px) and (orientation:landscape){#heading-kind{font-size:8px;letter-spacing:.04em}}
