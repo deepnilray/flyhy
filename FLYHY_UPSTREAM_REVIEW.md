@@ -10,3 +10,6 @@ Do not replace the verified live game or use unrelated code merely to satisfy a 
 
 - [Vite production load-error handling](https://github.com/vitejs/vite/blob/main/docs/guide/build.md), [troubleshooting](https://github.com/vitejs/vite/blob/main/docs/guide/troubleshooting.md), [MDN native module guide](https://github.com/mdn/content/blob/main/files/en-us/web/javascript/guide/modules/index.md): dynamic import rejections, reload recovery for cached failed module maps; FLY-015 reference only, no new loader dependency.
 - V19 editable-source archive 100 JS files and existing package script: actual archived `npm test` all 15 chain commands exit0 (terrain/celestial/aircraft/asset registry/sound/projected terrain/LOD). Historical evidence, not proof newer V44 source reconstruction.
+
+## R3 integration boundary
+The originally distributed Three.js renderer exposes index ranges. Use them directly for the main view, without introducing a second renderer dependency. Independent numerical tests verify the admitted and rejected regions. See [dependency decisions](FLYHY_DEPENDENCY_LICENSES.md). The separately published Aster Coast tree includes its own build, controls and lighting. Preserve it independently of the V48 distribution.
