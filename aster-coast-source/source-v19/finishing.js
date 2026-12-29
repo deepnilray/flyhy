@@ -6,6 +6,7 @@ import {createContactAO,AO_COMPOSITE_GLSL} from './contact-ao.js';
 import {createSceneSSR,SSR_COMPOSITE_GLSL} from './scene-ssr.js';
 import {createSMAAAlternative} from './smaa-alternative.js';
 import {createVisibilityHints} from './visibility-hints.js';
+import {createForwardTerrainCull} from './forward-terrain-cull.js';
 import {createCastSkinPost} from './cast-skin-post.js';
 import {createValleyMistPost,MIST_COMPOSITE_GLSL} from './valley-mist.js';
 
@@ -357,18 +358,23 @@ export function installFinishing(renderer,{scene,getState,advanced=null}){
     if(size.x*size.y>(tier==='high'&&(s.ultra||flags.ultra)?4600000:2500000)||size.x<32||size.y<32)return 'pixel-budget';
     return '';
   }
-  function direct(sc,cam,reason){
+  const forwardCull=createForwardTerrainCull(scene.userData.visibilityTerrain);
+  const forwardCullEnabled=new URLSearchParams(location.search).get('forwardCull')!=='off';
+  function direct(sc,cam,reason,s){
     enabled=false;lastReason=reason;stats.active=false;stats.reason=reason;stats.passes=stats.drawOverhead=stats.samples=stats.pixels=0;
     // Release GPU attachments upon leaving the high-quality effect path.
     if(resources)cleanup();ssr.disable('direct/low path');contactAO.disable(reason);smaa.disable();visibilityHints.disable();skinPost.disable(reason);stats.skinScatter=skinPost.info();advanced?.disable();fogPost?.disable();mist?.setPostActive(false);havePose=false;stats.ultra=false;stats.depth=false;stats.effects=[];
-    baseRender(sc,cam);
+    // Direct Low only; offscreen calls bypass this wrapper. Reflections/GI and
+    // all shadow casters retain original visibility. No view-quality change.
+    forwardCull.run(cam,()=>baseRender(sc,cam),forwardCullEnabled&&s.detail==='low'&&s.mode==='cockpit'&&!s.photo);
+    stats.forwardCull=forwardCull.info();
     stats.sceneDraws=renderer.info.render.calls;stats.sceneTriangles=renderer.info.render.triangles;
   }
   renderer.render=function(sc,cam){
     // No interference with PMREM/environment, shadow maps, custom offscreen renders.
     if(sc!==scene||renderer.getRenderTarget()!==null||renderer.xr.isPresenting)return baseRender(sc,cam);
     let s=getState(),tier=['low','medium','high'].includes(s.postQuality)?s.postQuality:s.detail,ultra=(!!s.ultra||flags.ultra)&&tier==='high',reason=stateReason(s,tier),aaMode=screenQuery.get('aa')||s.antiAlias||'auto',wantSMAA=aaMode==='smaa'||(aaMode==='auto'&&tier==='high'&&!ultra),wantAO=(screenQuery.get('ao')||s.aoMode||'auto')!=='off',useTAA=ultra&&!wantSMAA&&aaMode!=='fxaa',ssrMode=screenQuery.get('ssr')||s.ssrMode||'auto',wantSSR=ssrMode!=='off'&&(ssrMode==='on'||ultra);
-    stats.postQuality=tier;if(reason)return direct(sc,cam,reason);
+    stats.postQuality=tier;if(reason)return direct(sc,cam,reason,s);
     const skinWanted=s.mode==='briefing'&&!!scene.userData.castSkin?.visible&&skinFlag!=='off'&&(ultra||skinFlag==='on');
     const w=Math.floor(size.x),h=Math.floor(size.y),P=w*h,samples=0; // sampled scene depth; SMAA/FXAA/TAA handle aliasing without multisampled depth resolves
     let info=renderer.info,oldAutoReset=info.autoReset,oldTarget=renderer.getRenderTarget();

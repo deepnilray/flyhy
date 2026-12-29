@@ -22,3 +22,9 @@ Independent direct input audit reproduced weak accessible departure after pitch 
 Touch power is an absolute lever with deterministic ±5-point tap nudges and keyboard continuous adjustment. Full mode has direct trim controls; heading card identifies track drift, stick shows actual bank. All terrain, weather and collision requirements remain active. Numeric tests and actual browser touch verification cover direct player sequences; actual physical-phone performance is still device-dependent.
 
 Conventional pilot control direction: pulling the on-screen stick backward/down (ArrowDown or S) raises the nose; pushing forward/up (ArrowUp or W) lowers it. The on-screen stick remains visually uncluttered; its accessible description states the direction.
+
+## Current public rebuild
+The playable rebuild is published under the separate `/aster-coast/` path of the Flyhy repository's main branch; the pre-existing Flyhy R2 entry point and historical releases are preserved. The source lives in `aster-coast-source/`. Physical-phone performance is not certified.
+
+## Low-quality first-person terrain culling
+The permanent measured low-detail terrain underlay is merged into sectors; the direct Low cockpit pass now omits individual triangles belonging to whole tiles outside the camera frustum. The original index and visibility are restored before other passes even on errors. Four MiB combined CPU/GPU scratch-index payload is a hard limit; any sector beyond the cap retains full geometry. Actual three-view headless WebGL2 comparison removed 10,688, 10,688 and 33,408 triangles, with imperceptible or bit-identical pixels and no WebGL errors. This is frustum culling, not mountain-depth occlusion, and not a general device FPS guarantee.

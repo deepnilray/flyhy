@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "bytes": 4621,
-    "sha256": "9b4d08dce5830d90a9e46cfe418346106b738a0a7d422b454d8ea7abde4c27dc"
+    "bytes": 5604,
+    "sha256": "6386fe19630c4993beec1102a1c362a2a406ddf1d6d09e40ba0d766d804fdbdc"
   },
   {
     "path": "index.html",
@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 631,
-    "sha256": "955039b26e35d388ac7bf9f37f08a381bb852db8c239da4d8a3dd839653264ee"
+    "bytes": 670,
+    "sha256": "7cf81774bdaab4c09f8d9714a496dab50543158b2048f27b6bc5a7ce929905f3"
   },
   {
     "path": "public/assets/README.md",
@@ -176,8 +176,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 3895,
-    "sha256": "8cc9644301497f381362974731bf716a2d0dbab71cbefe02177e00dbde2b847b"
+    "bytes": 3928,
+    "sha256": "efc545d2bb7a3018909ea2af9fe89fe847b4852dec621ec85a70fae5845265e6"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -401,8 +401,8 @@
   },
   {
     "path": "source-v19/finishing.js",
-    "bytes": 31833,
-    "sha256": "0fa64e7e8c293823ee6a1cffa91a8578c9cd3857abf77a1da9297aa84b32bc3f"
+    "bytes": 32369,
+    "sha256": "c59bbd62da21774150390f110644a9bd2cb5d7e500925bab87709f2fa1ed5c9d"
   },
   {
     "path": "source-v19/flight-audio.js",
@@ -428,6 +428,11 @@
     "path": "source-v19/forest-wind.js",
     "bytes": 1698,
     "sha256": "0c302801ecbd67303d4dcf38273e5c6d76168f015e1a93eb78dd19a62309e8af"
+  },
+  {
+    "path": "source-v19/forward-terrain-cull.js",
+    "bytes": 4147,
+    "sha256": "de3569958153eaf5df6fad8ad6172cd3ca35b57b722f8a534b1e17afdede3e44"
   },
   {
     "path": "source-v19/gpu-profiler.js",
@@ -1033,6 +1038,11 @@
     "path": "tests/departure-advisory.mjs",
     "bytes": 921,
     "sha256": "a7d6f8e408e3eda2e646cd126cb560bef42a2f4a0e76aeb11b7cbffcb239c515"
+  },
+  {
+    "path": "tests/forward-terrain-cull.mjs",
+    "bytes": 3653,
+    "sha256": "68e3f41ed73c286d50923e8c4cf671cbe01f54dcdbd95040884dc36294ef0536"
   },
   {
     "path": "tests/input-regression.cjs",
