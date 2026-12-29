@@ -1,0 +1,20 @@
+{
+  "events": [
+    "skip",
+    "finished",
+    "error"
+  ],
+  "errors": [],
+  "play": {
+    "active": true,
+    "paused": false,
+    "muted": false,
+    "volume": 1,
+    "time": 0.165754,
+    "duration": 14.083333,
+    "readyState": 4,
+    "source": "http://127.0.0.1:8809/tests/qa-film-sample.mp4",
+    "captions": false
+  },
+  "pass": true
+}

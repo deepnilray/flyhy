@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1004,
-    "sha256": "f4401e6f2b52b5bf52e79ddebadfac000b52ac02c20f96f213a80cf5373c73c7"
+    "bytes": 1043,
+    "sha256": "8a9c78482858c7db1c0f84ce4441d7a1e02c9fc1ee50f78408a54abdd8527598"
   },
   {
     "path": "public/assets/README.md",
@@ -316,8 +316,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 4565,
-    "sha256": "675d3938e65c8ddc5aa3fde8d461223bd4c33dc875cc159985f18f83f7c695f6"
+    "bytes": 4774,
+    "sha256": "b9d4bba1c5ee57eb9d197f8e189f5a9262ebef75a761fa0e102b7cb8f7a68b4e"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1076,8 +1076,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 6570,
-    "sha256": "8387c09500bce1ab168b38db39f5311c681b291c0656a6103389443b429a6fbe"
+    "bytes": 7362,
+    "sha256": "7c5a7473b935ab02d2d80dbdc68872fb726828c67b194c167e39dc46bddfc834"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -1175,14 +1175,29 @@
     "sha256": "9c16f9dff1c4a5a4b6b9f31df007eb72a54201625552f23c3dab8c333c66971a"
   },
   {
-    "path": "src/story/ground-sequence.js",
-    "bytes": 10323,
-    "sha256": "08cd2ec1a9e23d3cd6e625063464d06cc5cabd283c0d8407accca063632509bc"
-  },
-  {
     "path": "src/story/journal.js",
     "bytes": 3465,
     "sha256": "92c6322160fc7cff23c57d5460b2f9a5f882088aa7d18f1f092e4a9f96eabd71"
+  },
+  {
+    "path": "src/story/last-light.js",
+    "bytes": 10597,
+    "sha256": "359df21c2cac7c76d7ca28c668fc67b50fe38b680635d1a03467850d83824c39"
+  },
+  {
+    "path": "src/story/offline-media.js",
+    "bytes": 187,
+    "sha256": "a26dcae273bec5ce84a15f14eaaf8a72dce2eef5bd5be3554736777a4ac11d96"
+  },
+  {
+    "path": "src/story/offline-story.js",
+    "bytes": 5041,
+    "sha256": "920d77c53e18a91a1f52b6ddb4240187e8a9ff497e5e965d3b7eef0cf0c06843"
+  },
+  {
+    "path": "src/story/opening-film.js",
+    "bytes": 6798,
+    "sha256": "d5e0cf3cb760a34896cc0b917d13218fe007bd79396e724168ad28a396b326da"
   },
   {
     "path": "src/story/pilot-journal-events.js",
@@ -1191,8 +1206,8 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 9740,
-    "sha256": "49c43d33a46017eea7894028c466bb511784dd6b5bbebafea559dca47c31de17"
+    "bytes": 10960,
+    "sha256": "d23f9baaeff24989c7d5aefb08c2403cae41ccaa8b532076b84ee073acf5a771"
   },
   {
     "path": "src/style.css",
@@ -1210,14 +1225,14 @@
     "sha256": "5f87cebc0aed7d5e05d5e2c96835be0f4c4e3e978ad98a81268d6ed36b1ad5e6"
   },
   {
-    "path": "src/ui/ground-story.css",
-    "bytes": 3719,
-    "sha256": "da786e1d730b04f53f2e1d0c9a3433d8b59fbbfd229c9db1a737b6a4ca8af51b"
-  },
-  {
     "path": "src/ui/hud.js",
     "bytes": 4294,
     "sha256": "6d2e49891102e551c14b9d58b39ce940f83cdfdf54a1139233a7aa43c8fc295a"
+  },
+  {
+    "path": "src/ui/offline-story.css",
+    "bytes": 2337,
+    "sha256": "e39ba83c34af3fe3f8a8d8e82ea568130082e71c3e0848433f6e2b529f846c2e"
   },
   {
     "path": "src/ui/story-ui.css",
@@ -1285,9 +1300,39 @@
     "sha256": "f54e8458c429aa163579af58a68a7414ca6c1e1fcf0bb1092cbae19feff9357f"
   },
   {
+    "path": "tests/last-light-contracts.mjs",
+    "bytes": 1401,
+    "sha256": "bb58e2680140dec93274b1a6dee6f77cfce80fb252b5cc6134e105205d078561"
+  },
+  {
     "path": "tests/mobile-terrain-compat.mjs",
     "bytes": 2171,
     "sha256": "8481414fc777fe890e7f73b13fde1018ab4cadecd442c0d4b71ca7b238f93dfb"
+  },
+  {
+    "path": "tests/offline-film-browser.cjs",
+    "bytes": 2037,
+    "sha256": "0e1ca6fca9b3828a0b8297725cd89277e9020ebb8f51cf80d93daace50ac5176"
+  },
+  {
+    "path": "tests/offline-film-fixture.html",
+    "bytes": 749,
+    "sha256": "9004ac4a2fa14452f889b2d7148c25d5ae5e8732732dba4933c68e31f9cedb63"
+  },
+  {
+    "path": "tests/offline-story-browser.cjs",
+    "bytes": 3475,
+    "sha256": "f6aeb681f971fa445e681292544720c796aa31e5187cddf4ae20d78a722ae725"
+  },
+  {
+    "path": "tests/offline-story-ui-browser.cjs",
+    "bytes": 2164,
+    "sha256": "347fd7940ec235c0be763fa72b38adf2520c4c96d89611f50df679df693bcf9f"
+  },
+  {
+    "path": "tests/offline-story-ui-fixture.html",
+    "bytes": 724,
+    "sha256": "a19c84cdf5510f0d21412114b2730bdb6c4ec5d1b491271f1a37ca9d3178ac6a"
   },
   {
     "path": "tests/parallel-sun-contracts.mjs",

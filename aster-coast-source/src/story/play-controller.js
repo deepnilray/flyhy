@@ -1,4 +1,7 @@
-import {createGroundStory} from './ground-sequence.js';
+import {createOfflineStory} from './offline-story.js';
+import {createLastLightHistory} from './last-light.js';
+import {createOpeningFilm} from './opening-film.js';
+import {openingFilm} from './offline-media.js';
 import {createCampaignEngine} from './campaign-engine.js';
 import {createCampaignStore} from './campaign-storage.js';
 import {createJournal} from './journal.js';
@@ -6,10 +9,14 @@ import {createStoryUI} from '../ui/story-ui.js';
 
 export function createPlayController({flight,root=document,query=new URLSearchParams(location.search),onStart=()=>{}}){
  const engine=createCampaignEngine(flight.campaignWorld());
- const scenes=createGroundStory(root);let scenePlayed=null;
+ let scenePlayed=null;
  let ui,session,current=null,active=false,restartArmed=false,busy=false,pendingNotice='';
  const notice=m=>{pendingNotice=m;ui?.notice(m)};
  const local=(()=>{try{return globalThis.localStorage}catch{return null}})();
+ const history=createLastLightHistory(local),scenes=createOfflineStory(root,history);
+ const film=openingFilm?createOpeningFilm(root,openingFilm):null,filmKey='aster-coast-opening-film-recovered-v1';
+ let filmPlayed=false,filmWatched=false;try{const f=local?.getItem(filmKey);filmPlayed=f==='watched'||f==='skipped';filmWatched=f==='watched'}catch{}
+ const freeze=()=>session?.suspendPresentation(true),release=()=>session?.suspendPresentation(false);
  const store=createCampaignStore({engine,storage:local,onNotice:notice});
  const journal=createJournal({placeCount:flight.points().length,storage:local,onNotice:notice});
  const $=id=>root.getElementById(id);
@@ -24,12 +31,13 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const makeState=async opts=>{await session?.prepareAircraft?.(opts.aircraft);const f=opts.fdm==='jsbsim'?await flight.spawnAc07(opts):flight.spawn(opts);f.cam='cockpit';f.zoom=1;return f};
  const env=opts=>({weather:opts.weather??'clear',light:opts.light??'day'});
  async function preview(){
-  limitFdm();if(!session||active||busy||scenes.active)return;
-  const seq=++previewSeq,opts=choice();$('start').disabled=true;ui.notice('Preparing selected aircraft…');try{const next=await makeState(opts);if(seq!==previewSeq||busy||active){flight.disposeState(next);return}current=next;session.setEnvironment(env(opts));session.reset(current);ui.notice(pendingNotice)}catch(err){if(seq===previewSeq)ui.notice('Aircraft unavailable. Retry with Take Flight or select another aircraft. '+err.message)}finally{if(seq===previewSeq&&!active&&!busy)$('start').disabled=false}
+  limitFdm();if(!session||active||busy||scenes.active||film?.active)return;
+  // The renderer already drew a static initial preview; no continuous world on menus.
+  ++previewSeq;freeze();$('start').disabled=false;ui.notice(pendingNotice);
  }
  function stop(outcome='ended'){
   if(current&&active)journal.finalize(current,outcome);
-  active=false;session?.stop();ui.setRunning(false);
+  active=false;session?.stop();freeze();ui.setRunning(false);
  }
  function campaignReturn(){
   if(!active)return;
@@ -39,23 +47,28 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   stop();if(store.owned)store.relinquish();ui.updateMenu();void preview();
  }
  async function start(){
-  if(!session||active||busy||scenes.active)return;
+  if(!session||active||busy||scenes.active||film?.active)return;
   // AudioContext unlock must be invoked on the click stack, before Web Locks.
   try{onStart()}catch{}
   busy=true;++previewSeq;$('start').disabled=true;let retryPreview=false;const initialKey=choiceKey();
   try{
-   if(!ui.story){const opts=freeChoice(),key=choiceKey(),next=await makeState(opts);if(choiceKey()!==key){flight.disposeState(next);retryPreview=true;return}current=next;session.setEnvironment(env(opts));session.reset(current);journal.start();active=true;ui.setRunning(true);session.start();return}
+   if(!ui.story){const opts=freeChoice(),key=choiceKey(),next=await makeState(opts);if(choiceKey()!==key){flight.disposeState(next);retryPreview=true;return}current=next;release();session.setEnvironment(env(opts));session.reset(current);journal.start();active=true;ui.setRunning(true);session.start();return}
    if(store.state.status==='finished'&&!restartArmed){restartArmed=true;notice('Restart clears the saved story. Select RESTART STORY once more to confirm.');return}
    const pending=engine.currentMission(store.state);
+   if(pending?.id==='letters-1'&&film&&!filmPlayed&&['ready','failed','active'].includes(store.state.status)&&freeze()){
+    let opened=false;try{opened=film.show(result=>{if(result==='menu')return;filmPlayed=true;filmWatched=result==='finished';if(result!=='error')try{local?.setItem(filmKey,filmWatched?'watched':'skipped')}catch{}if(result==='error')notice('Opening film unavailable; continuing with the story transcript.');void start()})}catch{film.close();notice('Opening film unavailable; continuing with the story transcript.')}
+    if(opened)return;
+   }
    if(['ready','failed','active'].includes(store.state.status)&&pending&&scenePlayed!==pending.id){
-    if(scenes.opening(pending,session,result=>{if(result==='menu'){scenePlayed=null;return;}scenePlayed=pending.id;void start()}))return;
+    if(!freeze())throw Error('Unable to suspend live world presentation for story');
+    if(scenes.opening(pending,session,result=>{if(result==='menu'){scenePlayed=null;return}scenePlayed=pending.id;void start()},{brief:filmWatched}))return;
    }
    if(!await store.acquire()){ui.updateMenu();return}
    if(!ui.story){store.relinquish();retryPreview=true;return}
    if(!store.check()){store.relinquish();ui.updateMenu();return}
    if(store.state.status==='finished'){
     if(!store.restart()){store.relinquish();return}
-    restartArmed=false;scenePlayed=null;store.relinquish();ui.updateMenu();retryPreview=true;return
+    restartArmed=false;scenePlayed=null;history.reset();filmPlayed=filmWatched=false;try{local?.removeItem(filmKey)}catch{}store.relinquish();ui.updateMenu();retryPreview=true;return
    }
    const s=store.state;
    if(s.status==='day-complete'||s.status==='leg-complete'){
@@ -75,7 +88,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    const observed=engine.updateSortie(s,current);
    if(observed.failed){store.save();store.relinquish();ui.updateMenu();notice(observed.reason);return}
    if(!store.save()){store.relinquish();ui.updateMenu();return}
-   session.setEnvironment(env(launch));session.reset(current);journal.start();active=true;ui.setRunning(true);ui.observe(current);session.start();
+   release();session.setEnvironment(env(launch));session.reset(current);journal.start();active=true;ui.setRunning(true);ui.observe(current);session.start();
   }catch(err){ui.notice('Sortie could not start: '+String(err?.message||err));if(active)stop();if(store.owned)store.relinquish()}
   finally{busy=false;$('start').disabled=false;if(!active&&(retryPreview||choiceKey()!==initialKey))void preview()}
  }
@@ -89,7 +102,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
     if(!saved)notice('This sortie could not be saved because the stored story changed.');
     stop(result.legCompleted?'landed':state.phase==='crashed'?'crashed':'ended');
     store.relinquish();ui.updateMenu();
-    if(result.legCompleted&&saved){const mission=engine.currentMission(store.state);if(scenes.arrival(mission,session,()=>void preview()))return;}
+    if(result.legCompleted&&saved){const mission=result.mission||engine.currentMission(store.state);queueMicrotask(()=>{if(freeze()&&scenes.arrival(mission,session,()=>void preview()))return;void preview()});return;}
     void preview();return
    }
    ui.observe(state);
@@ -112,7 +125,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   async initialState(){limitFdm();current=await makeState(choice());return current},
   initialEnvironment(){return env(choice())},
   attachSession(next){
-   session=next;session.setGroundUpdate(dt=>scenes.update(dt));
+   session=next;freeze(); // No world animation or NPC loading on title/story screens.
    $('start').addEventListener('click',()=>void start());
    $('reset').addEventListener('click',reset);
    $('pause').addEventListener('click',()=>session.togglePause());
@@ -122,6 +135,6 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   },
   observe,
   navigation:()=>ui.story&&current?engine.navigationTarget(store.state,current):null,
-  snapshot:()=>({playMode:ui.story?'story':'free',active,mission:engine.currentMission(store.state),campaign:structuredClone(store.state),journal:journal.snapshot(),storyLock:store.owned,storyScene:scenes.snapshot()})
+  snapshot:()=>({playMode:ui.story?'story':'free',active,mission:engine.currentMission(store.state),campaign:structuredClone(store.state),journal:journal.snapshot(),storyLock:store.owned,storyScene:scenes.snapshot(),storyHistory:history.snapshot(),openingFilm:film?.snapshot()??null,storyPresentation:'offline'})
  });
 }

@@ -1,0 +1,691 @@
+{
+  "scenes": [
+    {
+      "id": "letters-1",
+      "kind": "opening",
+      "lines": [
+        {
+          "phase": "opening",
+          "text": "Four years, Trygve. Seven days is all the charter has to demonstrate that we need it.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Eight parcels. Marta left a sealed envelope for Anders. He is in Leknes.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "…",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "She waits for you to ask about your father.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Looking for workshop equipment. He didn’t ask about you.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Eight parcels; an unstamped letter addressed to Anders. Confirm the sealed envelope.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Ceiling has lifted. Operations released the flight. Nobody needs you proving anything in the air.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "The letter is still sealed.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "letters-1",
+      "kind": "arrival",
+      "lines": [
+        {
+          "phase": "arrival",
+          "text": "Anders received the letter. It was Henrik’s proposal: cheaper freight if the workshop uses only his network.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "He hasn’t signed it. He asked whether you knew what was in it.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "It was sealed.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "Post signed for. Tomorrow’s roster… in pencil.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "cooler-1",
+      "kind": "opening",
+      "lines": [
+        {
+          "phase": "opening",
+          "text": "Routine clinic supplies. The seal must reach Helle intact. We have an alternative if the weather prevents the journey.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "I remember what happened four years ago.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "I know.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Then leave the seal alone.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "cooler-1",
+      "kind": "arrival",
+      "lines": [
+        {
+          "phase": "arrival",
+          "text": "The yellow seal is unbroken. Coffee?",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "Received.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "She checked for herself. That’s a good thing.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "Leif has to escort Nora to Gravdal. Henrik’s cheaper route may not make their appointment.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "Can we keep a place for them?",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "Two. Let Ingrid confirm.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "classroom-1",
+      "kind": "opening",
+      "lines": [
+        {
+          "phase": "opening",
+          "text": "Leif can accompany Nora to her appointment in Gravdal. Liv has the school visit list.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Henrik offered a cheaper connection. People here can’t pay more just to keep you flying.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Keep it. As an option.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Check passenger list and their onward arrangements. No extra promises.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "classroom-1",
+      "kind": "arrival",
+      "lines": [
+        {
+          "phase": "arrival",
+          "text": "Nora made her onward appointment. I’ll keep my options open, rather than sign Henrik’s agreement today.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "We can justify the charter without preventing families from using cheaper alternatives.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "I drew you something.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "Blue islands. Yellow wings. You fold the drawing into your flight notes.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "catch-1",
+      "kind": "opening",
+      "lines": [
+        {
+          "phase": "opening",
+          "text": "Snow. The buyer is waiting for these fishery samples. Leif’s order is in the same shipment.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "The delay is exactly what our proposal would remove.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Can you promise they will arrive on time?",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Then say so in the record. I need the real figures.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "The departure was held. Conditions have now been assessed for release.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "catch-1",
+      "kind": "arrival",
+      "lines": [
+        {
+          "phase": "arrival",
+          "text": "The buyer turned away part of our samples. We lost the order. I won’t write that it was delivered as planned.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "Write the delay and loss.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "You kept the crew safe. It still cost Signe money.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "You have been flying past the harbour all week. Why haven’t you come home?",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "The answer does not come easily.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "There was work here, too.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "ferry-1",
+      "kind": "opening",
+      "lines": [
+        {
+          "phase": "opening",
+          "text": "Rain disrupted the ferry. Henrik is travelling with the passengers to observe the service.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "His figures matter. So do delays he can’t buy his way out of.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Transfer passengers and essentials. Record the actual departure, not the scheduled time.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "A former air-force pilot ought to handle a little rain.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "…",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "A watch isn’t a forecast. Operations released this flight after the wait.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "ferry-1",
+      "kind": "arrival",
+      "lines": [
+        {
+          "phase": "arrival",
+          "text": "The passengers made their connections. That night, the old investigation finding is circulated. A parent cancels a booking.",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "Anders is linked by video from Skrova. Ingrid asks the whole finding be considered.",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "I made the original cargo mistake. He brought the aircraft down. A passenger was injured and clinic supplies were damaged.",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "He concealed what happened to protect me. I told the investigators the truth months later.",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "Was Trygve’s report true?",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "No.",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "The room turns to Trygve.",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "And that is the report we have to answer for.",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "I was responsible for it.",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "I defended you. Then you were gone.",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "I let you believe the wrong thing. Then I disappeared.",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "Four years, Trygve.",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "The operator will review your eligibility independently. I won’t go around that decision.",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "The independent review confirms Trygve remains eligible. Trust is still to be earned.",
+          "label": "LEKNES MEETING · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "repair-1",
+      "kind": "opening",
+      "lines": [
+        {
+          "phase": "opening",
+          "text": "Forty-seven. Not forty-seven B. I found it in Leknes.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "I added the replacement bulb for the hall. It’s in the small box.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "I’ll check the labels.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "That’s all I’m asking.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "repair-1",
+      "kind": "arrival",
+      "lines": [
+        {
+          "phase": "arrival",
+          "text": "Pump component delivered. The small bulb is marked for the hall.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "Your mother didn’t hope people would admire you. She hoped they could trust you.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "…",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "The line stays open.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "All right.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "harbour-1",
+      "kind": "opening",
+      "lines": [
+        {
+          "phase": "opening",
+          "text": "Skrova has no runway. Authorities and rescue crews bring people ashore by sea when conditions allow. The medical team is in charge of the patients.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "My mother is one of them.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "We are waiting for the authorized transfer.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Good. This is about the patients.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Medical staff and response coordinators account for patients and equipment. The transfer is now assessed and authorized. Alternatives remain available.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "harbour-1",
+      "kind": "arrival",
+      "lines": [
+        {
+          "phase": "arrival",
+          "text": "Medical staff received the patients at Leknes for onward care at Gravdal. Anders and Henrik’s mother are among those transferred.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "The ambulances leave.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "Replacement supplies and a support team are ready for Helle. The regional response continues.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "harbour-2",
+      "kind": "opening",
+      "lines": [
+        {
+          "phase": "opening",
+          "text": "The medical team has taken the patients onward under their care. Replacement supplies and a support team need to return to Helle.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Whatever happens, we report exactly what happened.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "opening",
+          "text": "Exactly.",
+          "label": "DAY 1 · Departure · STORY TRANSCRIPT"
+        }
+      ]
+    },
+    {
+      "id": "harbour-2",
+      "kind": "arrival",
+      "lines": [
+        {
+          "phase": "arrival",
+          "text": "The record states the waits, alternatives, decisions and actual times. Sign it.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "You sign it.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "No missing pages.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "I still believe our service has advantages. There has to be an alternative when a connection goes down. I will revise the proposal.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "arrival",
+          "text": "A limited trial. Alongside road and ferry. The bookings and the figures still have to work.",
+          "label": "ARRIVAL · Destination · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "epilogue",
+          "text": "Skrova residents return after safety checks and repairs. Anders is recovering. Henrik’s mother has returned home.",
+          "label": "EPILOGUE · WEEKS LATER · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "epilogue",
+          "text": "The repaired lamp above the door is shining. Nora’s yellow-winged aeroplane hangs beside the post list.",
+          "label": "EPILOGUE · WEEKS LATER · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "epilogue",
+          "text": "Next week’s roster. Your name is in ink.",
+          "label": "EPILOGUE · WEEKS LATER · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "epilogue",
+          "text": "You came. I saved you a seat.",
+          "label": "EPILOGUE · WEEKS LATER · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "epilogue",
+          "text": "He moves his cup to make room.",
+          "label": "EPILOGUE · WEEKS LATER · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "epilogue",
+          "text": "Coffee?",
+          "label": "EPILOGUE · WEEKS LATER · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "epilogue",
+          "text": "The lamp is on.",
+          "label": "EPILOGUE · WEEKS LATER · STORY TRANSCRIPT"
+        },
+        {
+          "phase": "epilogue",
+          "text": "You sit beside your father.",
+          "label": "EPILOGUE · WEEKS LATER · STORY TRANSCRIPT"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "final": {
+    "scene": {
+      "phase": "idle",
+      "mission": null,
+      "index": 0,
+      "choice": null,
+      "still": "epilogue",
+      "history": {
+        "version": 1,
+        "choices": {
+          "d1-father": "ask",
+          "d2-seats": "ask",
+          "d4-delay": "honest",
+          "d4-home": "work",
+          "d5-account": "signed",
+          "d6-hall": "come",
+          "d7-crew": "help",
+          "epilogue-seat": "sit"
+        }
+      }
+    },
+    "history": {
+      "version": 1,
+      "choices": {
+        "d1-father": "ask",
+        "d2-seats": "ask",
+        "d4-delay": "honest",
+        "d4-home": "work",
+        "d5-account": "signed",
+        "d6-hall": "come",
+        "d7-crew": "help",
+        "epilogue-seat": "sit"
+      }
+    },
+    "events": [
+      {
+        "id": "letters-1",
+        "kind": "opening",
+        "r": "continue"
+      },
+      {
+        "id": "letters-1",
+        "kind": "arrival",
+        "r": "continue"
+      },
+      {
+        "id": "cooler-1",
+        "kind": "opening",
+        "r": "continue"
+      },
+      {
+        "id": "cooler-1",
+        "kind": "arrival",
+        "r": "continue"
+      },
+      {
+        "id": "classroom-1",
+        "kind": "opening",
+        "r": "continue"
+      },
+      {
+        "id": "classroom-1",
+        "kind": "arrival",
+        "r": "continue"
+      },
+      {
+        "id": "catch-1",
+        "kind": "opening",
+        "r": "continue"
+      },
+      {
+        "id": "catch-1",
+        "kind": "arrival",
+        "r": "continue"
+      },
+      {
+        "id": "ferry-1",
+        "kind": "opening",
+        "r": "continue"
+      },
+      {
+        "id": "ferry-1",
+        "kind": "arrival",
+        "r": "continue"
+      },
+      {
+        "id": "repair-1",
+        "kind": "opening",
+        "r": "continue"
+      },
+      {
+        "id": "repair-1",
+        "kind": "arrival",
+        "r": "continue"
+      },
+      {
+        "id": "harbour-1",
+        "kind": "opening",
+        "r": "continue"
+      },
+      {
+        "id": "harbour-1",
+        "kind": "arrival",
+        "r": "continue"
+      },
+      {
+        "id": "harbour-2",
+        "kind": "opening",
+        "r": "continue"
+      },
+      {
+        "id": "harbour-2",
+        "kind": "arrival",
+        "r": "continue"
+      }
+    ],
+    "caption": "EPILOGUE · WEEKS LATER · STORY TRANSCRIPT",
+    "line": "You sit beside your father."
+  },
+  "pass": true
+}
