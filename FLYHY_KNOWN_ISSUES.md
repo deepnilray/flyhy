@@ -142,3 +142,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - Chrome can report deviceMemory of 4 GB or less. In Auto or Low that selects the constrained path, which can also be selected with `?budget=4gb`. The 3D canvas requests a single-sample context. The full scene, shadows, terrain data, weather, physics and native DOM instruments remain available. The 3D scene buffer has a 320,000 pixel ceiling, 180,000 on detected software. Sustained slow samples lower the ceiling and sustained healthy samples raise it. `?budget=native` opts out.
 - 625 buffer configurations, capability failure, resize, slow/fast hysteresis, and manual high-quality overrides passed. The no-WebGL path goes straight to compatibility on a failed low-memory probe. No physical 4 GB Chrome frame rate is asserted.
 - Check from `runtime-v48-r2` with `node tests/render-budget.mjs`.
+
+## FLY-034 — Show current terrain savings and draw counts in flight
+- Add `stats=1` to display scene buffer size, triangles, draws and the number trimmed by each visibility check. All counters come from the running renderer. No static demo figures. Turn the optional panel off by removing this parameter. It hides for Photo, menus and story cinematics.
+- The percent is the share of candidate permanent terrain indices trimmed after the original sphere test. It measures geometry, not FPS. Hidden tiles between surviving draws may be batched and submitted. Stale frames never reuse old savings.
+- Check from `runtime-v48-r2` with `node tests/render-meter.mjs`.

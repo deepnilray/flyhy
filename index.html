@@ -1082,6 +1082,17 @@ body[data-flyhy-device="phone"][data-flyhy-orientation="landscape"] .hud .instru
  body:not([data-flyhy-device="phone"])[data-camera="cockpit"] .hud .instrument sup {font-size:11px}
  body:not([data-flyhy-device="phone"])[data-camera="cockpit"] .hud :is(.bar,.instrument-scale,.vs-scale) {height:3px;margin-top:2px}
 }
+#renderMeter{
+ position:fixed;top:calc(83px + env(safe-area-inset-top));left:var(--edge-x);z-index:5;
+ background:#091b25e8;color:#e7f4f3;border-left:2px solid #8ddccc;padding:9px 12px;
+ font:600 11px/1.6 ui-monospace,monospace;white-space:pre;pointer-events:none;
+ font-variant-numeric:tabular-nums
+}
+#renderMeter::first-line{color:#8ddccc}
+body.intro #renderMeter,body.photo #renderMeter,body[data-story-cinematic] #renderMeter{display:none}
+@media(max-width:820px),(max-height:525px){
+ #renderMeter{top:calc(61px + env(safe-area-inset-top));font-size:9px;line-height:1.35;padding:4px 6px}
+}
 </style></head><body class="intro"><section id="loadingCinema" aria-label="Aster Coast loading" data-progress="indeterminate">
  <figure class="load-map" aria-hidden="true">
   <svg viewBox="0 0 1600 1160" xmlns="http://www.w3.org/2000/svg">
