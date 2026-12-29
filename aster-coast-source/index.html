@@ -18,9 +18,10 @@
 <div class="phase" id="phase">PREFLIGHT</div>
 <div id="warning" class="warning" role="status" hidden></div>
 <div id="pilot-cue" class="pilot-cue" hidden></div>
+<input type="checkbox" id="cockpit-controls-visible" class="control-toggle" aria-label="Show touch flight controls"><label for="cockpit-controls-visible" class="control-visibility" aria-hidden="true"></label>
 <section class="input-bank left" aria-label="Primary flight controls">
- <div class="stick" data-joystick aria-label="Flight stick; pull back to raise nose, push forward to lower nose" role="group"><i></i></div>
- <div class="digital-flight">
+ <div class="stick" data-joystick aria-label="Pitch and bank stick. Pull back to raise the nose. Push forward to lower it. Keyboard W S A D or arrow keys." role="group"><i></i></div>
+ <div class="digital-flight" aria-label="Alternative keyboard controls">
  <span id="bank-readout" class="bank-readout">LEVEL</span>
  <button data-control="pitchDown" aria-label="Push forward, nose down">↑</button>
  <div class="roll-buttons"><button data-control="rollLeft" aria-label="Roll left">←</button><button data-control="rollRight" aria-label="Roll right">→</button></div>
@@ -28,14 +29,15 @@
  <div class="rudder-buttons"><button data-control="rudderLeft" aria-label="Rudder left">YAW L</button><button data-control="rudderRight" aria-label="Rudder right">YAW R</button></div>
  </div>
 </section>
-<section class="input-bank right" aria-label="Power and configuration">
+<section class="input-bank right" aria-label="Power and rudder">
  <div class="power-bank">
-  <button data-control="powerUp" aria-label="Increase throttle by five percent">+</button>
-  <div class="throttle-lever" data-throttle role="slider" tabindex="0" aria-label="Throttle power" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-   <span class="throttle-fill"></span><span class="throttle-handle"></span>
-  </div>
-  <output id="power">0%</output><button data-control="powerDown" aria-label="Decrease throttle by five percent">−</button>
+  <div class="power-title"><span>POWER</span><output id="power">0%</output></div>
+  <div class="power-adjust"><button data-control="powerUp" aria-label="Increase throttle by five percent">+</button><button data-control="powerDown" aria-label="Decrease throttle by five percent">−</button></div>
+  <div class="throttle-lever" data-throttle role="slider" tabindex="0" aria-label="Throttle power" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="throttle-fill"></span><span class="throttle-handle"></span></div>
  </div>
+ <div class="rudder-slider" data-rudder role="slider" tabindex="0" aria-label="Rudder, hold left or right; springs to center on release" aria-orientation="horizontal" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Centered"><span class="rudder-track"></span><span class="rudder-knob"></span></div>
+</section>
+<section class="input-bank config-bank" aria-label="Aircraft configuration and brakes">
  <div class="configuration-bank">
   <button data-control="gear" aria-label="Toggle gear">GEAR <output id="gear-state">DN</output></button>
   <button data-control="flaps" aria-label="Cycle flaps">FLAP <output id="flap-state">0%</output></button>
@@ -53,9 +55,17 @@
   <label id="weather-choice"><span>WEATHER</span><select id="weather-select"><option value="clear">Clear</option><option value="maritime">Variable coastal</option><option value="overcast">Overcast</option><option value="rain">Rain</option></select></label>
   <label id="light-choice"><span>TIME</span><select id="light-select"><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
  </div>
+ <details class="stick-settings">
+  <summary>Flight controls</summary>
+  <div class="stick-options">
+   <label>Stick response<select id="stick-response"><option value="precise">Fine control</option><option selected value="linear">Linear</option><option value="quick">Quick</option></select></label>
+   <label>Center dead zone<select id="stick-dead"><option value="0.05">5%</option><option selected value="0.1">10%</option><option value="0.15">15%</option><option value="0.2">20%</option></select></label>
+  </div>
+  <p>Touch or left stick: pitch and bank. Controller triggers: power. Bumpers: rudder. Bottom face button: brake.</p>
+ </details>
  <button id="start" disabled>TAKE FLIGHT</button>
  <button id="fullscreen" type="button" hidden>FULLSCREEN</button>
- <div class="flight-actions"><button id="pause" disabled>PAUSE</button><button id="reset" disabled>RESET</button><button id="camera">VIEW</button><button id="look-view" aria-label="Wide cockpit. Switch to clear forward view">WIDE</button></div>
+ <div class="flight-actions"><button id="pause" disabled>PAUSE</button><button id="look-view" aria-label="Wide cockpit. Switch to clear forward view">WIDE</button><details class="flight-secondary"><summary aria-label="More flight controls">•••</summary><div class="flight-extra"><button id="reset" disabled>RESET</button><button id="camera">VIEW</button></div></details></div>
 </section>
 <div id="loading">
 <section id="loadingCinema" aria-label="Aster Coast loading" data-progress="indeterminate">

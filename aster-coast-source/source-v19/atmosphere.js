@@ -162,7 +162,7 @@ vec3 localTerrainAt(vec2 p){
 float localCoastAt(vec2 p){vec2 uv=(p-uLocalInfo.xy)/uLocalInfo.z;float gate=smoothstep(0.,.055,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)))*uLocalInfo.w;return texture2D(uLocalTerrain,(clamp(uv,0.,1.)*95.+.5)/96.).b*gate;}
 `;
 const waterFrag=`
-varying vec3 vWorld;uniform vec3 uSun,uHorizon,uWater,uZenith,uCloud,uShadow;uniform float uTime,uWaterDetail,uHazeDensity,uScatter,uCloudCoverBias,uWetness,uRainRate,uGeoWater,uLakeSurface; ${glslNoise}
+varying vec3 vWorld;uniform vec3 uSun,uHorizon,uWater,uZenith,uCloud,uShadow,uSurfaceSky,uSurfaceSunColor;uniform float uSurfaceSunPower,uTime,uWaterDetail,uHazeDensity,uScatter,uCloudCoverBias,uWetness,uRainRate,uGeoWater,uLakeSurface; ${glslNoise}
 ${AERIAL_PERSPECTIVE}
 ${TERRAIN_SAMPLE}
 ${COAST_DISTANCE_GLSL}
@@ -260,11 +260,13 @@ void main(){
   vec3 reflectedLand=mix(vec3(.026,.042,.039),vec3(.080,.096,.095),smoothstep(320.,750.,hitHeight));
   reflectedLand=mix(reflectedLand,uHorizon,1.-exp(-hit*.000074));refl=mix(refl,reflectedLand,occ*.88*(1.-smoothstep(6500.,9800.,dist)));
  }
- vec3 waterBody=mix(uWater*tint*mix(vec3(1.),vec3(.78,1.06,.90),lake),mix(uWater*1.36,vec3(.032,.137,.119),.47),shore)*shadow+vec3(.33,.52,.48)*caustic;
+ vec3 directBeam=max(vec3(0.),uSurfaceSunColor*uSurfaceSunPower);
+ vec3 surfaceDiffuse=max(vec3(0.),uSurfaceSky+directBeam*max(0.,uSun.y))*.318309886;
+ vec3 waterBody=mix(uWater*tint*mix(vec3(1.),vec3(.78,1.06,.90),lake),mix(uWater*1.36,vec3(.032,.137,.119)*surfaceDiffuse,.47),shore)*shadow+vec3(.33,.52,.48)*caustic*directBeam*.58;
  // Actual marine mean DTM only controls optical tint; mapped N50 geometry remains authoritative.
  if(uGeoWater>.5&&lake<.5){vec2 bathy=mappedOpticalDepth(p);
    float depth=max(.1,bathy.x),shallow=exp(-depth*.078)*bathy.y;
-   vec3 shoal=mix(uWater*1.35,vec3(.030,.178,.148),.57)*shadow;
+   vec3 shoal=mix(uWater*1.35,vec3(.030,.178,.148)*surfaceDiffuse,.57)*shadow;
    vec3 deep=uWater*vec3(.68,.80,.98)*shadow*tint;
    waterBody=mix(waterBody,deep,bathy.y*smoothstep(18.,65.,depth)*.27);
    waterBody=mix(waterBody,shoal,shallow*.75*mix(.48,1.,smoothstep(.05,.5,uSun.y)));
@@ -273,7 +275,7 @@ void main(){
    if(uWaterDetail>.45&&dist<440.&&uWetness<.28&&depth<13.&&bathy.y>.2){
     float a1=sin(dot(p,vec2(.70,.37))+.37*uTime+warp*2.4),a2=sin(dot(p,vec2(-.31,.85))-.29*uTime+warp2*2.8);
     float net=abs(a1+a2),ca=(1.-smoothstep(.035,.18,net))*(1.-smoothstep(65.,440.,dist))*exp(-depth*.16)*bathy.y*smoothstep(.12,.40,uSun.y);
-    waterBody+=vec3(.038,.088,.069)*ca;
+    waterBody+=vec3(.038,.088,.069)*ca*directBeam*.58;
    }
  }
  vec3 col=mix(waterBody,refl,fres);
@@ -285,15 +287,15 @@ void main(){
  float k=alpha*.5,G=(ndv/(ndv*(1.-k)+k+.0001))*(nl/(nl*(1.-k)+k+.0001));
  float F=.0204+.9796*pow(1.-vh,5.);
  float brdf=D*G*F/max(.06,4.*ndv*nl);
- vec3 solar=max(max(uHorizon.r,uHorizon.g),uHorizon.b)<.06?vec3(.095,.16,.26):mix(vec3(1.4,1.24,.96),vec3(1.65,.87,.35),1.-smoothstep(.14,.48,uSun.y));
+ vec3 solar=directBeam*.68;
  // Wide unresolved microfacet lobe supports visible glitter from flight altitude.
  float broadA=.24+.07*windStrength,broadA2=broadA*broadA,bd=nh*nh*(broadA2-1.)+1.;
  float broadD=broadA2/max(.001,3.141593*bd*bd);float broadBRDF=broadD*G*F/max(.06,4.*ndv*nl);
  col+=solar*min(2.25,(brdf*.88+broadBRDF*.24)*nl*1.75)*sparkle*smoothstep(.015,.12,uSun.y)*shadow*(1.-uWetness*.66);
  // Very soft forward crest transmission, only illuminated windward marine slopes.
  float crestScatter=waveBlend*windStrength*smoothstep(.025,.082,length(N.xz))*smoothstep(.25,.85,dot(-view,uSun))*(1.-lake)*.040;
- col+=vec3(.025,.16,.12)*crestScatter*shadow*smoothstep(.015,.22,uSun.y);
- vec3 foamTint=mix(vec3(.16,.24,.28),vec3(.70,.79,.83),smoothstep(-.04,.30,uSun.y));col=mix(col,foamTint,clamp(whitewater,0.,.78));col=asterHaze(col,vWorld,uHorizon,uZenith,uSun,uHazeDensity,uScatter);
+ col+=vec3(.025,.16,.12)*crestScatter*shadow*smoothstep(.015,.22,uSun.y)*directBeam*.58;
+ vec3 foamTint=vec3(.70,.79,.83)*surfaceDiffuse;col=mix(col,foamTint,clamp(whitewater,0.,.78));col=asterHaze(col,vWorld,uHorizon,uZenith,uSun,uHazeDensity,uScatter);
  gl_FragColor=vec4(col,1.); ${output}
 }`;
 
@@ -312,6 +314,12 @@ float asterCloudHorizon(vec3 ray){
  float lo=uCloudLayer>.5?1250.:465.,hi=uCloudLayer>.5?2300.:845.,cy=cameraPosition.y;
  float inside=smoothstep(lo-50.,lo+55.,cy)*(1.-smoothstep(hi-55.,hi+50.,cy));
  return mix(smoothstep(.003,.035,abs(ray.y)),1.,max(inside,uLocalFogCloud));
+}
+// Path to the top of this real cloud layer along the incident sun ray.
+ // Bounded near the horizon to avoid pretending the slab is infinitely wide.
+float asterCloudSunPath(vec3 p,vec3 sun){
+ float top=uCloudLayer>.5?2300.:845.;
+ return clamp((top-p.y)/max(.045,sun.y),25.,1050.);
 }
 bool asterCloudInterval(vec3 ray,out float t0,out float t1){
  float yd=ray.y,cy=cameraPosition.y,lo=uCloudLayer>.5?1250.:465.,hi=uCloudLayer>.5?2300.:845.;
@@ -368,7 +376,11 @@ float broadCloud(vec3 p,bool detail){if(uCloudLayer>.5)return upperCloud(p,detai
 }
 void main(){
  vec3 ray=normalize(vRay);float t0,t1;if(!asterCloudInterval(ray,t0,t1))discard;
- float fade=(1.-smoothstep(14500.,29000.,t0))*asterCloudHorizon(ray),path=t1-t0;if(fade<.004)discard;float steps=uCloudLayer>.5?min(uSteps,6.):uSteps,len=path/steps;
+ float fade=(1.-smoothstep(14500.,29000.,t0))*asterCloudHorizon(ray),path=t1-t0;if(fade<.004)discard;float minimum=uCloudLayer>.5?min(uSteps,6.):uSteps;
+ // Long grazing paths need more volume samples, but only High/Cinema uses
+ // this branch, and the original twelve-iteration ceiling remains.
+ float maximum=uCloudLayer>.5?(uSteps>8.?10.:8.):(uSteps>8.?12.:10.);
+ float steps=clamp(ceil(path/(uCloudLayer>.5?260.:180.)),minimum,maximum),len=path/steps;
  // Deterministic midpoint sampling prevents pixelwise depth-proxy noise at silhouettes.
  float jitter=.34+.32*n2(ray.xz*31.7+vec2(2.4,17.9));
  float opacity=0.,weighted=0.,occluded=0.;vec3 accum=vec3(0.);
@@ -378,9 +390,21 @@ void main(){
    // A conservative local height field stops march through thick mountain silhouettes.
    if(uLocalInfo.w>.01){vec3 land=localTerrainAt(p.xz);occluded=max(occluded,land.z*(1.-smoothstep(-75.,42.,p.y-land.x)));}
    float density=broadCloud(p,true)*(1.-occluded);if(density<.001)continue;
-   float od=broadCloud(p+uSun*105.,false)*.83;
-   if(uShadowSteps>1.)od+=broadCloud(p+uSun*235.,false)*.56;
-   float sunlight=exp(-od*1.76),vertical=uCloudLayer>.5?smoothstep(1420.,2300.,p.y):smoothstep(510.,845.,p.y);
+   // Same one/two shadow-density fetch budget, but integrate optical depth
+   // over the actual light path instead of fixed 105/235m probes.
+   float sunlight;
+   if(uSun.y>.02){
+    float lightPath=asterCloudSunPath(p,uSun);
+    float meanDensity;
+    if(uShadowSteps>1.)meanDensity=.5*(broadCloud(p+uSun*(lightPath*.25),false)+broadCloud(p+uSun*(lightPath*.75),false));
+    else meanDensity=.25*density+.75*broadCloud(p+uSun*(lightPath*.5),false);
+    sunlight=exp(-meanDensity*lightPath*(uCloudLayer>.5?.0038:.006));
+   }else{
+    float od=broadCloud(p+uSun*105.,false)*.83;
+    if(uShadowSteps>1.)od+=broadCloud(p+uSun*235.,false)*.56;
+    sunlight=exp(-od*1.76);
+   }
+   float vertical=uCloudLayer>.5?smoothstep(1420.,2300.,p.y):smoothstep(510.,845.,p.y);
    float lit=clamp(.075+sunlight*.70+vertical*.22+.021*phase,0.,1.);
    // Soft blue base (ambient sky bounce), warmer tops, forward-scatter / silver lining.
    vec3 color=mix(uShadow*mix(.72,1.06,vertical),uCloud,lit);
@@ -425,7 +449,9 @@ void main(){
    float density=simpleDensity(p,n)*(1.-occluded);
    if(density<.001)continue;
    // One coarse sun tap, only when there is condensed cloud at this point.
-   float ns,d= simpleDensity(p+uSun*110.,ns);float sunlight=exp(-d*1.46);
+   float ns,lightPath=asterCloudSunPath(p,uSun);
+   float d=simpleDensity(p+uSun*(uSun.y>.02?lightPath*.5:110.),ns);
+   float sunlight=uSun.y>.02?exp(-(.25*density+.75*d)*lightPath*(uCloudLayer>.5?.0038:.006)):exp(-d*1.46);
    float vertical=uCloudLayer>.5?smoothstep(1420.,2300.,p.y):smoothstep(510.,845.,p.y);
    float lit=clamp(.075+sunlight*.70+vertical*.22+.021*phase,0.,1.);
    vec3 color=mix(uShadow*mix(.72,1.06,vertical),uCloud,lit);
@@ -544,7 +570,7 @@ constructor(scene){
  this.u={uSun:{value:vec(p.sun).normalize()},uZenith:{value:vec(p.top)},uHorizon:{value:vec(p.horizon)},uCloud:{value:vec(p.cloud)},uShadow:{value:vec(p.shadow)},uWater:{value:vec(p.water)},uTime:{value:0},uScatter:{value:.7},uSteps:{value:7},uShadowSteps:{value:1},uWaterDetail:{value:0},uHazeDensity:{value:.000048},uCloudNoise:{value:makeCloudNoise()},uInvProjection:{value:new T.Matrix4()},uCameraWorld:{value:new T.Matrix4()},uCloudVP:{value:new T.Matrix4()},uLocalFogCloud:{value:0},uCloudCoverBias:{value:.04},uWetness:{value:0},uSnowCover:{value:0},uRainRate:{value:0},uWeatherCloud:{value:0},uStormFlash:{value:0},uSkyDetail:{value:0},uGeoWater:{value:0},uLakeSurface:{value:0},uAurora:{value:0},uGeoCS:{value:new T.Vector2(1,0)},uLocalTerrain:{value:null},uLocalInfo:{value:new T.Vector4(0,0,16000,0)}};
  const marine=makeCoastalWaterUniforms(),bathy=makeBathymetryUniforms();Object.assign(this.u,marine.uniforms,bathy.uniforms,{uRainbowAmount:{value:0},uShaftEnable:{value:1}});this.marineStats={...marine.stats,bathymetry:bathy.stats};this.localData=new Uint8Array(96*96*4);let tile=new T.DataTexture(this.localData,96,96,T.RGBAFormat,T.UnsignedByteType);tile.minFilter=tile.magFilter=T.LinearFilter;tile.needsUpdate=true;this.u.uLocalTerrain.value=tile;this.localJob=null;this.localCenter=null;this.localFade=0;
  this.sky=new T.Mesh(new T.SphereGeometry(50000,32,18),new T.ShaderMaterial({uniforms:this.u,vertexShader:skyVert,fragmentShader:skyFrag,side:T.BackSide,depthWrite:false}));this.sky.renderOrder=10;this.sky.frustumCulled=false;scene.add(this.sky);
- this.water=new T.Mesh(new T.PlaneGeometry(90000,90000),new T.ShaderMaterial({uniforms:this.u,vertexShader:worldVert,fragmentShader:waterFrag,side:T.DoubleSide}));this.water.rotation.x=-Math.PI/2;scene.add(this.water);
+ this.u.uSurfaceSky={value:new T.Vector3()};this.u.uSurfaceGround={value:new T.Vector3()};this.u.uSurfaceSunColor={value:new T.Color(0)};this.u.uSurfaceSunPower={value:0};this.water=new T.Mesh(new T.PlaneGeometry(90000,90000),new T.ShaderMaterial({uniforms:this.u,vertexShader:worldVert,fragmentShader:waterFrag,side:T.DoubleSide}));this.water.rotation.x=-Math.PI/2;scene.add(this.water);
  this.cloudEntry=new T.PlaneGeometry(92000,92000);this.cloudEntry.rotateX(-Math.PI/2);this.cloudInterior=new T.SphereGeometry(33000,24,14);
  let quad=(frag,layer=0)=>new T.Mesh(this.cloudEntry,new T.ShaderMaterial({uniforms:{...this.u,uCloudLayer:{value:layer}},vertexShader:cloudVert,fragmentShader:frag,side:T.DoubleSide,transparent:true,depthWrite:false,depthTest:true}));
  this.volume=quad(cloudFrag);this.simple=quad(simpleFrag);for(let c of[this.volume,this.simple]){c.renderOrder=3;c.frustumCulled=false;scene.add(c)}
@@ -626,7 +652,9 @@ update(f,camera,dt,detail,atmosphere,dpr,mistQuality='auto'){
  // The same deterministic maritime breaks that remove rain also open gaps
  // in the geometric cloud field. No random preset swaps or sudden clearing.
  this.u.uCloudCoverBias.value=(this.lightPreset==='day'?.095:this.lightPreset==='night'?.075:this.lightPreset==='dusk'?.055:.04)+w.bias+.20*breaking+.14*(1-smooth(0,.30,w.cloud));
- this.baseSun=this.clearSun*mix(w.light,1,aboveLower*.78+aboveUpper*.22);
+ // Weather attenuation and true lunar phase/rise-set are independent.
+ // Never overwrite the celestial factor with the constant night preset.
+ this.baseSun=this.clearSun*mix(w.light,1,aboveLower*.78+aboveUpper*.22)*(this.lightPreset==='night'?(this.lunarDirectFactor??0):1);
  // Redistribution: the direct solar term remains dim in rain/overcast, but
  // cloud scattering forms a broad neutral diffuse sky rather than black
  // shadows. Three's existing SH probe carries this radiance (no extra lights,

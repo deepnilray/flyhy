@@ -1,0 +1,470 @@
+[
+  {
+    "name": "before initial actual camera",
+    "data": {
+      "mode": "cockpit",
+      "cockpitView": "wide",
+      "clock": 8,
+      "renderer": "WebGL2"
+    }
+  },
+  {
+    "name": "before mobile page errors",
+    "data": []
+  },
+  {
+    "name": "after initial actual camera",
+    "data": {
+      "mode": "cockpit",
+      "cockpitView": "clear",
+      "clock": 2,
+      "renderer": "WebGL2"
+    }
+  },
+  {
+    "name": "candidate layout 844x390",
+    "data": {
+      "w": 844,
+      "h": 390,
+      "rows": [
+        {
+          "id": "stick",
+          "w": 160.359375,
+          "h": 160.359375,
+          "x": 12,
+          "y": 219.640625,
+          "r": 172.359375,
+          "b": 380,
+          "hit": true
+        },
+        {
+          "id": "powerUp",
+          "w": 44,
+          "h": 44,
+          "x": 730,
+          "y": 201.3125,
+          "r": 774,
+          "b": 245.3125,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "powerDown",
+          "w": 44,
+          "h": 44,
+          "x": 730,
+          "y": 286,
+          "r": 774,
+          "b": 330,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "throttle-lever",
+          "w": 46,
+          "h": 128.6875,
+          "x": 777,
+          "y": 201.3125,
+          "r": 823,
+          "b": 330,
+          "hit": true
+        },
+        {
+          "id": "rudder-slider",
+          "w": 106,
+          "h": 44,
+          "x": 726,
+          "y": 336,
+          "r": 832,
+          "b": 380,
+          "hit": true
+        },
+        {
+          "id": "brake",
+          "w": 44,
+          "h": 44,
+          "x": 400,
+          "y": 336,
+          "r": 444,
+          "b": 380,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "pause",
+          "w": 54.125,
+          "h": 44,
+          "x": 9,
+          "y": 54,
+          "r": 63.125,
+          "b": 98,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "look-view",
+          "w": 48.109375,
+          "h": 44,
+          "x": 67.125,
+          "y": 54,
+          "r": 115.234375,
+          "b": 98,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "w": 44,
+          "h": 44,
+          "x": 119.234375,
+          "y": 54,
+          "r": 163.234375,
+          "b": 98,
+          "hit": true
+        },
+        {
+          "id": "story-return",
+          "w": 44,
+          "h": 44,
+          "x": 167.234375,
+          "y": 54,
+          "r": 211.234375,
+          "b": 98,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "sound-toggle",
+          "w": 49.359375,
+          "h": 44,
+          "x": 741.640625,
+          "y": 7,
+          "r": 791,
+          "b": 51,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "w": 44,
+          "h": 44,
+          "x": 791,
+          "y": 7,
+          "r": 835,
+          "b": 51,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "bad": []
+    }
+  },
+  {
+    "name": "candidate layout 568x320",
+    "data": {
+      "w": 568,
+      "h": 320,
+      "rows": [
+        {
+          "id": "stick",
+          "w": 126,
+          "h": 126,
+          "x": 12,
+          "y": 184,
+          "r": 138,
+          "b": 310,
+          "hit": true
+        },
+        {
+          "id": "powerUp",
+          "w": 44,
+          "h": 44,
+          "x": 454,
+          "y": 148,
+          "r": 498,
+          "b": 192,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "powerDown",
+          "w": 44,
+          "h": 44,
+          "x": 454,
+          "y": 216,
+          "r": 498,
+          "b": 260,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "throttle-lever",
+          "w": 46,
+          "h": 112,
+          "x": 501,
+          "y": 148,
+          "r": 547,
+          "b": 260,
+          "hit": true
+        },
+        {
+          "id": "rudder-slider",
+          "w": 106,
+          "h": 44,
+          "x": 450,
+          "y": 266,
+          "r": 556,
+          "b": 310,
+          "hit": true
+        },
+        {
+          "id": "brake",
+          "w": 44,
+          "h": 44,
+          "x": 262,
+          "y": 266,
+          "r": 306,
+          "b": 310,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "pause",
+          "w": 54.125,
+          "h": 44,
+          "x": 9,
+          "y": 53,
+          "r": 63.125,
+          "b": 97,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "look-view",
+          "w": 48.109375,
+          "h": 44,
+          "x": 67.125,
+          "y": 53,
+          "r": 115.234375,
+          "b": 97,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "w": 44,
+          "h": 44,
+          "x": 119.234375,
+          "y": 53,
+          "r": 163.234375,
+          "b": 97,
+          "hit": true
+        },
+        {
+          "id": "story-return",
+          "w": 44,
+          "h": 44,
+          "x": 167.234375,
+          "y": 53,
+          "r": 211.234375,
+          "b": 97,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "sound-toggle",
+          "w": 49.359375,
+          "h": 44,
+          "x": 465.640625,
+          "y": 7,
+          "r": 515,
+          "b": 51,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "w": 44,
+          "h": 44,
+          "x": 515,
+          "y": 7,
+          "r": 559,
+          "b": 51,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "bad": []
+    }
+  },
+  {
+    "name": "candidate layout 390x844",
+    "data": {
+      "w": 390,
+      "h": 844,
+      "rows": [
+        {
+          "id": "stick",
+          "w": 156,
+          "h": 156,
+          "x": 12,
+          "y": 623,
+          "r": 168,
+          "b": 779,
+          "hit": true
+        },
+        {
+          "id": "powerUp",
+          "w": 44,
+          "h": 44,
+          "x": 276,
+          "y": 589,
+          "r": 320,
+          "b": 633,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "powerDown",
+          "w": 44,
+          "h": 44,
+          "x": 276,
+          "y": 685,
+          "r": 320,
+          "b": 729,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "throttle-lever",
+          "w": 46,
+          "h": 140,
+          "x": 323,
+          "y": 589,
+          "r": 369,
+          "b": 729,
+          "hit": true
+        },
+        {
+          "id": "rudder-slider",
+          "w": 106,
+          "h": 44,
+          "x": 272,
+          "y": 735,
+          "r": 378,
+          "b": 779,
+          "hit": true
+        },
+        {
+          "id": "brake",
+          "w": 44,
+          "h": 44,
+          "x": 173,
+          "y": 790,
+          "r": 217,
+          "b": 834,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "pause",
+          "w": 54.125,
+          "h": 44,
+          "x": 8,
+          "y": 105,
+          "r": 62.125,
+          "b": 149,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "look-view",
+          "w": 48.109375,
+          "h": 44,
+          "x": 66.125,
+          "y": 105,
+          "r": 114.234375,
+          "b": 149,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "w": 44,
+          "h": 44,
+          "x": 118.234375,
+          "y": 105,
+          "r": 162.234375,
+          "b": 149,
+          "hit": true
+        },
+        {
+          "id": "story-return",
+          "w": 44,
+          "h": 44,
+          "x": 166.234375,
+          "y": 105,
+          "r": 210.234375,
+          "b": 149,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "sound-toggle",
+          "w": 49.359375,
+          "h": 44,
+          "x": 287.640625,
+          "y": 63,
+          "r": 337,
+          "b": 107,
+          "hit": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "w": 44,
+          "h": 44,
+          "x": 337,
+          "y": 63,
+          "r": 381,
+          "b": 107,
+          "hit": true,
+          "disabled": false
+        }
+      ],
+      "bad": []
+    }
+  },
+  {
+    "name": "candidate physical three simultaneous controls",
+    "data": {
+      "before": {
+        "throttle": 0.3954844554341856,
+        "roll": -2.8402536220590056e-9,
+        "pitch": -0.022143753424712705,
+        "heading": -1.1669999998972667
+      },
+      "after": {
+        "throttle": 0.7999999762855148,
+        "roll": -0.157351352063307,
+        "pitch": 0.060827099388899186,
+        "heading": -1.1047911915006763,
+        "yawRate": 0.16645993648756036
+      },
+      "controls": {
+        "rudder": "76",
+        "roll": "34.411326934733815px",
+        "pitch": "34.41131949299397px"
+      },
+      "ticks": 33
+    }
+  },
+  {
+    "name": "candidate spring return",
+    "data": "rudder and stick centered; throttle remains persistent"
+  },
+  {
+    "name": "after mobile page errors",
+    "data": []
+  }
+]

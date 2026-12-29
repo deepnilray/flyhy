@@ -1,0 +1,27 @@
+{
+  "jsDecodedBytes": {
+    "before": 18107750,
+    "after": 14021574,
+    "delta": 4086176
+  },
+  "jsTransferBytes": {
+    "before": 18110750,
+    "after": 14024574,
+    "delta": 4086176
+  },
+  "totalTransferBytes": {
+    "before": 25935574,
+    "after": 21849398,
+    "delta": 4086176
+  },
+  "gzipPotentialBytes": {
+    "before": 12505067,
+    "after": 9434795,
+    "delta": 3070272
+  },
+  "readyMS": {
+    "before": 11810.600000000093,
+    "after": 7430.700000000186,
+    "delta": 4379.899999999907
+  }
+}

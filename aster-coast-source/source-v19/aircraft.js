@@ -229,7 +229,7 @@ export function makePlane(){
    let z=1.35+j/N*1.22,a=.20+k/M*.31,p=skin(z,side>0?a:Math.PI-a,.019);p.toArray(pos,pos.length);uv.push(side<0?j/N:1-j/N,k/M)
   }for(let j=0;j<N;j++)for(let k=0;k<M;k++){let i=j*(M+1)+k,b=i+M+1;ix.push(i,b,i+1,i+1,b,b+1)}
   let geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(pos,3));geom.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geom.setIndex(ix);geom.computeVertexNormals();
-  let q=mesh(geom,new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:T.DoubleSide}));q.renderOrder=2;
+  let q=mesh(geom,new T.MeshStandardMaterial({map:tex,roughness:.72,metalness:0,transparent:true,depthWrite:false,side:T.DoubleSide}));q.renderOrder=2;
  }
  // Propeller: visible tapered twisted blades at idle, motion integration at rpm.
  const propeller=new T.Group();propeller.position.set(0,.13,-4.018);plane.add(propeller);

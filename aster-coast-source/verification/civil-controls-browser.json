@@ -1,0 +1,67 @@
+{
+  "center": {
+    "pitch": 0,
+    "roll": 0,
+    "rudder": 0,
+    "throttle": 0,
+    "trim": 0,
+    "brake": false,
+    "gearToggle": false,
+    "flapsToggle": false
+  },
+  "precise-mid": {
+    "pitch": 0.307786103336229,
+    "roll": 0,
+    "rudder": 0,
+    "throttle": 0,
+    "trim": 0,
+    "brake": false,
+    "gearToggle": false,
+    "flapsToggle": false
+  },
+  "endpoint": {
+    "pitch": -1,
+    "roll": 0,
+    "rudder": 0,
+    "throttle": 0,
+    "trim": 0,
+    "brake": false,
+    "gearToggle": false,
+    "flapsToggle": false
+  },
+  "combined": {
+    "pitch": 0,
+    "roll": 1,
+    "rudder": 1,
+    "throttle": 1,
+    "trim": 0,
+    "brake": true,
+    "gearToggle": false,
+    "flapsToggle": false
+  },
+  "unplugged": {
+    "pitch": 0,
+    "roll": 0,
+    "rudder": 0,
+    "throttle": 0,
+    "trim": 0,
+    "brake": false,
+    "gearToggle": false,
+    "flapsToggle": false
+  },
+  "real-touch-pull-and-absolute-throttle": {
+    "throttleSet": 0.8,
+    "pitch": 0.8380903973955455,
+    "roll": 0,
+    "rudder": 0,
+    "throttle": 0,
+    "trim": 0,
+    "brake": false,
+    "gearToggle": false,
+    "flapsToggle": false
+  },
+  "actual-throttle": 0.8,
+  "keyboard-forward": true,
+  "renderer": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "pageErrors": []
+}

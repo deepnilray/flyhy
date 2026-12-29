@@ -268,7 +268,7 @@ function contactStrip(b,ring,height,land,base){
 }
 function makeContactMaterial(){
  const m=new T.MeshBasicMaterial({color:0xffffff,vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4});
- m.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.a*=vColor.r;diffuseColor.rgb=vec3(.014,.019,.016);');};
+ m.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.a*=vColor.r;diffuseColor.rgb=vec3(0.);');};
  m.customProgramCacheKey=()=> 'lofoten-footing-ao-v13';return m;
 }
 

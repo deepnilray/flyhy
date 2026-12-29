@@ -1,0 +1,21 @@
+{
+  "startup": {
+    "assets": [
+      "http://127.0.0.1:8793/assets/scenery/red-cottage.glb",
+      "http://127.0.0.1:8793/assets/scenery/young-spruce.glb",
+      "http://127.0.0.1:8793/assets/scenery/silver-birch.glb",
+      "http://127.0.0.1:8793/assets/scenery/wooden-jetty.glb"
+    ],
+    "quality": {
+      "tier": "low",
+      "maximum": "low",
+      "reason": "software WebGL",
+      "changes": 0,
+      "last": null,
+      "sampleCount": 0
+    },
+    "phase": "airborne",
+    "cockpit": "wide"
+  },
+  "pageErrors": []
+}

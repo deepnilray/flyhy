@@ -52,7 +52,7 @@ void main(){vec4 a=texture2D(uPicture,vUV);if(a.a<.012)discard;
  if(uFade>.995){if(a.a<.43)discard;}else if(hash<1.-a.a*uFade)discard; // complementary to the real terrain's dither.
  vec2 d=texture2D(uDepth,vUV).rg;float depth=(d.r*65280.+d.g*255.)/65535.*uFar;
  vec3 look=normalize(vWorld-cameraPosition),world=cameraPosition+look*max(1000.,depth);
- vec3 col=a.rgb*max(.05,uSkyPower*.56+uSunPower*.30);
+ vec3 col=a.rgb*max(0.,uSkyPower*.56+uSunPower*.30);
  col=asterHaze(col,world,uHorizon,uZenith,uSun,uHazeDensity,uScatter);
  gl_FragColor=vec4(col,1.);
  #include <tonemapping_fragment>

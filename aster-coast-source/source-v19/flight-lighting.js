@@ -7,6 +7,11 @@ const luminance=v=>v.x*.2126+v.y*.7152+v.z*.0722;
 const unit=(v,fallback)=>{const l=luminance(v);return l>.0001?v.clone().multiplyScalar(1/l):fallback.clone()};
 const vec=c=>new T.Vector3(c.r,c.g,c.b);
 const up=new T.Vector3(0,1,0),down=new T.Vector3(0,-1,0);
+// The existing ground palette is calibrated around ordinary ground albedo.
+// Modulate that existing reflected hemisphere; never add another light.
+export function groundReflectanceScale(albedo){
+ return albedo?clamp(luminance(albedo)/.20,.20,1.25):1;
+}
 const colorLuminance=c=>c.r*.2126+c.g*.7152+c.b*.0722;
 // Existing direct-light endpoints, with constant luminous energy. When local
 // cloud cover changes, direct sunlight recovers its warm hue independently
@@ -30,7 +35,7 @@ const samples=Array.from({length:128},(_,i)=>{
 export function makeSkySH({zenith,horizon,sun,sky,ground,hemiIntensity=1,fillIntensity=0,fillColor,landTint=null,altitude=0,scatter=.63,cloudDiffuse=0}){
  const sh=new T.SphericalHarmonics3(),skyL=Math.max(.001,luminance(sky)),baseSky=unit(sky,new T.Vector3(1,1,1)),baseGround=unit(ground,new T.Vector3(1,1,1)),
   horizonTint=unit(horizon,baseSky),zenithTint=unit(zenith,baseSky),sunT=unit(fillColor,baseSky);
- const skyWant=sky.clone().multiplyScalar(hemiIntensity),groundWant=ground.clone().multiplyScalar(hemiIntensity),bounce=landTint?unit(landTint,baseGround):baseGround;
+ const skyWant=sky.clone().multiplyScalar(hemiIntensity),groundWant=ground.clone().multiplyScalar(hemiIntensity*groundReflectanceScale(landTint)),bounce=landTint?unit(landTint,baseGround):baseGround;
  // Broad sky tint does not replicate the already separate solar disk; a former
  // secondary directional fill is replaced by low-frequency sky energy.
  for(const {d,b} of samples){
@@ -69,7 +74,13 @@ export function makeSkySH({zenith,horizon,sun,sky,ground,hemiIntensity=1,fillInt
 export function installFlightLighting(scene,atmo,{sampleGround,renderer}={}){
  const probe=new T.LightProbe(),tmp=new T.Vector3();probe.name='Directional diffuse sky / earth nine-term SH';
  scene.remove(atmo.hemi,atmo.fill);scene.add(probe);
- let key='',lastInputs=null,updates=0,groundUsed=false,lastGround=null;
+ // Shared passive-surface incident light for the existing lightweight custom
+ // grass/water shaders. Same actual SH irradiance and one direct beam as PBR.
+ const surfaceSky=atmo.u.uSurfaceSky??={value:new T.Vector3()},surfaceGround=atmo.u.uSurfaceGround??={value:new T.Vector3()};
+ const surfaceSunPower=atmo.u.uSurfaceSunPower??={value:0};
+ const surfaceSunColor=atmo.u.uSurfaceSunColor??={value:atmo.sun.color};
+ surfaceSunColor.value=atmo.sun.color;
+ let key='',lastInputs=null,updates=0,groundUsed=false,lastGround=null,groundKey='',groundSamples=0,groundBase=null,groundLand=1;
  const daylight=new T.Color('#fff4e0'),skyTint=new T.Color('#8ab4f8'),groundTint=new T.Color('#4a5548');
  // Broad hemispherical sky and ground-bounce chromaticity for neutral daytime
  // visibility. Only daytime is adjusted; twilight/night retain their palette.
@@ -122,7 +133,7 @@ export function installFlightLighting(scene,atmo,{sampleGround,renderer}={}){
   if(camera)preparePMREM();
   const p=camera?.position??camera??new T.Vector3();
   const h=atmo.hemi,f=atmo.fill,u=atmo.u;
-  syncSolarBeam();
+  syncSolarBeam();surfaceSunPower.value=atmo.sun.intensity;
   // Smoothly changing weather previously recomputed a full 128-direction SH
   // projection every frame merely because floating intensity values changed.
   // Quantize only ambient probe parameters, never the actual solar/cloud/haze
@@ -137,15 +148,34 @@ export function installFlightLighting(scene,atmo,{sampleGround,renderer}={}){
   const spectrum=v=>[v.x,v.y,v.z],color=c=>[c.r,c.g,c.b];
   const inputs=[u.uScatter.value,...spectrum(u.uSun.value),...spectrum(u.uZenith.value),...spectrum(u.uHorizon.value),...color(h.color),...color(h.groundColor),...color(f.color)];
   const inputsChanged=!lastInputs||inputs.some((v,i)=>Math.abs(v-lastInputs[i])>1/128);
-  const k=[atmo.lightPreset,atmo.weather,Math.round(p.x/1600),Math.round(p.z/1600),Math.round(p.y/600),hi,fi,cover].join(':');
+  const k=[atmo.lightPreset,atmo.weather,Math.round(p.x/1600),Math.round(p.z/1600),Math.round(p.y/600),hi,fi,cover,Math.round(p.x/256),Math.round(p.z/256),Math.round(p.y/200),q(u.uWetness?.value??0),q(u.uSnowCover?.value??0),camera?1:0].join(':');
   if(k===key&&!inputsChanged&&!force)return;key=k;lastInputs=inputs;
-  let terrain=null;
-  if(sampleGround){try{const rgb=sampleGround(p.x,p.z);if(rgb&&rgb.length===3&&rgb.every(Number.isFinite)){terrain=new T.Vector3(...rgb);groundUsed=true;lastGround=rgb;}}catch{}}
+  // Broad five-point reflectance footprint cached independently of weather
+  // and SH reprojecting. Use a small local cell so nearby coast/runway
+  // reflectance cannot stay stale for an entire 1.6km SH terrain bin.
+  const gk=[Math.round(p.x/256),Math.round(p.z/256),Math.round(p.y/200)].join(':');
+  if(camera&&sampleGround&&gk!==groundKey){
+   groundKey=gk;let total=new T.Vector3(),weight=0,landWeight=0,radius=clamp(90+Math.max(0,p.y)*.45,90,900);
+   for(const [dx,dz,w] of [[0,0,4],[1,0,1],[-1,0,1],[0,1,1],[0,-1,1]]){
+    try{const rgb=sampleGround(p.x+dx*radius,p.z+dz*radius);groundSamples++;
+     if(rgb&&rgb.length>=3&&rgb.slice(0,3).every(Number.isFinite)){total.addScaledVector(new T.Vector3(...rgb.slice(0,3)).clampScalar(0,1),w);weight+=w;landWeight+=w*(Number.isFinite(rgb[3])?clamp(rgb[3],0,1):1);}
+    }catch{}
+   }
+   groundBase=weight?total.multiplyScalar(1/weight):null;groundLand=weight?landWeight/weight:1;
+  }
+  let terrain=groundBase?.clone()??null;
+  if(terrain){
+   // Keep diffuse reflected energy bounded even when the ground is snowy.
+   // Wetness darkens the reflectance; snow increases it without emission.
+   const snow=clamp(u.uSnowCover?.value??0,0,1),wet=clamp(u.uWetness?.value??0,0,1);
+   terrain.multiplyScalar(1-.16*wet*groundLand).lerp(new T.Vector3(.70,.76,.80),snow*.65*groundLand);
+   groundUsed=true;lastGround=terrain.toArray();
+  }
   const sh=makeSkySH({zenith:u.uZenith.value,horizon:u.uHorizon.value,sun:u.uSun.value,sky:vec(h.color),ground:vec(h.groundColor),hemiIntensity:hi,fillIntensity:fi,fillColor:vec(f.color),landTint:terrain,altitude:p.y,scatter:u.uScatter.value,cloudDiffuse:atmo.lightPreset==='day'||atmo.lightPreset==='golden'?cover:0});
-  probe.sh.copy(sh);updates++;
+  probe.sh.copy(sh);sh.getIrradianceAt(up,surfaceSky.value);sh.getIrradianceAt(down,surfaceGround.value);updates++;
  }
  update(null,true);
- return {update,info(){return {active:true,coefficients:9,updates,groundUsed,lastGround,up:probe.sh.getIrradianceAt(up,tmp).toArray(),down:probe.sh.getIrradianceAt(down,tmp).toArray(),drawsAdded:0,palette:{sun:'#'+atmo.sun.color.getHexString(),sky:'#'+atmo.hemi.color.getHexString(),ground:'#'+atmo.hemi.groundColor.getHexString()},pmrem:{active:scene.environment?.mapping===T.CubeUVReflectionMapping,builds:pmremBuilds,cache:envCache.size,ms:pmremMs,reason:pmremReason}};},dispose(){atmo.apply=oldApply;for(const t of envCache.values())t.dispose();envCache.clear();pmrem?.dispose();scene.remove(probe);scene.add(atmo.hemi,atmo.fill)}};
+ return {update,info(){return {active:true,coefficients:9,updates,groundUsed,lastGround,groundSamples,groundReflectance:groundReflectanceScale(lastGround?new T.Vector3(...lastGround):null),up:probe.sh.getIrradianceAt(up,tmp).toArray(),down:probe.sh.getIrradianceAt(down,tmp).toArray(),drawsAdded:0,palette:{sun:'#'+atmo.sun.color.getHexString(),sky:'#'+atmo.hemi.color.getHexString(),ground:'#'+atmo.hemi.groundColor.getHexString()},pmrem:{active:scene.environment?.mapping===T.CubeUVReflectionMapping,builds:pmremBuilds,cache:envCache.size,ms:pmremMs,reason:pmremReason}};},dispose(){atmo.apply=oldApply;for(const t of envCache.values())t.dispose();envCache.clear();pmrem?.dispose();scene.remove(probe);scene.add(atmo.hemi,atmo.fill)}};
 }
 
 // Only prewarm the hidden cockpit material variants while the user is still

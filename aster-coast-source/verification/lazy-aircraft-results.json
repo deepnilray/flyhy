@@ -1,0 +1,865 @@
+[
+  {
+    "name": "cold prop no jet/exterior/cockpit downloads",
+    "pass": true,
+    "data": {
+      "aircraft": "prop",
+      "active": false,
+      "phase": "airborne",
+      "playMode": "free",
+      "renderer": "WebGL2",
+      "visual": "prop",
+      "interior": true,
+      "ready": [
+        "prop"
+      ],
+      "assets": {
+        "citation-x-cockpit": {
+          "status": "pending",
+          "id": "citation-x-cockpit",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams and PAF Team contributors",
+          "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-cockpit.glb",
+          "embedded": false
+        },
+        "citation-x-paf": {
+          "status": "pending",
+          "id": "citation-x-paf",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+          "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-paf.glb",
+          "embedded": false
+        },
+        "red-cottage": {
+          "status": "ready",
+          "id": "red-cottage",
+          "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "tevy.dev",
+          "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+          "url": "http://127.0.0.1:8994/assets/scenery/red-cottage.glb",
+          "embedded": false
+        },
+        "concorde": {
+          "status": "pending",
+          "id": "concorde",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde.glb",
+          "embedded": false
+        },
+        "concorde-cockpit": {
+          "status": "pending",
+          "id": "concorde-cockpit",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde-cockpit.glb",
+          "embedded": false
+        },
+        "young-spruce": {
+          "status": "ready",
+          "id": "young-spruce",
+          "source": "https://tevy.dev/models/young-spruce/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+          "url": "http://127.0.0.1:8994/assets/scenery/young-spruce.glb",
+          "embedded": false
+        },
+        "silver-birch": {
+          "status": "ready",
+          "id": "silver-birch",
+          "source": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+          "url": "http://127.0.0.1:8994/assets/scenery/silver-birch.glb",
+          "embedded": false
+        },
+        "wooden-jetty": {
+          "status": "ready",
+          "id": "wooden-jetty",
+          "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+          "url": "http://127.0.0.1:8994/assets/scenery/wooden-jetty.glb",
+          "embedded": false
+        }
+      },
+      "sourceBytes": 1286680,
+      "parses": 4,
+      "fdm": null,
+      "failed": false,
+      "paused": true,
+      "requests": [
+        "red-cottage.glb",
+        "young-spruce.glb",
+        "silver-birch.glb",
+        "wooden-jetty.glb"
+      ],
+      "responses": [
+        {
+          "name": "red-cottage.glb",
+          "status": 200,
+          "bytes": 155268
+        },
+        {
+          "name": "young-spruce.glb",
+          "status": 200,
+          "bytes": 146748
+        },
+        {
+          "name": "silver-birch.glb",
+          "status": 200,
+          "bytes": 845792
+        },
+        {
+          "name": "wooden-jetty.glb",
+          "status": 200,
+          "bytes": 138872
+        }
+      ]
+    }
+  },
+  {
+    "name": "jet assets loaded once on selection",
+    "pass": true,
+    "data": {
+      "aircraft": "jet",
+      "active": false,
+      "phase": "airborne",
+      "playMode": "free",
+      "renderer": "WebGL2",
+      "visual": "jet",
+      "interior": true,
+      "ready": [
+        "prop",
+        "jet"
+      ],
+      "assets": {
+        "citation-x-cockpit": {
+          "status": "ready",
+          "id": "citation-x-cockpit",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams and PAF Team contributors",
+          "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-cockpit.glb",
+          "embedded": false
+        },
+        "citation-x-paf": {
+          "status": "ready",
+          "id": "citation-x-paf",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+          "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-paf.glb",
+          "embedded": false
+        },
+        "red-cottage": {
+          "status": "ready",
+          "id": "red-cottage",
+          "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "tevy.dev",
+          "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+          "url": "http://127.0.0.1:8994/assets/scenery/red-cottage.glb",
+          "embedded": false
+        },
+        "concorde": {
+          "status": "pending",
+          "id": "concorde",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde.glb",
+          "embedded": false
+        },
+        "concorde-cockpit": {
+          "status": "pending",
+          "id": "concorde-cockpit",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde-cockpit.glb",
+          "embedded": false
+        },
+        "young-spruce": {
+          "status": "ready",
+          "id": "young-spruce",
+          "source": "https://tevy.dev/models/young-spruce/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+          "url": "http://127.0.0.1:8994/assets/scenery/young-spruce.glb",
+          "embedded": false
+        },
+        "silver-birch": {
+          "status": "ready",
+          "id": "silver-birch",
+          "source": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+          "url": "http://127.0.0.1:8994/assets/scenery/silver-birch.glb",
+          "embedded": false
+        },
+        "wooden-jetty": {
+          "status": "ready",
+          "id": "wooden-jetty",
+          "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+          "url": "http://127.0.0.1:8994/assets/scenery/wooden-jetty.glb",
+          "embedded": false
+        }
+      },
+      "sourceBytes": 5459140,
+      "parses": 6,
+      "fdm": null,
+      "failed": false,
+      "paused": true,
+      "requests": [
+        "red-cottage.glb",
+        "young-spruce.glb",
+        "silver-birch.glb",
+        "wooden-jetty.glb",
+        "citationx-paf.glb",
+        "citationx-cockpit.glb"
+      ]
+    }
+  },
+  {
+    "name": "failed optional aircraft leaves old visible preview and retry enabled",
+    "pass": true,
+    "data": {
+      "aircraft": "jet",
+      "active": false,
+      "phase": "airborne",
+      "playMode": "free",
+      "renderer": "WebGL2",
+      "visual": "jet",
+      "interior": true,
+      "ready": [
+        "prop",
+        "jet"
+      ],
+      "assets": {
+        "citation-x-cockpit": {
+          "status": "ready",
+          "id": "citation-x-cockpit",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams and PAF Team contributors",
+          "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-cockpit.glb",
+          "embedded": false
+        },
+        "citation-x-paf": {
+          "status": "ready",
+          "id": "citation-x-paf",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+          "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-paf.glb",
+          "embedded": false
+        },
+        "red-cottage": {
+          "status": "ready",
+          "id": "red-cottage",
+          "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "tevy.dev",
+          "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+          "url": "http://127.0.0.1:8994/assets/scenery/red-cottage.glb",
+          "embedded": false
+        },
+        "concorde": {
+          "status": "ready",
+          "id": "concorde",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde.glb",
+          "embedded": false
+        },
+        "concorde-cockpit": {
+          "status": "failed",
+          "id": "concorde-cockpit",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde-cockpit.glb",
+          "embedded": false,
+          "error": "Asset fetch 503 concorde-cockpit"
+        },
+        "young-spruce": {
+          "status": "ready",
+          "id": "young-spruce",
+          "source": "https://tevy.dev/models/young-spruce/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+          "url": "http://127.0.0.1:8994/assets/scenery/young-spruce.glb",
+          "embedded": false
+        },
+        "silver-birch": {
+          "status": "ready",
+          "id": "silver-birch",
+          "source": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+          "url": "http://127.0.0.1:8994/assets/scenery/silver-birch.glb",
+          "embedded": false
+        },
+        "wooden-jetty": {
+          "status": "ready",
+          "id": "wooden-jetty",
+          "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+          "url": "http://127.0.0.1:8994/assets/scenery/wooden-jetty.glb",
+          "embedded": false
+        }
+      },
+      "sourceBytes": 6861132,
+      "parses": 7,
+      "fdm": null,
+      "failed": false,
+      "paused": true,
+      "requests": [
+        "red-cottage.glb",
+        "young-spruce.glb",
+        "silver-birch.glb",
+        "wooden-jetty.glb",
+        "citationx-paf.glb",
+        "citationx-cockpit.glb",
+        "concorde.glb",
+        "concorde-cockpit.glb"
+      ]
+    }
+  },
+  {
+    "name": "changing aircraft during retry never starts stale aircraft",
+    "pass": true,
+    "data": {
+      "aircraft": "prop",
+      "active": false,
+      "phase": "airborne",
+      "playMode": "free",
+      "renderer": "WebGL2",
+      "visual": "prop",
+      "interior": true,
+      "ready": [
+        "prop",
+        "jet",
+        "concorde"
+      ],
+      "assets": {
+        "citation-x-cockpit": {
+          "status": "ready",
+          "id": "citation-x-cockpit",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams and PAF Team contributors",
+          "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-cockpit.glb",
+          "embedded": false
+        },
+        "citation-x-paf": {
+          "status": "ready",
+          "id": "citation-x-paf",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+          "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-paf.glb",
+          "embedded": false
+        },
+        "red-cottage": {
+          "status": "ready",
+          "id": "red-cottage",
+          "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "tevy.dev",
+          "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+          "url": "http://127.0.0.1:8994/assets/scenery/red-cottage.glb",
+          "embedded": false
+        },
+        "concorde": {
+          "status": "ready",
+          "id": "concorde",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde.glb",
+          "embedded": false
+        },
+        "concorde-cockpit": {
+          "status": "ready",
+          "id": "concorde-cockpit",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde-cockpit.glb",
+          "embedded": false
+        },
+        "young-spruce": {
+          "status": "ready",
+          "id": "young-spruce",
+          "source": "https://tevy.dev/models/young-spruce/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+          "url": "http://127.0.0.1:8994/assets/scenery/young-spruce.glb",
+          "embedded": false
+        },
+        "silver-birch": {
+          "status": "ready",
+          "id": "silver-birch",
+          "source": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+          "url": "http://127.0.0.1:8994/assets/scenery/silver-birch.glb",
+          "embedded": false
+        },
+        "wooden-jetty": {
+          "status": "ready",
+          "id": "wooden-jetty",
+          "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+          "url": "http://127.0.0.1:8994/assets/scenery/wooden-jetty.glb",
+          "embedded": false
+        }
+      },
+      "sourceBytes": 7976504,
+      "parses": 8,
+      "fdm": null,
+      "failed": false,
+      "paused": true
+    }
+  },
+  {
+    "name": "retry selected Concorde only failed asset re-fetched; correct first-person cockpit",
+    "pass": true,
+    "data": {
+      "aircraft": "concorde",
+      "active": true,
+      "phase": "airborne",
+      "playMode": "free",
+      "renderer": "WebGL2",
+      "visual": "concorde",
+      "interior": true,
+      "ready": [
+        "prop",
+        "jet",
+        "concorde"
+      ],
+      "assets": {
+        "citation-x-cockpit": {
+          "status": "ready",
+          "id": "citation-x-cockpit",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams and PAF Team contributors",
+          "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-cockpit.glb",
+          "embedded": false
+        },
+        "citation-x-paf": {
+          "status": "ready",
+          "id": "citation-x-paf",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+          "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-paf.glb",
+          "embedded": false
+        },
+        "red-cottage": {
+          "status": "ready",
+          "id": "red-cottage",
+          "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "tevy.dev",
+          "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+          "url": "http://127.0.0.1:8994/assets/scenery/red-cottage.glb",
+          "embedded": false
+        },
+        "concorde": {
+          "status": "ready",
+          "id": "concorde",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde.glb",
+          "embedded": false
+        },
+        "concorde-cockpit": {
+          "status": "ready",
+          "id": "concorde-cockpit",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde-cockpit.glb",
+          "embedded": false
+        },
+        "young-spruce": {
+          "status": "ready",
+          "id": "young-spruce",
+          "source": "https://tevy.dev/models/young-spruce/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+          "url": "http://127.0.0.1:8994/assets/scenery/young-spruce.glb",
+          "embedded": false
+        },
+        "silver-birch": {
+          "status": "ready",
+          "id": "silver-birch",
+          "source": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+          "url": "http://127.0.0.1:8994/assets/scenery/silver-birch.glb",
+          "embedded": false
+        },
+        "wooden-jetty": {
+          "status": "ready",
+          "id": "wooden-jetty",
+          "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+          "url": "http://127.0.0.1:8994/assets/scenery/wooden-jetty.glb",
+          "embedded": false
+        }
+      },
+      "sourceBytes": 7976504,
+      "parses": 8,
+      "fdm": null,
+      "failed": false,
+      "paused": false,
+      "requests": [
+        "red-cottage.glb",
+        "young-spruce.glb",
+        "silver-birch.glb",
+        "wooden-jetty.glb",
+        "citationx-paf.glb",
+        "citationx-cockpit.glb",
+        "concorde.glb",
+        "concorde-cockpit.glb",
+        "concorde-cockpit.glb"
+      ],
+      "responses": [
+        {
+          "name": "red-cottage.glb",
+          "status": 200,
+          "bytes": 155268
+        },
+        {
+          "name": "young-spruce.glb",
+          "status": 200,
+          "bytes": 146748
+        },
+        {
+          "name": "silver-birch.glb",
+          "status": 200,
+          "bytes": 845792
+        },
+        {
+          "name": "wooden-jetty.glb",
+          "status": 200,
+          "bytes": 138872
+        },
+        {
+          "name": "citationx-paf.glb",
+          "status": 200,
+          "bytes": 1387148
+        },
+        {
+          "name": "citationx-cockpit.glb",
+          "status": 200,
+          "bytes": 2785312
+        },
+        {
+          "name": "concorde-cockpit.glb",
+          "status": 503,
+          "bytes": 29
+        },
+        {
+          "name": "concorde.glb",
+          "status": 200,
+          "bytes": 1401992
+        },
+        {
+          "name": "concorde-cockpit.glb",
+          "status": 200,
+          "bytes": 1115372
+        }
+      ]
+    }
+  },
+  {
+    "name": "Story preflight returns standard aircraft after Concorde",
+    "pass": true,
+    "data": {
+      "aircraft": "prop",
+      "active": false,
+      "phase": "parked",
+      "playMode": "story",
+      "renderer": "WebGL2",
+      "visual": "prop",
+      "interior": true,
+      "ready": [
+        "prop",
+        "jet",
+        "concorde"
+      ],
+      "assets": {
+        "citation-x-cockpit": {
+          "status": "ready",
+          "id": "citation-x-cockpit",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams and PAF Team contributors",
+          "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-cockpit.glb",
+          "embedded": false
+        },
+        "citation-x-paf": {
+          "status": "ready",
+          "id": "citation-x-paf",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+          "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-paf.glb",
+          "embedded": false
+        },
+        "red-cottage": {
+          "status": "ready",
+          "id": "red-cottage",
+          "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "tevy.dev",
+          "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+          "url": "http://127.0.0.1:8994/assets/scenery/red-cottage.glb",
+          "embedded": false
+        },
+        "concorde": {
+          "status": "ready",
+          "id": "concorde",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde.glb",
+          "embedded": false
+        },
+        "concorde-cockpit": {
+          "status": "ready",
+          "id": "concorde-cockpit",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde-cockpit.glb",
+          "embedded": false
+        },
+        "young-spruce": {
+          "status": "ready",
+          "id": "young-spruce",
+          "source": "https://tevy.dev/models/young-spruce/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+          "url": "http://127.0.0.1:8994/assets/scenery/young-spruce.glb",
+          "embedded": false
+        },
+        "silver-birch": {
+          "status": "ready",
+          "id": "silver-birch",
+          "source": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+          "url": "http://127.0.0.1:8994/assets/scenery/silver-birch.glb",
+          "embedded": false
+        },
+        "wooden-jetty": {
+          "status": "ready",
+          "id": "wooden-jetty",
+          "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+          "url": "http://127.0.0.1:8994/assets/scenery/wooden-jetty.glb",
+          "embedded": false
+        }
+      },
+      "sourceBytes": 7976504,
+      "parses": 8,
+      "fdm": null,
+      "failed": false,
+      "paused": true,
+      "requests": [
+        "red-cottage.glb",
+        "young-spruce.glb",
+        "silver-birch.glb",
+        "wooden-jetty.glb",
+        "citationx-paf.glb",
+        "citationx-cockpit.glb",
+        "concorde.glb",
+        "concorde-cockpit.glb",
+        "concorde-cockpit.glb"
+      ]
+    }
+  },
+  {
+    "name": "switch back cached, no duplicate good fetch/parse",
+    "pass": true,
+    "data": {
+      "aircraft": "prop",
+      "active": false,
+      "phase": "airborne",
+      "playMode": "free",
+      "renderer": "WebGL2",
+      "visual": "prop",
+      "interior": true,
+      "ready": [
+        "prop",
+        "jet",
+        "concorde"
+      ],
+      "assets": {
+        "citation-x-cockpit": {
+          "status": "ready",
+          "id": "citation-x-cockpit",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams and PAF Team contributors",
+          "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-cockpit.glb",
+          "embedded": false
+        },
+        "citation-x-paf": {
+          "status": "ready",
+          "id": "citation-x-paf",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+          "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+          "url": "http://127.0.0.1:8994/assets/aircraft/citationx-paf.glb",
+          "embedded": false
+        },
+        "red-cottage": {
+          "status": "ready",
+          "id": "red-cottage",
+          "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "tevy.dev",
+          "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+          "url": "http://127.0.0.1:8994/assets/scenery/red-cottage.glb",
+          "embedded": false
+        },
+        "concorde": {
+          "status": "ready",
+          "id": "concorde",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde.glb",
+          "embedded": false
+        },
+        "concorde-cockpit": {
+          "status": "ready",
+          "id": "concorde-cockpit",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2",
+          "url": "http://127.0.0.1:8994/assets/aircraft/concorde-cockpit.glb",
+          "embedded": false
+        },
+        "young-spruce": {
+          "status": "ready",
+          "id": "young-spruce",
+          "source": "https://tevy.dev/models/young-spruce/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+          "url": "http://127.0.0.1:8994/assets/scenery/young-spruce.glb",
+          "embedded": false
+        },
+        "silver-birch": {
+          "status": "ready",
+          "id": "silver-birch",
+          "source": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+          "url": "http://127.0.0.1:8994/assets/scenery/silver-birch.glb",
+          "embedded": false
+        },
+        "wooden-jetty": {
+          "status": "ready",
+          "id": "wooden-jetty",
+          "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+          "url": "http://127.0.0.1:8994/assets/scenery/wooden-jetty.glb",
+          "embedded": false
+        }
+      },
+      "sourceBytes": 7976504,
+      "parses": 8,
+      "fdm": null,
+      "failed": false,
+      "paused": true,
+      "requests": [
+        "red-cottage.glb",
+        "young-spruce.glb",
+        "silver-birch.glb",
+        "wooden-jetty.glb",
+        "citationx-paf.glb",
+        "citationx-cockpit.glb",
+        "concorde.glb",
+        "concorde-cockpit.glb",
+        "concorde-cockpit.glb"
+      ]
+    }
+  },
+  {
+    "name": "no page errors",
+    "pass": true,
+    "data": []
+  }
+]

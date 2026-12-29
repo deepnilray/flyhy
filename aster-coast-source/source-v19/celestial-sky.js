@@ -116,7 +116,7 @@ export function installCelestialSky(atmo,{date=undefined,constellations=undefine
  }
  function sync(elapsed,force=false){
   const night=atmo.lightPreset==='night';status.night=night;status.starDraws=night?1:0;
-  if(!night){if(stars)stars.visible=false;if(overlay)overlay.lines.visible=false;status.constellations=false;return}
+  if(!night){atmo.lunarDirectFactor=1;if(stars)stars.visible=false;if(overlay)overlay.lines.visible=false;status.constellations=false;return}
   if(!stars)createStars();
   stars.visible=true;if(guideEnabled&&!overlay){overlay=makeConstellationOverlay(atmo.scene,starU);status.constellationLinks=overlay.linkCount;}if(overlay)overlay.lines.visible=!!guideEnabled;status.constellations=!!(overlay&&guideEnabled);
   if(!force&&Math.abs(elapsed-lastSync)<30)return;
@@ -127,15 +127,18 @@ export function installCelestialSky(atmo,{date=undefined,constellations=undefine
   // Existing night light represents moonlight. Respect actual phase and rise/set.
   // Weather palette attenuation captured on each apply. Keep sky/moon lighting coherent.
   atmo.u.uSun.value.copy(r.moon);alignParallelLight(atmo.sun,atmo.u.uSun.value);
-  const horizon=smooth(-.8,10,r.moonAltitude);
-  atmo.baseSun=nightSun*Math.pow(r.moonFraction,1.35)*horizon;
+  // Store the ephemeris factor separately: the weather update recomputes
+  // baseSun every frame, so it must apply this factor to its own energy.
+  const horizon=smooth(0,10,r.moonAltitude);
+  atmo.lunarDirectFactor=Math.pow(r.moonFraction,1.35)*horizon;
+  atmo.baseSun=nightSun*atmo.lunarDirectFactor;
   atmo.sun.intensity=atmo.baseSun;
  }
  let lastSync=-Infinity,nightSun=.34;
  const oldApply=atmo.apply.bind(atmo);
  atmo.apply=(...args)=>{const out=oldApply(...args);nightSun=atmo.baseSun;sync(atmo.u.uTime.value,true);return out;};
  const oldUpdate=atmo.update.bind(atmo);
- atmo.update=(f,camera,dt,detail,atmosphere,dpr,mistQuality)=>{sync(atmo.u.uTime.value);starU.uDPR.value=dpr||1;if(stars&&atmo.lightPreset==='night')stars.geometry.setDrawRange(0,detail==='low'?Math.min(STAR_COUNT,2620):STAR_COUNT);const out=oldUpdate(f,camera,dt,detail,atmosphere,dpr,mistQuality);if(stars){stars.visible=atmo.lightPreset==='night';status.starCountActive=stars.visible?stars.geometry.drawRange.count:0;}return out;};
+ atmo.update=(f,camera,dt,detail,atmosphere,dpr,mistQuality)=>{sync(Number.isFinite(f?.time)?f.time:atmo.u.uTime.value+Math.max(0,dt||0));starU.uDPR.value=dpr||1;if(stars&&atmo.lightPreset==='night')stars.geometry.setDrawRange(0,detail==='low'?Math.min(STAR_COUNT,2620):STAR_COUNT);const out=oldUpdate(f,camera,dt,detail,atmosphere,dpr,mistQuality);if(stars){stars.visible=atmo.lightPreset==='night';status.starCountActive=stars.visible?stars.geometry.drawRange.count:0;}return out;};
  status.enabled=true;sync(atmo.u.uTime.value,true);
  return {status,setGuides(enabled){guideEnabled=!!enabled;sync(atmo.u.uTime.value,false);return status.constellations;},dispose(){if(stars){atmo.scene.remove(stars);stars.geometry.dispose();stars.material.dispose();stars=null;}if(overlay){overlay.dispose();overlay=null;}}};
 }

@@ -18,7 +18,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  // Actual original, licensed and independently digest-checked assets.
  const signals=readLocalQualitySignals(),auto=settings.quality==='auto',preflightPolicy=deviceQualityPolicy(signals);
  const startingTier=auto?preflightPolicy.initial:settings.quality;
- const [assets,coastData]=await Promise.all([loadFlyhyAssets(),prepareCoastalRenderContract({quality:startingTier})]);
+ const [assets,coastData]=await Promise.all([loadFlyhyAssets(state.aircraft),prepareCoastalRenderContract({quality:startingTier})]);
  // Initialize camera, terrain and effects without submitting the not-yet-authoritative hidden frame.
  // The first presentation below occurs only after installing the measured coast/photo shaders.
  const view=new WebGLView(canvas,state,{...DEFAULTS,...settings,initialDetail:startingTier},assets,{deferFirstPresentation:true});
@@ -32,6 +32,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  const resize=()=>view.resize();window.addEventListener('resize',resize);
  return Object.freeze({
   name:'V19 editable Three.js renderer + V48 authoritative terrain binding',
+  prepareAircraft:name=>view.ensureAircraft(name),
   draw:(pose,dt,force=false,metrics)=>{const before=performance.now();view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
    if(quality){if(dt<=0||document.hidden){quality.reset();lastDrawTime=null;}else{if(lastDrawTime!==null){const next=quality.observe(before-lastDrawTime,performance.now()-before);if(next)view.setQuality(next);}lastDrawTime=before;}}},
   surfaceHeight:(x,z)=>coast.surfaceHeight(x,z),

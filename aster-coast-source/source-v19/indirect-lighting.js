@@ -31,7 +31,8 @@ fluxOut=vec4(clamp(vTint*uLightColor*lam*.24,0.,1.),1.);}
 
 // Public deterministic CPU step. Source is the GPU readback of actual captured positions,
 // normals and flux. Receiver leakage is bounded by a terrain-solid occupancy mask.
-export function buildRadianceVolumes({positions,normals,flux,origin,extent,groundHeight}){
+export function buildRadianceVolumes({positions,normals,flux,origin,extent,groundHeight,mode='all'}){
+ const probeOnly=mode==='ddgi';
  const cells=N*N*N,occ=new Uint8Array(cells),hits=new Uint16Array(cells),emission=mkFloat(),surface=new Uint8Array(cells),seed=mkFloat();
  let occupied=0,surfels=0,emitting=0,maxFlux=0;
  for(let z=0;z<N;z++)for(let x=0;x<N;x++){
@@ -44,6 +45,7 @@ export function buildRadianceVolumes({positions,normals,flux,origin,extent,groun
   let x=clamp(Math.floor(positions[j]/255*N),0,N-1),y=clamp(Math.floor(positions[j+1]/255*N),0,N-1),z=clamp(Math.floor(positions[j+2]/255*N),0,N-1);
   const k=ix(x,y,z),q=k*3;hits[k]++;surface[k]=occ[k]=1;surfels++;
   for(let c=0;c<3;c++)emission[q+c]+=flux[j+c]/255*4;
+  if(probeOnly)continue; // DDGI does not read LPV seed/cells.
   // Seed incident radiant flux on the outward-facing neighboring air voxel;
   // this genuine normal determines direction of its first diffuse injection.
   let n=[normals[j]/127.5-1,normals[j+1]/127.5-1,normals[j+2]/127.5-1],a=n.map(Math.abs),m=a[0]>a[1]?(a[0]>a[2]?0:2):(a[1]>a[2]?1:2);
@@ -54,7 +56,7 @@ export function buildRadianceVolumes({positions,normals,flux,origin,extent,groun
  // Six-neighbor, occupancy-masked Jacobi diffuse transfer. This is a scalar LPV-style
  // transport approximation, not a fully directional high-order spherical harmonic LPV.
  let front=seed.slice(),back=mkFloat();
- for(let bounce=0;bounce<5;bounce++){
+ for(let bounce=0;bounce<(probeOnly?0:5);bounce++){
   back.fill(0);
   for(let z=1;z<N-1;z++)for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){
    const k=ix(x,y,z),q=k*3;if(occ[k])continue;
@@ -78,12 +80,12 @@ export function buildRadianceVolumes({positions,normals,flux,origin,extent,groun
  const vox=newVolume(),lpv=newVolume(),pr=newVolume(),dir=newVolume(),enc=v=>Math.round(clamp(v/2,0,1)*255);
  let activeLPV=0,activeProbe=0;
  for(let k=0;k<cells;k++){
-  if(!occ[k]&&front[k*3]+front[k*3+1]+front[k*3+2]>.001)activeLPV++;
+  if(!probeOnly&&!occ[k]&&front[k*3]+front[k*3+1]+front[k*3+2]>.001)activeLPV++;
   if(!occ[k]&&probe[k*3]+probe[k*3+1]+probe[k*3+2]>.001)activeProbe++;
   for(let c=0;c<3;c++){let q=k*3+c,j=k*4+c;
-    vox[j]=enc(emission[q]);lpv[j]=enc(front[q]);pr[j]=enc(probe[q]);dir[j]=Math.round(clamp(moment[q]*.5+.5,0,1)*255);
+    if(!probeOnly){vox[j]=enc(emission[q]);lpv[j]=enc(front[q]);}pr[j]=enc(probe[q]);dir[j]=Math.round(clamp(moment[q]*.5+.5,0,1)*255);
   }
-  vox[k*4+3]=occ[k]?255:0;lpv[k*4+3]=pr[k*4+3]=occ[k]?0:255;dir[k*4+3]=255;
+  if(!probeOnly){vox[k*4+3]=occ[k]?255:0;lpv[k*4+3]=occ[k]?0:255;}pr[k*4+3]=occ[k]?0:255;dir[k*4+3]=255;
  }
  return{vox,lpv,pr,dir,stats:{surfels,occupied,emitting,maxFlux,activeLPV,activeProbe,probeRays,probeHits}};
 }
@@ -214,8 +216,8 @@ if(uGI>0){vec3 giNormal=normalize(inverseTransformDirection(normal,viewMatrix));
    finally{renderer.setRenderTarget(previous);renderer.setClearColor(color,alpha);renderer.autoClear=auto;renderer.setViewport(viewport);renderer.setScissor(scissor);renderer.setScissorTest(scissorTest);}
    const raw=Array.from({length:3},()=>new Uint8Array(SIZE*SIZE*4));
    for(let i=0;i<3;i++)renderer.readRenderTargetPixels(rt,0,0,SIZE,SIZE,raw[i],undefined,i);
-   const v=buildRadianceVolumes({positions:raw[0],normals:raw[1],flux:raw[2],origin:uniforms.uGIOrigin.value.toArray(),extent:uniforms.uGIExtent.value.toArray(),groundHeight});
-   for(const [t,a] of [[voxel,v.vox],[lpv,v.lpv],[pr,v.pr],[di,v.dir]]){t.image.data.set(a);t.needsUpdate=true;}
+   const v=buildRadianceVolumes({positions:raw[0],normals:raw[1],flux:raw[2],origin:uniforms.uGIOrigin.value.toArray(),extent:uniforms.uGIExtent.value.toArray(),groundHeight,mode});
+   for(const [t,a] of (mode==='ddgi'?[[pr,v.pr],[di,v.dir]]:[[voxel,v.vox],[lpv,v.lpv],[pr,v.pr],[di,v.dir]])){t.image.data.set(a);t.needsUpdate=true;}
    Object.assign(stats,v.stats,{updates:stats.updates+1,active:v.stats.surfels>0,reason:'actual RSM + local 3D volume',captureSize:SIZE,grid:N,ms:performance.now()-now});
    uniforms.uGI.value=stats.active?MODE[mode]:0;
   }catch(e){reset('GI capture failed: '+String(e?.message||e));}

@@ -18,11 +18,12 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  function freeChoice(){const aircraft=$('aircraft').value;return {departure:$('departure').value,aircraft,mode:aircraft==='concorde'?'accessible':mode(),fdm:isJsb()?'jsbsim':null,weather:$('weather-select')?.value??'clear',light:$('light-select')?.value??'day'}}
  function missionChoice(){const mission=engine.currentMission(store.state);const aircraft=mission.allowedAircraft.includes($('aircraft').value)?$('aircraft').value:mission.recommendedAircraft;return {departure:mission.departure,aircraft,mode:mode(),weather:mission.weather,light:mission.light}}
  const choice=()=>ui.story?missionChoice():freeChoice();
- const makeState=async opts=>{const f=opts.fdm==='jsbsim'?await flight.spawnAc07(opts):flight.spawn(opts);f.cam='cockpit';f.zoom=1;return f};
+ const choiceKey=()=>JSON.stringify([ui.story,choice()]);
+ const makeState=async opts=>{await session?.prepareAircraft?.(opts.aircraft);const f=opts.fdm==='jsbsim'?await flight.spawnAc07(opts):flight.spawn(opts);f.cam='cockpit';f.zoom=1;return f};
  const env=opts=>({weather:opts.weather??'clear',light:opts.light??'day'});
  async function preview(){
   limitFdm();if(!session||active||busy)return;
-  const seq=++previewSeq,opts=choice();try{const next=await makeState(opts);if(seq!==previewSeq||busy||active){flight.disposeState(next);return}current=next;session.setEnvironment(env(opts));session.reset(current)}catch(err){if(seq===previewSeq)notice('Preview unavailable: '+err.message)}
+  const seq=++previewSeq,opts=choice();$('start').disabled=true;ui.notice('Preparing selected aircraft…');try{const next=await makeState(opts);if(seq!==previewSeq||busy||active){flight.disposeState(next);return}current=next;session.setEnvironment(env(opts));session.reset(current);ui.notice(pendingNotice)}catch(err){if(seq===previewSeq)ui.notice('Aircraft unavailable. Retry with Take Flight or select another aircraft. '+err.message)}finally{if(seq===previewSeq&&!active&&!busy)$('start').disabled=false}
  }
  function stop(outcome='ended'){
   if(current&&active)journal.finalize(current,outcome);
@@ -33,21 +34,22 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   if(ui.story&&store.owned&&store.state.status==='active'&&store.check()){
    engine.resetSortie(store.state);store.save();
   }
-  stop();if(store.owned)store.relinquish();ui.updateMenu();
+  stop();if(store.owned)store.relinquish();ui.updateMenu();void preview();
  }
  async function start(){
   if(!session||active||busy)return;
   // AudioContext unlock must be invoked on the click stack, before Web Locks.
   try{onStart()}catch{}
-  busy=true;++previewSeq;$('start').disabled=true;
+  busy=true;++previewSeq;$('start').disabled=true;let retryPreview=false;const initialKey=choiceKey();
   try{
-   if(!ui.story){const opts=freeChoice();current=await makeState(opts);session.setEnvironment(env(opts));session.reset(current);journal.start();active=true;ui.setRunning(true);session.start();return}
+   if(!ui.story){const opts=freeChoice(),key=choiceKey(),next=await makeState(opts);if(choiceKey()!==key){flight.disposeState(next);retryPreview=true;return}current=next;session.setEnvironment(env(opts));session.reset(current);journal.start();active=true;ui.setRunning(true);session.start();return}
    if(store.state.status==='finished'&&!restartArmed){restartArmed=true;notice('Restart clears the saved story. Select RESTART STORY once more to confirm.');return}
    if(!await store.acquire()){ui.updateMenu();return}
+   if(!ui.story){store.relinquish();retryPreview=true;return}
    if(!store.check()){store.relinquish();ui.updateMenu();return}
    if(store.state.status==='finished'){
     if(!store.restart()){store.relinquish();return}
-    restartArmed=false;store.relinquish();ui.updateMenu();preview();return
+    restartArmed=false;store.relinquish();ui.updateMenu();retryPreview=true;return
    }
    const s=store.state;
    if(s.status==='day-complete'||s.status==='leg-complete'){
@@ -55,21 +57,21 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
     // Chapter advancement commits the new briefing before starting any flight.
     // The pilot can read the dispatch, change simulation mode and review
     // conditions. Only a separate Begin Sortie action starts the clock.
-    if(advanced&&store.save()){store.relinquish();ui.updateMenu();preview();return}
+    if(advanced&&store.save()){store.relinquish();ui.updateMenu();retryPreview=true;return}
     store.relinquish();ui.updateMenu();return
    }
    if(s.status==='active')engine.resetSortie(s);
    // The recommendation changes only with mission identity, not a retry.
    ui.updateMenu();
-   const opts=missionChoice(),launch=engine.startSortie(s,{aircraft:opts.aircraft});
+   const opts=missionChoice(),key=choiceKey();await session.prepareAircraft(opts.aircraft);if(choiceKey()!==key){store.relinquish();retryPreview=true;return}const launch=engine.startSortie(s,{aircraft:opts.aircraft});
    if(!launch){store.relinquish();return}
    current=await makeState({...opts,...launch,mode:opts.mode});
    const observed=engine.updateSortie(s,current);
    if(observed.failed){store.save();store.relinquish();ui.updateMenu();notice(observed.reason);return}
    if(!store.save()){store.relinquish();ui.updateMenu();return}
    session.setEnvironment(env(launch));session.reset(current);journal.start();active=true;ui.setRunning(true);ui.observe(current);session.start();
-  }catch(err){notice('Sortie could not start: '+String(err?.message||err));if(active)stop();if(store.owned)store.relinquish()}
-  finally{busy=false;$('start').disabled=false}
+  }catch(err){ui.notice('Sortie could not start: '+String(err?.message||err));if(active)stop();if(store.owned)store.relinquish()}
+  finally{busy=false;$('start').disabled=false;if(!active&&(retryPreview||choiceKey()!==initialKey))void preview()}
  }
  function observe(state){
   current=state;if(!active)return;
@@ -80,7 +82,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
     const saved=store.save();
     if(!saved)notice('This sortie could not be saved because the stored story changed.');
     stop(result.legCompleted?'landed':state.phase==='crashed'?'crashed':'ended');
-    store.relinquish();ui.updateMenu();return
+    store.relinquish();ui.updateMenu();void preview();return
    }
    ui.observe(state);
   }else if(state.phase==='crashed'){journal.finalize(state,'crashed')}

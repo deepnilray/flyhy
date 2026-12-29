@@ -1,0 +1,103 @@
+[
+  {
+    "name": "auto 4GB mobile cold prop and low quality policy",
+    "pass": true,
+    "data": {
+      "aircraft": "prop",
+      "visual": "prop",
+      "interior": true,
+      "ready": [
+        "prop"
+      ],
+      "active": false,
+      "failed": false,
+      "mode": "WebGL2",
+      "tier": "low",
+      "policy": {
+        "tier": "low",
+        "maximum": "low",
+        "reason": "software WebGL",
+        "changes": 0,
+        "last": null,
+        "sampleCount": 0
+      },
+      "sourceBytes": 1286680,
+      "parses": 4,
+      "fdm": null,
+      "loadingHidden": true,
+      "requests": [
+        "/assets/scenery/red-cottage.glb",
+        "/assets/scenery/young-spruce.glb",
+        "/assets/scenery/silver-birch.glb",
+        "/assets/scenery/wooden-jetty.glb"
+      ]
+    }
+  },
+  {
+    "name": "failed aircraft preserves previous view and low-tier policy",
+    "pass": true,
+    "data": {
+      "aircraft": "prop",
+      "visual": "prop",
+      "interior": true,
+      "ready": [
+        "prop"
+      ],
+      "active": false,
+      "failed": false,
+      "mode": "WebGL2",
+      "tier": "low",
+      "policy": {
+        "tier": "low",
+        "maximum": "low",
+        "reason": "software WebGL",
+        "changes": 0,
+        "last": null,
+        "sampleCount": 0
+      },
+      "sourceBytes": 2688672,
+      "parses": 5,
+      "fdm": null,
+      "loadingHidden": true
+    }
+  },
+  {
+    "name": "retry true Concorde cockpit, no duplicate good asset, zero page errors",
+    "pass": true,
+    "data": {
+      "aircraft": "concorde",
+      "visual": "concorde",
+      "interior": true,
+      "ready": [
+        "prop",
+        "concorde"
+      ],
+      "active": true,
+      "failed": false,
+      "mode": "WebGL2",
+      "tier": "low",
+      "policy": {
+        "tier": "low",
+        "maximum": "low",
+        "reason": "software WebGL",
+        "changes": 0,
+        "last": null,
+        "sampleCount": 1
+      },
+      "sourceBytes": 3804044,
+      "parses": 6,
+      "fdm": null,
+      "loadingHidden": true,
+      "requests": [
+        "/assets/scenery/red-cottage.glb",
+        "/assets/scenery/young-spruce.glb",
+        "/assets/scenery/silver-birch.glb",
+        "/assets/scenery/wooden-jetty.glb",
+        "/assets/aircraft/concorde.glb",
+        "/assets/aircraft/concorde-cockpit.glb",
+        "/assets/aircraft/concorde-cockpit.glb"
+      ],
+      "errors": []
+    }
+  }
+]

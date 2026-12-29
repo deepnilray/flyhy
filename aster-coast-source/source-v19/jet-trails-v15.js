@@ -2,9 +2,8 @@ import * as T from './vendor/three.module.min.js';
 import {condensation} from './jet.js';
 const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 export function makeJetContrails(){
- const root=new T.Group();root.name="Earth-fixed engine ice wakes";const MAX=160,pos=new Float32Array(MAX*4*2*3),uv=new Float32Array(MAX*4*2*2),opacity=new Float32Array(MAX*4*2),idx=[];
- for(let e=0;e<4;e++){const off=e*MAX*2;for(let j=0;j<MAX-1;j++){const a=off+j*2,b=a+2;idx.push(a,b,a+1,a+1,b,b+1)}}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3).setUsage(T.DynamicDrawUsage));g.setAttribute('uv',new T.BufferAttribute(uv,2).setUsage(T.DynamicDrawUsage));g.setAttribute('aFade',new T.BufferAttribute(opacity,1).setUsage(T.DynamicDrawUsage));g.setIndex(idx);
+ const root=new T.Group();root.name="Earth-fixed engine ice wakes";const MAX=160,pos=new Float32Array(MAX*4*2*3),uv=new Float32Array(MAX*4*2*2),opacity=new Float32Array(MAX*4*2),idx=new Uint16Array(4*(MAX-1)*6),slots=new Uint16Array(4),previousSlots=new Uint16Array(4);
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3).setUsage(T.DynamicDrawUsage));g.setAttribute('uv',new T.BufferAttribute(uv,2).setUsage(T.DynamicDrawUsage));g.setAttribute('aFade',new T.BufferAttribute(opacity,1).setUsage(T.DynamicDrawUsage));g.setIndex(new T.BufferAttribute(idx,1).setUsage(T.DynamicDrawUsage));g.setDrawRange(0,0);
  let mat=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{uSun:{value:new T.Vector3(.4,.7,.3)},uTime:{value:0}},vertexShader:`varying vec2 vUv;varying float vFade;attribute float aFade;varying vec3 vP;void main(){vUv=uv;vFade=aFade;vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`varying vec2 vUv;varying float vFade;varying vec3 vP;uniform vec3 uSun;uniform float uTime;
  float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
@@ -15,14 +14,30 @@ export function makeJetContrails(){
  }`});
  let mesh=new T.Mesh(g,mat);mesh.frustumCulled=false;mesh.visible=false;mesh.renderOrder=4;root.add(mesh);
  let trails=[[],[],[],[]],last=null,lastEmit=-Infinity,reset=false,stats={active:false,points:0,temperature:null,strength:0};let end=new T.Vector3(),sideVec=new T.Vector3(),tan=new T.Vector3(),camVec=new T.Vector3(),p0=new T.Vector3(),p1=new T.Vector3(),p2=new T.Vector3();
- function clear(){trails=[[],[],[],[]];last=null;lastEmit=-Infinity;mesh.visible=false;stats.points=0;reset=true;}
+ function clear(){trails=[[],[],[],[]];last=null;lastEmit=-Infinity;mesh.visible=false;g.setDrawRange(0,0);slots.fill(0);previousSlots.fill(0);stats.points=0;stats.active=false;stats.submittedTriangles=stats.updatedSlots=0;reset=true;}
+ // Dense indices contain only live strips, plus exactly one terminal zero-fade
+ // node. The original terminal segment is preserved: removing it entirely
+ // could alter the tail fade. Nothing beyond it can contribute a fragment.
+ function indexVisible(){
+  if(slots.every((v,i)=>v===previousSlots[i]))return;
+  let count=0;for(let e=0;e<4;e++){const off=e*MAX*2;for(let j=0;j<slots[e]-1;j++){const a=off+j*2,b=a+2;idx[count++]=a;idx[count++]=b;idx[count++]=a+1;idx[count++]=a+1;idx[count++]=b;idx[count++]=b+1;}}
+  previousSlots.set(slots);g.setDrawRange(0,count);if(count){g.index.clearUpdateRanges();g.index.addUpdateRange(0,count);g.index.needsUpdate=true;}
+ }
  function update(f,plane,camera,weather,sun,detail='high'){const engines=f.aircraft==='concorde'?4:2;
   let c=condensation(f,weather),time=f.time||0;stats.temperature=c.temp;stats.strength=c.strength;
   if(last!==null&&(time<last.time-.001||Math.hypot(plane.position.x-last.x,plane.position.y-last.y,plane.position.z-last.z)>1100))clear();
   const step=detail==='low'?.72:.68,limit=detail==='low'?72:MAX;
-  plane.updateMatrixWorld(true);
-  for(let e=0;e<4;e++){
-   if(e>=engines){opacity.fill(0,e*MAX*2,(e+1)*MAX*2);continue;}
+  slots.fill(0);
+  // No history and no possible condensation: no hidden airframe traversal,
+  // geometry writes, shader updates or buffer upload requests. Keep the time
+  // and last position so later live wakes seed exactly as before.
+  if(f.aircraft==='prop'||(c.strength<=.015&&!trails.some(t=>t.length))){
+   if(f.aircraft==='prop'&&trails.some(t=>t.length))clear();
+   last={x:plane.position.x,y:plane.position.y,z:plane.position.z,time};indexVisible();mesh.visible=false;
+   Object.assign(stats,{active:false,points:0,model:'bounded world-fixed engine ice ribbons with 3D curl advection',nodeLimit:limit*engines,maxWidth:13.13,submittedTriangles:0,updatedSlots:0});return;
+  }
+  plane.updateWorldMatrix(true,false);
+  for(let e=0;e<engines;e++){
    end.fromArray(plane.userData.assetAnchors?.exhaust?.[e]??[e===0?-1.18:1.18,.51,2.80]).applyMatrix4(plane.matrixWorld);
    let tr=trails[e];if(c.strength>.015&&f.aircraft!=='prop'&&time-lastEmit>=step-.001){
     if(tr.length===0&&last===null){ // High-air-start represents an aircraft already cruising.
@@ -33,7 +48,7 @@ export function makeJetContrails(){
    while(tr.length&&(time-tr[0].t>tr[0].life||tr.length>=limit))tr.shift();
    const live=c.strength>.015&&tr.length>0&&f.aircraft!=='prop',nodes=live?tr.concat([{p:end,t:time,s:c.strength,life:c.life}]):tr.slice();
    // Render newest to oldest. Segment whose age exceeds life is transparent.
-   nodes.reverse();for(let j=0;j<MAX;j++){
+   nodes.reverse();slots[e]=nodes.length?Math.min(MAX,nodes.length+1):0;for(let j=0;j<slots[e];j++){
     const q=nodes[Math.min(j,nodes.length-1)],old=nodes[Math.min(j+1,nodes.length-1)],young=nodes[Math.min(j-1<0?0:j-1,nodes.length-1)];
     const i=(e*MAX+j)*2;
     if(!q){for(let k=0;k<2;k++){opacity[i+k]=0;pos.fill(0,(i+k)*3,(i+k)*3+3)}continue}
@@ -50,9 +65,10 @@ export function makeJetContrails(){
   if(c.strength>.015&&f.aircraft!=='prop'&&time-lastEmit>=step-.001)lastEmit=time;
   last={x:plane.position.x,y:plane.position.y,z:plane.position.z,time};
   mat.uniforms.uSun.value.copy(sun);mat.uniforms.uTime.value=time;
-  for(const key of ['position','uv','aFade'])g.attributes[key].needsUpdate=true;
+  indexVisible();
   mesh.visible=trails.some(t=>t.length>=2)&&f.aircraft!=='prop';
-  stats.active=mesh.visible;stats.points=trails.reduce((n,t)=>n+t.length,0);stats.model="bounded world-fixed engine ice ribbons with 3D curl advection";stats.nodeLimit=limit*engines;stats.maxWidth=13.13;
+  if(mesh.visible)for(const key of ['position','uv','aFade']){const a=g.attributes[key];a.clearUpdateRanges();for(let e=0;e<engines;e++)if(slots[e])a.addUpdateRange(e*MAX*2*a.itemSize,slots[e]*2*a.itemSize);a.needsUpdate=true;}
+  stats.active=mesh.visible;stats.points=trails.reduce((n,t)=>n+t.length,0);stats.model="bounded world-fixed engine ice ribbons with 3D curl advection";stats.nodeLimit=limit*engines;stats.maxWidth=13.13;stats.submittedTriangles=mesh.visible?g.drawRange.count/3:0;stats.updatedSlots=slots.reduce((n,v)=>n+v,0);
  }
  return{root,update,clear,info:()=>({...stats})};
 }

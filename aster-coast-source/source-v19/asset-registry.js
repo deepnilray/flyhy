@@ -64,7 +64,7 @@ export class AssetRegistry{
   let key=rec.url??rec.embedded;
   let source=this.sources.get(key);
   if(!source){
-   source={promise:null,bytes:0,parses:0};
+   source={promise:null,bytes:0,parses:0,state:'loading'};
    source.promise=(async()=>{
     let b;
     if(rec.url){if(typeof this.fetcher!=='function')throw Error('No local fetch available');const r=await this.fetcher(rec.url);if(!r.ok)throw Error('Asset fetch '+r.status+' '+id);b=await r.arrayBuffer();}
@@ -82,7 +82,7 @@ export class AssetRegistry{
     if(!gltf.scene)throw Error('GLB contains no default scene');
     gltf.scene.updateMatrixWorld(true);
     return {gltf,sha256};
-   })();
+   })().then(result=>{source.state='ready';return result},error=>{source.state='failed';throw error});
    this.sources.set(key,source);
   }
   entry.promise=source.promise.then(async result=>{
@@ -91,6 +91,7 @@ export class AssetRegistry{
   }).catch(error=>{entry.state='failed';entry.error=String(error?.message||error);throw error});
   return entry.promise;
  }
+ retryFailed(id){const rec=this.manifest.get(id),entry=this.entries.get(id);if(rec&&entry?.state==='failed'){this.entries.delete(id);const key=rec.url??rec.embedded,source=this.sources.get(key);const trusted=[...this.entries].some(([other,e])=>{const a=this.manifest.get(other);return e.state==='ready'&&(a.url??a.embedded)===key;});if(source?.state==='failed'||(!trusted&&entry.error?.includes('GLB SHA-256 mismatch')))this.sources.delete(key);}return this.load(id)}
  async preload(ids=[...this.manifest.keys()]){await Promise.all(ids.map(id=>this.load(id)));return this.info();}
  _ready(id){const e=this.entries.get(id);if(e?.state!=='ready')throw Error('Asset not ready: '+id+' (await registry.preload first)');return e.result;}
  provenance(id){const a=this.manifest.get(id);if(!a)throw Error('Unknown asset '+id);const {source,license,author,sha256,url}=a;return {id,source,license,author:author??null,sha256:sha256??null,url:url??null,embedded:!url};}

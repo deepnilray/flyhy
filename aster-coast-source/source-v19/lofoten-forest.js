@@ -172,7 +172,7 @@ export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null
  // follows the exact rendered terrain samples at centre and perimeter.
  const MAX_ROOTS=260,ROOT_SEG=8,rootPositions=new Float32Array(MAX_ROOTS*ROOT_SEG*9),rootRadius=new Float32Array(MAX_ROOTS*ROOT_SEG*3);
  const rootGeo=new T.BufferGeometry();rootGeo.setAttribute('position',new T.BufferAttribute(rootPositions,3).setUsage(T.DynamicDrawUsage));rootGeo.setAttribute('rootRadius',new T.BufferAttribute(rootRadius,1).setUsage(T.DynamicDrawUsage));rootGeo.setDrawRange(0,0);
- const rootMat=new T.ShaderMaterial({uniforms:{uDark:{value:new T.Vector3(.036,.054,.032)}},vertexShader:`attribute float rootRadius;varying float vR;void main(){vR=rootRadius;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform vec3 uDark;varying float vR;void main(){float a=.21*pow(max(0.,1.-vR),1.30);if(a<.003)discard;gl_FragColor=vec4(uDark,a);
+ const rootMat=new T.ShaderMaterial({uniforms:{uDark:{value:new T.Vector3(.036,.054,.032)}},vertexShader:`attribute float rootRadius;varying float vR;void main(){vR=rootRadius;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform vec3 uDark;varying float vR;void main(){float a=.21*pow(max(0.,1.-vR),1.30);if(a<.003)discard;gl_FragColor=vec4(0.,0.,0.,a);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`,transparent:true,depthWrite:false,side:T.DoubleSide});

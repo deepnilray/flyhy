@@ -17,3 +17,11 @@ Startup optimization: skip the hidden preliminary render (185 draw calls, 380,16
 Automatic quality selection starts unknown devices at Medium, known low-resource/software devices at Low, promotes only after sustained measured cadence, and downgrades with hysteresis. No hardware signals leave the browser; explicit quality query parameters remain available.
 
 Effect 8: baked local roof-edge vertex visibility reduces indirect illumination near existing overhangs; actual Helle before/after frames show local shade, no new draw objects or textures. See source verification.
+
+Performance and cockpit consolidation:
+- Selected aircraft only: prop cold-start GLB traffic drops from 7,976,504 to 1,286,680 bytes (83.9%). Other models load only when selected; obsolete requests and failures have tested recovery.
+- Deduplicated exact geography payloads: cold JavaScript payload 18,110,750 to 14,024,574 bytes (22.6%), 16 identical strings, with unchanged terrain.
+- Cached HUD/input work: zero recurring idle/paused mutations in deterministic regression; active HUD mutations 1,104 to 12. No change to flight stepping or audio.
+- Active contrail strips use 124 instead of 1,272 triangles in a matched frame; framebuffer identical.
+- Corrected passive material glow, mapped water/land bounce, moon below horizon and existing cloud optical paths, without new default draw objects. Optional DDGI skips unused volume diffusion and uploads.
+- Larger separate analog pitch/bank, throttle and rudder; traditional pull-back pitch, Wide cockpit retained, optional clear view, gamepad response/deadzone. Verified actual simultaneous mobile controls. Additional quarter-resolution cloud prototype and terrain-depth occlusion are not included: further integration or performance evidence required.

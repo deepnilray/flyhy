@@ -84,8 +84,8 @@ export function makeGrassTouchMap(){
 const vert=`
 attribute vec3 aRoot,aTint,aGroundNormal;attribute vec4 aStyle;attribute float aSeed;
 uniform float uTime,uRange,uWet,uSnow,uSeason,uWind,uSunPower,uSkyPower,uQuality;
-uniform vec3 uSun,uSky,uHorizon;uniform sampler2D uTouch;uniform vec4 uTouchRect;
-varying vec2 vUV;varying vec3 vColor;varying float vFade,vFlex,vFrost,vSeed;
+uniform vec3 uSun,uSky,uHorizon,uSurfaceSky,uSurfaceGround,uSurfaceSunColor;uniform sampler2D uTouch;uniform vec4 uTouchRect;
+varying vec2 vUV;varying vec3 vColor,vLight;varying float vFade,vFlex,vFrost,vSeed;
 void main(){
  float h=uv.y,s=h*h,angle=aStyle.z,cs=cos(angle),sn=sin(angle);vec2 local=mat2(cs,-sn,sn,cs)*position.xz*aStyle.y;
  vec3 pt=aRoot+vec3(local.x,position.y*aStyle.x,local.y);
@@ -105,22 +105,24 @@ void main(){
  vec3 view=normalize(cameraPosition-aRoot);float trans=pow(max(0.,dot(-view,uSun)),2.)*.20*max(0.,uSun.y);
  vec3 albedo=aTint*mix(vec3(1.09,.83,.50),vec3(.91,1.06,.83),1.-uSeason);
  albedo*=mix(.68,1.10,h);albedo=mix(albedo,vec3(.57,.62,.66),uSnow*mix(.70,.30,h));
- float illum=(.18+.25*max(0.,gn.y))*uSkyPower*.63+(.12*sun+.105*wrap+trans*.48)*uSunPower;
+ // Lambert diffuse irradiance from the live SH and direct beam. Modest
+ // two-sided leaf transmission is still entirely incident-light dependent.
+ vLight=max(vec3(0.),mix(uSurfaceGround,uSurfaceSky,.5+.5*n.y)+uSurfaceSunColor*uSunPower*(.72*sun+.16*wrap+trans*.48))*.318309886;
  float dist=length(cameraPosition-aRoot);
- vColor=albedo*max(.055,illum)*(1.-uWet*.18);
- vColor=mix(vColor,aTint*max(.12,.54*uSkyPower),smoothstep(14.,48.,dist)*.30);vFrost=uSnow;vFlex=h;vSeed=aSeed;vFade=(1.-smoothstep(uRange*.54,uRange,dist))*smoothstep(.55,1.8,dist);
+ vColor=albedo*(1.-uWet*.18);
+ vColor=mix(vColor,aTint,smoothstep(14.,48.,dist)*.30);vFrost=uSnow;vFlex=h;vSeed=aSeed;vFade=(1.-smoothstep(uRange*.54,uRange,dist))*smoothstep(.55,1.8,dist);
  // Atlas cell is inset to avoid mip bleed across 4x2 variants.
  vec2 cell=vec2(mod(aStyle.w,4.),floor(aStyle.w/4.));vUV=(cell+mix(vec2(.035),vec2(.965),uv))/vec2(4.,2.);
  gl_Position=projectionMatrix*viewMatrix*vec4(pt,1.);
 }`;
 const frag=`
-uniform sampler2D uGrassAtlas;varying vec2 vUV;varying vec3 vColor;varying float vFade,vFlex,vFrost,vSeed;
+uniform sampler2D uGrassAtlas;varying vec2 vUV;varying vec3 vColor,vLight;varying float vFade,vFlex,vFrost,vSeed;
 void main(){vec4 a=texture2D(uGrassAtlas,vUV);float cutoff=mix(.47,.34,smoothstep(.4,.9,vFade));
  if(a.a<cutoff||vFade<.004)discard;
  float d=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(vFade<.98&&d>vFade)discard;
  vec3 col=vColor*mix(.67,1.18,a.r)*mix(vec3(.83,.91,.77),vec3(1.13,1.17,1.02),smoothstep(.28,1.,vFlex));col=mix(col,vec3(.58,.63,.68),vFrost*.16*smoothstep(.4,.95,vFlex));
  float petal=max(a.g,a.b)*(1.-vFrost)*smoothstep(.34,.88,vFade);vec3 petalColor=mix(vec3(.48,.35,.075),vec3(.60,.62,.48),a.b/max(.001,a.g+a.b));col=mix(col,petalColor,petal*.82);
- gl_FragColor=vec4(col,1.);
+ gl_FragColor=vec4(col*vLight,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;
@@ -135,12 +137,12 @@ function geometry(rows){
 }
 export function makeGrassCards({surfaceHeight,obstacleTop,atmo,cover,isExactLand}){
  const group=new T.Group();group.name='Procedural alpha-cutout X-card meadow chunks';
- const atlas=makeGrassAtlas(),roads=makeGrassRoadGuard(),touch=makeGrassTouchMap(),uniforms={uGrassAtlas:{value:atlas.texture},uTime:atmo.u.uTime,uRange:{value:30},uWet:atmo.u.uWetness??{value:0},uSnow:atmo.u.uSnowCover??{value:0},uSeason:{value:0},uWind:{value:1},uSun:atmo.u.uSun,uSky:atmo.u.uZenith,uHorizon:atmo.u.uHorizon,uSunPower:{value:1},uSkyPower:{value:1},uQuality:{value:1},uTouch:{value:touch.texture},uTouchRect:{value:touch.rect}};
+ const atlas=makeGrassAtlas(),roads=makeGrassRoadGuard(),touch=makeGrassTouchMap(),uniforms={uGrassAtlas:{value:atlas.texture},uTime:atmo.u.uTime,uRange:{value:30},uWet:atmo.u.uWetness??{value:0},uSnow:atmo.u.uSnowCover??{value:0},uSeason:{value:0},uWind:{value:1},uSun:atmo.u.uSun,uSky:atmo.u.uZenith,uHorizon:atmo.u.uHorizon,uSurfaceSky:atmo.u.uSurfaceSky,uSurfaceGround:atmo.u.uSurfaceGround,uSurfaceSunColor:atmo.u.uSurfaceSunColor,uSunPower:{value:1},uSkyPower:{value:1},uQuality:{value:1},uTouch:{value:touch.texture},uTouchRect:{value:touch.rect}};
  const mat=new T.ShaderMaterial({uniforms,vertexShader:vert,fragmentShader:frag,side:T.DoubleSide,depthWrite:true,transparent:false});
  const ROOT_CAP=240,contactGeo=new T.InstancedBufferGeometry();contactGeo.setAttribute('position',new T.Float32BufferAttribute([-1,0,-1,1,0,-1,1,0,1,-1,0,1],3));contactGeo.setIndex([0,2,1,0,3,2]);
  const cRoot=new T.InstancedBufferAttribute(new Float32Array(ROOT_CAP*3),3).setUsage(T.DynamicDrawUsage),cNormal=new T.InstancedBufferAttribute(new Float32Array(ROOT_CAP*3),3).setUsage(T.DynamicDrawUsage),cSize=new T.InstancedBufferAttribute(new Float32Array(ROOT_CAP),1).setUsage(T.DynamicDrawUsage);
  contactGeo.setAttribute('cRoot',cRoot);contactGeo.setAttribute('cNormal',cNormal);contactGeo.setAttribute('cSize',cSize);contactGeo.instanceCount=0;
- const contactMat=new T.ShaderMaterial({vertexShader:`attribute vec3 cRoot,cNormal;attribute float cSize;varying vec2 vDisc;varying float vFade;void main(){vDisc=position.xz;vec2 p=position.xz*cSize;float dy=-(cNormal.x*p.x+cNormal.z*p.y)/max(.45,cNormal.y);vec3 w=cRoot+vec3(p.x,dy+.073,p.y);vFade=1.-smoothstep(5.,12.,distance(cameraPosition,cRoot));gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,fragmentShader:`varying vec2 vDisc;varying float vFade;void main(){float a=.13*max(0.,1.-dot(vDisc,vDisc));a*=a*7.0*vFade;if(a<.003)discard;gl_FragColor=vec4(.034,.049,.026,a);
+ const contactMat=new T.ShaderMaterial({vertexShader:`attribute vec3 cRoot,cNormal;attribute float cSize;varying vec2 vDisc;varying float vFade;void main(){vDisc=position.xz;vec2 p=position.xz*cSize;float dy=-(cNormal.x*p.x+cNormal.z*p.y)/max(.45,cNormal.y);vec3 w=cRoot+vec3(p.x,dy+.073,p.y);vFade=1.-smoothstep(5.,12.,distance(cameraPosition,cRoot));gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,fragmentShader:`varying vec2 vDisc;varying float vFade;void main(){float a=.13*max(0.,1.-dot(vDisc,vDisc));a*=a*7.0*vFade;if(a<.003)discard;gl_FragColor=vec4(0.,0.,0.,a);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`,transparent:true,depthWrite:false,side:T.DoubleSide});

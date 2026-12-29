@@ -9,9 +9,10 @@ export const shortestAngleDelta = (from, to) => {
 };
 const POS = ['x','y','z','pitch','vertical','speed','rpm','time','controlRoll','controlPitch'];
 const ANGLES=['heading','roll'];
+const SNAPSHOT_KEYS=[...POS,...ANGLES,'near'];
 const snapshot = state => {
   const pose={phase:state.phase};
-  for(const k of [...POS,...ANGLES,'near'])if(Number.isFinite(state[k]))pose[k]=state[k];
+  for(const k of SNAPSHOT_KEYS)if(Number.isFinite(state[k]))pose[k]=state[k];
   return pose;
 };
 export function interpolatePose(previous,current,alpha,canInterpolate){
