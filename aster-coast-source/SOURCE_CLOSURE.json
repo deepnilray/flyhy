@@ -6,8 +6,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 9468,
-    "sha256": "ad8cce3c8498d6fab91c7f057f2e4a948ae83b0ec1d8764d3ab2bd1a543b912c"
+    "bytes": 9583,
+    "sha256": "07cd6c19d7af03a18a49f15b783419b3dba81796cbaa2c98e614b2526f5a1ed0"
   },
   {
     "path": "package-lock.json",
@@ -361,8 +361,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 5043,
-    "sha256": "19664b4b14f3ab252653f3d86e5b363ac33da18c393eabc5dac069533c8061a8"
+    "bytes": 5074,
+    "sha256": "c7185c33ad8dc9c3b71a29f9138b8ae6884167a3250e929320738551f8a01a0d"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1301,8 +1301,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 26987,
-    "sha256": "54562d58d44fddfc4ecebf61d2651d1529731b5a5498416abe615f71c99198e7"
+    "bytes": 28350,
+    "sha256": "5611b8d7827ddb17b48a55b51ccd4e2314d13f9f673964db2f078f783b1ebd87"
   },
   {
     "path": "src/ui/flight-chart.css",
@@ -1316,8 +1316,8 @@
   },
   {
     "path": "src/ui/hud.js",
-    "bytes": 4953,
-    "sha256": "ca886d200ccca64b829101e21bf5b8024c9b6005a5bdb90bcd180cec3f206ff1"
+    "bytes": 5302,
+    "sha256": "cce1aaaef6b713c635744e660c26907c1d40cf345a72f4bc9507f18bcd9cd230"
   },
   {
     "path": "src/ui/offline-story.css",
@@ -1351,8 +1351,8 @@
   },
   {
     "path": "tests/android-controls-contracts.mjs",
-    "bytes": 5128,
-    "sha256": "b876155e7998ca72ae7fbdd876b37c492cbdc9c65265189609aa376d54661f44"
+    "bytes": 5842,
+    "sha256": "d8228c49252618953ba9133909c146fafa261a115c746dc5ad3e051f49e5a570"
   },
   {
     "path": "tests/android-controls-production.py",
@@ -1363,6 +1363,11 @@
     "path": "tests/android-input-browser.py",
     "bytes": 5312,
     "sha256": "621defad55eadeedc4497628d2d435e1cfcbb95ae24e4eed4fb213b7d15cd7e1"
+  },
+  {
+    "path": "tests/attitude-production.py",
+    "bytes": 5652,
+    "sha256": "41fe7dfc68bae4446fa96c8fcb90e425e060c1643a184777babb53cd3ce68720"
   },
   {
     "path": "tests/browser-smoke.cjs",

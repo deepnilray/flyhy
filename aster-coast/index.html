@@ -6,12 +6,12 @@
 <title>Aster Coast</title>
 <link rel="stylesheet" href="./loading-v38.css">
 <script defer src="./loading-cinema-bridge.js"></script>
-  <script type="module" crossorigin src="./assets/index-Ckgp_3WI.js"></script>
+  <script type="module" crossorigin src="./assets/index-DKnLQALo.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/instruments-YO2RFo2U.js">
   <link rel="modulepreload" crossorigin href="./assets/render-terrain-binding-ANuvTvuB.js">
   <link rel="modulepreload" crossorigin href="./assets/world-frame-B7WSkxxu.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module.min-BFWYPU13.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Bc_FJe9r.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-7CfbH4GW.css">
 </head>
 <body>
 <canvas id="scene" aria-label="First person real-terrain cockpit"></canvas>
@@ -22,6 +22,7 @@
  <div><small>V/S · FPM</small><strong id="vs">—</strong></div>
  <div class="trim-instrument"><small>TRIM</small><strong id="trim-state">—</strong></div>
 </header>
+<div class="attitude-status" aria-label="Actual aircraft pitch and bank"><span>PITCH <b id="pitch-readout">—</b></span><span>BANK <b id="bank-readout">—</b></span></div>
 <div class="phase" id="phase">PREFLIGHT</div>
 <div id="warning" class="warning" role="status" hidden></div>
 <div id="pilot-cue" class="pilot-cue" hidden></div>
@@ -29,7 +30,6 @@
 <section class="input-bank left" aria-label="Primary flight controls">
  <div class="stick" data-joystick aria-label="Pitch and bank stick. Pull back to raise the nose. Push forward to lower it. Keyboard W S A D or arrow keys." role="group"><i></i></div>
  <div class="digital-flight" aria-label="Alternative keyboard controls">
- <span id="bank-readout" class="bank-readout">LEVEL</span>
  <button data-control="pitchDown" aria-label="Push forward, nose down">↑</button>
  <div class="roll-buttons"><button data-control="rollLeft" aria-label="Roll left">←</button><button data-control="rollRight" aria-label="Roll right">→</button></div>
  <button data-control="pitchUp" aria-label="Pull back, nose up">↓</button>

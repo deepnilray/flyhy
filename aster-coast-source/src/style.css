@@ -260,3 +260,13 @@ body[data-running=true][data-manual-config=false] .input-bank.config-bank{displa
 .input-bank .rudder-row [data-control=brake][data-engaged=true]{border-color:#efc98c;color:#f8e7bd;box-shadow:inset 0 0 0 1px #efc98c;background:#392b19b0}
 .input-bank .rudder-row [data-control=brake][data-held=true]{background:#c5e8ed;color:#11232d}
 .input-bank .rudder-row [data-control=brake] #brake-state{font-size:9px;color:inherit;line-height:1.1}
+
+/* Follow-up: real-state compact attitude readout, not a synthetic horizon.
+   Always available in Wide/Clear, independent of touch bank visibility. */
+.attitude-status{display:none}
+body[data-running=true] .attitude-status{position:fixed;display:flex;align-items:center;gap:8px;left:50%;transform:translateX(-50%);top:calc(max(7px,env(safe-area-inset-top)) + 48px);z-index:6;white-space:nowrap;padding:4px 7px;border:1px solid #b6d4e348;border-radius:6px;background:#0a1b2388;color:#d2e5eb;font:600 9px ui-monospace,monospace;pointer-events:none;text-shadow:0 1px 3px #081119}
+.attitude-status b{font-size:12px;color:#f0f6fa;font-variant-numeric:tabular-nums;min-width:24px;display:inline-block;text-align:right}
+body[data-running=true] .pilot-cue,body[data-running=true] .warning{top:82px}
+body[data-ground-story=true] .attitude-status{display:none!important}
+@media(max-width:700px) and (orientation:landscape){body[data-running=true] .pilot-cue,body[data-running=true] .warning{top:103px}body[data-running=true] .flight-chart .chart-body{top:73px}}
+@media(pointer:coarse) and (orientation:portrait){body[data-running=true] .attitude-status{top:calc(max(8px,env(safe-area-inset-top)) + 48px);font-size:8px;gap:4px;padding:3px 4px}.attitude-status b{font-size:10px;min-width:20px}body[data-running=true] .pilot-cue,body[data-running=true] .warning{top:165px}}
