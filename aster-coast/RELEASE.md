@@ -4,8 +4,10 @@ Playable engine-rebuild release: [Aster Coast](./index.html). Complete editable 
 
 Changes include measured 1:1 terrain, first-person cockpit, accessible and full civilian flight controls, absolute throttle and larger mobile stick, atmospheric effects 1–5, and the actual solar/ambient-probe corrections. Original Flyhy main-root release and historical versions are preserved.
 
-WebGL2 is required. Regression tests and headless mobile browser replays are recorded in source; physical device performance is not certified. The experimental JSBSim candidate is not selected or bundled until its full integration is qualified.
+WebGL2 is required. Regression tests and headless mobile browser replays are recorded in source; physical device performance is not certified. Optional experimental JSBSim AC-07 is available only in Free Flight → Touring prop → Full physics; Standard remains the default. Native engine is lazy-loaded, with corresponding source and license notices.
 
 Asset licenses, source archives and data provenance are in the corresponding source and asset folders.
 
 Low-mode first-person update: conservative terrain tile frustum culling, with a 4 MiB resident CPU/GPU scratch-index budget. Verified 2.06–13.86% fewer terrain triangles across three matched scenes, preserving visible terrain and all other passes. No overall device FPS guarantee.
+
+Restored original measured Lofoten loading artwork, route, Tektur typography and authentic loading/error indicators; no simulated delay.

@@ -19,7 +19,7 @@ while pending:
    else:raise FileNotFoundError((str(p),ref))
 # Build metadata, explicit data pack references and model provenance;
 # current terrain payload and model binary required by browser runtime.
-extra=['index.html','package.json','package-lock.json','vite.config.js','README.md','scripts/source-closure.py','scripts/extract-current-terrain.mjs','scripts/externalize-assets.py','public/lofoten10m.fdtpack','public/data/FULL_TERRAIN_PROVENANCE.md','public/data/full-terrain-manifest.json','public/data/full-terrain-errors.json','public/data/ridge-residual-manifest.json','public/data/ridge-residual.gz']
+extra=['index.html','package.json','package-lock.json','vite.config.js','README.md','scripts/source-closure.py','scripts/extract-current-terrain.mjs','scripts/externalize-assets.py','public/lofoten10m.fdtpack','public/loading-v38.css','public/loading-relief-v38.webp','public/loading-cinema-bridge.js','public/assets/fonts/Tektur-variable.woff','public/assets/fonts/Tektur-OFL.txt','public/data/FULL_TERRAIN_PROVENANCE.md','public/data/full-terrain-manifest.json','public/data/full-terrain-errors.json','public/data/ridge-residual-manifest.json','public/data/ridge-residual.gz']
 for name in extra:
  p=root/name
  if p.is_file():seen.add(p.resolve())
@@ -39,6 +39,8 @@ for p in (root/'source-v19/vendor').rglob('*'):
  if p.is_file() and ('license' in p.name.lower() or 'upstream' in p.name.lower() or p.name in ['README.md']):seen.add(p.resolve())
 for name in ['public/assets/README.md','public/assets/scenery/SOURCE_MANIFEST.json','public/assets/scenery/CONVERSION_MANIFEST.json','public/assets/scenery/RENDER_MANIFEST.json','source-v19/DEM_PROVENANCE.md','source-v19/DTM_DETAIL_PROVENANCE.md','source-v19/REGION_PROVENANCE.md','source-v19/CAST_PROVENANCE.md','source-v19/CMU_MOTION_NOTICE.md','source-v19/CELESTIAL_PROVENANCE.md','source-v19/OSM_PROVENANCE.md','source-v19/IMAGERY_PROVENANCE.md','source-v19/CONCORDE_LIVE_COCKPIT_REPORT.md','source-v19/ASSET_REGISTRY.md']:
  p=root/name
+ if p.is_file():seen.add(p.resolve())
+for p in (root/'public/fdm').rglob('*'):
  if p.is_file():seen.add(p.resolve())
 manifest=[{'path':str(p.relative_to(root)),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(seen)]
 Path('SOURCE_CLOSURE.json').write_text(json.dumps(manifest,indent=2)+'\n')

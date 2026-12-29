@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<propeller name="AC07 fictional 2.64m prop">
+  <ixx>3.2</ixx>
+  <diameter unit="IN">103.93700787401573</diameter>
+  <numblades>3</numblades>
+  <minpitch>24</minpitch>
+  <maxpitch>24</maxpitch>
+  <table name="C_THRUST" type="internal">
+    <tableData>
+0 0.105
+0.3 0.093
+0.6 0.066
+0.9 0.025
+1.1 0
+1.4 -0.025
+3 -0.04
+</tableData>
+  </table>
+  <table name="C_POWER" type="internal">
+    <tableData>
+0 0.055
+0.3 0.052
+0.6 0.047
+0.9 0.038
+1.1 0.03
+1.4 0.022
+3 0.022
+</tableData>
+  </table>
+</propeller>

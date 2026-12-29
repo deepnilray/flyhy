@@ -15,9 +15,10 @@ function selected(){
  const departure=document.querySelector('#departure').value,aircraft=document.querySelector('#aircraft').value;
  return{departure,aircraft,mode:aircraft==='concorde'?'accessible':document.querySelector('#flight-mode').value};
 }
-document.querySelector('#departure').value=allowed(query.get('departure'),['airport','leknes','coast'],'coast');
+document.querySelector('#departure').value=allowed(query.get('departure'),['airport','leknes','coast','approach-helle','approach-leknes'],'coast');
 document.querySelector('#aircraft').value=allowed(query.get('aircraft'),['jet','prop','concorde'],'jet');
 document.querySelector('#flight-mode').value=allowed(query.get('mode'),['accessible','full'],'accessible');
+document.querySelector('#fdm-engine').value=query.get('fdm')==='jsbsim'?'jsbsim':'standard';
 document.querySelector('#weather-select').value=allowed(query.get('weather'),['clear','maritime','overcast','rain'],'clear');
 document.querySelector('#light-select').value=allowed(query.get('light'),['day','dusk','night'],'day');
 document.querySelector('#retry').addEventListener('click',()=>location.reload());
@@ -27,7 +28,7 @@ async function boot(){
  await flight.prepare({onProgress:p=>hud.status('Verifying terrain '+p.done+' / '+p.total)});
  const audio=createFlightAudio({onError:()=>{}});
  const play=createPlayController({flight,query,onStart:()=>{void audio.unlock()}});
- const initial=play.initialState();
+ const initial=await play.initialState();
  hud.status('Initializing editable Three.js scene and licensed assets…');
  const view=await createRenderer({canvas:document.querySelector('#scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:allowed(query.get('quality'),['low','medium','high'],'low'),...play.initialEnvironment()}});
  flight.setCampaignSurface(view.surfaceHeight);

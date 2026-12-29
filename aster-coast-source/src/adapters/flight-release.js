@@ -11,6 +11,7 @@ async function sha(b){return [...new Uint8Array(await crypto.subtle.digest('SHA-
 export function makeFlightRelease(){
  if(MAP_SCALE!==1||release.a(1)!==1||release.b(1)!==1)throw Error('Solver coordinate contract mismatch');
  let initialized=false,campaignSurface=null;const fullFlight=createFullFlightDynamics(release);
+ const jsb=new WeakMap();let jsbModule;
  const adapter={
   name:'Editable full-flight dynamics + V48 geometry/accessible bridge',
   async prepare({baseURL=document.baseURI,manifest,pack,onProgress}={}){
@@ -34,8 +35,17 @@ export function makeFlightRelease(){
    if(!initialized)throw Error('Prepare terrain before spawning aircraft');
    return mode==='full'?fullFlight.initialize(release.seedFlight(departure,aircraft),release.geometryPolicy):release.N(departure,aircraft,mode);
   },
-  step(state,cmd,dt){if(!initialized)throw Error('Prepare terrain before stepping');return state.physicsMode==='full'?fullFlight.step(state,cmd,dt,release.geometryPolicy):release.P(state,cmd,dt);},
-  instruments:state=>instrumentReadout(state,state.physicsMode==='full'?fullFlight.instruments(state.tas??state.speed,state.y):release.L(state)),
+  async spawnAc07(opts){
+   if(!initialized||opts.aircraft!=='prop'||opts.mode!=='full'||opts.fdm!=='jsbsim')throw Error('JSBSim requires AC-07 in Full simulation');
+   const app=opts.departure==='approach-helle'||opts.departure==='approach-leknes',air=opts.departure==='approach-leknes'||opts.departure==='leknes'?release.p:release.x;
+   const f=this.spawn({...opts,departure:app?air.id:opts.departure});
+   if(app){const sn=Math.sin(air.heading),cs=Math.cos(air.heading);Object.assign(f,{x:air.x-1000*sn,z:air.z+1000*cs,y:release.E(air.x-300*sn,air.z+300*cs)+1.3+700*Math.tan(Math.PI/60),heading:air.heading,phase:'airborne',approachStart:true})}
+   jsbModule??=import('../fdm/ac07-runtime.js').catch(e=>{jsbModule=null;throw e});const {createRuntime}=await jsbModule;
+   jsb.set(f,await createRuntime(f,(x,z)=>campaignSurface?campaignSurface(x,z):release.E(x,z)));return f;
+  },
+  disposeState(s){const r=jsb.get(s);if(r){r.dispose();jsb.delete(s)}},
+  step(state,cmd,dt){if(jsb.has(state))return jsb.get(state).step(state,cmd,dt);if(!initialized)throw Error('Prepare terrain before stepping');return state.physicsMode==='full'?fullFlight.step(state,cmd,dt,release.geometryPolicy):release.P(state,cmd,dt);},
+  instruments:state=>jsb.has(state)?Object.freeze({...instrumentReadout(state,{iasKnots:state.iasKnots,tasKnots:state.tasKnots,mach:state.mach}),headingDeg:state.trueHeadingDeg,trackDeg:state.trueTrackDeg,indicatedApproximate:false}):instrumentReadout(state,state.physicsMode==='full'?fullFlight.instruments(state.tas??state.speed,state.y):release.L(state)),
   setCampaignSurface:sample=>{if(typeof sample!=='function')throw TypeError('Campaign surface sampler required');campaignSurface=sample},
   campaignWorld:()=>Object.freeze({terrainHeight:(x,z)=>campaignSurface?campaignSurface(x,z):release.E(x,z),safeBeacon:release.G,beacons:release.s,
    physicalMetres:release.b,sourceUnits:release.a,inAirfield:release.B,onRunway:release.C,

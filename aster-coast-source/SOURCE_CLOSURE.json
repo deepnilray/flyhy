@@ -1,13 +1,13 @@
 [
   {
     "path": "README.md",
-    "bytes": 5604,
-    "sha256": "6386fe19630c4993beec1102a1c362a2a406ddf1d6d09e40ba0d766d804fdbdc"
+    "bytes": 6592,
+    "sha256": "26a935dc4974ef1b11cd655757db5d9b1e1ab65597ab67b7563b159cd7a71979"
   },
   {
     "path": "index.html",
-    "bytes": 4527,
-    "sha256": "0b4229bc1679fd16aeddc5f1bd238baac41aff90fcd2019c36e6618f5dd16200"
+    "bytes": 7699,
+    "sha256": "ac529ee2d441d2c96b98a20409fb312f1495a455be13faf0a3d94cb1c89db4d4"
   },
   {
     "path": "package-lock.json",
@@ -95,6 +95,16 @@
     "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe"
   },
   {
+    "path": "public/assets/fonts/Tektur-OFL.txt",
+    "bytes": 4385,
+    "sha256": "ff4bb37f716836feb5038e1bf5c47e5a1946717fcfabb175086ed49f85ea47fd"
+  },
+  {
+    "path": "public/assets/fonts/Tektur-variable.woff",
+    "bytes": 78252,
+    "sha256": "07af4f8bad94c12c4483e72fbe16d774e76f5686898d18558902a3b2dad57c16"
+  },
+  {
     "path": "public/assets/scenery/CABIN_PLACEMENT_QA.json",
     "bytes": 1854,
     "sha256": "2c9db935252189084d6530ad71b46771f96610c1107daeab31ac703bf26ecaa9"
@@ -160,6 +170,131 @@
     "sha256": "b3cc046fb65d8324743a6773795f8961d5bd584a96ac0877b4554ca210b832f5"
   },
   {
+    "path": "public/fdm/Corresponding-Source.zip",
+    "bytes": 1298101,
+    "sha256": "0bee05d2e898d2db6d7b82d1fecc3d656878c04cf2c4c09d537454b254fd5c78"
+  },
+  {
+    "path": "public/fdm/NOTICE.txt",
+    "bytes": 680,
+    "sha256": "a9875d9e8471fadaf785680475ce1983d7d179f835badba2496fd9ef7650b71d"
+  },
+  {
+    "path": "public/fdm/licenses/JSBSim-LGPL2.1.txt",
+    "bytes": 27032,
+    "sha256": "1e7e6bae5a5bde32f1ae5a7c37a082d1ab03cf89354f7f936ac40be9e39a6531"
+  },
+  {
+    "path": "public/fdm/licenses/PROJ4-MIT.txt",
+    "bytes": 1454,
+    "sha256": "d514fd8b286fc00a5c97a29f8a99b73f1a4053bbdd00c400aee5f24a1b6b301e"
+  },
+  {
+    "path": "public/fdm/licenses/SDK-MIT.txt",
+    "bytes": 1071,
+    "sha256": "15e2d343fc930439fb82351d7c30f3d151b4c42ca3132c13ff1a60da527a1259"
+  },
+  {
+    "path": "public/fdm/original-ac07/aircraft/ac07/ac07.xml",
+    "bytes": 18672,
+    "sha256": "595737202a5e3e75f5b433e9c875b02970dcf896fc17cb8c247ec6b87c0fe38c"
+  },
+  {
+    "path": "public/fdm/original-ac07/engine/ac07_engine.xml",
+    "bytes": 427,
+    "sha256": "a05db16bbeffb9a1a358805c072d4d9809f26a4736e3ff797434325e557162cb"
+  },
+  {
+    "path": "public/fdm/original-ac07/engine/ac07_prop.xml",
+    "bytes": 519,
+    "sha256": "ffbfb1a40860d4211eb97c47ea7a9d51384352ced28f9a5237ee4136e3a17c59"
+  },
+  {
+    "path": "public/fdm/original-ac07/licenses/FlightCraft-LICENSE.txt",
+    "bytes": 10174,
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+  },
+  {
+    "path": "public/fdm/original-ac07/licenses/FlightCraft-NOTICE.txt",
+    "bytes": 307,
+    "sha256": "36bb4d8373a39e41b311f74fc017adfc1e114b74b1bfc5359285945bc91c236f"
+  },
+  {
+    "path": "public/fdm/original-ac07/licenses/Gokyuzu-LICENSE.txt",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "path": "public/fdm/original-ac07/licenses/Gokyuzu-NOTICE.txt",
+    "bytes": 13161,
+    "sha256": "4e8e10e50ddc32265cd99f5fe8eb4ed2309dff5c26400b9c89fd46b25ea0901b"
+  },
+  {
+    "path": "public/fdm/original-ac07/licenses/PROVENANCE.txt",
+    "bytes": 676,
+    "sha256": "1b37850b82654e46e54cb27241e9095285b2d4846f5fdd54e3412326faebbeb6"
+  },
+  {
+    "path": "public/fdm/proj4.js",
+    "bytes": 136263,
+    "sha256": "dcc94716307e15fb250a93c76fb353c2beb0e3cc39ed53cf3777993fee2734f8"
+  },
+  {
+    "path": "public/fdm/sdk/index.d.ts",
+    "bytes": 35486,
+    "sha256": "c3e659bda4f4699f46de85fe0a4413650f709fea99e366237c4ac149224224a3"
+  },
+  {
+    "path": "public/fdm/sdk/index.js",
+    "bytes": 27044,
+    "sha256": "d54a8be7dcdaec9f4f70aed2580797d67e6e18aff60b1bf5bbfd2df915ac5bc7"
+  },
+  {
+    "path": "public/fdm/sdk/index.js.map",
+    "bytes": 63377,
+    "sha256": "6bf91e2e43a2e718470fae93980a980fc0261df1057d761ecb0ae5a74227f74d"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
+    "bytes": 122471,
+    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
+    "bytes": 1588236,
+    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
+  },
+  {
+    "path": "public/fdm/sdk/wasm.d.ts",
+    "bytes": 487,
+    "sha256": "b7bbbab6f5e6b0b297dfeff117351e53d4d8598fecde7e805ea9aee7b2923353"
+  },
+  {
+    "path": "public/fdm/sdk/wasm.js",
+    "bytes": 368,
+    "sha256": "758d98989301d86ec3aa589fa851d6416b305eca58bb1e6b9579780ea339e09b"
+  },
+  {
+    "path": "public/fdm/sdk/wasm.js.map",
+    "bytes": 751,
+    "sha256": "d75a89efd5b3cf07ebfbe70d321f55c01bd8cdde1be50a15d1dcfad21a7ca763"
+  },
+  {
+    "path": "public/loading-cinema-bridge.js",
+    "bytes": 2438,
+    "sha256": "63a9db303e2c339bca39c01b3f7dbbae36eb39078bed096b6f8001b40991c4cc"
+  },
+  {
+    "path": "public/loading-relief-v38.webp",
+    "bytes": 98750,
+    "sha256": "5121c46b3ea74a7d996fdb301cc8fbabd4b86f022a099370033a2f99b16a17bb"
+  },
+  {
+    "path": "public/loading-v38.css",
+    "bytes": 6832,
+    "sha256": "240489ad80fabba1f54a2f31c93c768506225ab46999edca337bc62d3882dd60"
+  },
+  {
     "path": "public/lofoten10m.fdtpack",
     "bytes": 7543543,
     "sha256": "fd249ba4eceb7ee0d9f5e9e1f73a819bc1c79b8bcc9b13db01aaa214a1148ce0"
@@ -176,8 +311,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 3928,
-    "sha256": "efc545d2bb7a3018909ea2af9fe89fe847b4852dec621ec85a70fae5845265e6"
+    "bytes": 4179,
+    "sha256": "19631a58d34e3d75505a7882559245a6258a6cf33a483859c074f0f34be127ec"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -786,8 +921,8 @@
   },
   {
     "path": "src/adapters/flight-release.js",
-    "bytes": 3759,
-    "sha256": "9d2beadcb00250835c9790303a277efd18860138be49eb8d97ea0b70342c893e"
+    "bytes": 5025,
+    "sha256": "7feedd4b16ecd5fa72c573b924f22301952b48a55b457c168cc3ae7a811c7427"
   },
   {
     "path": "src/adapters/release-physics/chunk-WOT6VMZA.js",
@@ -881,8 +1016,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 5379,
-    "sha256": "06d90d7d5ead0eabc6286b7cf170da5f8045eb913061b824fd8e1cb9dafed5d1"
+    "bytes": 5453,
+    "sha256": "f0b1c6723d92f065de48c6eaaa1f0814acac14d714f58e70a6ad69f70405d0c0"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -945,9 +1080,19 @@
     "sha256": "bd0605e07ff9917218770532fd368691ca7df6c3122ad3d383db1d030d522046"
   },
   {
+    "path": "src/fdm/ac07-bridge.js",
+    "bytes": 9516,
+    "sha256": "155ad4983544a3998682a0d04cb012efc6f4ee71a1549aee936de7029e004d50"
+  },
+  {
+    "path": "src/fdm/ac07-runtime.js",
+    "bytes": 2942,
+    "sha256": "12a8462f11de31dd1348fea92a3ae380efc76eb86388c1103c7254cd2dd1245d"
+  },
+  {
     "path": "src/main.js",
-    "bytes": 4458,
-    "sha256": "bba7597d7dd74206578485dc7211dd4165e63962afc85fd9448cf8830fe64c06"
+    "bytes": 4592,
+    "sha256": "45b8a9f72289e29f8bd7e0ee21b74815989ba5c5f7134dba4940f3a239cf823a"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -971,8 +1116,8 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 7148,
-    "sha256": "fb1352afc52eeaa7e815e46af018220897ab2d4002b395828ce230cee523606f"
+    "bytes": 8248,
+    "sha256": "aed2e8f0412479b28561a950edf1a3b8489ed033b30a6813ebf14e21586684c0"
   },
   {
     "path": "src/style.css",

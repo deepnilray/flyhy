@@ -54,9 +54,9 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
   setEnvironment(next){if(failed)return;environment={...next};view.setEnvironment?.(environment);dirty=true},
   cycleCockpitView(){if(failed||!running)return cockpitView;cockpitView=views[(views.indexOf(cockpitView)+1)%views.length];state.cockpitView=cockpitView;try{globalThis.localStorage?.setItem('aster-coast-cockpit-view',cockpitView)}catch{}state.cam='cockpit';dirty=true;try{view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}return cockpitView},
   toggleCamera(){if(failed||!running)return;try{state.cam=state.cam==="cockpit"?"chase":"cockpit";view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}},
-  reset(next){if(failed)return;if(!next)throw Error('Reset requires a new aircraft state');try{state=next;priorPhase=state.phase;departedAt=null;state.cam='cockpit';state.cockpitView=cockpitView;clock.reset(performance.now(),state);clock.setPaused(paused,performance.now());input.releaseAll();view.prepareSafety?.(state,0,true);view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}},
+  reset(next){if(failed)return;if(!next)throw Error('Reset requires a new aircraft state');try{if(state!==next)flight.disposeState?.(state);state=next;priorPhase=state.phase;departedAt=null;state.cam='cockpit';state.cockpitView=cockpitView;clock.reset(performance.now(),state);clock.setPaused(paused,performance.now());input.releaseAll();view.prepareSafety?.(state,0,true);view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}},
   abort:fail,
-  dispose(){cancelAnimationFrame(raf);document.removeEventListener('visibilitychange',hidden);window.removeEventListener('blur',blur);window.removeEventListener('resize',resize);input.dispose();audio?.dispose();chart?.dispose();view.dispose()},
+  dispose(){cancelAnimationFrame(raf);document.removeEventListener('visibilitychange',hidden);window.removeEventListener('blur',blur);window.removeEventListener('resize',resize);input.dispose();flight.disposeState?.(state);audio?.dispose();chart?.dispose();view.dispose()},
   snapshot:()=>({state:structuredClone(state),clock:clock.telemetry(),running,paused,failed,renderer:view.info(),terrain:flight.terrainInfo(),audio:audio?.info()})
  });
 }

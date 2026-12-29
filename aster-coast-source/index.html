@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aster Coast</title>
+<link rel="stylesheet" href="./loading-v38.css">
+<script defer src="./loading-cinema-bridge.js"></script>
 </head>
 <body>
 <canvas id="scene" aria-label="First person real-terrain cockpit"></canvas>
@@ -44,9 +46,10 @@
 <section class="launch" aria-label="Flight setup">
  <div class="eyebrow">ASTER COAST</div>
  <div class="setup">
-  <label><span>DEPARTURE</span><select id="departure"><option value="coast">Coast • airborne</option><option value="airport">Svolvær Helle</option><option value="leknes">Leknes</option></select></label>
+  <label><span>DEPARTURE</span><select id="departure"><option value="coast">Coast • airborne</option><option value="airport">Svolvær Helle</option><option value="leknes">Leknes</option><option data-ac07-approach value="approach-helle" hidden disabled>Helle · final approach</option><option data-ac07-approach value="approach-leknes" hidden disabled>Leknes · final approach</option></select></label>
   <label><span>AIRCRAFT</span><select id="aircraft"><option value="jet">J-12</option><option value="prop">Touring prop</option><option value="concorde">Concorde</option></select></label>
   <label><span>SIMULATION</span><select id="flight-mode"><option value="accessible">Accessible</option><option value="full">Full physics</option></select></label>
+  <label id="fdm-choice" hidden><span>FLIGHT ENGINE</span><select id="fdm-engine" disabled><option value="standard">Standard</option><option value="jsbsim">JSBSim AC-07 (experimental)</option></select></label>
   <label id="weather-choice"><span>WEATHER</span><select id="weather-select"><option value="clear">Clear</option><option value="maritime">Variable coastal</option><option value="overcast">Overcast</option><option value="rain">Rain</option></select></label>
   <label id="light-choice"><span>TIME</span><select id="light-select"><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
  </div>
@@ -54,6 +57,33 @@
  <button id="fullscreen" type="button" hidden>FULLSCREEN</button>
  <div class="flight-actions"><button id="pause" disabled>PAUSE</button><button id="reset" disabled>RESET</button><button id="camera">VIEW</button><button id="look-view" aria-label="Wide cockpit. Switch to clear forward view">WIDE</button></div>
 </section>
-<section id="loading" class="loading" aria-live="polite"><div><h1>ASTER COAST</h1><p id="loading-text">Preparing verified region…</p><button id="retry" hidden>RETRY</button></div></section>
+<div id="loading">
+<section id="loadingCinema" aria-label="Aster Coast loading" data-progress="indeterminate">
+ <figure class="load-map" aria-hidden="true">
+  <svg viewBox="0 0 1600 1160" xmlns="http://www.w3.org/2000/svg">
+   <defs><pattern id="loadGrid38" width="125" height="125" patternUnits="userSpaceOnUse"><path d="M125 0H0V125" fill="none" stroke="#81949d" stroke-opacity=".16" stroke-width="1.4"/></pattern></defs>
+   <image href="./loading-relief-v38.webp" x="0" y="0" width="1600" height="1160"/>
+   <rect width="1600" height="1160" fill="url(#loadGrid38)"/>
+   <path d="M1374 352L523 534" stroke="#0c151c" stroke-width="9" stroke-linecap="round" opacity=".65" fill="none"/>
+   <path class="load-route" d="M1374 352L523 534" stroke="#dfc18d" stroke-width="3.5" stroke-linecap="round" opacity=".95" fill="none"/>
+   <g fill="none" stroke="#e3c78d" stroke-width="2.4"><circle class="load-beacon" cx="1374" cy="352" r="17"/><circle cx="523" cy="534" r="17"/></g>
+   <g fill="#e6c88f"><circle cx="1374" cy="352" r="6"/><circle cx="523" cy="534" r="6"/></g>
+   <g font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="2" paint-order="stroke" stroke="#0a1520" stroke-width="7" stroke-linejoin="round" fill="#e9d4a6">
+    <text x="1354" y="318" text-anchor="end">ENSH · SVOLVÆR</text><text x="543" y="573">ENLK · LEKNES</text>
+   </g>
+   <g class="load-compass" transform="translate(1503 1006)" fill="none" stroke="#b2c4cc" stroke-width="2"><circle r="35" stroke-opacity=".6"/><path d="M0 -35V35M-35 0H35M0 -35L8 -15L0 -20L-8 -15Z" fill="#d5c49a"/></g>
+   <text class="load-compass" x="1503" y="957" text-anchor="middle" font-family="Arial" font-weight="700" font-size="18" letter-spacing="2" fill="#d8e2e4">N</text>
+  </svg>
+ </figure>
+ <div class="load-frame" aria-hidden="true"></div>
+ <div class="load-map-header" aria-hidden="true"><strong>LOFOTEN</strong>REGIONAL FLIGHT CHART</div>
+ <div class="load-content">
+  <div class="load-brand"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M1 28 17 4h7L13 21h11l12-17h7L27 28H1Z" fill="currentColor"/><path d="M5 21h7l-5 7H0Z" fill="#e7eadc"/></svg>FLYHY</div>
+  <div class="load-center"><p class="load-kicker">NORWAY · 68° N</p><h1><span>ASTER</span><span>COAST</span></h1><p class="load-subtitle">THE LAST LIGHT</p></div>
+  <div class="load-footer"><div class="load-stage"><span class="load-stage-label">INITIALIZING</span><span class="load-count"></span></div><div class="loading-line" role="progressbar" aria-label="Terrain validation progress"><i></i></div><p id="loading-text" class="loading-status" role="status" aria-live="polite">Preparing Lofoten…</p><button type="button" id="retry" class="loading-retry" hidden>RELOAD</button></div>
+ </div>
+ <div class="load-credit" aria-hidden="true">KARTVERKET · NHM DTM · CC BY 4.0</div>
+</section>
+</div>
 <script type="module" src="./src/main.js"></script>
 </body></html>

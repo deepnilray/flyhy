@@ -28,3 +28,9 @@ The playable rebuild is published under the separate `/aster-coast/` path of the
 
 ## Low-quality first-person terrain culling
 The permanent measured low-detail terrain underlay is merged into sectors; the direct Low cockpit pass now omits individual triangles belonging to whole tiles outside the camera frustum. The original index and visibility are restored before other passes even on errors. Four MiB combined CPU/GPU scratch-index payload is a hard limit; any sector beyond the cap retains full geometry. Actual three-view headless WebGL2 comparison removed 10,688, 10,688 and 33,408 triangles, with imperceptible or bit-identical pixels and no WebGL errors. This is frustum culling, not mountain-depth occlusion, and not a general device FPS guarantee.
+
+## Experimental native flight engine
+Free Flight + Touring prop + Full physics offers an optional JSBSim AC-07 flight engine. Standard remains default; Story, other aircraft and Accessible still use their existing solvers. The original fictional prop model uses actual pinned open-source JSBSim WASM for flight forces and wheel contact. Corresponding source and licenses ship under `public/fdm/`. Native coast trim and four measured-runway takeoff/landing replays, lifecycle and mobile inputs have been tested; physical-device stress stability, contact bounce elimination, and real-aircraft calibration are not claimed.
+
+## Original loading screen restored
+The measured Lofoten relief artwork, V38 loading layout and licensed Tektur font are reused from the original Flyhy release. The loading display follows verified startup progress, retains retry on genuine failure and adds no artificial delay. Both portrait and landscape browser layouts and module-failure recovery were verified.

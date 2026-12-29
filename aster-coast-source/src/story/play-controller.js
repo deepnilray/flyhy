@@ -12,14 +12,17 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const journal=createJournal({placeCount:flight.points().length,storage:local,onNotice:notice});
  const $=id=>root.getElementById(id);
  const mode=()=>$('flight-mode').value;
- function freeChoice(){const aircraft=$('aircraft').value;return {departure:$('departure').value,aircraft,mode:aircraft==='concorde'?'accessible':mode(),weather:$('weather-select')?.value??'clear',light:$('light-select')?.value??'day'}}
+ const isJsb=()=>!ui.story&&$('aircraft').value==='prop'&&mode()==='full'&&$('fdm-engine').value==='jsbsim';
+ function limitFdm(){const ok=!ui.story&&$('aircraft').value==='prop'&&mode()==='full';$('fdm-choice').hidden=!ok;$('fdm-engine').disabled=!ok;const aok=isJsb();for(const o of $('departure').querySelectorAll('[data-ac07-approach]')){o.hidden=!aok;o.disabled=!aok}if(!aok&&$('departure').value.startsWith('approach-'))$('departure').value='airport'}
+ let previewSeq=0;
+ function freeChoice(){const aircraft=$('aircraft').value;return {departure:$('departure').value,aircraft,mode:aircraft==='concorde'?'accessible':mode(),fdm:isJsb()?'jsbsim':null,weather:$('weather-select')?.value??'clear',light:$('light-select')?.value??'day'}}
  function missionChoice(){const mission=engine.currentMission(store.state);const aircraft=mission.allowedAircraft.includes($('aircraft').value)?$('aircraft').value:mission.recommendedAircraft;return {departure:mission.departure,aircraft,mode:mode(),weather:mission.weather,light:mission.light}}
  const choice=()=>ui.story?missionChoice():freeChoice();
- const makeState=opts=>{const f=flight.spawn(opts);f.cam='cockpit';f.zoom=1;return f};
+ const makeState=async opts=>{const f=opts.fdm==='jsbsim'?await flight.spawnAc07(opts):flight.spawn(opts);f.cam='cockpit';f.zoom=1;return f};
  const env=opts=>({weather:opts.weather??'clear',light:opts.light??'day'});
- function preview(){
-  if(!session||active)return;
-  const opts=choice();current=makeState(opts);session.setEnvironment(env(opts));session.reset(current);
+ async function preview(){
+  limitFdm();if(!session||active||busy)return;
+  const seq=++previewSeq,opts=choice();try{const next=await makeState(opts);if(seq!==previewSeq||busy||active){flight.disposeState(next);return}current=next;session.setEnvironment(env(opts));session.reset(current)}catch(err){if(seq===previewSeq)notice('Preview unavailable: '+err.message)}
  }
  function stop(outcome='ended'){
   if(current&&active)journal.finalize(current,outcome);
@@ -36,9 +39,9 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   if(!session||active||busy)return;
   // AudioContext unlock must be invoked on the click stack, before Web Locks.
   try{onStart()}catch{}
-  busy=true;$('start').disabled=true;
+  busy=true;++previewSeq;$('start').disabled=true;
   try{
-   if(!ui.story){const opts=freeChoice();current=makeState(opts);session.setEnvironment(env(opts));session.reset(current);journal.start();active=true;ui.setRunning(true);session.start();return}
+   if(!ui.story){const opts=freeChoice();current=await makeState(opts);session.setEnvironment(env(opts));session.reset(current);journal.start();active=true;ui.setRunning(true);session.start();return}
    if(store.state.status==='finished'&&!restartArmed){restartArmed=true;notice('Restart clears the saved story. Select RESTART STORY once more to confirm.');return}
    if(!await store.acquire()){ui.updateMenu();return}
    if(!store.check()){store.relinquish();ui.updateMenu();return}
@@ -60,7 +63,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    ui.updateMenu();
    const opts=missionChoice(),launch=engine.startSortie(s,{aircraft:opts.aircraft});
    if(!launch){store.relinquish();return}
-   current=makeState({...opts,...launch,mode:opts.mode});
+   current=await makeState({...opts,...launch,mode:opts.mode});
    const observed=engine.updateSortie(s,current);
    if(observed.failed){store.save();store.relinquish();ui.updateMenu();notice(observed.reason);return}
    if(!store.save()){store.relinquish();ui.updateMenu();return}
@@ -83,10 +86,10 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   }else if(state.phase==='crashed'){journal.finalize(state,'crashed')}
   else if(state.phase==='landed'&&state.speed<.1)journal.finalize(state,'landed');
  }
- function reset(){
-  if(!active)return;
+ async function reset(){
+  if(!active||busy)return;
   if(ui.story){campaignReturn();void start()}
-  else {journal.finalize(current);const opts=freeChoice();current=makeState(opts);journal.start();session.reset(current)}
+  else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);if(!wasPaused)session.togglePause()}catch(e){notice('Reset failed: '+e.message)}finally{busy=false}}
  }
  const defaultStory=query.get('play')==='story'||(!query.has('play')&&!query.has('departure')&&!query.has('aircraft')&&!query.has('mode'));
  ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
@@ -96,7 +99,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  globalThis.addEventListener('pagehide',()=>{if(active&&current)journal.finalize(current);if(store.owned)store.relinquish()});
  globalThis.addEventListener('pageshow',e=>{if(e.persisted&&active){stop();store.reload();ui.updateMenu();notice('Previous sortie was paused when this page was closed. Start it again to continue safely.')}});
  return Object.freeze({
-  initialState(){current=makeState(choice());return current},
+  async initialState(){limitFdm();current=await makeState(choice());return current},
   initialEnvironment(){return env(choice())},
   attachSession(next){
    session=next;
@@ -104,7 +107,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    $('reset').addEventListener('click',reset);
    $('pause').addEventListener('click',()=>session.togglePause());
    $('camera').addEventListener('click',()=>{if(!ui.story)session.toggleCamera()});
-   for(const id of ['departure','aircraft','flight-mode','weather-select','light-select'])$(id)?.addEventListener('change',preview);
+   for(const id of ['departure','aircraft','flight-mode','fdm-engine','weather-select','light-select'])$(id)?.addEventListener('change',preview);
    ui.updateMenu()
   },
   observe,
