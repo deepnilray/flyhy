@@ -2,7 +2,7 @@ import '../ui/offline-story.css';
 import {opening,arrival,epilogue} from './last-light.js';
 import {sceneStills,sceneFilms} from './offline-media.js';
 import {createOpeningFilm} from './opening-film.js';
-export function createOfflineStory(root,history){
+export function createOfflineStory(root,history,onHandover=()=>true){
  const el=(tag,cls,txt='')=>{const n=root.createElement(tag);n.className=cls;n.textContent=txt;return n};
  // Instantiation registers a hidden player but no media URLs or preloads.
  const films=Object.fromEntries(Object.entries(sceneFilms).map(([key,asset])=>[key,createOpeningFilm(root,asset)]));
@@ -13,8 +13,9 @@ export function createOfflineStory(root,history){
  const next=el('button','offline-next','Continue'),back=el('button','offline-back','Back to menu'),skip=el('button','offline-skip','Skip scene');for(const b of [next,back,skip])b.type='button';actions.append(next,skip,back);footer.append(speaker,line,choices,actions);panel.append(still,heading,footer);root.body.append(panel);
  let phase='idle',mission=null,entries=[],i=0,callback=null,oldFocus=null,locked=[],choice=null,stillKey=null,session=null,sequence=0;
  function modeLabel(){return phase==='epilogue'?'EPILOGUE · WEEKS LATER':phase==='arrival'&&mission.id==='ferry-1'?'LEKNES MEETING':phase==='arrival'?'ARRIVAL · '+mission.to.icao:'DAY '+mission.day+' · '+mission.from.name}
- function setStill(key){stillKey=key;still.hidden=true;still.removeAttribute('src');delete panel.dataset.still;const asset=sceneStills[key];kicker.textContent=modeLabel()+' · STORY TRANSCRIPT';if(asset){still.alt=asset.alt;still.src=new URL(asset.src,root.baseURI).href;still.hidden=false;panel.dataset.still='true';kicker.textContent=modeLabel()+' · STORY STILL'}}
- still.addEventListener('error',()=>{still.hidden=true;still.removeAttribute('src');delete panel.dataset.still;if(phase!=='idle')kicker.textContent=modeLabel()+' · STORY TRANSCRIPT'});
+ const transcriptLabel=()=>modeLabel()+' · STORY TRANSCRIPT'+(phase==='epilogue'?'':' · FILM IN PRODUCTION');
+ function setStill(key){stillKey=key;still.hidden=true;still.removeAttribute('src');delete panel.dataset.still;const asset=sceneStills[key];kicker.textContent=transcriptLabel();if(asset){still.alt=asset.alt;still.src=new URL(asset.src,root.baseURI).href;still.hidden=false;panel.dataset.still='true';kicker.textContent=modeLabel()+' · STORY STILL'}}
+ still.addEventListener('error',()=>{still.hidden=true;still.removeAttribute('src');delete panel.dataset.still;if(phase!=='idle')kicker.textContent=transcriptLabel()});
  // A completed film never repeats. A skipped/missing film becomes its exact
  // approved dialogue transcript, not an unapproved replacement or still.
  function resolveEntry(){
@@ -40,6 +41,7 @@ export function createOfflineStory(root,history){
   phase='idle';mission=null;entries=[];i=0;choice=null;session=null;stillKey=null;panel.hidden=true;still.hidden=true;still.removeAttribute('src');delete panel.dataset.still;for(const [n,v]of locked)n.inert=v;locked=[];oldFocus?.focus?.({preventScroll:true});cb?.(reason);
  }
  function beginEpilogue(){
+  if(!onHandover(mission)){finish('menu');return}
   if(!history.beginEpilogue()){finish('continue');return}
   phase='epilogue';entries=epilogue(history);i=0;title.textContent='The Last Light';setStill('epilogue');paint();
  }
@@ -67,7 +69,6 @@ export function createOfflineStory(root,history){
   if(phase!=='idle'||activeFilm()||!m)return false;
   if(currentSession?.suspendPresentation&&!currentSession.suspendPresentation(true))return false;
   if(kind==='epilogue'&&history.epilogueStatus()!=='pending')return false;
-  if(kind==='arrival'&&m.id==='harbour-2')history.beginEpilogue();
   mission=m;session=currentSession;phase=kind;entries=kind==='opening'?opening(m,history,{brief}):kind==='epilogue'?epilogue(history):arrival(m,history);i=0;callback=cb;++sequence;oldFocus=root.activeElement;locked=[...root.body.children].filter(x=>x!==panel).map(x=>[x,!!x.inert]);for(const[n]of locked)n.inert=true;panel.hidden=false;title.textContent=kind==='epilogue'?'The Last Light':m.title;setStill(kind==='epilogue'?'epilogue':m.id+':'+kind);paint();(choice?choices.firstElementChild:next).focus({preventScroll:true});return true;
  }
  return Object.freeze({get active(){return phase!=='idle'},opening:(m,s,cb,opts={})=>show(m,'opening',s,cb,!!opts.brief),arrival:(m,s,cb)=>show(m,'arrival',s,cb),resumeEpilogue:(m,s,cb)=>show(m,'epilogue',s,cb),snapshot:()=>({phase,mission:mission?.id||null,index:i,choice,still:stillKey,film:films.epilogue?.snapshot()??null,filmPending:entries[i]?.film??null,history:history.snapshot()}),close:()=>finish('menu')});

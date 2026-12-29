@@ -26,7 +26,21 @@ const SHA={
 const RAW_SHA={global:'76a22889d9d5f4bc0cadcc5cd885917bbc14fa7ac50ccf4e0ef229278dcbebfc',local:'ecacf7223ce74e31594d6fc8518b360b7ea77a5e6703380b4a054cf4548a7ef5',reineDistance:'4bd6d7dbb78d5470ce888182e5b58644507f5fdc9d9644477def8936be7b8806'};
 async function digest(b){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function checked(url,expected){const r=await fetch(url);if(!r.ok)throw Error('Required geography asset unavailable: '+r.status);const b=await r.arrayBuffer();if(await digest(b)!==expected)throw Error('Geography asset integrity verification failed');return b;}
-async function maskData(key,size){const b=await checked(URLS[key],SHA[key]);const bytes=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());if(bytes.byteLength!==size||await digest(bytes)!==RAW_SHA[key])throw Error('Coastal mask dimensions/integrity failed');return bytes}
+async function maskData(key,size){
+ const r=await fetch(URLS[key]);
+ if(!r.ok)throw Error('Required geography asset unavailable: '+r.status);
+ // Vite preview and some CDNs serve .gz with Content-Encoding. Fetch
+ // has already decoded those responses. Verify the same raw mask in both
+ // paths, and check the archive hash whenever archive bytes are available.
+ const payload=await r.arrayBuffer();
+ let bytes=new Uint8Array(payload);
+ if(bytes.byteLength!==size){
+  if(await digest(payload)!==SHA[key])throw Error('Geography asset integrity verification failed');
+  bytes=new Uint8Array(await new Response(new Blob([payload]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ }
+ if(bytes.byteLength!==size||await digest(bytes)!==RAW_SHA[key])throw Error('Coastal mask dimensions/integrity failed');
+ return bytes;
+}
 function index(e,n,m){const x=Math.floor((e-m.minE)/m.step),y=Math.floor((m.maxN-n)/m.step);return x>=0&&y>=0&&x<m.width&&y<m.height?y*m.width+x:-1;}
 export function classifyPacked(data,e,n){const i=index(e,n,L);if(i>=0)return data[G.size+i];const j=index(e,n,G);return j>=0?data[j]:CODES.UNKNOWN}
 export function classifyWorld(data,x,z){const {east,north}=toProjected(x,z);return classifyPacked(data,east,north);}

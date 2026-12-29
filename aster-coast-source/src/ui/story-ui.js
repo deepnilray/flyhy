@@ -25,6 +25,7 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
  const cue=el('aside',{class:'story-cue',id:'story-cue','aria-label':'Mission navigation'});
  const cueLine=el('strong',{id:'story-cue-route'}),cueInfo=el('span',{id:'story-cue-info'});
  cue.append(cueLine,cueInfo);root.body.append(cue);cue.hidden=true;
+ let chosenStory=null;
  let story=defaultStory,running=false,lastMission='',preferredFree={departure:departure.value,aircraft:aircraft.value};
  // Concorde is an airborne-only arcade profile. Keep the preflight controls
  // truthful before preview/spawn instead of silently overriding the selection.
@@ -50,7 +51,11 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
  function notice(message){put(saveStatus,message);saveStatus.hidden=!message}
  function setMode(next,notify=true){
   if(running)return;
-  if(next&&!story)preferredFree={departure:departure.value,aircraft:aircraft.value};
+  if(next&&!story){
+   preferredFree={departure:concordeConfigured?conventionalChoice.departure:departure.value,aircraft:aircraft.value};
+   if(chosenStory)aircraft.value=chosenStory;
+  }
+  if(!next&&story)chosenStory=aircraft.value;
   if(!next&&story){departure.value=preferredFree.departure;aircraft.value=preferredFree.aircraft}
   story=next;
   root.body.dataset.playMode=story?'story':'free';
@@ -63,7 +68,7 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
  }
  function updateMenu(){
   syncAircraftChoices();
-  if(!story){if(!running)start.textContent='TAKE FLIGHT';return}
+  if(!story){aircraft.disabled=false;if(!running)start.textContent='TAKE FLIGHT';return}
   const s=store.state,m=engine.currentMission(s);
   if(!m)return;
   const complete=['day-complete','leg-complete','finished'].includes(s.status);
@@ -82,7 +87,7 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
   if(m.id!==lastMission){detail.open=false;aircraft.value=m.recommendedAircraft;lastMission=m.id}
   aircraft.disabled=complete;
   if(!running){
-   start.textContent=({ready:'BEGIN SORTIE',active:'RESUME STORY',failed:'RETRY SORTIE','day-complete':'NEXT DAY','leg-complete':'NEXT LEG',finished:'RESTART STORY'})[s.status];
+   start.textContent=s.pendingArrival?'RESUME HANDOVER':({ready:'BEGIN SORTIE',active:'RESUME STORY',failed:'RETRY SORTIE','day-complete':'NEXT DAY','leg-complete':'NEXT LEG',finished:'RESTART STORY'})[s.status];
   }
  }
  function setRunning(value){
@@ -90,15 +95,20 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
   view.disabled=story&&running;view.hidden=story&&running;
   if(!running){aircraft.disabled=false;updateMenu()}
  }
- function observe(state){
+ let cueUntil=-1,checkpoint='',nextCue=0;
+ function observe(state,logged=null){
   if(!running||!story)return;
+  if(logged){checkpoint=logged;cueUntil=state.time+5}
+  if(!logged&&state.time>0&&state.time<nextCue&&!store.state.attempt?.touchdown)return;
+  if(!state.time)cueUntil=-1;
+  nextCue=state.time+.2;
   const m=engine.currentMission(store.state),target=engine.navigationTarget(store.state,state);
   if(!m||!target)return;
   const a=flight.worldToProjected(state.x,state.z),b=flight.worldToProjected(target.x,target.z);
   const east=(b.east??b.e)-(a.east??a.e),north=(b.north??b.n)-(a.north??a.n);
   const bearing=Math.round((Math.atan2(east,north)*180/Math.PI+360)%360)%360;
-  put(cueLine,m.to.icao+' · '+(target.d/1000).toFixed(1)+' km');
-  put(cueInfo,target.type==='stop'?'BRAKE UNTIL STOPPED':String(Number.isFinite(bearing)?bearing:0).padStart(3,'0')+'° · DAY '+m.day);
+  put(cueLine,(target.type==='checkpoint'?target.name:m.to.icao)+' · '+(target.d/1000).toFixed(1)+' km');
+  put(cueInfo,target.type==='stop'?'IDLE POWER · HOLD BRAKE':state.time<cueUntil?checkpoint+' LOGGED':String(Number.isFinite(bearing)?bearing:0).padStart(3,'0')+'° · DAY '+m.day);
  }
  aircraft.addEventListener('change',syncAircraftChoices);
  storyButton.addEventListener('click',()=>setMode(true));freeButton.addEventListener('click',()=>setMode(false));

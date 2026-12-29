@@ -30,7 +30,7 @@ export function createHUD(root=document){
     else if(state.phase==='airborne'&&state.departed&&state.near<110&&state.vertical>=0)prompt='CLIMB GENTLY · KEEP AIRSPEED';
     assign(cue,'hidden',!prompt||!!state.warning);text('pilot-cue',prompt);
    }
-   const full=state.physicsMode==='full',fixed=state.aircraft==='prop',manualGear=full&&!fixed&&state.aircraft!=='concorde',manualFlaps=full&&state.aircraft!=='concorde';
+   const full=state.physicsMode==='full',fixed=state.aircraft==='prop',manualGear=full&&!fixed&&state.aircraft!=='concorde',manualFlaps=(full||state.fdmModel==='ac07-jsbsim')&&state.aircraft!=='concorde';
    assign(gearButton,'disabled',!manualGear);assign(flapButton,'disabled',!manualFlaps);
    assign(gearButton,'title',manualGear?'Landing gear':fixed?'Fixed landing gear':'Automatic gear (accessible mode)');
    assign(flapButton,'title',manualFlaps?'Cycle actual flap target':'Automatic configuration (accessible mode)');

@@ -4,12 +4,12 @@ export const options=Object.freeze({'d1-father':['ask','carry'],'d2-seats':['ask
 export function createLastLightHistory(storage=null){
  const fresh=()=>({version:1,choices:{},films:{},epilogue:'unseen'});
  let state=fresh(),localOnly=!storage;
- function refresh(){if(localOnly)return;try{const old=JSON.parse(storage?.getItem(HISTORY_KEY)||'null');if(old?.version!==1)return;const next=fresh();for(const [id,v]of Object.entries(old.choices||{}))if(options[id]?.includes(v))next.choices[id]=v;for(const [id,v]of Object.entries(old.films||{}))if(id==='epilogue'&&['finished','skip','error'].includes(v))next.films[id]=v;if(['pending','complete'].includes(old.epilogue))next.epilogue=old.epilogue;state=next}catch{localOnly=true}}
+ function refresh(){if(localOnly)return;try{const old=JSON.parse(storage?.getItem(HISTORY_KEY)||'null');if(old?.version!==1){state=fresh();return}const next=fresh();for(const [id,v]of Object.entries(old.choices||{}))if(Object.hasOwn(options,id)&&options[id].includes(v))next.choices[id]=v;for(const [id,v]of Object.entries(old.films||{}))if(id==='epilogue'&&['finished','skip','error'].includes(v))next.films[id]=v;if(['pending','complete'].includes(old.epilogue))next.epilogue=old.epilogue;state=next}catch{localOnly=true}}
  const save=()=>{if(localOnly)return;try{storage.setItem(HISTORY_KEY,JSON.stringify(state))}catch{localOnly=true}};
  refresh();
  return Object.freeze({
   get:id=>{refresh();return state.choices[id]},
-  choose(id,v){refresh();if(!options[id]?.includes(v))return false;if(state.choices[id])return state.choices[id]===v;state.choices[id]=v;save();return true},
+  choose(id,v){refresh();if(!Object.hasOwn(options,id)||!options[id].includes(v))return false;if(state.choices[id])return state.choices[id]===v;state.choices[id]=v;save();return true},
   film:id=>{refresh();return state.films[id]},
   recordFilm(id,result){refresh();if(id!=='epilogue'||!['finished','skip','error'].includes(result))return false;if(state.films[id])return state.films[id]===result;state.films[id]=result;save();return true},
   epilogueStatus(){refresh();return state.epilogue},
@@ -22,7 +22,7 @@ export function createLastLightHistory(storage=null){
 // A validated old completed campaign predates film history; recover the new
 // finale once without touching its flight receipts or replaying eight legs.
 export function recoverLegacyEpilogue(history,campaign,totalLegs){
- if(campaign?.status==='finished'&&Number.isInteger(totalLegs)&&totalLegs>0&&campaign.completed?.length===totalLegs&&history.epilogueStatus()==='unseen')return history.beginEpilogue();
+ if(campaign?.status==='finished'&&!campaign.pendingArrival&&Number.isInteger(totalLegs)&&totalLegs>0&&campaign.completed?.length===totalLegs&&history.epilogueStatus()==='unseen')return history.beginEpilogue();
  return false;
 }
 const l=(speaker,text)=>({speaker,text}),o=(id,text,speaker,reply)=>({id,text,reply:l(speaker,reply)}),c=(id,speaker,text,...opts)=>({id,speaker,text,options:opts});

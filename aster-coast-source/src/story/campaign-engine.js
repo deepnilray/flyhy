@@ -275,13 +275,13 @@ export function createCampaignEngine(world) {
         "harbour",
         "The light at the quay",
         "The Skrova community",
-        "The hall is nearly ready. An extension cable and the celebration boxes are still in Leknes. Make the outward collection, then bring the visiting friends and last boxes back to Helle.",
+        "Fly the authorized medical transfer to Leknes, then return supplies and a support team to Helle.",
         "The last ferry ties up at Skrova. The pump hums. In the hall, someone has pinned a yellow-winged aeroplane beside the post list. Ingrid sends a photograph of next week\u2019s roster. This time your name is in ink.",
         [
           legDefinition(
             "airport",
             "leknes",
-            "Harbour-hall equipment collection",
+            "Authorized medical transfer to Leknes",
             "prop",
             "maritime",
             "day",
@@ -290,31 +290,31 @@ export function createCampaignEngine(world) {
             {
               dispatcher: "Ingrid",
               story:
-                "Ingrid has drawn a line through every item except two: cable, boxes. The drawing with the yellow wings is still beside your flight notes. The last outward collection is ready.",
+                "The sea transfer from Skrova is complete. The medical team has cleared the onward flight from Helle to Leknes.",
               arrival:
-                "Cable and boxes checked. Ingrid has the return passengers ready. One more empty line in the log.",
+                "Medical staff received the patients for onward care at Gravdal. Replacement supplies and a support team are ready.",
               dispatch:
-                "\u201CCable. Boxes. Then back here. Your list is shorter than mine.\u201D",
-              decision: "Henningsv\xE6r is optional; the pickup takes priority.",
-              via: "Henningsv\xE6r logged. Ingrid\u2019s first two boxes are crossed out.",
-              direct: "Cable and boxes collected. Two lines crossed out; one left.",
+                "\u201CThe medical team is in charge of the patients.\u201D",
+              decision: "Henningsv\xE6r is optional; the transfer takes priority.",
+              via: "Henningsv\xE6r logged. The team confirmed the transfer.",
+              direct: "Direct to Leknes. The medical team confirmed the transfer.",
             },
           ),
           legDefinition(
             "leknes",
             "airport",
-            "Visiting friends and the final harbour boxes",
+            "Replacement supplies and support team",
             "jet",
             "clear",
             "golden",
             [1],
             !1,
             {
-              dispatcher: "Marta",
+              dispatcher: "Elias",
               story:
-                "Marta calls from Skrova. The lamp works, the coffee is boiling, and the ferry crew is ready at Helle. Liv and the visiting friends have taken their seats. Eirik has the last receipt.",
+                "The patients are in the care of medical staff. Return the support team and replacement supplies to Helle.",
               dispatch:
-                "\u201CI put your cup out. It\u2019ll still be there when you come.\u201D",
+                "\u201CWhatever happens, we report exactly what happened.\u201D",
               decision:
                 "Log Svolv\xE6r if conditions allow, or fly directly home to Helle. There is no reward for risking the arrival.",
               via: "Svolv\xE6r goes into the logbook beside your eighth receipt.",
@@ -380,6 +380,7 @@ export function createCampaignEngine(world) {
       attemptsThisLeg: 0,
       retries: 0,
       completed: [],
+      pendingArrival: null,
       attempt: null,
       reason: "",
       resumeNotice: "",
@@ -453,6 +454,11 @@ export function createCampaignEngine(world) {
       (a.retries = boundedCount(t.retries)),
       (a.attemptsThisLeg = boundedCount(t.attemptsThisLeg)));
     let o = a.completed.length;
+    // Only a validated receipt for the current, completed leg can reopen its
+    // handover. Saves predating the marker keep their existing next action.
+    const last = LEGS[o - 1];
+    if (last && t.pendingArrival === last.id && t.day === last.day &&
+        t.leg === last.leg && t.status === completionStatus(last)) a.pendingArrival = last.id;
     if (o === LEGS.length) {
       let u = LEGS.at(-1);
       return ((a.day = u.day), (a.leg = u.leg), (a.status = "finished"), a);
@@ -486,6 +492,7 @@ export function createCampaignEngine(world) {
       attemptsThisLeg: boundedCount(e.attemptsThisLeg),
       retries: boundedCount(e.retries),
       completed: e.completed || [],
+      pendingArrival: e.pendingArrival || null,
       reason: String(e.reason || "").slice(0, 180),
     });
   }
@@ -532,7 +539,7 @@ export function createCampaignEngine(world) {
         ],
         "harbour-1": [
           "Ingrid",
-          "Cable, boxes, checked. I\u2019ve one line left on the entire sheet.",
+          "Medical staff received the patients at Leknes.",
         ],
         "harbour-2": ["Eirik", "There you are. Eight receipts. You can put your pen down."],
       },
@@ -638,7 +645,7 @@ export function createCampaignEngine(world) {
       : !1;
   }
   function continueLeg(e) {
-    if (e.status !== "leg-complete") return !1;
+    if (e.pendingArrival || e.status !== "leg-complete") return !1;
     let t = findMissionLeg(e.day, e.leg);
     return !t || e.leg + 1 >= t.dayData.legs.length
       ? !1
@@ -650,7 +657,7 @@ export function createCampaignEngine(world) {
         !0);
   }
   function continueDay(e) {
-    return e.status !== "day-complete" || e.day >= DAYS.length
+    return e.pendingArrival || e.status !== "day-complete" || e.day >= DAYS.length
       ? !1
       : (e.day++,
         (e.leg = 0),

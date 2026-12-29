@@ -23,12 +23,23 @@ export function createFlightChart({view,flight,route=()=>null}){
   ctx.fillStyle=css;ctx.fillText('N',7,9);ctx.beginPath();ctx.moveTo(8,15);ctx.lineTo(12,21);ctx.lineTo(4,21);ctx.closePath();ctx.fill();
   const [ax,ay]=project(state),target=route();
   if(target&&Number.isFinite(target.x)&&Number.isFinite(target.z)){const [tx,ty]=project(target);ctx.strokeStyle='#f2d68b';ctx.lineWidth=1.2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(tx,ty);ctx.stroke();ctx.setLineDash([])}
+  const beacon=target?.optionalWaypoint;
+  canvas.setAttribute('aria-label','North-up chart with airports'+(beacon?' and optional checkpoint '+beacon.name:''));
+  if(beacon){
+   const [x,y]=project(beacon);
+   if(x>=0&&x<W&&y>=0&&y<W){
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);
+    ctx.strokeStyle='#a4f3dd';ctx.lineWidth=1.6;ctx.strokeRect(-3,-3,6,6);ctx.restore();
+    ctx.fillStyle='#a4f3dd';const label=beacon.name+' (opt)';
+    ctx.fillText(label,Math.max(3,Math.min(W-ctx.measureText(label).width-3,x+6)),Math.min(W-9,y+11));
+   }
+  }
   for(const a of flight.airfields){const [x,y]=project(a);if(x<2||y<2||x>W-2||y>W-2)continue;ctx.strokeStyle='#edce84';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-4,y);ctx.lineTo(x+4,y);ctx.moveTo(x,y-4);ctx.lineTo(x,y+4);ctx.stroke();ctx.fillStyle='#f5dfad';ctx.fillText(a.id==='airport'?'ENSH':'ENLK',Math.min(W-27,x+7),Math.max(7,y-8));}
   const angle=(state.heading*180/Math.PI+12.47)*Math.PI/180;
   ctx.save();ctx.translate(ax,ay);ctx.rotate(angle);ctx.fillStyle='#fff';ctx.strokeStyle='#1b3039';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(4,5);ctx.lineTo(0,3);ctx.lineTo(-4,5);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
   const km=local?2:20,w=km*1000*W/frame.range;ctx.strokeStyle='#e0f1f5';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(7,W-9);ctx.lineTo(7+w,W-9);ctx.moveTo(7,W-12);ctx.lineTo(7,W-6);ctx.moveTo(7+w,W-12);ctx.lineTo(7+w,W-6);ctx.stroke();ctx.fillStyle=css;ctx.fillText(km+' km',7,W-18);caption.textContent=local?'LOCAL · 10 KM':'REGION · 85 KM';
  }
- toggle.addEventListener('click',()=>{opened=!opened;body.hidden=!opened;toggle.setAttribute('aria-expanded',String(opened));toggle.textContent=opened?'HIDE':'MAP';if(opened){dirty=true;draw()}});
+ toggle.addEventListener('click',()=>{opened=!opened;body.hidden=!opened;toggle.setAttribute('aria-expanded',String(opened));toggle.textContent=opened?'HIDE':'MAP';toggle.setAttribute('aria-label',opened?'Close flight chart':'Open flight chart');if(opened){dirty=true;draw()}});
  scaleButton.addEventListener('click',()=>{local=!local;scaleButton.textContent=local?'REGION':'LOCAL';dirty=true;draw()});
  return{update(next,ms){state=next;if(!opened)return;if(dirty||ms-last>500){dirty=false;last=ms;draw()}},dispose(){panel.remove()}};
 }
