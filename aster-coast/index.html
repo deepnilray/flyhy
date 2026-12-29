@@ -6,12 +6,12 @@
 <title>Aster Coast</title>
 <link rel="stylesheet" href="./loading-v38.css">
 <script defer src="./loading-cinema-bridge.js"></script>
-  <script type="module" crossorigin src="./assets/index-ljcwVF2G.js"></script>
+  <script type="module" crossorigin src="./assets/index-Ckgp_3WI.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/instruments-YO2RFo2U.js">
   <link rel="modulepreload" crossorigin href="./assets/render-terrain-binding-ANuvTvuB.js">
   <link rel="modulepreload" crossorigin href="./assets/world-frame-B7WSkxxu.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module.min-BFWYPU13.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Nyk-qsCx.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Bc_FJe9r.css">
 </head>
 <body>
 <canvas id="scene" aria-label="First person real-terrain cockpit"></canvas>
@@ -20,6 +20,7 @@
  <div><small id="heading-kind">HDG · °</small><strong id="hdg">—</strong></div>
  <div><small>ALT · FT</small><strong id="alt">—</strong></div>
  <div><small>V/S · FPM</small><strong id="vs">—</strong></div>
+ <div class="trim-instrument"><small>TRIM</small><strong id="trim-state">—</strong></div>
 </header>
 <div class="phase" id="phase">PREFLIGHT</div>
 <div id="warning" class="warning" role="status" hidden></div>
@@ -41,13 +42,13 @@
   <div class="power-adjust"><button data-control="powerUp" aria-label="Increase throttle by five percent">+</button><button data-control="powerDown" aria-label="Decrease throttle by five percent">−</button></div>
   <div class="throttle-lever" data-throttle role="slider" tabindex="0" aria-label="Throttle power" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="throttle-fill"></span><span class="throttle-handle"></span></div>
  </div>
- <div class="rudder-row"><button data-control="brake" aria-label="Wheel brakes">BRK</button><div class="rudder-slider" data-rudder role="slider" tabindex="0" aria-label="Rudder, hold left or right; springs to center on release" aria-orientation="horizontal" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Centered"><span class="rudder-track"></span><span class="rudder-knob"></span></div></div>
+ <div class="rudder-row"><button data-control="brake" aria-label="Hold wheel brakes; release to disengage">BRK <output id="brake-state">OFF</output></button><div class="rudder-slider" data-rudder role="slider" tabindex="0" aria-label="Rudder, hold left or right; springs to center on release" aria-orientation="horizontal" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Centered"><span class="rudder-track"></span><span class="rudder-knob"></span></div></div>
 </section>
 <section class="input-bank config-bank" aria-label="Aircraft configuration">
  <div class="configuration-bank">
   <button data-control="gear" aria-label="Toggle gear">GEAR <output id="gear-state">DN</output></button>
   <button data-control="flaps" aria-label="Cycle flaps">FLAP <output id="flap-state">0%</output></button>
-  <button data-control="trimUp" aria-label="Hold nose up trim">TRIM+</button><output id="trim-state" class="trim-state">0.0°</output><button data-control="trimDown" aria-label="Hold nose down trim">TRIM−</button>
+  <button data-control="trimUp" aria-label="Hold nose up trim">TRIM+</button><button data-control="trimDown" aria-label="Hold nose down trim">TRIM−</button>
  </div>
 </section>
 <section class="launch" aria-label="Flight setup">
@@ -66,7 +67,7 @@
    <label>Stick response<select id="stick-response"><option value="precise">Fine control</option><option selected value="linear">Linear</option><option value="quick">Quick</option></select></label>
    <label>Center dead zone<select id="stick-dead"><option value="0.05">5%</option><option selected value="0.1">10%</option><option value="0.15">15%</option><option value="0.2">20%</option></select></label>
   </div>
-  <p>Touch or left stick: pitch and bank. Controller triggers: power. Bumpers: rudder. Bottom face button: brake.</p>
+  <p>Touch: main flight stick on the left; separate right throttle and rudder. Controller left stick: pitch and bank. Controller triggers: power. Bumpers: rudder. Bottom face button: brake.</p>
  </details>
  <button id="start" disabled>TAKE FLIGHT</button>
  <button id="fullscreen" type="button" hidden>FULLSCREEN</button>

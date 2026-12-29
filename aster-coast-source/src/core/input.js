@@ -9,6 +9,7 @@ const KEY={
  Space:'brake',KeyB:'brake',KeyG:'gear',KeyF:'flaps',BracketRight:'trimUp',BracketLeft:'trimDown'
 };
 const EDGES=new Set(['gear','flaps']);
+const TRIM=new Set(['trimUp','trimDown']);
 const editable=node=>!!node?.closest?.('input,select,textarea,[contenteditable]:not([contenteditable="false"])');
 const controlFor=node=>node?.closest?.('button[data-control]');
 const activator=code=>code==='Space'||code==='Enter'||code==='NumpadEnter';
@@ -28,8 +29,12 @@ export function shapeStick(dx,dy,p=defaults){
  return {roll:dx/len*m,pitch:dy/len*m};
 }
 export function createInput(root=document,{target=window,onAction=()=>{}}={}){
- const keys=new Map(),pointers=new Map(),sticks=new Map(),throttlePointers=new Map(),rudderPointers=new Map(),rudderKeys=new Map(),edges=[],disposers=[];
- let throttleTarget=null,powerNudge=0,settings=defaults,padAPI=true;
+ const keys=new Map(),pointers=new Map(),sticks=new Map(),throttlePointers=new Map(),rudderPointers=new Map(),rudderKeys=new Map(),edges=[],disposers=[],unreadTrim=new Map();
+ let throttleTarget=null,powerNudge=0,trimTap=0,settings=defaults,padAPI=true;
+ // A complete trim press/release between fixed physics ticks still contributes
+ // one existing-rate tick; a held source already sampled must never add a nudge.
+ const markTrim=(id,action)=>{if(TRIM.has(action))unreadTrim.set(id,action)};
+ const finishTrim=(id,deliberate)=>{const a=unreadTrim.get(id);unreadTrim.delete(id);if(deliberate&&a)trimTap+=a==='trimUp'?1:-1};
  try{settings=valid(JSON.parse(target.localStorage.getItem(PREF)))}catch{}
  const response=root.querySelector?.('#stick-response'),dead=root.querySelector?.('#stick-dead');
  if(response&&dead){response.value=settings.response;dead.value=String(settings.dead);}
@@ -54,9 +59,9 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
  const enqueue=action=>{if(EDGES.has(action))edges.push(action);else if(action==='powerUp')powerNudge+=.05;else if(action==='powerDown')powerNudge-=.05};
  const clampRudder=x=>Math.max(-1,Math.min(1,x));
  const rudderValue=()=>{let sum=0;for(const p of rudderKeys.values())sum+=p.value;return clampRudder((rudderPointers.values().next().value?.value||0)+sum)};
- const syncRudder=()=>{const value=rudderValue();for(const el of rudders){const radius=el.getBoundingClientRect().width*.36;el.style.setProperty('--rudder-x',value*radius+'px');el.setAttribute('aria-valuenow',String(Math.round(value*100)));el.setAttribute('aria-valuetext',Math.abs(value)<.01?'Centered':Math.round(Math.abs(value)*100)+' percent '+(value<0?'left':'right'));if(Math.abs(value)>.01)el.setAttribute('data-held','true');else el.removeAttribute('data-held')}};
+ const syncRudder=()=>{const value=rudderValue();for(const el of rudders){const radius=el.getBoundingClientRect().width*.40;el.style.setProperty('--rudder-x',value*radius+'px');el.setAttribute('aria-valuenow',String(Math.round(value*100)));el.setAttribute('aria-valuetext',Math.abs(value)<.01?'Centered':Math.round(Math.abs(value)*100)+' percent '+(value<0?'left':'right'));if(Math.abs(value)>.01)el.setAttribute('data-held','true');else el.removeAttribute('data-held')}};
  const releaseAll=()=>{
-  const captures=[...pointers.entries(),...sticks.entries(),...throttlePointers.entries(),...rudderPointers.entries()];keys.clear();rudderKeys.clear();rudderPointers.clear();syncRudder();pointers.clear();sticks.clear();throttlePointers.clear();edges.length=0;throttleTarget=null;powerNudge=0;sync();for(const lever of levers){lever.removeAttribute('data-held');lever.style.removeProperty('--lever-request')}for(const el of joysticks){el.style.setProperty("--stick-x","0px");el.style.setProperty("--stick-y","0px")}
+  const captures=[...pointers.entries(),...sticks.entries(),...throttlePointers.entries(),...rudderPointers.entries()];keys.clear();rudderKeys.clear();rudderPointers.clear();syncRudder();pointers.clear();sticks.clear();throttlePointers.clear();edges.length=0;unreadTrim.clear();trimTap=0;throttleTarget=null;powerNudge=0;sync();for(const lever of levers){lever.removeAttribute('data-held');lever.style.removeProperty('--lever-request')}for(const el of joysticks){el.style.setProperty("--stick-x","0px");el.style.setProperty("--stick-y","0px")}
   for(const [id,p] of captures)try{if(p.el.hasPointerCapture?.(id))p.el.releasePointerCapture(id)}catch{}
  };
  const on=(node,type,fn)=>{node.addEventListener(type,fn);disposers.push(()=>node.removeEventListener(type,fn))};
@@ -65,7 +70,9 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
   on(response,'change',save);on(dead,'change',save);
  }
  const down=e=>{
-  if(editable(e.target)||e.target?.closest?.('[data-throttle],[data-rudder],.stick-settings')||e.altKey||e.metaKey)return;
+  // Local slider arrow/Home/End handlers prevent propagation themselves.
+  // Other flight keys must keep working while a single slider has focus.
+  if(editable(e.target)||e.target?.closest?.('.stick-settings')||e.altKey||e.metaKey)return;
   const focused=controlFor(e.target);
   // Keyboard activation on native non-flight buttons remains native. On a
   // flight button it becomes one independent held action (or one edge).
@@ -75,24 +82,24 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
   if(!action)return;
   e.preventDefault();
   if(keys.has(e.code)||e.repeat)return;
-  keys.set(e.code,action);enqueue(action);sync();onAction(action);
+  keys.set(e.code,action);markTrim('k:'+e.code,action);enqueue(action);sync();onAction(action);
  };
  const up=e=>{
   // Release is keyed by the original physical source, never by current focus
   // or by today's mapping. Focus may have moved to a select since keydown.
   if(rudderKeys.delete(e.code)){syncRudder();if(!editable(e.target))e.preventDefault();return;}
   if(!keys.has(e.code))return;
-  keys.delete(e.code);if(!editable(e.target))e.preventDefault();sync();
+  keys.delete(e.code);finishTrim('k:'+e.code,true);if(!editable(e.target))e.preventDefault();sync();
  };
  on(target,'keydown',down);on(target,'keyup',up);on(target,'blur',releaseAll);
  for(const el of controls){
   const action=el.dataset.control;
   on(el,'pointerdown',e=>{
    if(el.disabled||e.button!==0||pointers.has(e.pointerId))return;
-   e.preventDefault();pointers.set(e.pointerId,{action,el});enqueue(action);sync();onAction(action);
+   e.preventDefault();pointers.set(e.pointerId,{action,el});markTrim('p:'+e.pointerId,action);enqueue(action);sync();onAction(action);
    try{el.setPointerCapture?.(e.pointerId)}catch{}
   });
-  const end=e=>{if(!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);sync()};
+  const end=e=>{if(!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);finishTrim('p:'+e.pointerId,e.type==='pointerup');sync()};
   on(el,'pointerup',end);on(el,'pointercancel',end);on(el,'lostpointercapture',end);
   // Voice/screen-reader click (detail 0) can operate discrete controls. A
   // genuine pointer already emitted the edge; normal click detail > 0 is ignored.
@@ -134,7 +141,7 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
  }
  // Spring-centred horizontal rudder, independent of throttle and main stick.
  for(const el of rudders){
-  const value=e=>{const b=el.getBoundingClientRect();const x=clampRudder((e.clientX-b.left-b.width/2)/Math.max(1,b.width*.36));return Math.abs(x)<=.06?0:Math.sign(x)*(Math.abs(x)-.06)/.94;};
+  const value=e=>{const b=el.getBoundingClientRect();const x=clampRudder((e.clientX-b.left-b.width/2)/Math.max(1,b.width*.40));return Math.abs(x)<=.06?0:Math.sign(x)*(Math.abs(x)-.06)/.94;};
   on(el,'pointerdown',e=>{if(e.button!==0||rudderPointers.size)return;e.preventDefault();const x=value(e);rudderPointers.set(e.pointerId,{el,value:x});syncRudder();onAction(x<0?'rudderLeft':'rudderRight');try{el.setPointerCapture?.(e.pointerId)}catch{}});
   on(el,'pointermove',e=>{if(!rudderPointers.has(e.pointerId))return;e.preventDefault();rudderPointers.set(e.pointerId,{el,value:value(e)});syncRudder()});
   const finish=e=>{if(rudderPointers.delete(e.pointerId))syncRudder()};
@@ -143,7 +150,7 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
  }
  // Capture can fail (detached element, OS interruption); a bubbling event on
  // another target must still release the original pointer source.
- const end=e=>{if(rudderPointers.delete(e.pointerId))syncRudder();if(pointers.delete(e.pointerId))sync();const lever=throttlePointers.get(e.pointerId);if(lever){throttlePointers.delete(e.pointerId);lever.el.removeAttribute('data-held');lever.el.style.removeProperty('--lever-request');if(e.type==='pointercancel')throttleTarget=null}const stick=sticks.get(e.pointerId);if(stick){sticks.delete(e.pointerId);stick.el.style.setProperty("--stick-x","0px");stick.el.style.setProperty("--stick-y","0px")}};
+ const end=e=>{if(rudderPointers.delete(e.pointerId))syncRudder();if(pointers.delete(e.pointerId)){finishTrim('p:'+e.pointerId,e.type==='pointerup');sync();}const lever=throttlePointers.get(e.pointerId);if(lever){throttlePointers.delete(e.pointerId);lever.el.removeAttribute('data-held');lever.el.style.removeProperty('--lever-request');if(e.type==='pointercancel')throttleTarget=null}const stick=sticks.get(e.pointerId);if(stick){sticks.delete(e.pointerId);stick.el.style.setProperty("--stick-x","0px");stick.el.style.setProperty("--stick-y","0px")}};
  on(target,'pointerup',end);on(target,'pointercancel',end);
  return Object.freeze({
   read(){
@@ -155,9 +162,10 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
    const pad=readPad(),analog=stick??(pad?shapeStick(pad.axes?.[0],pad.axes?.[1],settings):null);
    const trigger=i=>{const v=button(pad,i);return v>.03?(v-.03)/.97:0};
    const targetValue=throttleTarget,nudge=Math.max(-.5,Math.min(.5,powerNudge));throttleTarget=null;powerNudge=0;if(!throttlePointers.size)for(const lever of levers)if(lever.style.getPropertyValue('--lever-request'))lever.style.removeProperty('--lever-request');
+   const trim=clamp(axis('trimUp','trimDown')+trimTap);trimTap=0;unreadTrim.clear();
    return {...(targetValue!==null?{throttleSet:targetValue}:nudge?{powerNudge:nudge}:{}),pitch:clamp(axis('pitchUp','pitchDown')+(analog?.pitch||0)),roll:clamp(axis('rollRight','rollLeft')+(analog?.roll||0)),
     rudder:clamp(axis('rudderRight','rudderLeft')+button(pad,5)-button(pad,4)+rudderValue()),throttle:clamp(Number(heldKeys.has('powerUp'))-Number(heldKeys.has('powerDown'))+(targetValue===null&&!throttlePointers.size?trigger(7)-trigger(6):0)),
-    trim:axis('trimUp','trimDown'),brake:active('brake')||button(pad,0)>.5,gearToggle:gearIndex>=0,flapsToggle:flapsIndex>=0};
+    trim,brake:active('brake')||button(pad,0)>.5,gearToggle:gearIndex>=0,flapsToggle:flapsIndex>=0};
   },
   releaseAll,dispose(){releaseAll();disposers.forEach(fn=>fn())}
  });

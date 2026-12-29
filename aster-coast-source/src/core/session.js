@@ -19,7 +19,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
   step:(current,command,dt)=>flight.step(current,{...flight.environmentCommand?.(current,environment),...accessibleCommand(current,command),
     ...(Number.isFinite(command.throttleSet)?{}:Number.isFinite(command.powerNudge)?{throttleSet:Math.max(0,Math.min(1,current.throttle+command.powerNudge))}:{}),
     ...(command.gearToggle&&current.physicsMode==="full"&&current.aircraft==="jet"?{gear:current.gearTarget===0?1:0}:{}),
-    ...(command.flapsToggle&&current.physicsMode==="full"&&current.aircraft!=="concorde"?{flaps:((Math.round((current.flapTarget??0)*2)+1)%3)/2}:{}),
+    ...(command.flapsToggle&&(current.physicsMode==="full"||current.fdmModel==="ac07-jsbsim")&&current.aircraft!=="concorde"?{flaps:((Math.round((current.flapTarget??0)*2)+1)%3)/2}:{}),
     surfaceHeight:view.surfaceHeight,obstacleTop:view.obstacleTop
   },dt),
   onStep:(committed,tick,command)=>{if(priorPhase!=='airborne'&&committed.phase==='airborne')departedAt=committed.time;if(committed.phase!=='airborne')departedAt=null;priorPhase=committed.phase;onStep(committed,tick,command)}

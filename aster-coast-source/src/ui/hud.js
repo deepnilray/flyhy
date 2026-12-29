@@ -3,7 +3,7 @@ const attr=(node,key,value)=>{if(node.getAttribute(key)!==value)node.setAttribut
 export function createHUD(root=document){
  const nodes=new Map();
  const f=name=>{if(!nodes.has(name))nodes.set(name,root.getElementById(name));return nodes.get(name)};
- const lever=root.querySelector('[data-throttle]'),gearButton=root.querySelector('[data-control="gear"]'),flapButton=root.querySelector('[data-control="flaps"]');
+ const lever=root.querySelector('[data-throttle]'),gearButton=root.querySelector('[data-control="gear"]'),flapButton=root.querySelector('[data-control="flaps"]'),brakeButton=root.querySelector('[data-control="brake"]');
  const text=(id,value)=>assign(f(id),'textContent',String(value));
  const hidden=(id,value)=>assign(f(id),'hidden',value);
  return Object.freeze({
@@ -15,10 +15,13 @@ export function createHUD(root=document){
    const trk=Math.round(metrics.trackDeg??metrics.headingDeg)%360,hdg=Math.round(metrics.headingDeg)%360,drift=Math.atan2(Math.sin((trk-hdg)*Math.PI/180),Math.cos((trk-hdg)*Math.PI/180))*180/Math.PI;
    text('heading-kind',Math.abs(drift)>=3?'HDG · TRK '+String(trk).padStart(3,'0'):'HDG · °');
    const bank=metrics.bankDeg??0,bankText=Math.abs(bank)<2?'LEVEL':(bank>0?'L ':'R ')+Math.round(Math.abs(bank))+'°';text('bank-readout',bankText);
-   text('trim-state',((state.trimAlpha??0)*180/Math.PI).toFixed(1)+'°');
+   const native=state.fdmModel==='ac07-jsbsim',trim= native?state.trimNorm:state.trimAlpha;
+   const trimLabel=Number.isFinite(trim)?native?`${trim>0?'+':''}${Math.round(trim*100)}%`:`${trim>0?'+':''}${(trim*180/Math.PI).toFixed(1)}°`:'—';
+   text('trim-state',trimLabel);assign(f('trim-state'),'title',native?'Actual normalized elevator trim (percentage)':'Actual angular elevator trim');
    text('power',Math.round(state.throttle*100)+'%');
+   if(brakeButton&&f('brake-state')){const brake=Math.max(0,Math.min(1,Number(state.brakePressure??(state.brake?1:0))||0));text('brake-state',brake>.005?Math.round(brake*100)+'%':'OFF');attr(brakeButton,'data-engaged',String(brake>.005));}
    if(lever){const value=Math.max(0,Math.min(1,state.throttle||0)),power=String(Math.round(value*100));if(lever.style.getPropertyValue('--lever-power')!==String(value))lever.style.setProperty('--lever-power',String(value));attr(lever,'aria-valuenow',power);attr(lever,'aria-valuetext',power+' percent')}
-   assign(root.body.dataset,'manualConfig',String(state.physicsMode==='full'));text('phase',state.phase.toUpperCase().replace('-',' '));
+   assign(root.body.dataset,'manualConfig',String(state.physicsMode==='full'||native));text('phase',state.phase.toUpperCase().replace('-',' '));
    // Brief pilot-facing cues derived from actual state. They never alter physics.
    const cue=f('pilot-cue');
    if(cue){
@@ -30,10 +33,10 @@ export function createHUD(root=document){
     else if(state.phase==='airborne'&&state.departed&&state.near<110&&state.vertical>=0)prompt='CLIMB GENTLY · KEEP AIRSPEED';
     assign(cue,'hidden',!prompt||!!state.warning);text('pilot-cue',prompt);
    }
-   const full=state.physicsMode==='full',fixed=state.aircraft==='prop',manualGear=full&&!fixed&&state.aircraft!=='concorde',manualFlaps=full&&state.aircraft!=='concorde';
+   const full=state.physicsMode==='full',fixed=state.aircraft==='prop',manualGear=full&&!fixed&&state.aircraft!=='concorde',manualFlaps=(full||native)&&state.aircraft!=='concorde';
    assign(gearButton,'disabled',!manualGear);assign(flapButton,'disabled',!manualFlaps);
    assign(gearButton,'title',manualGear?'Landing gear':fixed?'Fixed landing gear':'Automatic gear (accessible mode)');
-   assign(flapButton,'title',manualFlaps?'Cycle actual flap target':'Automatic configuration (accessible mode)');
+   assign(flapButton,'title',manualFlaps?'Cycle flap target; shown value is actual position':'Automatic configuration (accessible mode)');
    text('gear-state',fixed?'FIXED':!manualGear?'AUTO':state.gear>=.98?'DN':state.gear<=.02?'UP':state.gearTarget===1?'↓ MOV':'↑ MOV');
    text('flap-state',manualFlaps?Math.round((state.flaps??0)*100)+'%':'AUTO');
    text('warning',departureAdvisory?'LOW CLEARANCE · CONTINUE CLIMB':state.warning==='TERRAIN AHEAD'?'TERRAIN AHEAD · CLIMB':state.warning||'');hidden('warning',!state.warning);

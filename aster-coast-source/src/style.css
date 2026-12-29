@@ -213,3 +213,50 @@ body[data-running=true] .input-bank.config-bank{display:flex;flex-direction:row;
 .input-bank.right .rudder-row{display:flex;gap:5px;align-items:center;justify-content:flex-end}
 .input-bank.right .rudder-row button{height:44px;min-height:44px;width:44px;min-width:44px;padding:5px;background:#11232e8c;border-color:#c6d9dd9c}
 body[data-running=true][data-manual-config=false] .input-bank.config-bank{display:none}
+
+/* Touch flight deck: independently anchored controls, no motion-phase relocation.
+   Desktop keyboard/gamepad layout remains unchanged. */
+body[data-running=true] .trim-instrument strong{font-size:17px;white-space:nowrap}
+@media(pointer:coarse){
+ body[data-running=true] .input-bank.left{left:max(10px,env(safe-area-inset-left));right:auto;bottom:max(10px,env(safe-area-inset-bottom));}
+ .input-bank.left .stick{--diameter:clamp(132px,17vw,158px);background:radial-gradient(circle at 50% 50%,#0b1d2739 0 28%,#112b3868 29% 72%,#10263170 73%);border:1px solid #e3edf1aa}
+ .input-bank.left .stick i{width:30%;height:30%;left:35%;top:35%;background:radial-gradient(circle,#dcecee97,#8eb6c763);border-color:#e8f4f2d0}
+ body[data-running=true] .input-bank.right{left:auto;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));justify-items:end;gap:5px;}
+ .input-bank.right .power-bank{grid-template-columns:44px 54px;width:101px;gap:3px}
+ .input-bank.right .throttle-lever{width:54px;min-height:114px;height:clamp(114px,36vh,174px);border-color:#d8edf5aa}
+ .input-bank.right .rudder-row{justify-content:flex-end;gap:4px}
+ .rudder-slider{width:clamp(120px,20vw,166px);border-color:#d8edf5aa}
+ .rudder-slider::before{left:8%;right:8%;}
+ body[data-running=true] .input-bank.config-bank{right:auto;left:max(10px,env(safe-area-inset-left));bottom:calc(max(10px,env(safe-area-inset-bottom)) + clamp(132px,17vw,158px) + 8px);transform:none;justify-content:flex-start}
+ .config-bank .configuration-bank{gap:4px}
+ .config-bank .configuration-bank button{min-width:44px;min-height:44px;height:44px;padding:3px 5px;font-size:10px}
+ .config-bank .configuration-bank [data-control=trimUp],.config-bank .configuration-bank [data-control=trimDown]{font-size:9px;padding:3px}
+ .input-bank,.input-bank button,.input-bank [role=slider]{user-select:none;-webkit-user-select:none}
+ body[data-running=true] .flight-chart .chart-body{right:max(158px,calc(env(safe-area-inset-right) + 158px));}
+}
+@media(pointer:coarse) and (max-height:350px) and (orientation:landscape){
+ .input-bank.left .stick{--diameter:124px}
+ body[data-running=true] .input-bank.config-bank{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 132px)}
+ .input-bank.right .throttle-lever{height:114px;min-height:114px}
+ body[data-running=true] .instruments>div{min-width:55px;padding:4px 5px}
+ body[data-running=true] .instruments strong{font-size:16px}
+ body[data-running=true] .trim-instrument strong{font-size:15px}
+ body[data-running=true] .pilot-cue,body[data-running=true] .warning{top:103px;max-width:36vw}
+}
+@media(pointer:coarse) and (orientation:portrait){
+ .input-bank.left .stick{--diameter:clamp(112px,34vw,150px)}
+ body[data-running=true] .input-bank.config-bank{bottom:calc(max(10px,env(safe-area-inset-bottom)) + clamp(112px,34vw,150px) + 8px)}
+ .config-bank .configuration-bank{display:grid;grid-template-columns:repeat(2,minmax(44px,max-content));gap:4px}
+ .rudder-slider{width:clamp(120px,33vw,148px)}
+ .input-bank.right .throttle-lever{height:clamp(140px,24vh,174px)}
+ body[data-running=true] .instruments strong{font-size:16px}
+ body[data-running=true] .trim-instrument strong{font-size:14px}
+ body[data-running=true] .flight-chart .chart-body{right:0;top:45px;width:150px}
+}
+/* Accessible legacy aircraft keep automatic setup. Native AC-07 has actual
+   user-operated flaps and trim in both stated simulation modes. */
+body[data-running=true][data-manual-config=false] .input-bank.config-bank{display:none}
+
+.input-bank .rudder-row [data-control=brake][data-engaged=true]{border-color:#efc98c;color:#f8e7bd;box-shadow:inset 0 0 0 1px #efc98c;background:#392b19b0}
+.input-bank .rudder-row [data-control=brake][data-held=true]{background:#c5e8ed;color:#11232d}
+.input-bank .rudder-row [data-control=brake] #brake-state{font-size:9px;color:inherit;line-height:1.1}

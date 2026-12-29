@@ -6,8 +6,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 9292,
-    "sha256": "a761193abf1e03860d649328d21822f281c7ff20550f48d13def0be27a5ea42f"
+    "bytes": 9468,
+    "sha256": "ad8cce3c8498d6fab91c7f057f2e4a948ae83b0ec1d8764d3ab2bd1a543b912c"
   },
   {
     "path": "package-lock.json",
@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1043,
-    "sha256": "8a9c78482858c7db1c0f84ce4441d7a1e02c9fc1ee50f78408a54abdd8527598"
+    "bytes": 1088,
+    "sha256": "00ce58b9086ff171394f7a0f7974cf84fc5b7f21f81b493abb336be66b09a759"
   },
   {
     "path": "public/assets/README.md",
@@ -361,8 +361,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 4932,
-    "sha256": "3a649a6053c8a60a0db3cb120d64c887b4dcac06570571ade0dde0866e79680d"
+    "bytes": 5043,
+    "sha256": "19664b4b14f3ab252653f3d86e5b363ac33da18c393eabc5dac069533c8061a8"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1111,8 +1111,8 @@
   },
   {
     "path": "src/core/input.js",
-    "bytes": 13419,
-    "sha256": "f6f5a726ee6fde5ce74ab4e32dfd275dabca14550e2bd3b1af446a4ec151d54f"
+    "bytes": 14264,
+    "sha256": "5e834cef5b11e67120a25b3bd695ad5ce8a50e5cd480e8dfa689f7283cb80dc4"
   },
   {
     "path": "src/core/instruments.js",
@@ -1126,8 +1126,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 7392,
-    "sha256": "2f950e851b7232b4c5ee8472b3d4dbe7418e245af33e16dab9ec3df84888305c"
+    "bytes": 7428,
+    "sha256": "2c1164e1f3e61ee8dcd7eb69dd166998b6a69eda09996650d76b7b52cb438867"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -1301,8 +1301,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 23125,
-    "sha256": "8192f35d0e52e532d08ffba3033f72ff66cf13b26e406ad63b42b70d634bb3b0"
+    "bytes": 26987,
+    "sha256": "54562d58d44fddfc4ecebf61d2651d1529731b5a5498416abe615f71c99198e7"
   },
   {
     "path": "src/ui/flight-chart.css",
@@ -1316,8 +1316,8 @@
   },
   {
     "path": "src/ui/hud.js",
-    "bytes": 4294,
-    "sha256": "6d2e49891102e551c14b9d58b39ce940f83cdfdf54a1139233a7aa43c8fc295a"
+    "bytes": 4953,
+    "sha256": "ca886d200ccca64b829101e21bf5b8024c9b6005a5bdb90bcd180cec3f206ff1"
   },
   {
     "path": "src/ui/offline-story.css",
@@ -1348,6 +1348,21 @@
     "path": "tests/adaptive-render-quality.mjs",
     "bytes": 1178,
     "sha256": "6acfbbedb6fe4868860943c8bf1e94c1a9821a398bac7ceae56e76a8bbb74b5a"
+  },
+  {
+    "path": "tests/android-controls-contracts.mjs",
+    "bytes": 5128,
+    "sha256": "b876155e7998ca72ae7fbdd876b37c492cbdc9c65265189609aa376d54661f44"
+  },
+  {
+    "path": "tests/android-controls-production.py",
+    "bytes": 9857,
+    "sha256": "c455b0439ead6d34f02b87384c55dfb83899874df489dac343d7389ab05def5a"
+  },
+  {
+    "path": "tests/android-input-browser.py",
+    "bytes": 5312,
+    "sha256": "621defad55eadeedc4497628d2d435e1cfcbb95ae24e4eed4fb213b7d15cd7e1"
   },
   {
     "path": "tests/browser-smoke.cjs",
