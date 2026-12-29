@@ -74,7 +74,7 @@ const other=JSON.stringify({version:1,completed:records,day:7,leg:1,status:'fini
 memory.set(CAMPAIGN_KEY,other);assert(!b.save());b.relinquish();await Promise.resolve();assert.equal(b.state.status,'finished');
 assert.equal(memory.get(CAMPAIGN_KEY),other);
 for(const bad of ['{',JSON.stringify({version:1,completed:[records[0],records[0]]})]){
- memory.set(CAMPAIGN_KEY,bad);a=store();assert(await a.acquire());
+ memory.set(CAMPAIGN_KEY,bad);a=store();assert(!a.persistent);assert(await a.acquire());
  engine.startSortie(a.state);assert(a.save());a.relinquish();await Promise.resolve();assert.equal(memory.get(CAMPAIGN_KEY),bad);
 }
 memory.delete(CAMPAIGN_KEY);memory.set(CAMPAIGN_LEGACY_KEY,other);
@@ -83,6 +83,11 @@ assert(await a.acquire());assert(a.restart());a.relinquish();await Promise.resol
 assert.equal(memory.get(CAMPAIGN_LEGACY_KEY),other);
 history.choose('d1-father','ask');memory.delete(HISTORY_KEY);assert.equal(history.get('d1-father'),undefined);
 assert.equal(history.epilogueStatus(),'unseen');assert(!history.choose('constructor','x'));
+memory.set(CAMPAIGN_KEY,JSON.stringify({...JSON.parse(other),pendingArrival:'harbour-2'}));
+a=store();assert(await a.acquire());assert(!a.restart());a.relinquish();await Promise.resolve();
+a=createCampaignStore({engine,storage,locks:null});assert(!a.persistent);
+const full=createCampaignStore({engine,locks,storage:{getItem:storage.getItem,setItem:()=>{throw Error('quota')}}});
+assert(await full.acquire());assert(full.save());assert(!full.persistent);full.relinquish();
 console.log('PASS lock contention, conflicting writes, corrupt records, legacy migration, cleared history');
 const map=createAccessibleController(()=>null);
 const state={fdmModel:'ac07-jsbsim',physicsMode:'accessible',departed:true,wow:true,groundSpeed:35};

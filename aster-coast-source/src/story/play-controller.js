@@ -10,14 +10,22 @@ import {createStoryUI} from '../ui/story-ui.js';
 export function createPlayController({flight,root=document,query=new URLSearchParams(location.search),onStart=()=>{}}){
  const engine=createCampaignEngine(flight.campaignWorld());
  let scenePlayed=null;
- let ui,session,current=null,active=false,restartArmed=false,busy=false,pendingNotice='';
- const notice=m=>{pendingNotice=m;ui?.notice(m)};
+ let ui,session,current=null,active=false,restartArmed=false,busy=false,pendingNotice='',transientNotice=false;
+ const notice=(m,temporary=false)=>{pendingNotice=m;transientNotice=temporary;ui?.notice(m)};
  const local=(()=>{try{return globalThis.localStorage}catch{return null}})();
- const history=createLastLightHistory(local),scenes=createOfflineStory(root,history,completeHandover);
+ const store=createCampaignStore({engine,storage:local,onNotice:notice});
+ // A temporary run must not replace the choices of an unreadable save.
+ const storyStorage=local&&{
+  getItem:key=>local.getItem(key),
+  setItem(key,value){
+   if(!store.persistent)throw Error('This story is stored only in memory');
+   local.setItem(key,value);
+  }
+ };
+ const history=createLastLightHistory(storyStorage),scenes=createOfflineStory(root,history,completeHandover);
  const film=openingFilm?createOpeningFilm(root,openingFilm):null,filmKey='aster-coast-opening-film-recovered-v1';
  let filmPlayed=false,filmWatched=false;try{const f=local?.getItem(filmKey);filmPlayed=f==='watched'||f==='skipped';filmWatched=f==='watched'}catch{}
  const freeze=()=>session?.suspendPresentation(true),release=()=>session?.suspendPresentation(false);
- const store=createCampaignStore({engine,storage:local,onNotice:notice});
  const recoverFinale=()=>recoverLegacyEpilogue(history,store.state,engine.legs.length);recoverFinale();
  const journal=createJournal({placeCount:flight.points().length,storage:local,onNotice:notice});
  const $=id=>root.getElementById(id);
@@ -60,15 +68,22 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   if(current&&active)journal.finalize(current,outcome);
   active=false;session?.stop();freeze();ui.setRunning(false);
  }
- function campaignReturn(){
+ function campaignReturn(retry=false){
   if(!active)return;
   if(ui.story&&store.owned&&store.state.status==='active'&&store.check()){
    engine.resetSortie(store.state);store.save();
   }
-  stop();if(store.owned)store.relinquish();ui.updateMenu();void preview();
+  stop();
+  // Releasing and requesting the same ifAvailable lock in a single click
+  // can reject our own reset. Keep ownership across the parked respawn.
+  if(retry&&store.owned&&store.check()&&store.state.status==='ready'){
+   void start();return;
+  }
+  if(store.owned)store.relinquish();void preview();
  }
  async function start(){
   if(away||!session||active||busy||scenes.active||film?.active)return;
+  if(transientNotice)notice('');
   // Unlock aircraft audio only on the actual flight-launch gesture, not
   // title/story/film/next-day/epilogue clicks. Keep the gesture synchronous
   // before Web Locks; the approved film has its own native video audio.
@@ -87,7 +102,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    recoverFinale();
    const s=store.state,pending=engine.currentMission(s);
    if(s.status==='finished'&&!s.pendingArrival&&history.epilogueStatus()!=='pending'&&!restartArmed){
-    restartArmed=true;notice('Restart clears the saved story. Select RESTART STORY once more to confirm.');return;
+    restartArmed=true;notice('Restart clears the saved story. Select RESTART STORY once more to confirm.',true);return;
    }
    // Hold the same lease through dialogue, aircraft loading and flight.
    if(!await store.acquire()||stale()||!store.check())return;
@@ -103,7 +118,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
     }
     if(!restartArmed||!store.restart())return;
     restartArmed=false;scenePlayed=null;history.reset();filmPlayed=filmWatched=false;
-    try{local?.removeItem(filmKey)}catch{}
+    if(store.persistent)try{local?.removeItem(filmKey)}catch{}
     notice('');return;
    }
    if(s.status==='day-complete'||s.status==='leg-complete'){
@@ -122,7 +137,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
     const opened=film.show(result=>{
      if(result!=='menu'){
       filmPlayed=true;filmWatched=result==='finished';
-      if(result!=='error')try{local?.setItem(filmKey,filmWatched?'watched':'skipped')}catch{}
+      if(result!=='error')try{if(store.persistent)local?.setItem(filmKey,filmWatched?'watched':'skipped')}catch{}
       else notice('Opening film unavailable. Continuing with the story transcript.');
      }
      resume(result);
@@ -142,7 +157,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    const observed=engine.updateSortie(s,next);
    if(!store.save()||observed.failed){flight.disposeState(next);return}
    launch(next,opts);
-  }catch(err){notice('Sortie could not start: '+String(err?.message||err));if(active)stop()}
+  }catch(err){notice('Sortie could not start: '+String(err?.message||err),true);if(active)stop()}
   finally{
    busy=false;$('start').disabled=false;
    if(!active&&!scenes.active&&!film?.active){store.relinquish();void preview()}
@@ -176,11 +191,11 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  }
  async function reset(){
   if(!active||busy)return;
-  if(ui.story){campaignReturn();void start()}
+  if(ui.story)campaignReturn(true);
   else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);if(!wasPaused)session.togglePause()}catch(e){notice('Reset failed: '+e.message)}finally{busy=false}}
  }
  const defaultStory=query.get('play')==='story'||(!query.has('play')&&!query.has('departure')&&!query.has('aircraft')&&!query.has('mode'));
- ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{++generation;scenePlayed=null;restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
+ ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{if(transientNotice)notice('');++generation;scenePlayed=null;restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
  if(pendingNotice)ui.notice(pendingNotice);else ui.notice('');
  const changed=()=>{
   if(store.owned&&store.check())return;
