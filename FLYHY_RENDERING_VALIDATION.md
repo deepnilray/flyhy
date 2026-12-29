@@ -15,3 +15,10 @@ WebKitGTK software WebGL2, Low, 1280×720 coastal jet, clear daytime air start, 
 |Cinema|114688|18816|95872|0|
 
 All 954 known land tiles remained registered. No missing known tiles. Software rendering was still slow. The optional full-resolution pack was unavailable in the local mirror. The versioned live release loads the original pack.
+
+## R2 combined visibility
+Ridge rejection uses only live, stitched terrain. The entire padded tile projection must be covered by a continuous nearer occluder. Uncertain and partial coverage remains visible. A single contiguous index range per sector can still include interior hidden tiles. The terrain used for flight safety is independent of drawing. This pass does not cull every landmark, tree, building or cloud.
+
+- 640 camera transforms checked, 5,585 potentially visible triangles retained. A separate ridge oracle traced all 684 rays to 19 rejected boxes, including pass, crest and gap checks. See `tests/terrain-frustum.mjs` and `tests/ridge-visibility.mjs`.
+- Local CPU WebGL2 low coastal sample. 42,944 of 211,328 terrain triangles removed including 2,304 behind mountains. A separate 4 GB budget run showed 42,368 of 211,328 removed, including 2,688 behind ridges, three draw calls avoided. Cockpit sample showed 25,856 of 278,464 removed, including 4,224 behind ridges. Camera positions vary between frames.
+- Actual R2 public flight verified in Chrome on the Canvas compatibility renderer. Full WebGL2 and physical hardware are separate validation items.

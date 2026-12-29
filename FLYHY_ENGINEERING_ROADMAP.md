@@ -5,3 +5,6 @@
 4. FLY-006 exact approved walking recover source; character rig/body movement, airport interactions, story; FLY-011 remove premature tagline. Original cinematic first-person runway pass and title, audio after playability.
 5. FLY-008 reproducible clean-source architecture, repo-backed component audit, automated QA from one simulator clock, complete public mission testing and physical device where available.
 Max quality target is Microsoft Flight Simulator, not a claim of equivalence. Preserve live versions, use tested licensed upstream components only when appropriate. One separately reviewed issue per integration commit, no blindly copied assets. See register, dependency ledger and resume.
+
+## R2 checkpoint
+FLY-011, 017, 018, 019, 020–034 are implemented in the versioned releases. Validate no-WebGL cost, high-resolution ridge coverage and actual low-memory hardware next. Keep the homepage and earlier versioned links stable during comparison. See FLYHY_RESUME.md.
