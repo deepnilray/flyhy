@@ -4,7 +4,7 @@ import {createAccessibleController} from './accessible-command.js';
 import {departureAdvisory} from './departure-advisory.js';
 // A session owns authoritative motion; view renders a sampled read-only pose.
 export function createSession({flight,view,input,hud,initialState,onError=()=>{},onStep=()=>{},audio=null,chart=null}){
- let groundScene=null,groundUpdate=null,groundChanged=false;
+ let groundScene=null,groundUpdate=null,groundChanged=false,presentationSuspended=false,presentationFrames=0,frameCallbacks=0;
  const reduceGroundMotion=view.groundAnimated===false||(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
  let state=initialState,running=false,paused=true,raf=0,lastFrame=0,lastDraw=-Infinity,dirty=true,failed=false,hudDirty=true;
  const views=['wide','clear','panel'];let cockpitView='wide';
@@ -28,7 +28,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
   if(failed)return;failed=true;running=false;paused=true;clock.setPaused(true,ms);input.releaseAll();cancelAnimationFrame(raf);audio?.pause(true);hud.setRunning(false);onError(e);
  }
  function frame(ms){
-  if(failed)return;
+  if(failed||presentationSuspended)return;frameCallbacks++;
   try{
    const elapsed=Math.max(0,(ms-lastFrame)/1000),frameDt=Math.min(.05,elapsed);lastFrame=ms;
    if(!paused)view.prepareSafety?.(state,frameDt);
@@ -38,12 +38,12 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
    const draw=dirty||(!paused||groundDraw)&&ms-lastDraw>=1000/groundCadence,updateHud=!paused||dirty||hudDirty;
    if(draw||updateHud){
     const metrics=flight.instruments(state);
-    if(draw){view.draw({...clock.renderPose(),groundScene},paused&&!groundScene?0:frameDt,dirty,metrics);lastDraw=ms;dirty=false;groundChanged=false}
+    if(draw){presentationFrames++;view.draw({...clock.renderPose(),groundScene},paused&&!groundScene?0:frameDt,dirty,metrics);lastDraw=ms;dirty=false;groundChanged=false}
     if(updateHud){hud.update(state,metrics,clock.telemetry(),{departureAdvisory:departureAdvisory(state,view,departedAt)});hudDirty=false}
    }
    audio?.update(state,{dt:frameDt,active:running&&!paused||!!groundScene,storyGround:groundScene,hidden:document.hidden,weather:environment.weather,rainStrength:environment.weather==='maritime'?flight.maritimeWeather?.(state)?.rain:undefined,gear:state.physicsMode==="full"?state.gear:null});
    if(running)chart?.update(state,ms);
-   raf=requestAnimationFrame(frame);
+   if(!presentationSuspended)raf=requestAnimationFrame(frame);
   }catch(e){fail(e,ms);}
  }
  function setPaused(value,now=performance.now()){
@@ -61,15 +61,23 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
   groundValid:(x,z)=>view.groundValid?.(x,z),
   setGroundScene(next){if(!groundScene!==!next){dirty=true;input.releaseAll()}else if(next&&['x','z','yaw','pitch','bob','action','character','collected','walking'].some(k=>next[k]!==groundScene[k]))groundChanged=true;groundScene=next},
   setGroundUpdate(fn){groundUpdate=fn},
-  start(){if(running||failed)return;running=true;hud.setRunning(true);setPaused(false)},
+  suspendPresentation(value){
+   value=!!value;if(value===presentationSuspended){if(value)audio?.pause(true);return true;}
+   if(failed||running||!paused||groundScene)return false;
+   presentationSuspended=value;input.releaseAll();
+   if(value){cancelAnimationFrame(raf);audio?.pause(true);clock.setPaused(true,performance.now());}
+   else{lastFrame=performance.now();clock.setPaused(true,lastFrame);dirty=true;hudDirty=true;raf=requestAnimationFrame(frame);}
+   return true;
+  },
+  start(){if(running||failed||presentationSuspended)return;running=true;hud.setRunning(true);setPaused(false)},
   togglePause(){if(running)setPaused(!paused)},
   stop(){if(failed)return;running=false;setPaused(true);hud.setRunning(false);dirty=true;input.releaseAll()},
-  setEnvironment(next){if(failed)return;environment={...next};view.setEnvironment?.(environment);dirty=true},
-  cycleCockpitView(){if(failed||!running)return cockpitView;cockpitView=views[(views.indexOf(cockpitView)+1)%views.length];state.cockpitView=cockpitView;try{globalThis.localStorage?.setItem('aster-coast-cockpit-view',cockpitView)}catch{}state.cam='cockpit';dirty=true;try{view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}return cockpitView},
-  toggleCamera(){if(failed||!running)return;try{state.cam=state.cam==="cockpit"?"chase":"cockpit";hudDirty=true;view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}},
-  reset(next){if(failed)return;if(!next)throw Error('Reset requires a new aircraft state');try{if(state!==next)flight.disposeState?.(state);state=next;hudDirty=true;priorPhase=state.phase;departedAt=null;state.cam='cockpit';state.cockpitView=cockpitView;clock.reset(performance.now(),state);clock.setPaused(paused,performance.now());input.releaseAll();view.prepareSafety?.(state,0,true);view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}},
+  setEnvironment(next){if(failed||presentationSuspended)return;environment={...next};view.setEnvironment?.(environment);dirty=true},
+  cycleCockpitView(){if(failed||!running)return cockpitView;cockpitView=views[(views.indexOf(cockpitView)+1)%views.length];state.cockpitView=cockpitView;try{globalThis.localStorage?.setItem('aster-coast-cockpit-view',cockpitView)}catch{}state.cam='cockpit';dirty=true;try{presentationFrames++;view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}return cockpitView},
+  toggleCamera(){if(failed||!running)return;try{state.cam=state.cam==="cockpit"?"chase":"cockpit";hudDirty=true;presentationFrames++;view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}},
+  reset(next){if(failed||presentationSuspended)return;if(!next)throw Error('Reset requires a new aircraft state');try{if(state!==next)flight.disposeState?.(state);state=next;hudDirty=true;priorPhase=state.phase;departedAt=null;state.cam='cockpit';state.cockpitView=cockpitView;clock.reset(performance.now(),state);clock.setPaused(paused,performance.now());input.releaseAll();view.prepareSafety?.(state,0,true);presentationFrames++;view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}},
   abort:fail,
   dispose(){cancelAnimationFrame(raf);document.removeEventListener('visibilitychange',hidden);window.removeEventListener('blur',blur);window.removeEventListener('resize',resize);input.dispose();flight.disposeState?.(state);audio?.dispose();chart?.dispose();view.dispose()},
-  snapshot:()=>({state:structuredClone(state),clock:clock.telemetry(),running,paused,failed,renderer:view.info(),terrain:flight.terrainInfo(),audio:audio?.info()})
+  snapshot:()=>({state:structuredClone(state),clock:clock.telemetry(),running,paused,failed,presentationSuspended,presentationFrames,frameCallbacks,renderer:view.info(),terrain:flight.terrainInfo(),audio:audio?.info()})
  });
 }

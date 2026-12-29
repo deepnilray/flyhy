@@ -3,7 +3,7 @@ No archive duplicate, dist, node_modules or historical reports unless cited.'''
 from pathlib import Path
 import re,json,hashlib
 root=Path('.').resolve()
-starts=['src/main.js','src/data/fdt2.js','tests/core-contracts.mjs','tests/parallel-sun-contracts.mjs','tests/two-tone-lighting-contracts.mjs','tests/warm-shade-contracts.mjs','tests/solar-height-contracts.mjs','tests/absolute-throttle-contract.mjs','tests/sh-cache-contracts.mjs','tests/forward-terrain-cull.mjs','tests/adaptive-render-quality.mjs','tests/stick-settings.mjs','tests/mobile-terrain-compat.mjs','tests/runway-view-contract.mjs','tests/terrain-warning-audio.mjs','tests/ground-story-contract.mjs','tests/story-ground-browser.cjs','tests/terrain-warning-regression.mjs','tests/story-flight-regression.mjs','tests/terrain-parity.mjs','tests/browser-smoke.cjs','tests/pilot-command.mjs','tests/camera-contracts.mjs','tests/camera-visibility.mjs','tests/accessible-controller-contracts.mjs','tests/departure-advisory.mjs','tests/input-regression.cjs','source-v19/test-flight-audio.mjs']
+starts=['src/main.js','src/data/fdt2.js','tests/core-contracts.mjs','tests/parallel-sun-contracts.mjs','tests/two-tone-lighting-contracts.mjs','tests/warm-shade-contracts.mjs','tests/solar-height-contracts.mjs','tests/absolute-throttle-contract.mjs','tests/sh-cache-contracts.mjs','tests/forward-terrain-cull.mjs','tests/adaptive-render-quality.mjs','tests/stick-settings.mjs','tests/mobile-terrain-compat.mjs','tests/runway-view-contract.mjs','tests/terrain-warning-audio.mjs','tests/ground-story-contract.mjs','tests/last-light-contracts.mjs','tests/offline-story-browser.cjs','tests/offline-story-ui-browser.cjs','tests/offline-story-ui-fixture.html','tests/offline-film-browser.cjs','tests/offline-film-fixture.html','tests/reunion-film-browser.cjs','tests/reunion-production-browser.cjs','tests/story-ground-browser.cjs','tests/terrain-warning-regression.mjs','tests/story-flight-regression.mjs','tests/terrain-parity.mjs','tests/browser-smoke.cjs','tests/pilot-command.mjs','tests/camera-contracts.mjs','tests/camera-visibility.mjs','tests/accessible-controller-contracts.mjs','tests/departure-advisory.mjs','tests/input-regression.cjs','source-v19/test-flight-audio.mjs']
 pattern=re.compile(r'''(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)['"]([.][^'"]+)['"]''')
 seen=set();pending=[root/x for x in starts]
 while pending:
@@ -39,6 +39,8 @@ for p in (root/'source-v19/vendor').rglob('*'):
  if p.is_file() and ('license' in p.name.lower() or 'upstream' in p.name.lower() or p.name in ['README.md']):seen.add(p.resolve())
 for name in ['public/assets/README.md','public/assets/scenery/SOURCE_MANIFEST.json','public/assets/scenery/CONVERSION_MANIFEST.json','public/assets/scenery/RENDER_MANIFEST.json','source-v19/DEM_PROVENANCE.md','source-v19/DTM_DETAIL_PROVENANCE.md','source-v19/REGION_PROVENANCE.md','source-v19/CAST_PROVENANCE.md','source-v19/CMU_MOTION_NOTICE.md','source-v19/CELESTIAL_PROVENANCE.md','source-v19/OSM_PROVENANCE.md','source-v19/IMAGERY_PROVENANCE.md','source-v19/CONCORDE_LIVE_COCKPIT_REPORT.md','source-v19/ASSET_REGISTRY.md']:
  p=root/name
+ if p.is_file():seen.add(p.resolve())
+for p in (root/'public/cinematics').rglob('*'):
  if p.is_file():seen.add(p.resolve())
 for p in (root/'public/fdm').rglob('*'):
  if p.is_file():seen.add(p.resolve())

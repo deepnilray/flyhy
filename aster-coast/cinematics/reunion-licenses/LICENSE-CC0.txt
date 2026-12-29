@@ -1,0 +1,3 @@
+Poly Haven, public-domain CC0 assets. See https://polyhaven.com/license and https://creativecommons.org/publicdomain/zero/1.0/.
+Every source file's official API URL, MD5 and bytes are recorded in manifest.json.
+These files were not obtained from a paid publisher or copyrighted proprietary game.
