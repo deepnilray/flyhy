@@ -150,3 +150,8 @@ The following new entries refer to the development branch `engineering/flight-re
 ## FLY-011 — Remove the old campaign slogan from the intro
 - The opening screen now goes from the Story action directly to the existing description and current day and mission. No progress or campaign content changed. The regression checks menu metadata, completion and Continue.
 - Check from `runtime-v48-r2` with `node tests/story-copy.mjs`.
+
+## FLY-035 — Clip the Canvas terrain before elevation and colour lookup
+- R2 sampled 1,032 vertices at every bank angle. R3 computes a padded inverse viewport before sampling the visible columns, then rejects cells wholly above or below it. Two rows are reused. This preserves painter order, lakes, runway geometry, the safety grid and bank transitions. The meter now includes Canvas quads and skipped samples.
+- Level coastal frame at 1280 × 720 reduced paired terrain and water lookups to 792. Matched R2/R3 Canvas output had zero differing channels in 35 coastal and 75 rolling measured frames, plus five warmups per pass. The geometry harness verified 68,308 omitted cells across 240 fixtures. Browser throughput and display composition need separate measurement.
+- Check from `runtime-v48-r3` with `node tests/canvas-terrain.mjs`.

@@ -4,7 +4,12 @@ export function drawLines(view){
   const c=view.terrainDrawStats, b=view.renderer, canvas=b?.domElement||view.canvas
   if(!canvas)return ''
   const pixel=canvas.width+' × '+canvas.height
-  if(!b)return 'Canvas 2D   '+pixel
+  if(!b){
+    const lines=['Canvas 2D   '+pixel]
+    if(c?.kind==='canvas')lines.push('Terrain quads   '+number.format(c.quads),
+      'Samples skipped   '+number.format(c.skipped)+' / '+number.format(c.samples+c.skipped))
+    return lines.join('\n')
+  }
   const info=b.info.render
   const rows=['WEBGL 2   '+pixel,number.format(info.triangles)+' triangles · '+info.calls+' draws']
   if(c&&c.candidates&&c.frame===info.frame){

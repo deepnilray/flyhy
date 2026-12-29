@@ -8,7 +8,7 @@ let count=0
 for(const [,condition,folder] of paths){
   const re=new RegExp(condition.slice(1,condition.indexOf('/.test')))
   for(const base of ['https://localhost/', 'https://deepnilray.github.io/flyhy/']){
-    for(const runtime of ['', 'runtime-v48/', 'runtime-v48-r1/']){
+    for(const runtime of ['', 'runtime-v48/', 'runtime-v48-r1/', 'runtime-v48-r2/', 'runtime-v48-r3/']){
       const mod=base+runtime+'visual-L7ZALETR.js'
       const url=new URL((re.test(mod)?'../':'./')+folder+'/',mod)
       assert.equal(url.href,base+folder+'/')

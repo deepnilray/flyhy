@@ -9,7 +9,7 @@ const checks=[
   ...['settings-startup','pointer-recovery','campaign-runways','campaign-beacons',
     'chart-labels','camera-split-check','camera-geometry','world-scale','body-attitude',
     'roll-interpolation','bank-replay','texture-locations','cockpit-panel','terrain-frustum',
-    'ridge-visibility','render-budget','render-meter','story-view','story-copy','independent','gear-matrix'].map(n=>'tests/'+n)
+    'ridge-visibility','render-budget','render-meter','canvas-terrain','story-view','story-copy','independent','gear-matrix'].map(n=>'tests/'+n)
 ].map(n=>[n+'.mjs'])
 checks.push(['../tests/render-resolution.mjs','.'],['../engine-next/tests/simulation-clock.test.mjs','./chunk-Z7LI7W3I.js'])
 const start=performance.now()
