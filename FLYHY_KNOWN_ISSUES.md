@@ -161,3 +161,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - At most six extra calls per frame can skip a large hidden interval, once per drawn sector or grid. Smaller gaps stay inside the batch. Attribute only indices actually removed to ridges and frustum planes. Grouped, off-camera, wireframe and substitute materials retain the normal renderer.
 - The new 128-camera independent triangle oracle retained 144,832 triangles and proved 150,080 removed triangles outside the view. It exercised 29 splits, complete coverage, partial masks, changed geometry, skirts and ridge attribution. The existing 640-camera regression also passed.
 - Check from `runtime-v48-r3` with `node tests/detail-frustum.mjs`.
+
+## FLY-037 — Keep unchanged flight readouts and units in the DOM
+- The flight HUD rebuilt value markup, destination spans and labels on every refresh, including level flight with identical readings. R3 updates changed text, titles and units in place. Story no longer constructs a Free Flight target before replacing it. Gauge and navigation sampling frequency is unchanged.
+- A replay of both shipped HUD controllers checked 288 Free Flight states across all three aircraft options, air and ground phases, modes, route state and boundary warnings. The fake DOM counted 5,256 fewer repeated child writes on unchanged updates. This is an operation count, not an FPS estimate.
+- Check from `runtime-v48-r3` with `node tests/hud-readouts.mjs`.
