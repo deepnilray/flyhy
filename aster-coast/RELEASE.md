@@ -13,3 +13,5 @@ Low-mode first-person update: conservative terrain tile frustum culling, with a 
 Restored original measured Lofoten loading artwork, route, Tektur typography and authentic loading/error indicators; no simulated delay.
 
 Startup optimization: skip the hidden preliminary render (185 draw calls, 380,163 triangles removed in actual startup replay), preserve the first visible framebuffer byte-for-byte, and release 7.6 MiB redundant raw GLB memory while retaining verified asset digests and parsed models.
+
+Automatic quality selection starts unknown devices at Medium, known low-resource/software devices at Low, promotes only after sustained measured cadence, and downgrades with hysteresis. No hardware signals leave the browser; explicit quality query parameters remain available.

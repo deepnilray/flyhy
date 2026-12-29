@@ -30,7 +30,7 @@ async function boot(){
  const play=createPlayController({flight,query,onStart:()=>{void audio.unlock()}});
  const initial=await play.initialState();
  hud.status('Initializing editable Three.js scene and licensed assets…');
- const view=await createRenderer({canvas:document.querySelector('#scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:allowed(query.get('quality'),['low','medium','high'],'low'),...play.initialEnvironment()}});
+ const view=await createRenderer({canvas:document.querySelector('#scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:allowed(query.get('quality'),['auto','low','medium','high'],'auto'),...play.initialEnvironment()}});
  flight.setCampaignSurface(view.surfaceHeight);
  const chart=createFlightChart({view,flight,route:()=>play.navigation()});
  const input=createInput(document,{onAction:action=>audio.cue(action)});

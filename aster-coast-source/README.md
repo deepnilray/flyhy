@@ -37,3 +37,6 @@ The measured Lofoten relief artwork, V38 loading layout and licensed Tektur font
 
 ## Startup render and asset memory
 The constructor initializes camera/world state without submitting an invisible frame before the measured-coast shaders are installed; first authoritative presentation is unchanged. AssetRegistry retains parsed GLBs and their validated digest, not redundant raw buffers. Independent browser QA measured 185 fewer startup draws, 380,163 unnecessary submitted triangles removed, identical first visible framebuffer, and 7,976,504 bytes of raw asset memory released.
+
+## Automatic device-aware rendering
+Default quality is Auto. Local capability checks start known low-memory/software systems at Low; unspecified devices begin Medium. High is allowed only after sustained real render cadence and submission time meet the budget. Two slow windows downgrade; three fast windows promote, without changing physics or visible scene content beyond the selected quality profile. Small touch displays cap Auto at Medium; explicit quality query parameters remain available for controlled testing. Hardware signals stay local.

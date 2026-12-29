@@ -1,3 +1,4 @@
+import {deviceQualityPolicy,createAdaptiveQuality,readLocalQualitySignals} from '../core/adaptive-render-quality.js';
 import {bindRenderTerrain} from '../data/render-terrain-binding.js';
 import {prepareCoastalRenderContract,installCoastalRenderContract} from '../data/coastal-render-contract.js';
 const DEFAULTS=Object.freeze({quality:'low',postQuality:'low',light:'day',weather:'clear',skyGuides:'off',season:'auto',toneCurve:'aces',aoMode:'off',giMode:'off',renderPath:'forward',ssrMode:'off',antiAlias:'taa',shadowMode:'pcf',waterModel:'classic',skylineMode:'cards',skylineCurvature:'on',atmosphere:'auto',mistQuality:'auto'});
@@ -15,10 +16,14 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  ]);
  installTerrainErrorRows(await readRows(baseURL));
  // Actual original, licensed and independently digest-checked assets.
- const [assets,coastData]=await Promise.all([loadFlyhyAssets(),prepareCoastalRenderContract({quality:settings.quality})]);
+ const signals=readLocalQualitySignals(),auto=settings.quality==='auto',preflightPolicy=deviceQualityPolicy(signals);
+ const startingTier=auto?preflightPolicy.initial:settings.quality;
+ const [assets,coastData]=await Promise.all([loadFlyhyAssets(),prepareCoastalRenderContract({quality:startingTier})]);
  // Initialize camera, terrain and effects without submitting the not-yet-authoritative hidden frame.
  // The first presentation below occurs only after installing the measured coast/photo shaders.
- const view=new WebGLView(canvas,state,{...DEFAULTS,...settings},assets,{deferFirstPresentation:true});
+ const view=new WebGLView(canvas,state,{...DEFAULTS,...settings,initialDetail:startingTier},assets,{deferFirstPresentation:true});
+ const quality=auto?createAdaptiveQuality(deviceQualityPolicy({...signals,software:view.software})):null;
+ let lastDrawTime=null;
  const coast=installCoastalRenderContract(view,coastData,terrain);
  view.frame(state,0,true);
  if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
@@ -27,13 +32,14 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  const resize=()=>view.resize();window.addEventListener('resize',resize);
  return Object.freeze({
   name:'V19 editable Three.js renderer + V48 authoritative terrain binding',
-  draw:(pose,dt,force=false,metrics)=>view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force),
+  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
+   if(quality){if(dt<=0||document.hidden){quality.reset();lastDrawTime=null;}else{if(lastDrawTime!==null){const next=quality.observe(before-lastDrawTime,performance.now()-before);if(next)view.setQuality(next);}lastDrawTime=before;}}},
   surfaceHeight:(x,z)=>coast.surfaceHeight(x,z),
   coastCode:(x,z)=>coast.sampleCode(x,z),
   prepareSafety:(state,dt,force=false)=>view.terrain.prepareSafety(state,dt,force),
   obstacleTop:(x,z)=>view.coastalRoofHeight?.(x,z)??-Infinity,
   setEnvironment:environment=>view.applySettings({...view.settings,...environment}),
-  resize,info:()=>({...view.info(),coastalRender:coast.info()}),
+  resize,info:()=>({...view.info(),coastalRender:coast.info(),qualityPolicy:quality?.info()??{tier:view.detail,reason:'explicit quality'}}),
   dispose(){window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);coast.dispose();view.renderer.dispose()}
  });
 }

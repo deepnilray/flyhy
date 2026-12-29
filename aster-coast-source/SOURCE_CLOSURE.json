@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "bytes": 7091,
-    "sha256": "b4045904794e3524adda293cffd0de6e008e2aa9da5c29575eb381140a1c6595"
+    "bytes": 7641,
+    "sha256": "1d05fd36439fc7c15ea49ed5c5691f0eaaf4efd60c22a773bcafbf2005def648"
   },
   {
     "path": "index.html",
@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 670,
-    "sha256": "7cf81774bdaab4c09f8d9714a496dab50543158b2048f27b6bc5a7ce929905f3"
+    "bytes": 712,
+    "sha256": "6b7ad62a09c2d662883dff6ac132520f795d5d133306c5d4bd19952b7007dcda"
   },
   {
     "path": "public/assets/README.md",
@@ -311,8 +311,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 4179,
-    "sha256": "19631a58d34e3d75505a7882559245a6258a6cf33a483859c074f0f34be127ec"
+    "bytes": 4215,
+    "sha256": "9cb4124bc6628b071351cfbe7d0bed65a7779ac6ed249b50a312d02874b932dd"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -906,8 +906,8 @@
   },
   {
     "path": "source-v19/visual.js",
-    "bytes": 34337,
-    "sha256": "6c823f2fac1e18659c80605fa5c7c49c649323ba365cea07178b03f5b57ff3a9"
+    "bytes": 34372,
+    "sha256": "b7e6dd98b4ad20b36d1f560e8cf573a0e35fbe8d463be305cfcb9284dcf14095"
   },
   {
     "path": "source-v19/west-coast-distance-data.js",
@@ -971,13 +971,18 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 3474,
-    "sha256": "39875ef154a0cd5936bf4235fca425adb4dfe8db660e62c540e07ece950a8e7d"
+    "bytes": 4273,
+    "sha256": "c1db05a6af531152b8bbb02d49dc4378fff34db72085823ca5c8ef53180d1733"
   },
   {
     "path": "src/core/accessible-command.js",
     "bytes": 4315,
     "sha256": "2af2c15aca348976b735994a7c1e7572d2631d5356cafdd113c7b40cb3ed083b"
+  },
+  {
+    "path": "src/core/adaptive-render-quality.js",
+    "bytes": 2529,
+    "sha256": "aed269e0fd0935278e82339157bd13d2cad15ae8cf034091662f2abf700ca4ea"
   },
   {
     "path": "src/core/body-attitude.js",
@@ -1091,8 +1096,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 4592,
-    "sha256": "45b8a9f72289e29f8bd7e0ee21b74815989ba5c5f7134dba4940f3a239cf823a"
+    "bytes": 4600,
+    "sha256": "56f3db6203a02946e4630de574115fa7cd103b23fec0c0f6afe644c702fb527d"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -1158,6 +1163,11 @@
     "path": "tests/accessible-controller-contracts.mjs",
     "bytes": 1233,
     "sha256": "92d73a07f56b453ce2465abe82b2fb5a3bc193e3efe58f0847770b3af921cd4d"
+  },
+  {
+    "path": "tests/adaptive-render-quality.mjs",
+    "bytes": 1178,
+    "sha256": "6acfbbedb6fe4868860943c8bf1e94c1a9821a398bac7ceae56e76a8bbb74b5a"
   },
   {
     "path": "tests/browser-smoke.cjs",
