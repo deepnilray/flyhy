@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "bytes": 6592,
-    "sha256": "26a935dc4974ef1b11cd655757db5d9b1e1ab65597ab67b7563b159cd7a71979"
+    "bytes": 7091,
+    "sha256": "b4045904794e3524adda293cffd0de6e008e2aa9da5c29575eb381140a1c6595"
   },
   {
     "path": "index.html",
@@ -396,8 +396,8 @@
   },
   {
     "path": "source-v19/asset-registry.js",
-    "bytes": 9034,
-    "sha256": "86cc233f1aac0cd0123d081913f15685355024c4b14a0a36f2f051f5580a7df7"
+    "bytes": 9317,
+    "sha256": "48b46f5c583407722043fbbb0b3e0613e6240683309280b5bc88f4516c44acbb"
   },
   {
     "path": "source-v19/atmosphere.js",
@@ -906,8 +906,8 @@
   },
   {
     "path": "source-v19/visual.js",
-    "bytes": 34257,
-    "sha256": "6fe299f69b7ef2d333448ab7ce2f58f3dab8cf39285fc1ab9ee0ddaeece9ce84"
+    "bytes": 34337,
+    "sha256": "6c823f2fac1e18659c80605fa5c7c49c649323ba365cea07178b03f5b57ff3a9"
   },
   {
     "path": "source-v19/west-coast-distance-data.js",
@@ -971,8 +971,8 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 3246,
-    "sha256": "3bcb90b93e4a4cfa585967276cffbe8e0ee9fcdb5ede139548c08f655997cee3"
+    "bytes": 3474,
+    "sha256": "39875ef154a0cd5936bf4235fca425adb4dfe8db660e62c540e07ece950a8e7d"
   },
   {
     "path": "src/core/accessible-command.js",

@@ -11,3 +11,5 @@ Asset licenses, source archives and data provenance are in the corresponding sou
 Low-mode first-person update: conservative terrain tile frustum culling, with a 4 MiB resident CPU/GPU scratch-index budget. Verified 2.06–13.86% fewer terrain triangles across three matched scenes, preserving visible terrain and all other passes. No overall device FPS guarantee.
 
 Restored original measured Lofoten loading artwork, route, Tektur typography and authentic loading/error indicators; no simulated delay.
+
+Startup optimization: skip the hidden preliminary render (185 draw calls, 380,163 triangles removed in actual startup replay), preserve the first visible framebuffer byte-for-byte, and release 7.6 MiB redundant raw GLB memory while retaining verified asset digests and parsed models.

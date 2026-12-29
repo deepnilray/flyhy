@@ -1,0 +1,156 @@
+[
+  {
+    "kind": "before",
+    "sourceBytes": 7976504,
+    "uniqueSources": 8,
+    "parses": 8,
+    "originalBytes": 7976504,
+    "originalCount": 8,
+    "rejected": true,
+    "stats": {
+      "citation-x-cockpit": {
+        "meshes": 12,
+        "geometries": 12,
+        "verts": 39839,
+        "tris": 41844,
+        "textures": 9,
+        "digest": "65370a00a10f9587d864f3a8fbcf654d7a9c068b718c84440e59fa5dcbb3a31e"
+      },
+      "citation-x-paf": {
+        "meshes": 72,
+        "geometries": 72,
+        "verts": 7074,
+        "tris": 8822,
+        "textures": 2,
+        "digest": "1c986870a2ac7aaaae5409745a9db45b32511277147b3c5c848d233637464b43"
+      },
+      "red-cottage": {
+        "meshes": 1,
+        "geometries": 1,
+        "verts": 1792,
+        "tris": 932,
+        "textures": 3,
+        "digest": "63c7fbbff5b52a0a7f17e9e18bb06947c11eb1cbc2d8eafc13d0da8c90604171"
+      },
+      "concorde": {
+        "meshes": 42,
+        "geometries": 42,
+        "verts": 30068,
+        "tris": 43875,
+        "textures": 1,
+        "digest": "43a3c857022af3d21cf4caa44741c48d6f92a977747800aee6d353112a9e5390"
+      },
+      "concorde-cockpit": {
+        "meshes": 24,
+        "geometries": 24,
+        "verts": 5439,
+        "tris": 3841,
+        "textures": 3,
+        "digest": "bf9a4f090e79e05fe44375b662f3cdebb68650161238796d4bf6cbfa156d7a41"
+      },
+      "young-spruce": {
+        "meshes": 2,
+        "geometries": 2,
+        "verts": 959,
+        "tris": 532,
+        "textures": 4,
+        "digest": "25c218e305b6b55086c85387a35ca788eb8f7672b92e400c93831322f113a195"
+      },
+      "silver-birch": {
+        "meshes": 4,
+        "geometries": 4,
+        "verts": 6612,
+        "tris": 5446,
+        "textures": 4,
+        "digest": "c012cf89b05cf456425ccca8806d67cd4c0ab5b89c3274e17c389e3d4179d3b4"
+      },
+      "wooden-jetty": {
+        "meshes": 1,
+        "geometries": 1,
+        "verts": 753,
+        "tris": 413,
+        "textures": 3,
+        "digest": "173610cac462aac92b7457d2688b48f16bbf156443bafd4efec1a2357f0a8cb1"
+      }
+    },
+    "weakLive": 8,
+    "errors": []
+  },
+  {
+    "kind": "after",
+    "sourceBytes": 7976504,
+    "uniqueSources": 8,
+    "parses": 8,
+    "originalBytes": 0,
+    "originalCount": 0,
+    "rejected": true,
+    "stats": {
+      "citation-x-cockpit": {
+        "meshes": 12,
+        "geometries": 12,
+        "verts": 39839,
+        "tris": 41844,
+        "textures": 9,
+        "digest": "65370a00a10f9587d864f3a8fbcf654d7a9c068b718c84440e59fa5dcbb3a31e"
+      },
+      "citation-x-paf": {
+        "meshes": 72,
+        "geometries": 72,
+        "verts": 7074,
+        "tris": 8822,
+        "textures": 2,
+        "digest": "1c986870a2ac7aaaae5409745a9db45b32511277147b3c5c848d233637464b43"
+      },
+      "red-cottage": {
+        "meshes": 1,
+        "geometries": 1,
+        "verts": 1792,
+        "tris": 932,
+        "textures": 3,
+        "digest": "63c7fbbff5b52a0a7f17e9e18bb06947c11eb1cbc2d8eafc13d0da8c90604171"
+      },
+      "concorde": {
+        "meshes": 42,
+        "geometries": 42,
+        "verts": 30068,
+        "tris": 43875,
+        "textures": 1,
+        "digest": "43a3c857022af3d21cf4caa44741c48d6f92a977747800aee6d353112a9e5390"
+      },
+      "concorde-cockpit": {
+        "meshes": 24,
+        "geometries": 24,
+        "verts": 5439,
+        "tris": 3841,
+        "textures": 3,
+        "digest": "bf9a4f090e79e05fe44375b662f3cdebb68650161238796d4bf6cbfa156d7a41"
+      },
+      "young-spruce": {
+        "meshes": 2,
+        "geometries": 2,
+        "verts": 959,
+        "tris": 532,
+        "textures": 4,
+        "digest": "25c218e305b6b55086c85387a35ca788eb8f7672b92e400c93831322f113a195"
+      },
+      "silver-birch": {
+        "meshes": 4,
+        "geometries": 4,
+        "verts": 6612,
+        "tris": 5446,
+        "textures": 4,
+        "digest": "c012cf89b05cf456425ccca8806d67cd4c0ab5b89c3274e17c389e3d4179d3b4"
+      },
+      "wooden-jetty": {
+        "meshes": 1,
+        "geometries": 1,
+        "verts": 753,
+        "tris": 413,
+        "textures": 3,
+        "digest": "173610cac462aac92b7457d2688b48f16bbf156443bafd4efec1a2357f0a8cb1"
+      }
+    },
+    "weakLive": 0,
+    "errors": []
+  }
+]

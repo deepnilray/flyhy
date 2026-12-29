@@ -70,6 +70,10 @@ export class AssetRegistry{
     if(rec.url){if(typeof this.fetcher!=='function')throw Error('No local fetch available');const r=await this.fetcher(rec.url);if(!r.ok)throw Error('Asset fetch '+r.status+' '+id);b=await r.arrayBuffer();}
     else b=bufferFrom(rec.embedded);
     source.bytes=b.byteLength;assertSelfContained(b);
+    // A shared source only needs a compact digest after parsing. Keeping the
+    // complete GLB in the resolved promise doubles large portions of CPU memory.
+    const needHash=[...this.manifest.values()].some(a=>(a.url??a.embedded)===key&&a.sha256);
+    const sha256=needHash?await digest(b):null;
     const manager=new T.LoadingManager();
     // GLTFLoader uses blob: URLs for embedded images. Do not permit additional network requests.
     manager.setURLModifier(u=>{if(/^(blob:|data:)/i.test(u))return u;throw Error('Unexpected GLB external dependency: '+u)});
@@ -77,12 +81,12 @@ export class AssetRegistry{
     const gltf=await loader.parseAsync(b,'');
     if(!gltf.scene)throw Error('GLB contains no default scene');
     gltf.scene.updateMatrixWorld(true);
-    return {gltf,buffer:b};
+    return {gltf,sha256};
    })();
    this.sources.set(key,source);
   }
   entry.promise=source.promise.then(async result=>{
-   if(rec.sha256&&(await digest(result.buffer))!==rec.sha256.toLowerCase())throw Error('GLB SHA-256 mismatch: '+id);
+   if(rec.sha256&&result.sha256!==rec.sha256.toLowerCase())throw Error('GLB SHA-256 mismatch: '+id);
    entry.state='ready';entry.result=result.gltf;return result.gltf;
   }).catch(error=>{entry.state='failed';entry.error=String(error?.message||error);throw error});
   return entry.promise;

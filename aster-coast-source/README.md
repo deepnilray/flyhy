@@ -34,3 +34,6 @@ Free Flight + Touring prop + Full physics offers an optional JSBSim AC-07 flight
 
 ## Original loading screen restored
 The measured Lofoten relief artwork, V38 loading layout and licensed Tektur font are reused from the original Flyhy release. The loading display follows verified startup progress, retains retry on genuine failure and adds no artificial delay. Both portrait and landscape browser layouts and module-failure recovery were verified.
+
+## Startup render and asset memory
+The constructor initializes camera/world state without submitting an invisible frame before the measured-coast shaders are installed; first authoritative presentation is unchanged. AssetRegistry retains parsed GLBs and their validated digest, not redundant raw buffers. Independent browser QA measured 185 fewer startup draws, 380,163 unnecessary submitted triangles removed, identical first visible framebuffer, and 7,976,504 bytes of raw asset memory released.

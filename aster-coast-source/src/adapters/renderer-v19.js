@@ -16,7 +16,9 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  installTerrainErrorRows(await readRows(baseURL));
  // Actual original, licensed and independently digest-checked assets.
  const [assets,coastData]=await Promise.all([loadFlyhyAssets(),prepareCoastalRenderContract({quality:settings.quality})]);
- const view=new WebGLView(canvas,state,{...DEFAULTS,...settings},assets);
+ // Initialize camera, terrain and effects without submitting the not-yet-authoritative hidden frame.
+ // The first presentation below occurs only after installing the measured coast/photo shaders.
+ const view=new WebGLView(canvas,state,{...DEFAULTS,...settings},assets,{deferFirstPresentation:true});
  const coast=installCoastalRenderContract(view,coastData,terrain);
  view.frame(state,0,true);
  if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
