@@ -1,6 +1,7 @@
 // Original procedural X-card grass. No third-party texture, code or vegetation
 // asset. N50 land cover + mapped roads/buildings/airfield constrain placement.
 import * as T from './vendor/three.module.min.js';
+import {grassWindGLSL} from './grass-wind.js';
 import {AIRPORT_ORIGIN,mappedSurface,terrainColor,inAirfield,noise} from './world.js';
 import {LofotenOSM} from './lofoten-osm-data.js';
 import {AIRCRAFT} from './flight.js';
@@ -86,14 +87,13 @@ attribute vec3 aRoot,aTint,aGroundNormal;attribute vec4 aStyle;attribute float a
 uniform float uTime,uRange,uWet,uSnow,uSeason,uWind,uSunPower,uSkyPower,uQuality;
 uniform vec3 uSun,uSky,uHorizon,uSurfaceSky,uSurfaceGround,uSurfaceSunColor;uniform sampler2D uTouch;uniform vec4 uTouchRect;
 varying vec2 vUV;varying vec3 vColor,vLight;varying float vFade,vFlex,vFrost,vSeed;
+${grassWindGLSL}
 void main(){
  float h=uv.y,s=h*h,angle=aStyle.z,cs=cos(angle),sn=sin(angle);vec2 local=mat2(cs,-sn,sn,cs)*position.xz*aStyle.y;
  vec3 pt=aRoot+vec3(local.x,position.y*aStyle.x,local.y);
- // Three correlated scales of wind, varying smoothly in world space and time.
- float broad=sin(dot(aRoot.xz,vec2(.012,.006))+uTime*.82)*.59+sin(dot(aRoot.xz,vec2(-.007,.013))+uTime*.43)*.41;
- float medium=sin(dot(aRoot.xz,vec2(.069,-.039))+uTime*1.75+aSeed*.22);
- float flutter=sin(dot(aRoot.xz,vec2(.31,.19))+uTime*4.1+aSeed*6.28);
- vec2 wind=vec2(.83,.56)*(broad*.18+medium*.075+flutter*.035)*uWind;
+ // Height-squared flex holds roots fixed; independent travelling bands
+ // prevent a whole meadow from swinging back-and-forth along one axis.
+ vec2 wind=grassWind(aRoot.xz,uTime,aSeed)*uWind;
  vec2 tuv=(aRoot.xz-uTouchRect.xy)/uTouchRect.z;vec3 touch=vec3(.5,.5,0.);
  if(uTouchRect.w>.5&&all(greaterThan(tuv,vec2(0.)))&&all(lessThan(tuv,vec2(1.))))touch=texture2D(uTouch,tuv).rgb;
  vec2 bend=wind+(touch.xy*2.-1.)*.93;
@@ -139,6 +139,18 @@ export function makeGrassCards({surfaceHeight,obstacleTop,atmo,cover,isExactLand
  const group=new T.Group();group.name='Procedural alpha-cutout X-card meadow chunks';
  const atlas=makeGrassAtlas(),roads=makeGrassRoadGuard(),touch=makeGrassTouchMap(),uniforms={uGrassAtlas:{value:atlas.texture},uTime:atmo.u.uTime,uRange:{value:30},uWet:atmo.u.uWetness??{value:0},uSnow:atmo.u.uSnowCover??{value:0},uSeason:{value:0},uWind:{value:1},uSun:atmo.u.uSun,uSky:atmo.u.uZenith,uHorizon:atmo.u.uHorizon,uSurfaceSky:atmo.u.uSurfaceSky,uSurfaceGround:atmo.u.uSurfaceGround,uSurfaceSunColor:atmo.u.uSurfaceSunColor,uSunPower:{value:1},uSkyPower:{value:1},uQuality:{value:1},uTouch:{value:touch.texture},uTouchRect:{value:touch.rect}};
  const mat=new T.ShaderMaterial({uniforms,vertexShader:vert,fragmentShader:frag,side:T.DoubleSide,depthWrite:true,transparent:false});
+ // One small near-camera draw using the SAME original atlas and card geometry.
+ // This is not a landscape density increase: it fades before 7m and is
+ // disabled for fast runway roll/airborne views. The world-anchored grid is
+ // built incrementally, never regenerated for mere camera rotation.
+ const CLOSE_RANGE=7,CLOSE_RADIUS=8.55,CLOSE_STEP=.46,CLOSE_CAP=640;
+ const closeUniforms={...uniforms,uRange:{value:CLOSE_RANGE},uCloseFade:{value:0}};
+ const closeVert=vert.replace('uniform float uTime','uniform float uCloseFade;uniform float uTime')
+  .replace('smoothstep(.55,1.8,dist);','smoothstep(.55,1.8,dist)*uCloseFade;');
+ const closeMat=new T.ShaderMaterial({uniforms:closeUniforms,vertexShader:closeVert,fragmentShader:frag,side:T.DoubleSide,depthWrite:true,transparent:false});
+ const closeMesh=new T.Mesh(new T.InstancedBufferGeometry(),closeMat);closeMesh.name='Dense close meadow tufts';closeMesh.frustumCulled=true;closeMesh.visible=false;group.add(closeMesh);
+ let closeKey='',closeJob=null,closeCount=0,closeBuildMs=0,closeMaxSlice=0,closeStamp='',closeTileKeys=[],closeRowsBuilt=0,closeDistances=new Float32Array(0),closeAlign=null,closeStreamFade=1;
+
  const ROOT_CAP=240,contactGeo=new T.InstancedBufferGeometry();contactGeo.setAttribute('position',new T.Float32BufferAttribute([-1,0,-1,1,0,-1,1,0,1,-1,0,1],3));contactGeo.setIndex([0,2,1,0,3,2]);
  const cRoot=new T.InstancedBufferAttribute(new Float32Array(ROOT_CAP*3),3).setUsage(T.DynamicDrawUsage),cNormal=new T.InstancedBufferAttribute(new Float32Array(ROOT_CAP*3),3).setUsage(T.DynamicDrawUsage),cSize=new T.InstancedBufferAttribute(new Float32Array(ROOT_CAP),1).setUsage(T.DynamicDrawUsage);
  contactGeo.setAttribute('cRoot',cRoot);contactGeo.setAttribute('cNormal',cNormal);contactGeo.setAttribute('cSize',cSize);contactGeo.instanceCount=0;
@@ -162,6 +174,69 @@ export function makeGrassCards({surfaceHeight,obstacleTop,atmo,cover,isExactLand
   }
   return true;
  }
+ function closeTiles(x,z){return [...new Set([[-1,-1],[-1,1],[1,-1],[1,1]].map(([a,b])=>Math.floor((x+a*CLOSE_RADIUS)/1450)+','+Math.floor((z+b*CLOSE_RADIUS)/1450)))];}
+ function* buildClose(x0,z0,key){
+  const rows=[],ix0=Math.floor(x0/CLOSE_STEP),iz0=Math.floor(z0/CLOSE_STEP),span=Math.ceil(CLOSE_RADIUS/CLOSE_STEP);
+  let attempts=0;for(let j=iz0-span;j<=iz0+span;j++){for(let i=ix0-span;i<=ix0+span;i++){
+   if((attempts++&3)===0)yield;const r=rng(hash(i,j,14098967)),x=(i+.08+.84*r())*CLOSE_STEP,z=(j+.08+.84*r())*CLOSE_STEP,d=Math.hypot(x-x0,z-z0);if(d>CLOSE_RADIUS)continue;
+   const k=cover(x,z);if(!k)continue;
+   const patch=smooth(.18,.82,.66*noise(x*.019+17,z*.019)+.34*noise(x*.061,z*.061));
+   if(r()>(.54+.22*patch)*(k===2?.68:1)||!allowed(x,z,.45))continue;
+   const h=surfaceHeight(x,z),dx=(surfaceHeight(x+.45,z)-surfaceHeight(x-.45,z))/.9,dz=(surfaceHeight(x,z+.45)-surfaceHeight(x,z-.45))/.9,slope=Math.hypot(dx,dz);if(!Number.isFinite(slope)||slope>.48)continue;
+   const base=terrainColor(x,z,h,Math.min(.5,slope)),variation=.73+.31*r()+.16*patch,tint=[clamp((base[0]*.82+.024)*(variation+.07*(1.-patch)),.025,.24),clamp((base[1]*.96+.041)*variation,.055,.31),clamp((base[2]*.69+.018)*variation,.022,.18)];
+   const wet=k===3,size=(.125+Math.pow(r(),1.3)*.24)*(.84+.32*patch)*(wet?1.18:1)*(k===2?.82:1),width=(.27+r()*.20)*(wet?1.10:1),angle=r()*TAU,flower=k===1&&h<280&&r()<.014,variant=flower?7:Math.min(6,Math.floor(r()*7)),l=Math.hypot(dx,1,dz),seed=r();
+   rows.push({root:[x,h-.028,z],tint,normal:[-dx/l,1/l,-dz/l],style:[size,width,angle,variant],seed,dist:d});
+  }yield;}
+  // A hard cap trims only the far buffer first; roots in overlapping inner
+  // grids retain their deterministic world position, tint, wind and variant.
+  rows.sort((a,b)=>a.dist-b.dist);rows.length=Math.min(rows.length,CLOSE_CAP);
+  let min=Infinity,max=-Infinity,snaps=0;for(const row of rows){if((snaps++&15)===0)yield;const y=surfaceHeight(row.root[0],row.root[2]);if(Number.isFinite(y))row.root[1]=y-.028;min=Math.min(min,row.root[1]);max=Math.max(max,row.root[1]+row.style[0]);}
+  const g=geometry(rows);g.boundingSphere=new T.Sphere(new T.Vector3(x0,rows.length?(min+max)*.5:surfaceHeight(x0,z0),z0),Math.hypot(CLOSE_RADIUS,rows.length?(max-min)*.5:0)+1);
+  // Build in isolation. Swap only a fully snapped, coherent buffer. Avoid
+  // blank frames or duplicate drawing while crossing the two-metre grid.
+  return {key,geometry:g,count:rows.length,distances:Float32Array.from(rows,row=>row.dist),tileKeys:closeTiles(x0,z0)};
+ }
+ function updateClose(camera,active,agl,speed,terrainState){
+  closeMesh.visible=false;closeBuildMs=0;
+  const fade=(1-smooth(4.2,6.8,agl))*(1-smooth(3.25,6.5,Math.abs(speed)));
+  if(!active||agl<-.3||fade<.003){closeJob=null;return 0;}
+  const p=camera.position,x=Math.round(p.x/2)*2,z=Math.round(p.z/2)*2,key=x+','+z;
+  const t=performance.now();let steps=0;
+  // A moving camera must not cancel a nearly finished neighboring buffer
+  // every time it crosses a grid line. Restart only if that job is no longer
+  // useful; keep drawing the previous coherent world-anchored buffer.
+  if(!terrainState.morphing&&key!==closeKey&&(!closeJob||Math.hypot(p.x-closeJob.x,p.z-closeJob.z)>4.25)){
+   const tileKeys=closeTiles(x,z);closeJob={key,x,z,startStamp:stampFor({tileKeys},terrainState),gen:buildClose(x,z,key)};
+  }
+  if(closeJob&&key===closeKey&&Math.hypot(p.x-closeJob.x,p.z-closeJob.z)>4.25)closeJob=null;
+  if(!terrainState.morphing)while(closeJob&&(steps===0||performance.now()-t<1.65)){
+   const job=closeJob,q=job.gen.next();steps++;
+   if(q.done){const next=q.value;closeJob=null;const stamp=stampFor({tileKeys:next.tileKeys},terrainState);
+    if(stamp===job.startStamp){const old=closeMesh.geometry;closeMesh.geometry=next.geometry;closeKey=next.key;closeCount=next.count;closeRowsBuilt+=next.count;closeDistances=next.distances;closeTileKeys=next.tileKeys;closeStamp=stamp;closeAlign=null;old.dispose();}
+    else next.geometry.dispose();
+   }
+  }
+  if(closeCount){
+   const stamp=stampFor({tileKeys:closeTileKeys},terrainState),root=closeMesh.geometry.attributes.aRoot,style=closeMesh.geometry.attributes.aStyle,b=closeMesh.geometry.boundingSphere;
+   if(stamp&&stamp!==closeStamp&&closeAlign?.stamp!==stamp)closeAlign={stamp,idx:0,min:Infinity,max:-Infinity,ys:new Float32Array(closeCount)};
+   // Keep the previous GPU root buffer intact during actual terrain changes.
+   // Commit every root together once the new rendered triangulation is stable.
+   if(closeAlign&&!terrainState.morphing){
+    while(closeAlign.idx<closeCount&&(closeAlign.idx%16!==0||performance.now()-t<1.65)){let i=closeAlign.idx++,h=surfaceHeight(root.getX(i),root.getZ(i));const y=Number.isFinite(h)?h-.028:root.getY(i);closeAlign.ys[i]=y;closeAlign.min=Math.min(closeAlign.min,y);closeAlign.max=Math.max(closeAlign.max,y+style.getX(i));}
+    if(closeAlign.idx===closeCount){for(let i=0;i<closeCount;i++)root.setY(i,closeAlign.ys[i]);root.needsUpdate=true;if(closeAlign.min<Infinity){b.center.y=(closeAlign.min+closeAlign.max)*.5;b.radius=Math.hypot(CLOSE_RADIUS,(closeAlign.max-closeAlign.min)*.5)+1;}closeStamp=closeAlign.stamp;closeAlign=null;}
+   }
+   // Genuine terrain morphs may invalidate ground contact; fade gracefully
+   // rather than blanking the whole close layer at an ordinary grid change.
+   const streamTarget=closeAlign||terrainState.morphing?0:1;closeStreamFade+=clamp(streamTarget-closeStreamFade,-.17,.17);closeUniforms.uCloseFade.value=fade*closeStreamFade;
+   const dx=Math.hypot(p.x-b.center.x,p.z-b.center.z),radius=Math.sqrt(Math.max(0,CLOSE_RANGE*CLOSE_RANGE-agl*agl))+dx+.6;
+   let lo=0,hi=closeCount;while(lo<hi){const mid=(lo+hi)>>>1;if(closeDistances[mid]<=radius)lo=mid+1;else hi=mid;}
+   closeMesh.geometry.instanceCount=lo;
+   closeMesh.visible=closeUniforms.uCloseFade.value>=.003&&lo>0&&dx<CLOSE_RADIUS+CLOSE_RANGE&&frustum.intersectsObject(closeMesh);
+  }
+  closeBuildMs=performance.now()-t;closeMaxSlice=Math.max(closeMaxSlice,closeBuildMs);
+  return closeMesh.visible?closeMesh.geometry.instanceCount:0;
+ }
+
  function probes(cx,cz){let a=[];for(const[dx,dz]of [[0,0],[.5,.5],[1,0],[0,1],[1,1]])a.push(surfaceHeight((cx+dx)*CELL,(cz+dz)*CELL));return a}
  function* makeChunk(cx,cz,key){
   const rows=[],x0=cx*CELL,z0=cz*CELL;let min=Infinity,max=-Infinity;
@@ -208,7 +283,7 @@ export function makeGrassCards({surfaceHeight,obstacleTop,atmo,cover,isExactLand
   const active=canDown&&Number.isFinite(agl)&&agl>-4&&agl<alt;const density=(ultra?1:medium?.58:high?.78:.36)*(1-.50*smooth(alt*.52,alt,agl));uniforms.uRange.value=rang;uniforms.uQuality.value=ultra?2:high?1:0;
   uniforms.uWind.value=(weather==='storm'?2.5:weather==='rain'?1.7:weather==='snow'?1.2:1.);uniforms.uSeason.value=season==='autumn'?1:season==='spring'?.22:season==='winter'?.8:weather==='snow'?.85:0;
   uniforms.uSunPower.value=atmo.sun?.intensity??1;uniforms.uSkyPower.value=atmo.hemi?.intensity??1;touch.stepFlight(flight,surfaceHeight,dt,allowed);
-  for(const c of chunks.values())if(c.mesh)c.mesh.visible=false;contactMesh.visible=false;let count=0,draws=0,visChunks=0;const contactItems=[];visibleCount=0;
+  for(const c of chunks.values())if(c.mesh)c.mesh.visible=false;contactMesh.visible=false;let count=0,draws=0,visChunks=0,closeVisible=0;const contactItems=[];visibleCount=0;closeMesh.visible=false;
   if(active){camera.updateMatrixWorld();group.updateMatrixWorld(true);frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
    const cx=Math.floor(p.x/CELL),cz=Math.floor(p.z/CELL),span=Math.ceil((rang+CELL)/CELL),want=[];
    for(let i=cx-span;i<=cx+span;i++)for(let j=cz-span;j<=cz+span;j++){const x=(i+.5)*CELL,z=(j+.5)*CELL,l=Math.hypot(x-p.x,z-p.z);if(l>rang+CELL*.85)continue;const front=l>1?((x-p.x)*dir.x+(z-p.z)*dir.z)/l:1,rank=l-(front>.1?CELL*.8:0);want.push({i,j,key:i+','+j,l,rank});}
@@ -221,10 +296,10 @@ export function makeGrassCards({surfaceHeight,obstacleTop,atmo,cover,isExactLand
     if(r.done){job=null;limit--;}
    }
    let alignBudget=high?3:1;for(const q of want){const c=chunks.get(q.key);if(!c)continue;c.last=frame;if(!c.mesh)continue;reused++;if(!frustum.intersectsObject(c.mesh))continue;const fade=1-.52*smooth(rang*.52,rang+CELL*.5,q.l),n=Math.min(c.count,Math.max(0,Math.floor(c.count*density*fade)));if(!n)continue;const stamp=stampFor(c,terrainState);if((stamp&&stamp!==c.terrainStamp||alignBudget>0)&&reproject(c,terrainState,q.l<24,stamp))alignBudget--;c.mesh.geometry.instanceCount=n;c.mesh.visible=true;count+=n;draws++;visChunks++;if(q.l<24)contactItems.push({c,n});if(q.l<30)flowersVisible+=c.flowerPrefix[n];}
-   contacts(camera,contactItems,high&&!medium,terrainState);if(contactMesh.visible)draws++;lastRootX=p.x;lastRootZ=p.z;quality=requested;visibleCount=visChunks;
-  }else quality='none';
+   contacts(camera,contactItems,high&&!medium,terrainState);if(contactMesh.visible)draws++;closeVisible=updateClose(camera,active,agl,speed,terrainState);if(closeVisible)draws++;lastRootX=p.x;lastRootZ=p.z;quality=requested;visibleCount=visChunks;
+  }else{quality='none';closeJob=null;closeBuildMs=0;}
   if(chunks.size>MAX_CACHE){const old=[...chunks.values()].filter(c=>!c.mesh?.visible).sort((a,b)=>a.last-b.last);while(chunks.size>MAX_CACHE&&old.length){const c=old.shift();if(c.mesh){group.remove(c.mesh);c.mesh.geometry.dispose()}chunks.delete(c.key);}}
-  Object.assign(stats,{cards:count*2,blades:count*15,triangles:count*CARD_SEGMENTS*4,draws,variants:VARIANTS,cache:chunks.size,built,pending:active?queue.length+Number(!!job):0,rebuildMs:Math.round(buildMs*100)/100,maxBuildMs:Math.round(maxBuildMs*100)/100,roads:roads.segments,excludedRoad,excludedBuilding,mode:active?requested:'off',touch:touch.info(),visibleChunks:visibleCount,clumps:count,reused,rootContacts:contactMesh.visible?contactCount:0,rootContactDraws:contactMesh.visible?1:0,groundedChunks:grounded,maxRootCorrection:Math.round(maxRootError*1000)/1000,nearFlowerClumps:flowersVisible});
+  Object.assign(stats,{cards:(count+closeVisible)*2,blades:(count+closeVisible)*15,triangles:(count+closeVisible)*CARD_SEGMENTS*4,draws,variants:VARIANTS,cache:chunks.size,built,pending:active?queue.length+Number(!!job):0,rebuildMs:Math.round((buildMs+closeBuildMs)*100)/100,maxBuildMs:Math.round(maxBuildMs*100)/100,roads:roads.segments,excludedRoad,excludedBuilding,mode:active?requested:'off',touch:touch.info(),visibleChunks:visibleCount,clumps:count+closeVisible,baseClumps:count,closeClumps:closeVisible,closeCap:CLOSE_CAP,closeRange:CLOSE_RANGE,closeBuildMs:Math.round(closeBuildMs*100)/100,closeMaxSlice:Math.round(closeMaxSlice*100)/100,closeRowsBuilt,closePending:Number(!!closeJob)+Number(!!closeAlign),reused,rootContacts:contactMesh.visible?contactCount:0,rootContactDraws:contactMesh.visible?1:0,groundedChunks:grounded,maxRootCorrection:Math.round(maxRootError*1000)/1000,nearFlowerClumps:flowersVisible});
  }
- return{group,update,stats,allowed,atlas,touch,dispose(){for(const c of chunks.values())c.mesh?.geometry.dispose();contactGeo.dispose();contactMat.dispose();mat.dispose();atlas.texture.dispose();touch.texture.dispose()}};
+ return{group,update,stats,allowed,atlas,touch,dispose(){for(const c of chunks.values())c.mesh?.geometry.dispose();closeMesh.geometry.dispose();closeMat.dispose();contactGeo.dispose();contactMat.dispose();mat.dispose();atlas.texture.dispose();touch.texture.dispose()}};
 }

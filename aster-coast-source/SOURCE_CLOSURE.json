@@ -661,8 +661,13 @@
   },
   {
     "path": "source-v19/grass-cards.js",
-    "bytes": 25330,
-    "sha256": "0f3c3fdc1e7b93768c328512eb316e4996c629996961c8bf47c128645e833901"
+    "bytes": 32955,
+    "sha256": "f93962f0505324a3fcf2273dc135f4383cace1c0e54edc985c3c4b4f4142ecc9"
+  },
+  {
+    "path": "source-v19/grass-wind.js",
+    "bytes": 698,
+    "sha256": "338d3d5493431518a9282d2eaca78bcd86bdc377959639bd28dccb825f30abb8"
   },
   {
     "path": "source-v19/head_geometry.js",
@@ -771,8 +776,8 @@
   },
   {
     "path": "source-v19/near-ground.js",
-    "bytes": 14165,
-    "sha256": "af3be232e48b61dc85cd58ef363612948b39104ccef67c818521787dfebd8a89"
+    "bytes": 14293,
+    "sha256": "7737543ef15d47ee6b16cbf2585d10387032559e319cbcbdbcef4def71cdcff3"
   },
   {
     "path": "source-v19/near-landcover.js",
