@@ -1,0 +1,18 @@
+# Independent native AC-07 qualification of corrected archive
+All seven candidate source SHA256 hashes and six applicable baseline hashes independently checked. Final correction runtime SHA256 2471c989ae58dcc18234c9b93d4b48702dc78cc5ca26ade323e0d2e67bacf2c7; only runtime differs from earlier independently rejected numeric-brake candidate. Same actual JSBSim WASM, original fictional AC-07 XML, signed measured map; no production file changes. Engine qualification is civilian fictional game model, not FlightGear aircraft assets, no certification.
+
+Independent full actual native solver/campaign routes, continuous fixed 60Hz input, no injected pose, forces or skipped portions:
+* Full actual maritime Helle→Leknes: accepted day-complete, 1596.90s, 64887.4m credited airborne travel, actual touchdown IAS65.13kt, sink1.79m/s, 0 throttle and brake=true at .6385m/s. Total path ~65.99km. Near-edge approach +14.64m lateral and actual PULL UP warning retained.
+* Full clear comparator: accepted day-complete, 1413.15s, 64426.6m credited travel, touchdown65.14kt, sink1.81m/s, brake=true at .6125m/s. Total ~65.40km. **Zero PULL UP warnings**. Initial low clearance advisory remains TERRAIN · CLIMB.
+* Default Accessible actual maritime Day1: accepted day-complete, 1614.88s, 64400.9m credited travel, touchdown63.30kt, sink0.68m/s, brake=true at .6339m/s. Total ~65.47km. Actual near-edge +14.51m touchdown and PULL UP warnings, not hidden; better test-pilot track hold may improve. 
+Earlier exact archive physically landed and stopped in all 3 modes/weather but campaign brakingSeen remained false, because state.brake numeric. Final archive preserves physical analog brakes and sets campaign Boolean true, resolving independently.
+
+Controls actual native at initial genuine calibrated flight equilibrium: Full 40s altitude max0.093m and IAS max0.012kt; Accessible 40s max altitude0.523m and IAS max0.09kt. Full 2s .35 pull/push pitch +10.84/-10.98deg (right/left bank ±26.6deg), rudder heading ±10.8deg; Accessible pull/push +2.54/-2.47deg and bank ±10deg, rudder headings ±10.68. Full nose-up/down trim actual pitch +6.27/-7.64deg. Power absolute0 then two +.05 commands actual0.10. Accessible neutral maritime30s altitude drift1.19m (wind-induced IAS changes physically remain).
+
+Actual Full stall: 4/4 zero-throttle pull cases trigger STALL · REDUCE ANGLE OF ATTACK near57kt. Lower nose and full power recovers75kt within3.25–5.53s, with physical loss of height; all remain genuinely airborne final98.3–98.9kt, no protection teleport. Actual measured Helle ridge fixture warns climb60 ticks, PULL UP361 ticks then AIRFRAME CONTACT; actual projected domain boundary fixture PULL UP114 ticks then OUTSIDE MEASURED WORLD. No hidden real hazard. SDK still uses scalar terrain for wheel reaction; external body footprint checks guard measured lateral terrain/obstacle, not independent per-wheel terrain simulation.
+
+No physical phone results or human flight claims. Deterministic test pilot only, no production autopilot introduced.
+
+Independent improved track-hold input under the unchanged authored maritime wind also completed Day1 Accessible, with 6.52m touchdown lateral offset and zero approach PULL UP warnings. Pilot commands remain test-only.
+
+Actual browser integration confirmed using raw static production assets at 844x390 mobile touch emulation: Story initial native Accessible, native Full mode switch, active Story, genuine .92 absolute throttle and taxi; Free Standard remains distinct, native Accessible/Full selectable, active native Full pause at tick29 and reset to paused tick0. Software compositor lag prevents a physical phone FPS claim.

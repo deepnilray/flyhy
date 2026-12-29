@@ -22,7 +22,7 @@ function inverseMoment(target,response){
 export function createAccessibleController(profileFor){
  const flights=new WeakMap();
  return function commandAccessible(state,command){
-  if(state.physicsMode==='full'||state.aircraft==='concorde'||state.phase==='crashed')return command;
+  if(state.fdmModel==='ac07-jsbsim'||state.physicsMode==='full'||state.aircraft==='concorde'||state.phase==='crashed')return command;
   const profile=profileFor(state.aircraft);
   if(!profile||!['prop','jet'].includes(state.aircraft))return command;
   let mem=flights.get(state);

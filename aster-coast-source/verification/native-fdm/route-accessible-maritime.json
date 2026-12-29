@@ -1,0 +1,182 @@
+{
+  "mode": "accessible",
+  "weather": "maritime",
+  "points": [
+    {
+      "x": 0,
+      "z": -1000,
+      "alt": 70,
+      "radius": 300
+    },
+    {
+      "x": 850,
+      "z": -1600,
+      "alt": 140,
+      "radius": 450
+    },
+    {
+      "x": 1500,
+      "z": 2000,
+      "alt": 320,
+      "radius": 450
+    },
+    {
+      "x": -2000,
+      "z": 7000,
+      "alt": 500,
+      "radius": 450
+    },
+    {
+      "x": -12000,
+      "z": 11000,
+      "alt": 800,
+      "radius": 450
+    },
+    {
+      "x": -25000,
+      "z": 18000,
+      "alt": 800,
+      "radius": 450
+    },
+    {
+      "x": -36000,
+      "z": 24000,
+      "alt": 800,
+      "radius": 450
+    },
+    {
+      "x": -42915.645952478866,
+      "z": 26063.837715593163,
+      "alt": 510,
+      "radius": 700
+    },
+    {
+      "x": -41805.480783209845,
+      "z": 22220.98287876392,
+      "alt": 210,
+      "radius": 260
+    },
+    {
+      "x": -41139.38168164844,
+      "z": 19915.269976666375,
+      "alt": 65,
+      "radius": 140
+    }
+  ],
+  "firstAir": {
+    "time": 30.38333333333289,
+    "phase": "airborne",
+    "x": 19.61767063785873,
+    "y": 6.277687072724104,
+    "z": -275.6789172142246,
+    "agl": 1.6007241330721254,
+    "ias": 81.30380571885011,
+    "gs": 45.78465403080757,
+    "vertical": 0.23709662720655428,
+    "pitch": 6.590040180798517,
+    "roll": -1.9234318698481594,
+    "hdg": 3.177630770214421,
+    "throttle": 1,
+    "warning": "PULL UP \u00b7 TERRAIN",
+    "campaign": "active",
+    "routeIndex": 0,
+    "dist": 739.4299846800462,
+    "brake": false
+  },
+  "firstTD": {
+    "time": 1598.9666666655412,
+    "phase": "airborne",
+    "x": -40796.211616481305,
+    "y": 23.03484968006909,
+    "z": 18779.674551609067,
+    "agl": 1.1609351957575527,
+    "ias": 63.304102141038655,
+    "gs": 39.49514201249712,
+    "vertical": -0.6816913614959521,
+    "pitch": 8.647430908837265,
+    "roll": -0.2958755239111393,
+    "hdg": 20.1452346932017,
+    "throttle": 0.65,
+    "warning": "",
+    "campaign": "active",
+    "routeIndex": 9,
+    "dist": 65134.348294669726,
+    "brake": false
+  },
+  "landed": {
+    "time": 1599.0999999988744,
+    "phase": "landed",
+    "x": -40794.87973993558,
+    "y": 22.985584227874877,
+    "z": 18774.601298948073,
+    "agl": 1.115102322182409,
+    "ias": 62.8308184826405,
+    "gs": 39.219674993386,
+    "vertical": -0.13060668156761246,
+    "pitch": 9.008111408381714,
+    "roll": 0.3936328210884684,
+    "hdg": 19.994934042323052,
+    "throttle": 0,
+    "warning": "",
+    "campaign": "active",
+    "routeIndex": 9,
+    "dist": 65139.59348108134,
+    "brake": true
+  },
+  "brakeSeen": true,
+  "maxCross": 14.526422700113066,
+  "maxBank": 21.784263371690255,
+  "warnCounts": {
+    "PULL UP \u00b7 TERRAIN": 789,
+    "TERRAIN \u00b7 CLIMB": 858
+  },
+  "campaign": {
+    "version": 1,
+    "day": 1,
+    "leg": 0,
+    "status": "day-complete",
+    "attempts": 1,
+    "attemptsThisLeg": 1,
+    "retries": 0,
+    "completed": [
+      {
+        "id": "letters-1",
+        "day": 1,
+        "leg": 0,
+        "from": "airport",
+        "to": "leknes",
+        "aircraft": "prop",
+        "time": 1614.88,
+        "distance": 64400.9,
+        "airborneTime": 1568.73,
+        "sinkRate": 0.68,
+        "mapScale": 1,
+        "optionalWaypoints": []
+      }
+    ],
+    "attempt": null,
+    "reason": "",
+    "resumeNotice": ""
+  },
+  "endReason": "day-complete",
+  "final": {
+    "time": 1614.8833333321934,
+    "phase": "landed",
+    "x": -40715.8220403204,
+    "y": 22.630782730945946,
+    "z": 18448.991242909695,
+    "agl": 0.9794423867995263,
+    "ias": 13.629313564067033,
+    "gs": 0.6338727765049468,
+    "vertical": -0.0017296454237209439,
+    "pitch": 10.398580063587959,
+    "roll": 0.37688414121596303,
+    "hdg": 27.588420947011855,
+    "throttle": 0,
+    "warning": "",
+    "campaign": "day-complete",
+    "routeIndex": 9,
+    "dist": 65474.883792046894,
+    "brake": true
+  }
+}

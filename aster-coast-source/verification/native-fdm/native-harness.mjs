@@ -1,0 +1,15 @@
+import {readFile} from 'node:fs/promises';
+import {makeFlightRelease} from '../../src/adapters/flight-release.js';
+import {createRuntime} from '../../src/fdm/ac07-runtime.js';
+import {makeProjection} from '../../src/fdm/ac07-bridge.js';
+import {createCampaignEngine} from '../../src/story/campaign-engine.js';
+const base=new URL('../../public/',import.meta.url);
+const read=n=>readFile(new URL(n,base));
+const {default:wasmFactory}=await import(new URL('fdm/sdk/wasm/jsbsim_wasm.mjs',base).href);
+const {JSBSimSdk}=await import(new URL('fdm/sdk/index.js',base).href);
+await import(new URL('fdm/proj4.js',base).href);
+const mod=await wasmFactory({wasmBinary:await read('fdm/sdk/wasm/jsbsim_wasm.wasm'),print:()=>{},printErr:()=>{}});
+const dep={JSBSimSdk,moduleFactory:async()=>mod,projection:makeProjection(globalThis.proj4),controlFrame:'core-solver',loadFile:async n=>n==='aircraft/ac07/ac07.xml'?await readFile(new URL('../../public/fdm/original-ac07/'+n,import.meta.url),'utf8'):await readFile(new URL('fdm/original-ac07/'+n,base),'utf8')};
+const f=makeFlightRelease();await f.prepare({manifest:JSON.parse(await read('data/full-terrain-manifest.json')),pack:new Blob([await read('lofoten10m.fdtpack')]),baseURL:base});
+const w=f.campaignWorld(),campaign=createCampaignEngine(w);
+export {f,w,campaign,dep,createRuntime};

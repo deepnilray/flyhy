@@ -33,7 +33,7 @@ export async function createCivilianFdmBridge({projection,surfaceHeight,loadFile
   const te=get('velocities/v-east-fps'),tn=get('velocities/v-north-fps');
   const v={...p,y,ground,near:y-ground,heading:projection.fromTrueHeading(lon,lat,trueHeading),trueHeadingDeg:(trueHeading*DEG+360)%360,trueTrackDeg:gs>.15?(Math.atan2(te,tn)*DEG+360)%360:(trueHeading*DEG+360)%360,mach:get('velocities/mach'),trimNorm:controls.trimPitch,flapTarget:controls.flaps,
    pitch,roll:-roll,fdmRoll:roll,fdmYawRate:get('velocities/r-rad_sec'),fdmPitchRate:get('velocities/q-rad_sec'),fdmRollRate:get('velocities/p-rad_sec'),
-   speed:tas*KNOT,tas:tas*KNOT,ias:ias*KNOT,iasKnots:ias,tasKnots:tas,groundSpeed:gs,vertical,vy:vertical,worldGeo:{lat,lon},
+   alpha:get('aero/alpha-rad'),beta:get('aero/beta-rad'),gamma:Math.atan2(vertical,Math.max(.1,gs)),speed:tas*KNOT,tas:tas*KNOT,ias:ias*KNOT,iasKnots:ias,tasKnots:tas,groundSpeed:gs,vertical,vy:vertical,worldGeo:{lat,lon},
    time:get('simulation/sim-time-sec'),wow,rpm:get('propulsion/engine/engine-rpm'),gear:1,flaps:get('fcs/flap-pos-norm'),throttle:controls.throttle,
    controlPitch:controls.pitch,controlRoll:controlFrame==='core-solver'?-controls.roll:controls.roll,controlRudder:controls.rudder,
    elevatorPos:get('fcs/elevator-pos-norm'),aileronPos:get('fcs/left-aileron-pos-norm'),rudderPos:get('fcs/rudder-pos-norm'),
@@ -46,7 +46,7 @@ export async function createCivilianFdmBridge({projection,surfaceHeight,loadFile
   if(airTicks>=12&&v.near>(phase==='landed'?2.5:1.6)){airborneBefore=true;phase='airborne';}
   else if(airborneBefore&&groundTicks>=9&&phase==='airborne')phase='landed';
   else if(!airborneBefore&&wow)phase=gs<1?'parked':gs<8?'taxi':'takeoff';
-  v.phase=phase;last=v;return v;
+  v.phase=phase;v.track=gs>.15?Math.atan2(v.vx,-v.vz):v.heading;last=v;return v;
  }
  return Object.freeze({
   // Initial conditions use the project's existing fictional tailwheel geometry.
@@ -85,7 +85,7 @@ export async function createCivilianFdmBridge({projection,surfaceHeight,loadFile
    if(Number.isFinite(command.flaps))controls.flaps=clamp(command.flaps,0,1);else if(command.flapsToggle)controls.flaps=(Math.round(controls.flaps*2)+1)%3/2;
    const brake=clamp(Number(command.brake)||0,0,1);
    set('fcs/elevator-cmd-norm',-controls.pitch);set('fcs/pitch-trim-cmd-norm',-controls.trimPitch);set('fcs/aileron-cmd-norm',controls.roll);set('fcs/rudder-cmd-norm',-controls.rudder);set('fcs/steer-cmd-norm',-controls.rudder);
-   set('fcs/throttle-cmd-norm',controls.throttle);set('fcs/flap-cmd-norm',controls.flaps);set('fcs/left-brake-cmd-norm',brake);set('fcs/right-brake-cmd-norm',brake);
+   set('fcs/throttle-cmd-norm',controls.throttle);set('fcs/flap-cmd-norm',controls.flaps);set('fcs/left-brake-cmd-norm',clamp(Number.isFinite(command.leftBrake)?command.leftBrake:brake,0,1));set('fcs/right-brake-cmd-norm',clamp(Number.isFinite(command.rightBrake)?command.rightBrake:brake,0,1));
    // Current published SDK permits scalar terrain elevation, but not a
    // custom per-wheel normal/height callback. Never claim wheel-scale DEM.
    const w=command.wind;if(w&&[w.x,w.y,w.z].every(Number.isFinite)){const h=Math.hypot(w.x,w.z),bearing=h?projection.toTrueHeading(state.x,state.z,Math.atan2(w.x,-w.z)):0;set('atmosphere/wind-north-fps',h*Math.cos(bearing)*FT);set('atmosphere/wind-east-fps',h*Math.sin(bearing)*FT);set('atmosphere/wind-down-fps',-w.y*FT);}

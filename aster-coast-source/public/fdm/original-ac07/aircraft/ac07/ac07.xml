@@ -499,7 +499,7 @@
           <property>metrics/Sw-sqft</property>
           <property>metrics/bw-ft</property>
           <property>aero/beta-rad</property>
-          <value>0.17</value>
+          <value>0.09</value>
         </product>
       </function>
       <function name="aero/ac07/yaw_rudder">

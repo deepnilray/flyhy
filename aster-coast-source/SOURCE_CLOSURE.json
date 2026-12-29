@@ -197,7 +197,7 @@
   {
     "path": "public/fdm/original-ac07/aircraft/ac07/ac07.xml",
     "bytes": 18672,
-    "sha256": "595737202a5e3e75f5b433e9c875b02970dcf896fc17cb8c247ec6b87c0fe38c"
+    "sha256": "7fb0c17fb1d8988a0fe4a567120be2eb849cbc376f6c04c5b1c1ba840b27d00a"
   },
   {
     "path": "public/fdm/original-ac07/engine/ac07_engine.xml",
@@ -976,8 +976,8 @@
   },
   {
     "path": "src/adapters/flight-release.js",
-    "bytes": 5025,
-    "sha256": "7feedd4b16ecd5fa72c573b924f22301952b48a55b457c168cc3ae7a811c7427"
+    "bytes": 4996,
+    "sha256": "30b70b028e949211f34f785f1375d4da8ea18b61fc90c8f7a334741114bc9d04"
   },
   {
     "path": "src/adapters/release-physics/chunk-WOT6VMZA.js",
@@ -1031,8 +1031,8 @@
   },
   {
     "path": "src/core/accessible-command.js",
-    "bytes": 4575,
-    "sha256": "74c62d7e960c5f9d38b6c852db81a03148c9761ec85652e6d22fb53b8da79a77"
+    "bytes": 4607,
+    "sha256": "39787d9a039955a33e726ab83076e8123499a25b074044f0ebcb935a6653411f"
   },
   {
     "path": "src/core/adaptive-render-quality.js",
@@ -1145,14 +1145,19 @@
     "sha256": "bd0605e07ff9917218770532fd368691ca7df6c3122ad3d383db1d030d522046"
   },
   {
+    "path": "src/fdm/ac07-assist.js",
+    "bytes": 3186,
+    "sha256": "81aec0d0fdcb3a475a2a010e4730d3a4e0cb730696f0970418a305c23ca509d8"
+  },
+  {
     "path": "src/fdm/ac07-bridge.js",
-    "bytes": 9516,
-    "sha256": "155ad4983544a3998682a0d04cb012efc6f4ee71a1549aee936de7029e004d50"
+    "bytes": 9791,
+    "sha256": "c7de6f988138af70219449a421ac2dbcc15a1e0b389dfcb11d409a5b70f8c57f"
   },
   {
     "path": "src/fdm/ac07-runtime.js",
-    "bytes": 2942,
-    "sha256": "12a8462f11de31dd1348fea92a3ae380efc76eb86388c1103c7254cd2dd1245d"
+    "bytes": 8415,
+    "sha256": "2471c989ae58dcc18234c9b93d4b48702dc78cc5ca26ade323e0d2e67bacf2c7"
   },
   {
     "path": "src/main.js",
@@ -1191,8 +1196,8 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 9740,
-    "sha256": "49c43d33a46017eea7894028c466bb511784dd6b5bbebafea559dca47c31de17"
+    "bytes": 9742,
+    "sha256": "f3b2c53f9df83d90b7abd5ba8afff2855535a7917cab296e026d39388670886a"
   },
   {
     "path": "src/style.css",
