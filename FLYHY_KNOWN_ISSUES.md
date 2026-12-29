@@ -57,9 +57,6 @@
 ## FLY-016 — Business jet name and physics model dimensions disagree
 - P1 aircraft engineering. Existing Citation X converted exterior 12.15m length (documented scaled game asset); full jet profile span11.758m, mass5050kg and combined thrust26.7kN are not real 750 dimensions/mass/thrust. Official EASA type data supports much larger 22m/19m airframe and two 28.66/30.09kN engines. Real takeoff/landing field suitability depends on weight/conditions and real performance data. Avoid blind parameter tuning or airport operations claims. Research pinned licensed PAF model and JSBSim flight reference; coherent full model/gear/cockpit/controls/airport compatibility and independent validation needed. Accessible arcade separate. No real-aircraft training claim.
 
-## FLY-018 — Permanent terrain sectors dominate rendering cost
-- P1 performance. Measured software V46 fixed coast Low direct forward ~208 draws/365k triangles, permanent DEM sectors alone ~90 draws/272k (74.6%). Evaluate conservative actual sector AABB frustum with unchanged collision/terrain coverage and side-effect shadow/reflection/transition testing. No physical FPS claims; no terrain removal or invisible obstacles.
-
 ## FLY-019 — Story uses third-person Chase
 - P1, player perspective. V47 Story launch and Continue explicitly force Chase; C/free camera cycling remains available in campaign. User requires first-person only in Story. Keep exterior camera choices for free flight, photo return and scripted story cinematics coherent. Actual WebGL2 reproduced; fix under independent testing.
 
@@ -130,3 +127,8 @@ The following new entries refer to the development branch `engineering/flight-re
 - P1 cockpit. Public V47 in Chromium and the pre-fix R1 in WebKitGTK hid every digital instrument in desktop Cockpit. The compatibility renderer had no native dials to fall back on.
 - Removed two blanket hide rules and restored a four-row left panel with 18 px numerals for desktop. Intro and Photo still hide it. WebKitGTK compatibility flights at 800×600, 844×390, 1024×768 and 1280×720 showed all four numeric fields left of the centre region without overflow. Photo hide and return and the Cinema transition passed. Existing mobile controls preserved.
 - Run from `runtime-v48-r1/` with Node 24.24.0 on Linux using `node tests/cockpit-panel.mjs`. Verified on the R1 development branch. See the [commit log](FLYHY_CHANGELOG.md) for revision and release state.
+
+## FLY-018 — Cull terrain inside each sector against the current camera
+- Large bounding spheres admitted entire coarse sectors on low-end hardware. Added padded per-tile boxes and one contiguous index span per sector on the main pass. The camera, mesh and material must match and the sector must be clean.
+- 640 synthetic camera transforms and streaming masks retained all 5,585 potentially visible test triangles. Actual software WebGL2 excluded 35,840 base triangles on a coastal Chase frame and 21,632 in Cockpit. See the rendering log for limits.
+- Check from `runtime-v48-r2` with `node tests/terrain-frustum.mjs`.
