@@ -170,7 +170,7 @@ ${RIPPLE_NORMAL_GLSL}
 ${BATHYMETRY_GLSL}
 // Derivative-filtered wave orientations. Fine ripples fade smoothly with angle/range; coastal
 // color is keyed to actual sampled land elevations and not a generic wave texture.
-float asterBand(float phase){return cos(phase)*(1.-smoothstep(.44,2.22,fwidth(phase)));}
+float asterBand(float phase){return cos(phase)*(1.-smoothstep(.28,1.85,fwidth(phase)));}
 // Random staggered impact centers/ages, outward travelling ring normals. The
 // wider visible scale aggregates rain impacts over a pixel footprint, not metre-sized droplets.
 vec3 rainImpact(vec2 p,float tm,float scale,float seed){vec2 q=p/scale,cell=floor(q),f=fract(q);float h=hash21(cell+seed),a=fract(tm*(.72+.54*h)+h);vec2 center=.26+.48*vec2(hash21(cell+seed+11.2),hash21(cell+seed+38.7));vec2 dv=f-center;float r=length(dv),radius=.06+a*.46,x=(r-radius)*22.,aa=1.-smoothstep(.055,.23,fwidth(r));float ring=cos((r-radius)*85.)*exp(-x*x)*(1.-a)*smoothstep(.0,.12,a)*aa;float crest=exp(-x*x*1.3)*(1.-a)*aa;return vec3(dv/max(.015,r)*ring,crest);}
@@ -184,10 +184,11 @@ void main(){
  // wavelength), not opposing regular sinusoidal grids. The two slow noise
  // fields bend and break crests without a noisy screen-space pattern.
  float warp=waveBlend>.001?n2(p*.0048+wind*.035+vec2(4.8,16.3))-.5:0.,warp2=waveBlend>.001?n2(p*.0123-wind*.028+vec2(-11.3,7.1))-.5:0.;
- vec2 dA=vec2(.86,.51),dB=vec2(.72,.694),dC=vec2(.975,.222),dD=vec2(.91,-.415);
- float pa=dot(p,dA)*.105-uTime*1.015+warp*4.6+warp2*1.8,pb=dot(p,dB)*.167-uTime*1.28-warp*3.4+warp2*2.6,pc=dot(p,dC)*.292-uTime*1.69+warp*4.2-warp2*3.4;
- float pd=dot(p,dD)*.541-uTime*2.30+warp2*4.1,detailWave=asterBand(pd);
+ vec2 dA=vec2(.86,.51),dB=vec2(.385,.923),dC=vec2(-.245,.970),dD=vec2(.970,-.243);
+ float pa=dot(p,dA)*.105-uTime*1.015+warp*8.4+warp2*3.,pb=dot(p,dB)*.167-uTime*1.28-warp*5.6+warp2*5.1,pc=dot(p,dC)*.292-uTime*1.69+warp*4.2-warp2*5.;
+ float pd=dot(p,dD)*.541-uTime*2.30+warp2*6.3,detailWave=asterBand(pd);
  float a=asterBand(pa),b=asterBand(pb),c=asterBand(pc);
+ vec2 rippleP=p+vec2(warp+warp2*.26,warp2-warp*.35)*19.,rippleDx=dFdx(rippleP),rippleDy=dFdy(rippleP);
  // Weather-driven wind is an illustrative preset, not an observed marine forecast.
  float windStrength=mix(.53,1.,clamp(uWetness+uRainRate*.25,0.,1.));
  vec2 cloudPointFar=p+uSun.xz*655./max(uSun.y,.09),cloudQ=cloudPointFar*.00105+vec2(uTime*.0024,-uTime*.0015);
@@ -199,10 +200,10 @@ void main(){
  if(waveBlend>.001){
    // Slow oriented swell + actual mipmapped two-/three-layer derivative normal maps.
    // Replaces broad circular granular glint blobs with finer directional capillaries.
-   vec2 nw=(dA*a*.069+dB*b*.041+dC*c*.026+dD*detailWave*.014);
+   vec2 nw=(dA*a*.043*(.82+.32*warp)+dB*b*.033*(.82+.32*warp2)+dC*c*.022+dD*detailWave*.012);
    float swellPatch=n2(p*.006+wind*.12),grain=n2(p*.038+wind*.41);
    nw*=mix(.64,1.32,smoothstep(.12,.88,swellPatch));
-   vec2 ripple=coastalRippleSlopes(p+vec2(warp+warp2*.26,warp2-warp*.35)*19.,wind,uWaterDetail);nw+=ripple;
+   vec2 ripple=coastalRippleSlopes(rippleP,wind,uWaterDetail,rippleDx,rippleDy);nw+=ripple;
    if(uWaterDetail>.5){
      vec2 cloudPoint=p+uSun.xz*max(0.,655.-vWorld.y)/max(uSun.y,.09);vec2 q=cloudPoint*.00105+vec2(uTime*.0024,-uTime*.0015);
      float nm=.56*n2(q)+.29*n2(q*2.08+17.2)+.15*n2(q*4.13+vec2(8.2,14.7));
@@ -210,7 +211,7 @@ void main(){
    }
    if(uRainRate>.001&&dist<1500.){float impactFade=uRainRate*(1.-smoothstep(380.,1500.,dist));vec3 impact=rainImpact(p,uTime,2.75,43.2);nw+=impact.xy*.100*impactFade;whitewater+=impact.z*.052*impactFade;if(uWaterDetail>.5){mat2 rot=mat2(.64,-.768,.768,.64);vec3 small=rainImpact(rot*p+vec2(27.41,4.27),uTime,1.10,81.7);nw+=transpose(rot)*small.xy*.075*impactFade;whitewater+=small.z*.036*impactFade;}}
    nw*=mix(.88,1.32,windStrength)*mix(1.,.48,lake);float normalFade=waveBlend*(.88+.12*smoothstep(.012,.09,abs(view.y)));N=normalize(vec3(nw.x*normalFade,1.,nw.y*normalFade));
-   float face=smoothstep(-.65,.65,.66*a+.22*b+.12*c);tint=mix(1.,.80+.27*swellPatch+.13*face,waveBlend);sparkle=mix(1.,.67+.66*grain,waveBlend);
+   float face=smoothstep(-.65,.65,.66*a+.22*b+.12*c);tint=mix(1.,.90+.15*swellPatch+.045*face,waveBlend);sparkle=mix(1.,.77+.46*grain,waveBlend);
    // Wind-driven whitecaps on rough water; static flat ocean has none. Rare short
    // crests are filtered by the same range/angle LOD as the normal waves.
    float crest=smoothstep(.79,.98,.50+.33*a+.12*b+.05*c);float foamGrain=waveBlend>.03?n2(p*.095+wind*.32):0.;
@@ -282,7 +283,7 @@ void main(){
  // Bounded Fresnel-GGX sun specular response, Smith visibility and footprint roughness.
  vec3 h=normalize(uSun+view);float nh=max(0.,dot(N,h)),nl=max(0.,dot(N,uSun)),vh=max(0.,dot(view,h));
  float glintFilter=1.-smoothstep(.008,.07,fwidth(nh));
- float alpha=mix(.22,.105,waveBlend*glintFilter)+.035*windStrength+.07*uWetness,a2=alpha*alpha;
+ float alpha=mix(.27,.155,waveBlend*glintFilter)+.035*windStrength+.07*uWetness,a2=alpha*alpha;
  float denom=nh*nh*(a2-1.)+1.,D=a2/(3.141593*denom*denom);
  float k=alpha*.5,G=(ndv/(ndv*(1.-k)+k+.0001))*(nl/(nl*(1.-k)+k+.0001));
  float F=.0204+.9796*pow(1.-vh,5.);

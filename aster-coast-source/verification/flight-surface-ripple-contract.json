@@ -1,0 +1,21 @@
+{
+  "before": {
+    "rms": 0.5737973742642961,
+    "anisotropy_ratio": 19.711376492030965,
+    "peak": 1.2187323710994313
+  },
+  "after": {
+    "rms": 0.5876419864991075,
+    "anisotropy_ratio": 1.3957878496928087,
+    "peak": 1.2528520401128729
+  },
+  "texture": {
+    "resolution": [
+      128,
+      128
+    ],
+    "channels": 4,
+    "layers_low": 2,
+    "layers_high": 3
+  }
+}

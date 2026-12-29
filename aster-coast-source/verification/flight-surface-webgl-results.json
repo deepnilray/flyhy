@@ -1,0 +1,6523 @@
+{
+  "url": "http://127.0.0.1:8789/?play=story&quality=high",
+  "errors": [],
+  "rows": [
+    {
+      "name": "sea-before",
+      "ms": 50.09999999997672,
+      "warmMs": 2319.0999999999767,
+      "counts": {
+        "render": {
+          "frame": 19,
+          "calls": 238,
+          "triangles": 629689,
+          "points": 0,
+          "lines": 0
+        },
+        "memory": {
+          "geometries": 353,
+          "textures": 78
+        },
+        "programs": 44
+      },
+      "fixture": {
+        "x": -2000,
+        "y": 203.30159349434902,
+        "z": 1000,
+        "heading": 4.35512008250145,
+        "speed": 59.6755706733668,
+        "throttle": 1,
+        "aircraft": "prop",
+        "roll": 0,
+        "pitch": 0.015,
+        "vertical": 0,
+        "gamma": 0,
+        "rpm": 850,
+        "propPhase": 0,
+        "rollRate": 0,
+        "pitchRate": 0,
+        "yawRate": 0,
+        "load": 1,
+        "alpha": 0,
+        "dist": 0,
+        "time": 0,
+        "stall": false,
+        "stallGuard": false,
+        "controlRoll": 0,
+        "controlPitch": 0,
+        "near": 0,
+        "discovered": [],
+        "warning": "",
+        "collided": false,
+        "crashes": 0,
+        "cam": "cockpit",
+        "zoom": 1,
+        "pause": false,
+        "phase": "airborne",
+        "departed": true,
+        "landings": 0,
+        "brake": false,
+        "landingSample": null,
+        "cockpitView": "wide"
+      },
+      "profile": {
+        "mode": "portable",
+        "units": 16,
+        "reason": "fragment sampler budget",
+        "emergency": false,
+        "shaderFailure": null,
+        "emergencyFailed": false
+      },
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "golden",
+        "solarAltitude": 11.274233685475334,
+        "celestialAltitude": 11.274233685475334,
+        "aurora": false,
+        "precipitation": "rain",
+        "particles": 2200,
+        "wetness": 0.8124407940008429,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 1,
+        "mist": {
+          "enabled": true,
+          "tier": "high",
+          "slices": 26,
+          "draws": 1,
+          "local": 0,
+          "adapted": 0.027850385244002285,
+          "strength": 1.18,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0.23,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 59.6755706733668,
+          "relativeSpeed": 64.99656018006712,
+          "shutter": 0.028,
+          "instances": 2200,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment with geometric cloud integration",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true,
+          "localCloudDensity": 0,
+          "localOvercast": 0.786847437490735,
+          "cloudCoverBias": -0.08548745531143453,
+          "hazeDensity": 0.00005165663017357635,
+          "cloudTime": 0,
+          "sunIntensity": 0.9510858603410854,
+          "diffuseSkyIntensity": 1.7885180727036425,
+          "environmentIntensity": 0.7383956908917384,
+          "visualAtmosphere": "altitude-dependent ambient/direct split",
+          "mode": "volume"
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata Vågan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestvågøy, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 0.000060081463743699715,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "coverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 5442,
+        "baseVisible": 93,
+        "baseTriangles": 383488,
+        "masked": 7,
+        "activeVisible": 0,
+        "activeTriangles": 0,
+        "liveDetail": 7,
+        "pending": 64,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 10485760,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "startup-distance",
+          "targetPx": 3.1,
+          "requestedTriangles": 64896,
+          "triangleBudget": 103000
+        },
+        "built": 7,
+        "reused": 0,
+        "morphs": 0,
+        "morphCount": 0,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 24,
+          "maxGap": 0.533727192898457,
+          "visibleGap": 0,
+          "ms": 0.5,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "view": {
+        "mode": "cockpit",
+        "cockpitView": "wide",
+        "interior": true,
+        "verticalFov": 66,
+        "position": [
+          -1999.8895324926966,
+          204.49495911561908,
+          999.9587638047228
+        ]
+      },
+      "finishing": {
+        "active": false,
+        "reason": "low post-quality",
+        "pixels": 0,
+        "samples": 0,
+        "passes": 0,
+        "drawOverhead": 0,
+        "sceneDraws": 238,
+        "sceneTriangles": 629689,
+        "postQuality": "low",
+        "skinScatter": {
+          "active": false,
+          "reason": "low post-quality",
+          "passes": 0,
+          "pixels": 0
+        },
+        "ultra": false,
+        "depth": false,
+        "effects": [],
+        "forwardCull": {
+          "active": false,
+          "tilesRejected": 0,
+          "trianglesRejected": 0,
+          "sectorsRejected": 0,
+          "uploads": 0,
+          "ms": 0,
+          "budgetFallbackSectors": 0,
+          "budgetFallbackTriangles": 0,
+          "budgetBytes": 4194304,
+          "allocatedCpuIndexBytes": 0,
+          "reservedGpuIndexBytes": 0,
+          "combinedIndexBytes": 0,
+          "residentIndexBuffers": 0,
+          "potentialCpuIndexBytes": null,
+          "potentialCombinedIndexBytes": null
+        },
+        "hdr": true,
+        "maxSamples": 4,
+        "forced": false,
+        "contactAO": {
+          "active": false,
+          "reason": "low post-quality",
+          "width": 0,
+          "height": 0,
+          "samples": 0,
+          "passes": 0
+        },
+        "bloom": {
+          "threshold": 0.85,
+          "strength": 0.25
+        },
+        "smaa": {
+          "active": false,
+          "reason": "inactive",
+          "passes": 0,
+          "lookupTables": null
+        },
+        "ssr": {
+          "active": false,
+          "receivers": 0,
+          "receiverDraws": 0,
+          "passes": 0,
+          "raySteps": 48,
+          "hitSize": [
+            0,
+            0
+          ],
+          "reason": "direct/low path"
+        },
+        "visibilityHints": {
+          "supported": true,
+          "active": false,
+          "issued": 0,
+          "completed": 0,
+          "occluded": 0,
+          "hintUses": 0,
+          "fogHints": 0,
+          "discardedStale": 0,
+          "reason": "idle",
+          "policy": "refinement-only; coarse geometry never removed",
+          "pending": 0,
+          "eligibleOccludedSectors": 0
+        },
+        "advanced": {
+          "supported": {
+            "mrt": true,
+            "fp16": true,
+            "blend": true
+          },
+          "deferred": {
+            "active": false,
+            "reason": "forward-bypass"
+          },
+          "oit": {
+            "active": false,
+            "reason": "forward-bypass"
+          }
+        }
+      },
+      "qa": {
+        "reports": [
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 4623
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 8807
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 12359
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "uCoastPacked",
+                "size": 1
+              },
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectral",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectralPrev",
+                "size": 1
+              },
+              {
+                "name": "uSeaFlow",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 28004
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 6,
+            "samplers": [
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uWestCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 24968
+          },
+          {
+            "kind": "terrain",
+            "link": true,
+            "count": 14,
+            "samplers": [
+              {
+                "name": "uCoastPacked",
+                "size": 1
+              },
+              {
+                "name": "uLeknesActualPhoto",
+                "size": 1
+              },
+              {
+                "name": "uTerrainAtlas",
+                "size": 1
+              },
+              {
+                "name": "uRockAtlas",
+                "size": 1
+              },
+              {
+                "name": "uOrganicGround",
+                "size": 1
+              },
+              {
+                "name": "uSatellite",
+                "size": 1
+              },
+              {
+                "name": "uSatelliteRegion",
+                "size": 1
+              },
+              {
+                "name": "uHorizonA",
+                "size": 1
+              },
+              {
+                "name": "uHorizonB",
+                "size": 1
+              },
+              {
+                "name": "uSurfaceTurf",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 105883
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79122
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79008
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78994
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78104
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 4,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78006
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 85623
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 4,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78045
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 5985
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 4,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 51596
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              },
+              {
+                "name": "metalnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78129
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16915
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              },
+              {
+                "name": "metalnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78428
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 16931
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "uCloudNoise",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 18159
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16900
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 5,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78007
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 16916
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16989
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16970
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 2,
+            "samplers": [
+              {
+                "name": "uCloudNoise",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 14487
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 6513
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 3,
+            "samplers": [
+              {
+                "name": "uMistField",
+                "size": 1
+              },
+              {
+                "name": "uSeaMask",
+                "size": 1
+              },
+              {
+                "name": "uMistNoise",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 13128
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78148
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78129
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 5929
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 12384
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 12386
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 12368
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 9,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "aoMap",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              },
+              {
+                "name": "metalnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78217
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "uCoastPacked",
+                "size": 1
+              },
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectral",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectralPrev",
+                "size": 1
+              },
+              {
+                "name": "uSeaFlow",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 27800
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 6,
+            "samplers": [
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uWestCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 24764
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79123
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79009
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78995
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "name": "sea-after",
+      "ms": 28.099999999976717,
+      "warmMs": 501.69999999995343,
+      "counts": {
+        "render": {
+          "frame": 21,
+          "calls": 238,
+          "triangles": 629689,
+          "points": 0,
+          "lines": 0
+        },
+        "memory": {
+          "geometries": 353,
+          "textures": 78
+        },
+        "programs": 44
+      },
+      "fixture": {
+        "x": -2000,
+        "y": 203.30159349434902,
+        "z": 1000,
+        "heading": 4.35512008250145,
+        "speed": 59.6755706733668,
+        "throttle": 1,
+        "aircraft": "prop",
+        "roll": 0,
+        "pitch": 0.015,
+        "vertical": 0,
+        "gamma": 0,
+        "rpm": 850,
+        "propPhase": 0,
+        "rollRate": 0,
+        "pitchRate": 0,
+        "yawRate": 0,
+        "load": 1,
+        "alpha": 0,
+        "dist": 0,
+        "time": 0,
+        "stall": false,
+        "stallGuard": false,
+        "controlRoll": 0,
+        "controlPitch": 0,
+        "near": 0,
+        "discovered": [],
+        "warning": "",
+        "collided": false,
+        "crashes": 0,
+        "cam": "cockpit",
+        "zoom": 1,
+        "pause": false,
+        "phase": "airborne",
+        "departed": true,
+        "landings": 0,
+        "brake": false,
+        "landingSample": null,
+        "cockpitView": "wide"
+      },
+      "profile": {
+        "mode": "portable",
+        "units": 16,
+        "reason": "fragment sampler budget",
+        "emergency": false,
+        "shaderFailure": null,
+        "emergencyFailed": false
+      },
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "golden",
+        "solarAltitude": 11.274233685475334,
+        "celestialAltitude": 11.274233685475334,
+        "aurora": false,
+        "precipitation": "rain",
+        "particles": 2200,
+        "wetness": 0.8124407940008429,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 1,
+        "mist": {
+          "enabled": true,
+          "tier": "high",
+          "slices": 26,
+          "draws": 1,
+          "local": 0,
+          "adapted": 0.027850385244002285,
+          "strength": 1.18,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0.23,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 59.6755706733668,
+          "relativeSpeed": 64.99656018006712,
+          "shutter": 0.028,
+          "instances": 2200,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment with geometric cloud integration",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true,
+          "localCloudDensity": 0,
+          "localOvercast": 0.786847437490735,
+          "cloudCoverBias": -0.08548745531143453,
+          "hazeDensity": 0.00005165663017357635,
+          "cloudTime": 0,
+          "sunIntensity": 0.9510858603410854,
+          "diffuseSkyIntensity": 1.7885180727036425,
+          "environmentIntensity": 0.7383956908917384,
+          "visualAtmosphere": "altitude-dependent ambient/direct split",
+          "mode": "volume"
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata Vågan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestvågøy, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 0.000060081463743699715,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "coverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 5442,
+        "baseVisible": 93,
+        "baseTriangles": 383488,
+        "masked": 7,
+        "activeVisible": 0,
+        "activeTriangles": 0,
+        "liveDetail": 7,
+        "pending": 64,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 10485760,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "startup-distance",
+          "targetPx": 3.1,
+          "requestedTriangles": 64896,
+          "triangleBudget": 103000
+        },
+        "built": 7,
+        "reused": 0,
+        "morphs": 0,
+        "morphCount": 0,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 24,
+          "maxGap": 0.533727192898457,
+          "visibleGap": 0,
+          "ms": 0.5,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "view": {
+        "mode": "cockpit",
+        "cockpitView": "wide",
+        "interior": true,
+        "verticalFov": 66,
+        "position": [
+          -1999.8895324926966,
+          204.49495911561908,
+          999.9587638047228
+        ]
+      },
+      "finishing": {
+        "active": false,
+        "reason": "low post-quality",
+        "pixels": 0,
+        "samples": 0,
+        "passes": 0,
+        "drawOverhead": 0,
+        "sceneDraws": 238,
+        "sceneTriangles": 629689,
+        "postQuality": "low",
+        "skinScatter": {
+          "active": false,
+          "reason": "low post-quality",
+          "passes": 0,
+          "pixels": 0
+        },
+        "ultra": false,
+        "depth": false,
+        "effects": [],
+        "forwardCull": {
+          "active": false,
+          "tilesRejected": 0,
+          "trianglesRejected": 0,
+          "sectorsRejected": 0,
+          "uploads": 0,
+          "ms": 0,
+          "budgetFallbackSectors": 0,
+          "budgetFallbackTriangles": 0,
+          "budgetBytes": 4194304,
+          "allocatedCpuIndexBytes": 0,
+          "reservedGpuIndexBytes": 0,
+          "combinedIndexBytes": 0,
+          "residentIndexBuffers": 0,
+          "potentialCpuIndexBytes": null,
+          "potentialCombinedIndexBytes": null
+        },
+        "hdr": true,
+        "maxSamples": 4,
+        "forced": false,
+        "contactAO": {
+          "active": false,
+          "reason": "low post-quality",
+          "width": 0,
+          "height": 0,
+          "samples": 0,
+          "passes": 0
+        },
+        "bloom": {
+          "threshold": 0.85,
+          "strength": 0.25
+        },
+        "smaa": {
+          "active": false,
+          "reason": "inactive",
+          "passes": 0,
+          "lookupTables": null
+        },
+        "ssr": {
+          "active": false,
+          "receivers": 0,
+          "receiverDraws": 0,
+          "passes": 0,
+          "raySteps": 48,
+          "hitSize": [
+            0,
+            0
+          ],
+          "reason": "direct/low path"
+        },
+        "visibilityHints": {
+          "supported": true,
+          "active": false,
+          "issued": 0,
+          "completed": 0,
+          "occluded": 0,
+          "hintUses": 0,
+          "fogHints": 0,
+          "discardedStale": 0,
+          "reason": "idle",
+          "policy": "refinement-only; coarse geometry never removed",
+          "pending": 0,
+          "eligibleOccludedSectors": 0
+        },
+        "advanced": {
+          "supported": {
+            "mrt": true,
+            "fp16": true,
+            "blend": true
+          },
+          "deferred": {
+            "active": false,
+            "reason": "forward-bypass"
+          },
+          "oit": {
+            "active": false,
+            "reason": "forward-bypass"
+          }
+        }
+      },
+      "qa": {
+        "reports": [
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 4623
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 8807
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 12359
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "uCoastPacked",
+                "size": 1
+              },
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectral",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectralPrev",
+                "size": 1
+              },
+              {
+                "name": "uSeaFlow",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 28004
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 6,
+            "samplers": [
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uWestCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 24968
+          },
+          {
+            "kind": "terrain",
+            "link": true,
+            "count": 14,
+            "samplers": [
+              {
+                "name": "uCoastPacked",
+                "size": 1
+              },
+              {
+                "name": "uLeknesActualPhoto",
+                "size": 1
+              },
+              {
+                "name": "uTerrainAtlas",
+                "size": 1
+              },
+              {
+                "name": "uRockAtlas",
+                "size": 1
+              },
+              {
+                "name": "uOrganicGround",
+                "size": 1
+              },
+              {
+                "name": "uSatellite",
+                "size": 1
+              },
+              {
+                "name": "uSatelliteRegion",
+                "size": 1
+              },
+              {
+                "name": "uHorizonA",
+                "size": 1
+              },
+              {
+                "name": "uHorizonB",
+                "size": 1
+              },
+              {
+                "name": "uSurfaceTurf",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 105883
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79122
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79008
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78994
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78104
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 4,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78006
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 85623
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 4,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78045
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 5985
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 4,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 51596
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              },
+              {
+                "name": "metalnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78129
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16915
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              },
+              {
+                "name": "metalnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78428
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 16931
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "uCloudNoise",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 18159
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16900
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 5,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78007
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 16916
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16989
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16970
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 2,
+            "samplers": [
+              {
+                "name": "uCloudNoise",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 14487
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 6513
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 3,
+            "samplers": [
+              {
+                "name": "uMistField",
+                "size": 1
+              },
+              {
+                "name": "uSeaMask",
+                "size": 1
+              },
+              {
+                "name": "uMistNoise",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 13128
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78148
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78129
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 5929
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 12384
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 12386
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 12368
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 9,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "aoMap",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              },
+              {
+                "name": "metalnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78217
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "uCoastPacked",
+                "size": 1
+              },
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectral",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectralPrev",
+                "size": 1
+              },
+              {
+                "name": "uSeaFlow",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 27800
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 6,
+            "samplers": [
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uWestCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 24764
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79123
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79009
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78995
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "name": "runway-before",
+      "ms": 43.29999999993015,
+      "warmMs": 334.5999999999767,
+      "counts": {
+        "render": {
+          "frame": 23,
+          "calls": 175,
+          "triangles": 214518,
+          "points": 0,
+          "lines": 0
+        },
+        "memory": {
+          "geometries": 355,
+          "textures": 79
+        },
+        "programs": 45
+      },
+      "fixture": {
+        "x": 0,
+        "y": 8.964054285888935,
+        "z": 263.66426990728274,
+        "heading": 0,
+        "speed": 37.31968414974396,
+        "throttle": 1,
+        "aircraft": "prop",
+        "roll": 0,
+        "pitch": 0.19,
+        "vertical": 0,
+        "gamma": 0,
+        "rpm": 2751.159148766694,
+        "propPhase": 2.0334658649512036,
+        "rollRate": 0,
+        "pitchRate": 0,
+        "yawRate": 0,
+        "load": 1,
+        "alpha": 0,
+        "dist": 0,
+        "time": 10.366666666666761,
+        "stall": false,
+        "stallGuard": false,
+        "controlRoll": 0,
+        "controlPitch": 0,
+        "near": 0,
+        "discovered": [],
+        "warning": "",
+        "collided": false,
+        "crashes": 0,
+        "cam": "cockpit",
+        "zoom": 1,
+        "pause": false,
+        "phase": "takeoff",
+        "departed": false,
+        "landings": 0,
+        "brake": false,
+        "landingSample": null,
+        "cockpitView": "wide",
+        "vx": 0,
+        "vz": -37.31968414974396,
+        "vy": -0.21160260912904827,
+        "groundSpeed": 37.31968414974396,
+        "track": 0
+      },
+      "profile": {
+        "mode": "portable",
+        "units": 16,
+        "reason": "fragment sampler budget",
+        "emergency": false,
+        "shaderFailure": null,
+        "emergencyFailed": false
+      },
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "golden",
+        "solarAltitude": 11.274233685475334,
+        "celestialAltitude": 11.274233685475334,
+        "aurora": false,
+        "precipitation": "rain",
+        "particles": 2200,
+        "wetness": 0.8200000000000001,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 1,
+        "mist": {
+          "enabled": true,
+          "tier": "high",
+          "slices": 26,
+          "draws": 1,
+          "local": 0.02389360401940222,
+          "adapted": 0.027850385244002285,
+          "strength": 1.18,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0.23,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 37.31968414974396,
+          "relativeSpeed": 43.02315439755472,
+          "shutter": 0.028,
+          "instances": 2200,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment with geometric cloud integration",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true,
+          "localCloudDensity": 0,
+          "localOvercast": 0.8299248694939494,
+          "cloudCoverBias": -0.09044135999180417,
+          "hazeDensity": 0.00006397319856573088,
+          "cloudTime": 10.366666666666761,
+          "sunIntensity": 0.8834185516642217,
+          "diffuseSkyIntensity": 1.8029667603267048,
+          "environmentIntensity": 0.741820770325847,
+          "visualAtmosphere": "altitude-dependent ambient/direct split",
+          "mode": "volume"
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata Vågan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestvågøy, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 0.000060081463743699715,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "coverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 5442,
+        "baseVisible": 33,
+        "baseTriangles": 162688,
+        "masked": 7,
+        "activeVisible": 4,
+        "activeTriangles": 15616,
+        "liveDetail": 7,
+        "pending": 60,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 10485760,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "startup-distance",
+          "targetPx": 3.1,
+          "requestedTriangles": 60928,
+          "triangleBudget": 103000
+        },
+        "built": 7,
+        "reused": 0,
+        "morphs": 0,
+        "morphCount": 0,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 24,
+          "maxGap": 0.533727192898457,
+          "visibleGap": 0,
+          "ms": 0.5,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "view": {
+        "mode": "cockpit",
+        "cockpitView": "wide",
+        "interior": true,
+        "verticalFov": 73,
+        "position": [
+          -0.28,
+          10.381163367152638,
+          263.8146090299353
+        ]
+      },
+      "finishing": {
+        "active": false,
+        "reason": "low post-quality",
+        "pixels": 0,
+        "samples": 0,
+        "passes": 0,
+        "drawOverhead": 0,
+        "sceneDraws": 175,
+        "sceneTriangles": 214518,
+        "postQuality": "low",
+        "skinScatter": {
+          "active": false,
+          "reason": "low post-quality",
+          "passes": 0,
+          "pixels": 0
+        },
+        "ultra": false,
+        "depth": false,
+        "effects": [],
+        "forwardCull": {
+          "active": false,
+          "tilesRejected": 0,
+          "trianglesRejected": 0,
+          "sectorsRejected": 0,
+          "uploads": 0,
+          "ms": 0,
+          "budgetFallbackSectors": 0,
+          "budgetFallbackTriangles": 0,
+          "budgetBytes": 4194304,
+          "allocatedCpuIndexBytes": 0,
+          "reservedGpuIndexBytes": 0,
+          "combinedIndexBytes": 0,
+          "residentIndexBuffers": 0,
+          "potentialCpuIndexBytes": null,
+          "potentialCombinedIndexBytes": null
+        },
+        "hdr": true,
+        "maxSamples": 4,
+        "forced": false,
+        "contactAO": {
+          "active": false,
+          "reason": "low post-quality",
+          "width": 0,
+          "height": 0,
+          "samples": 0,
+          "passes": 0
+        },
+        "bloom": {
+          "threshold": 0.85,
+          "strength": 0.25
+        },
+        "smaa": {
+          "active": false,
+          "reason": "inactive",
+          "passes": 0,
+          "lookupTables": null
+        },
+        "ssr": {
+          "active": false,
+          "receivers": 0,
+          "receiverDraws": 0,
+          "passes": 0,
+          "raySteps": 48,
+          "hitSize": [
+            0,
+            0
+          ],
+          "reason": "direct/low path"
+        },
+        "visibilityHints": {
+          "supported": true,
+          "active": false,
+          "issued": 0,
+          "completed": 0,
+          "occluded": 0,
+          "hintUses": 0,
+          "fogHints": 0,
+          "discardedStale": 0,
+          "reason": "idle",
+          "policy": "refinement-only; coarse geometry never removed",
+          "pending": 0,
+          "eligibleOccludedSectors": 0
+        },
+        "advanced": {
+          "supported": {
+            "mrt": true,
+            "fp16": true,
+            "blend": true
+          },
+          "deferred": {
+            "active": false,
+            "reason": "forward-bypass"
+          },
+          "oit": {
+            "active": false,
+            "reason": "forward-bypass"
+          }
+        }
+      },
+      "qa": {
+        "reports": [
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 4623
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 8807
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 12359
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "uCoastPacked",
+                "size": 1
+              },
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectral",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectralPrev",
+                "size": 1
+              },
+              {
+                "name": "uSeaFlow",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 28004
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 6,
+            "samplers": [
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uWestCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 24968
+          },
+          {
+            "kind": "terrain",
+            "link": true,
+            "count": 14,
+            "samplers": [
+              {
+                "name": "uCoastPacked",
+                "size": 1
+              },
+              {
+                "name": "uLeknesActualPhoto",
+                "size": 1
+              },
+              {
+                "name": "uTerrainAtlas",
+                "size": 1
+              },
+              {
+                "name": "uRockAtlas",
+                "size": 1
+              },
+              {
+                "name": "uOrganicGround",
+                "size": 1
+              },
+              {
+                "name": "uSatellite",
+                "size": 1
+              },
+              {
+                "name": "uSatelliteRegion",
+                "size": 1
+              },
+              {
+                "name": "uHorizonA",
+                "size": 1
+              },
+              {
+                "name": "uHorizonB",
+                "size": 1
+              },
+              {
+                "name": "uSurfaceTurf",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 105883
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79122
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79008
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78994
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78104
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 4,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78006
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 85623
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 4,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78045
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 5985
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 4,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 51596
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              },
+              {
+                "name": "metalnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78129
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16915
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              },
+              {
+                "name": "metalnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78428
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 16931
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "uCloudNoise",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 18159
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16900
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 5,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78007
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 16916
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16989
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16970
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 2,
+            "samplers": [
+              {
+                "name": "uCloudNoise",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 14487
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 6513
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 3,
+            "samplers": [
+              {
+                "name": "uMistField",
+                "size": 1
+              },
+              {
+                "name": "uSeaMask",
+                "size": 1
+              },
+              {
+                "name": "uMistNoise",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 13128
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78148
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78129
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 5929
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 12384
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 12386
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 12368
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 9,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "aoMap",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              },
+              {
+                "name": "metalnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78217
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "uCoastPacked",
+                "size": 1
+              },
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectral",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectralPrev",
+                "size": 1
+              },
+              {
+                "name": "uSeaFlow",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 27800
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 6,
+            "samplers": [
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uWestCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 24764
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79123
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79009
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78995
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 5,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 82684
+          }
+        ],
+        "violations": []
+      }
+    },
+    {
+      "name": "runway-after",
+      "ms": 88.40000000002328,
+      "warmMs": 32.699999999953434,
+      "counts": {
+        "render": {
+          "frame": 25,
+          "calls": 175,
+          "triangles": 214518,
+          "points": 0,
+          "lines": 0
+        },
+        "memory": {
+          "geometries": 355,
+          "textures": 79
+        },
+        "programs": 45
+      },
+      "fixture": {
+        "x": 0,
+        "y": 8.964054285888935,
+        "z": 263.66426990728274,
+        "heading": 0,
+        "speed": 37.31968414974396,
+        "throttle": 1,
+        "aircraft": "prop",
+        "roll": 0,
+        "pitch": 0.19,
+        "vertical": 0,
+        "gamma": 0,
+        "rpm": 2751.159148766694,
+        "propPhase": 2.0334658649512036,
+        "rollRate": 0,
+        "pitchRate": 0,
+        "yawRate": 0,
+        "load": 1,
+        "alpha": 0,
+        "dist": 0,
+        "time": 10.366666666666761,
+        "stall": false,
+        "stallGuard": false,
+        "controlRoll": 0,
+        "controlPitch": 0,
+        "near": 0,
+        "discovered": [],
+        "warning": "",
+        "collided": false,
+        "crashes": 0,
+        "cam": "cockpit",
+        "zoom": 1,
+        "pause": false,
+        "phase": "takeoff",
+        "departed": false,
+        "landings": 0,
+        "brake": false,
+        "landingSample": null,
+        "cockpitView": "wide",
+        "vx": 0,
+        "vz": -37.31968414974396,
+        "vy": -0.21160260912904827,
+        "groundSpeed": 37.31968414974396,
+        "track": 0
+      },
+      "profile": {
+        "mode": "portable",
+        "units": 16,
+        "reason": "fragment sampler budget",
+        "emergency": false,
+        "shaderFailure": null,
+        "emergencyFailed": false
+      },
+      "weather": {
+        "preset": "maritime",
+        "region": "lofoten",
+        "light": "golden",
+        "solarAltitude": 11.274233685475334,
+        "celestialAltitude": 11.274233685475334,
+        "aurora": false,
+        "precipitation": "rain",
+        "particles": 2200,
+        "wetness": 0.8200000000000001,
+        "snowCover": 0,
+        "flash": 0,
+        "drawCalls": 1,
+        "mist": {
+          "enabled": true,
+          "tier": "high",
+          "slices": 26,
+          "draws": 1,
+          "local": 0.02389360401940222,
+          "adapted": 0.027850385244002285,
+          "strength": 1.18,
+          "postActive": false,
+          "postCooldown": 0,
+          "seaSmoke": 0.23,
+          "field": {
+            "size": 420,
+            "spacing": 252.98329355608593,
+            "span": 106000,
+            "origin": [
+              -78000,
+              -29000
+            ]
+          },
+          "cloudGapLighting": true,
+          "render": "depth-tested view-ray slices; world-anchored density"
+        },
+        "rainStreaks": {
+          "observerSpeed": 37.31968414974396,
+          "relativeSpeed": 43.02315439755472,
+          "shutter": 0.028,
+          "instances": 2200,
+          "model": "camera-relative tapered motion exposure quads"
+        },
+        "skyRadiance": {
+          "model": "shared altitude-aware analytic spectral radiance; linear HDR environment with geometric cloud integration",
+          "environmentAltitude": 0,
+          "cloudLayers": [
+            [
+              465,
+              845
+            ],
+            [
+              1250,
+              2300
+            ]
+          ],
+          "upperCloudVisible": true,
+          "localCloudDensity": 0,
+          "localOvercast": 0.8299248694939494,
+          "cloudCoverBias": -0.09044135999180417,
+          "hazeDensity": 0.00006397319856573088,
+          "cloudTime": 10.366666666666761,
+          "sunIntensity": 0.8834185516642217,
+          "diffuseSkyIntensity": 1.8029667603267048,
+          "environmentIntensity": 0.741820770325847,
+          "visualAtmosphere": "altitude-dependent ambient/direct split",
+          "mode": "volume"
+        },
+        "rainbow": {
+          "peakOpacity": 0,
+          "depthBlended": true,
+          "angularRadius": [
+            40.4,
+            42.2
+          ]
+        },
+        "marine": {
+          "shore": {
+            "width": 2048,
+            "height": 1280,
+            "minE": -21350,
+            "minN": -11940,
+            "maxE": 780,
+            "maxN": 2410,
+            "cap": 72,
+            "dx": 10.8056640625,
+            "dy": 11.2109375,
+            "edges": 10866,
+            "interior": 15616,
+            "nonMarine": 2071,
+            "short": 167,
+            "near": 37258,
+            "min": 0.00040594403981231153,
+            "source": "Kartverket N50 Kartdata Vågan 2026-12-25, CC BY 4.0; source dry land polygons minus mapped sea/lakes/rivers; 220m actual shoreline band; 2m topology-preserving simplify; 60m cells, 960m sectors"
+          },
+          "westShore": {
+            "width": 2003,
+            "height": 1981,
+            "minE": -80280,
+            "maxE": -20190,
+            "minN": -45510,
+            "maxN": 13920,
+            "cap": 72,
+            "dx": 30,
+            "dy": 30,
+            "segments": 118687,
+            "near15m": 45174,
+            "bytes": 225004,
+            "source": "Kartverket N50 Kystkontur Flakstad, Vestvågøy, Moskenes; CC BY 4.0, projected EPSG:32633, real marine boundary segments (no polygon clipping edges), distance capped 72m",
+            "sources": [
+              {
+                "source": "Basisdata_1859_Flakstad_25833_N50Arealdekke_GML.gml",
+                "sha256": "67da7ba5c150c44c544235406e35d537bffb62e02e698837d7918234b7d71d15",
+                "features": 669,
+                "segments": 21928
+              },
+              {
+                "source": "Basisdata_1860_Vestvagoy_25833_N50Arealdekke_GML.gml",
+                "sha256": "8daf25990b922b59bc27fc0c6e7a407dc91c56491bd599df41485470c7b82938",
+                "features": 2962,
+                "segments": 82615
+              },
+              {
+                "source": "Basisdata_1874_Moskenes_25833_N50Arealdekke_GML.gml",
+                "sha256": "a25bc67f98a1053a65d92a1b50642007e9700a6a4e4cd026fed72f1bc7088f54",
+                "features": 508,
+                "segments": 14144
+              }
+            ]
+          },
+          "ripple": {
+            "size": 128,
+            "layersLow": 2,
+            "layersHigh": 3,
+            "rmsSlope": 0.5737973743467063,
+            "peakSlope": 1.2187323808869417,
+            "mipmapped": true,
+            "periodic": true
+          },
+          "bathymetry": {
+            "source": "EMODnet Bathymetry 2024 mean DTM, emodnet__mean, WCS EPSG:4326",
+            "license": "CC BY 4.0 (EMODnet Bathymetry Consortium)",
+            "sourceSHA256": "1e2f95743f70df007b6952036a1777a526921bac6f136d02b53cc9cc99701974",
+            "projection": "EPSG:32633",
+            "cell_m": 120,
+            "width": 596,
+            "height": 656,
+            "minE": 443160,
+            "maxE": 514680,
+            "minN": 7526160,
+            "maxN": 7604880,
+            "sourceGeoTransform": [
+              13.650000000000013,
+              0.0010416666666666667,
+              0,
+              68.55,
+              0,
+              -0.0010416666666666667
+            ],
+            "sourceWidth": 1632,
+            "sourceHeight": 672,
+            "depthSaturation_m": 80,
+            "sourceMarinePixels": 793995,
+            "sourceMinDepth_m": 0.000060081463743699715,
+            "sourceMaxDepth_m": 633.2443237304688,
+            "validTextureFraction": 0.7003780283188737,
+            "rawBytes": 781952,
+            "gzipBytes": 168234
+          }
+        }
+      },
+      "coverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 5442,
+        "baseVisible": 33,
+        "baseTriangles": 162688,
+        "masked": 7,
+        "activeVisible": 4,
+        "activeTriangles": 15616,
+        "liveDetail": 7,
+        "pending": 60,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 10485760,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "startup-distance",
+          "targetPx": 3.1,
+          "requestedTriangles": 60928,
+          "triangleBudget": 103000
+        },
+        "built": 7,
+        "reused": 0,
+        "morphs": 0,
+        "morphCount": 0,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 24,
+          "maxGap": 0.533727192898457,
+          "visibleGap": 0,
+          "ms": 0.5,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "view": {
+        "mode": "cockpit",
+        "cockpitView": "wide",
+        "interior": true,
+        "verticalFov": 73,
+        "position": [
+          -0.28,
+          10.381163367152638,
+          263.8146090299353
+        ]
+      },
+      "finishing": {
+        "active": false,
+        "reason": "low post-quality",
+        "pixels": 0,
+        "samples": 0,
+        "passes": 0,
+        "drawOverhead": 0,
+        "sceneDraws": 175,
+        "sceneTriangles": 214518,
+        "postQuality": "low",
+        "skinScatter": {
+          "active": false,
+          "reason": "low post-quality",
+          "passes": 0,
+          "pixels": 0
+        },
+        "ultra": false,
+        "depth": false,
+        "effects": [],
+        "forwardCull": {
+          "active": false,
+          "tilesRejected": 0,
+          "trianglesRejected": 0,
+          "sectorsRejected": 0,
+          "uploads": 0,
+          "ms": 0,
+          "budgetFallbackSectors": 0,
+          "budgetFallbackTriangles": 0,
+          "budgetBytes": 4194304,
+          "allocatedCpuIndexBytes": 0,
+          "reservedGpuIndexBytes": 0,
+          "combinedIndexBytes": 0,
+          "residentIndexBuffers": 0,
+          "potentialCpuIndexBytes": null,
+          "potentialCombinedIndexBytes": null
+        },
+        "hdr": true,
+        "maxSamples": 4,
+        "forced": false,
+        "contactAO": {
+          "active": false,
+          "reason": "low post-quality",
+          "width": 0,
+          "height": 0,
+          "samples": 0,
+          "passes": 0
+        },
+        "bloom": {
+          "threshold": 0.85,
+          "strength": 0.25
+        },
+        "smaa": {
+          "active": false,
+          "reason": "inactive",
+          "passes": 0,
+          "lookupTables": null
+        },
+        "ssr": {
+          "active": false,
+          "receivers": 0,
+          "receiverDraws": 0,
+          "passes": 0,
+          "raySteps": 48,
+          "hitSize": [
+            0,
+            0
+          ],
+          "reason": "direct/low path"
+        },
+        "visibilityHints": {
+          "supported": true,
+          "active": false,
+          "issued": 0,
+          "completed": 0,
+          "occluded": 0,
+          "hintUses": 0,
+          "fogHints": 0,
+          "discardedStale": 0,
+          "reason": "idle",
+          "policy": "refinement-only; coarse geometry never removed",
+          "pending": 0,
+          "eligibleOccludedSectors": 0
+        },
+        "advanced": {
+          "supported": {
+            "mrt": true,
+            "fp16": true,
+            "blend": true
+          },
+          "deferred": {
+            "active": false,
+            "reason": "forward-bypass"
+          },
+          "oit": {
+            "active": false,
+            "reason": "forward-bypass"
+          }
+        }
+      },
+      "qa": {
+        "reports": [
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 4623
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 8807
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 12359
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "uCoastPacked",
+                "size": 1
+              },
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectral",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectralPrev",
+                "size": 1
+              },
+              {
+                "name": "uSeaFlow",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 28004
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 6,
+            "samplers": [
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uWestCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 24968
+          },
+          {
+            "kind": "terrain",
+            "link": true,
+            "count": 14,
+            "samplers": [
+              {
+                "name": "uCoastPacked",
+                "size": 1
+              },
+              {
+                "name": "uLeknesActualPhoto",
+                "size": 1
+              },
+              {
+                "name": "uTerrainAtlas",
+                "size": 1
+              },
+              {
+                "name": "uRockAtlas",
+                "size": 1
+              },
+              {
+                "name": "uOrganicGround",
+                "size": 1
+              },
+              {
+                "name": "uSatellite",
+                "size": 1
+              },
+              {
+                "name": "uSatelliteRegion",
+                "size": 1
+              },
+              {
+                "name": "uHorizonA",
+                "size": 1
+              },
+              {
+                "name": "uHorizonB",
+                "size": 1
+              },
+              {
+                "name": "uSurfaceTurf",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 105883
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79122
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79008
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78994
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78104
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 4,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78006
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 85623
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 4,
+            "samplers": [
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78045
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 5985
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 4,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 51596
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              },
+              {
+                "name": "metalnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78129
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16915
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              },
+              {
+                "name": "metalnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78428
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 16931
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "uCloudNoise",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 18159
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16900
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 5,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78007
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 16916
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16989
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 16970
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 2,
+            "samplers": [
+              {
+                "name": "uCloudNoise",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 14487
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 6513
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 3,
+            "samplers": [
+              {
+                "name": "uMistField",
+                "size": 1
+              },
+              {
+                "name": "uSeaMask",
+                "size": 1
+              },
+              {
+                "name": "uMistNoise",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 13128
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78148
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78129
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 5929
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 12384
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 1,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 12386
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 0,
+            "samplers": [],
+            "log": "",
+            "fragmentLength": 12368
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 9,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "aoMap",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              },
+              {
+                "name": "metalnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78217
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 8,
+            "samplers": [
+              {
+                "name": "uCoastPacked",
+                "size": 1
+              },
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectral",
+                "size": 1
+              },
+              {
+                "name": "uSeaSpectralPrev",
+                "size": 1
+              },
+              {
+                "name": "uSeaFlow",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 27800
+          },
+          {
+            "kind": "water",
+            "link": true,
+            "count": 6,
+            "samplers": [
+              {
+                "name": "uSeaMirror",
+                "size": 1
+              },
+              {
+                "name": "uLocalTerrain",
+                "size": 1
+              },
+              {
+                "name": "uCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uWestCoastDistance",
+                "size": 1
+              },
+              {
+                "name": "uRippleNormal",
+                "size": 1
+              },
+              {
+                "name": "uBathy",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 24764
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79123
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 79009
+          },
+          {
+            "kind": "runway",
+            "link": true,
+            "count": 7,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              },
+              {
+                "name": "normalMap",
+                "size": 1
+              },
+              {
+                "name": "roughnessMap",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 78995
+          },
+          {
+            "kind": "other",
+            "link": true,
+            "count": 5,
+            "samplers": [
+              {
+                "name": "map",
+                "size": 1
+              },
+              {
+                "name": "envMap",
+                "size": 1
+              },
+              {
+                "name": "dfgLUT",
+                "size": 1
+              },
+              {
+                "name": "spotLightMap[0]",
+                "size": 1
+              },
+              {
+                "name": "directionalShadowMap[0]",
+                "size": 1
+              }
+            ],
+            "log": "",
+            "fragmentLength": 82684
+          }
+        ],
+        "violations": []
+      }
+    }
+  ],
+  "boot": {
+    "profile": {
+      "mode": "portable",
+      "units": 16,
+      "reason": "fragment sampler budget",
+      "emergency": false,
+      "shaderFailure": null,
+      "emergencyFailed": false
+    },
+    "qa": {
+      "reports": [
+        {
+          "kind": "other",
+          "link": true,
+          "count": 1,
+          "samplers": [
+            {
+              "name": "envMap",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 4623
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 1,
+          "samplers": [
+            {
+              "name": "envMap",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 8807
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 1,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 12359
+        },
+        {
+          "kind": "water",
+          "link": true,
+          "count": 8,
+          "samplers": [
+            {
+              "name": "uCoastPacked",
+              "size": 1
+            },
+            {
+              "name": "uSeaMirror",
+              "size": 1
+            },
+            {
+              "name": "uSeaSpectral",
+              "size": 1
+            },
+            {
+              "name": "uSeaSpectralPrev",
+              "size": 1
+            },
+            {
+              "name": "uSeaFlow",
+              "size": 1
+            },
+            {
+              "name": "uLocalTerrain",
+              "size": 1
+            },
+            {
+              "name": "uRippleNormal",
+              "size": 1
+            },
+            {
+              "name": "uBathy",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 28004
+        },
+        {
+          "kind": "water",
+          "link": true,
+          "count": 6,
+          "samplers": [
+            {
+              "name": "uSeaMirror",
+              "size": 1
+            },
+            {
+              "name": "uLocalTerrain",
+              "size": 1
+            },
+            {
+              "name": "uCoastDistance",
+              "size": 1
+            },
+            {
+              "name": "uWestCoastDistance",
+              "size": 1
+            },
+            {
+              "name": "uRippleNormal",
+              "size": 1
+            },
+            {
+              "name": "uBathy",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 24968
+        },
+        {
+          "kind": "terrain",
+          "link": true,
+          "count": 14,
+          "samplers": [
+            {
+              "name": "uCoastPacked",
+              "size": 1
+            },
+            {
+              "name": "uLeknesActualPhoto",
+              "size": 1
+            },
+            {
+              "name": "uTerrainAtlas",
+              "size": 1
+            },
+            {
+              "name": "uRockAtlas",
+              "size": 1
+            },
+            {
+              "name": "uOrganicGround",
+              "size": 1
+            },
+            {
+              "name": "uSatellite",
+              "size": 1
+            },
+            {
+              "name": "uSatelliteRegion",
+              "size": 1
+            },
+            {
+              "name": "uHorizonA",
+              "size": 1
+            },
+            {
+              "name": "uHorizonB",
+              "size": 1
+            },
+            {
+              "name": "uSurfaceTurf",
+              "size": 1
+            },
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 105883
+        },
+        {
+          "kind": "runway",
+          "link": true,
+          "count": 7,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            },
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            },
+            {
+              "name": "normalMap",
+              "size": 1
+            },
+            {
+              "name": "roughnessMap",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 79122
+        },
+        {
+          "kind": "runway",
+          "link": true,
+          "count": 7,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            },
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            },
+            {
+              "name": "normalMap",
+              "size": 1
+            },
+            {
+              "name": "roughnessMap",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 79008
+        },
+        {
+          "kind": "runway",
+          "link": true,
+          "count": 7,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            },
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            },
+            {
+              "name": "normalMap",
+              "size": 1
+            },
+            {
+              "name": "roughnessMap",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 78994
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 7,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            },
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            },
+            {
+              "name": "normalMap",
+              "size": 1
+            },
+            {
+              "name": "roughnessMap",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 78104
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 4,
+          "samplers": [
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 78006
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 7,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            },
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            },
+            {
+              "name": "normalMap",
+              "size": 1
+            },
+            {
+              "name": "roughnessMap",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 85623
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 4,
+          "samplers": [
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 78045
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 0,
+          "samplers": [],
+          "log": "",
+          "fragmentLength": 5985
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 4,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            },
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 51596
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 8,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            },
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            },
+            {
+              "name": "normalMap",
+              "size": 1
+            },
+            {
+              "name": "roughnessMap",
+              "size": 1
+            },
+            {
+              "name": "metalnessMap",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 78129
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 0,
+          "samplers": [],
+          "log": "",
+          "fragmentLength": 16915
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 8,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            },
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            },
+            {
+              "name": "normalMap",
+              "size": 1
+            },
+            {
+              "name": "roughnessMap",
+              "size": 1
+            },
+            {
+              "name": "metalnessMap",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 78428
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 1,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 16931
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 1,
+          "samplers": [
+            {
+              "name": "uCloudNoise",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 18159
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 0,
+          "samplers": [],
+          "log": "",
+          "fragmentLength": 16900
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 5,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            },
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 78007
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 1,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 16916
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 0,
+          "samplers": [],
+          "log": "",
+          "fragmentLength": 16989
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 0,
+          "samplers": [],
+          "log": "",
+          "fragmentLength": 16970
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 2,
+          "samplers": [
+            {
+              "name": "uCloudNoise",
+              "size": 1
+            },
+            {
+              "name": "uLocalTerrain",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 14487
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 0,
+          "samplers": [],
+          "log": "",
+          "fragmentLength": 6513
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 3,
+          "samplers": [
+            {
+              "name": "uMistField",
+              "size": 1
+            },
+            {
+              "name": "uSeaMask",
+              "size": 1
+            },
+            {
+              "name": "uMistNoise",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 13128
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 7,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            },
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            },
+            {
+              "name": "normalMap",
+              "size": 1
+            },
+            {
+              "name": "roughnessMap",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 78148
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 7,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            },
+            {
+              "name": "envMap",
+              "size": 1
+            },
+            {
+              "name": "dfgLUT",
+              "size": 1
+            },
+            {
+              "name": "spotLightMap[0]",
+              "size": 1
+            },
+            {
+              "name": "directionalShadowMap[0]",
+              "size": 1
+            },
+            {
+              "name": "normalMap",
+              "size": 1
+            },
+            {
+              "name": "roughnessMap",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 78129
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 0,
+          "samplers": [],
+          "log": "",
+          "fragmentLength": 5929
+        },
+        {
+          "kind": "other",
+          "link": true,
+          "count": 1,
+          "samplers": [
+            {
+              "name": "map",
+              "size": 1
+            }
+          ],
+          "log": "",
+          "fragmentLength": 12384
+        }
+      ],
+      "violations": []
+    }
+  },
+  "pass": true
+}

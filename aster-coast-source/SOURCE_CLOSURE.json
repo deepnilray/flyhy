@@ -381,8 +381,8 @@
   },
   {
     "path": "source-v19/airport.js",
-    "bytes": 15565,
-    "sha256": "025a66269215efae98d4f301c25ad72c426a9dace0b32a3d4a262978a9f90358"
+    "bytes": 15570,
+    "sha256": "a92bf976a3caf6520638b6a6dbfe0f292e70fadcc183c9d611bf4b71e3bdcb93"
   },
   {
     "path": "source-v19/airport_cast.js",
@@ -426,8 +426,8 @@
   },
   {
     "path": "source-v19/atmosphere.js",
-    "bytes": 67421,
-    "sha256": "eafe8ed539033c4407054e259422b1133e10151860b725bcfacd221ee8d47e64"
+    "bytes": 67541,
+    "sha256": "fc9bb18465bf03a7f40cebb4a502580020179ac72560a17a79dc7cec539d7555"
   },
   {
     "path": "source-v19/bathymetry-data.js",
@@ -506,8 +506,8 @@
   },
   {
     "path": "source-v19/coastal-water.js",
-    "bytes": 5165,
-    "sha256": "88540b05d96bfffa685e659252769840d24379bfd6b0f89575dbd9d8d0ae24f4"
+    "bytes": 5249,
+    "sha256": "4e93acbb1990fd54d287f43d386446c9487c257c0c94b66560a0707964196b7b"
   },
   {
     "path": "source-v19/cockpit-view.js",

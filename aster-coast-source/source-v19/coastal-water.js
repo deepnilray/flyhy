@@ -32,7 +32,7 @@ export function makeRippleNormal(){
  // 2D texture contains signed slope components, not a painted repeating color.
  // Integer wave vectors tile perfectly; two/three independently rotated layers
  // are sampled at distinct spatial scales and directions in the water shader.
- const waves=[[2,1,.95,1.11],[3,1,.64,2.83],[4,2,.51,5.17],[5,-1,.36,.64],[7,2,.27,3.59],[-2,6,.14,5.86],[9,-3,.19,2.48],[11,4,.11,.9],[17,6,.065,4.12],[9,12,.051,5.20]];
+ const waves=[[2,1,.65,1.11],[1,3,.55,2.83],[4,-2,.48,5.17],[-2,5,.42,.64],[5,3,.36,3.59],[1,-6,.28,5.86],[7,-4,.22,2.48],[-5,8,.17,.9],[12,5,.10,4.12],[8,-11,.08,5.20]];
  for(let z=0;z<n;z++)for(let x=0;x<n;x++){let u=x/n,v=z/n,a=0,b=0;for(const[k,l,amp,ph]of waves){const d=Math.hypot(k,l),f=amp*Math.cos(TAU*(k*u+l*v)+ph);a+=f*k/d;b+=f*l/d;}let i=z*n+x;sx[i]=a;sz[i]=b;sum+=a*a+b*b;}
  const gain=.59/Math.sqrt(sum/(n*n));let rms=0,peak=0;for(let i=0;i<sx.length;i++){const x=Math.max(-1,Math.min(1,sx[i]*gain)),z=Math.max(-1,Math.min(1,sz[i]*gain));rms+=x*x+z*z;peak=Math.max(peak,Math.hypot(x,z));data[i*4]=Math.round(127.5+127.5*x);data[i*4+1]=Math.round(127.5+127.5*z);data[i*4+2]=Math.round(255*Math.max(0,Math.min(1,.45+.35*Math.hypot(x,z))));data[i*4+3]=255;}
  const tex=new T.DataTexture(data,n,n,T.RGBAFormat);tex.colorSpace=T.NoColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;tex.generateMipmaps=true;tex.anisotropy=2;tex.needsUpdate=true;
@@ -46,12 +46,12 @@ export function makeCoastalWaterUniforms(){
 }
 export const RIPPLE_NORMAL_GLSL=`
 uniform sampler2D uRippleNormal;
-vec2 coastalRippleSlopes(vec2 p,vec2 wind,float quality){
- mat2 r1=mat2(.927,-.375,.375,.927),r2=mat2(.819,-.574,.574,.819),r3=mat2(.970,.243,-.243,.970);
- vec2 a=(texture2D(uRippleNormal,r1*p/64.+wind*.047).rg*2.-1.);
- vec2 b=(texture2D(uRippleNormal,r2*p/17.3-wind*.10+vec2(.23,.76)).rg*2.-1.);
- vec2 slope=transpose(r1)*a*.122+transpose(r2)*b*.065;
- if(quality>.5){vec2 c=(texture2D(uRippleNormal,r3*p/4.7+wind*.28+vec2(.72,.14)).rg*2.-1.);slope+=transpose(r3)*c*.027;}
+vec2 coastalRippleSlopes(vec2 p,vec2 wind,float quality,vec2 dx,vec2 dy){
+ mat2 r1=mat2(.927,-.375,.375,.927),r2=mat2(.342,-.940,.940,.342),r3=mat2(.866,.500,-.500,.866);
+ vec2 a=(textureGrad(uRippleNormal,r1*p/64.+wind*.047,r1*dx/64.,r1*dy/64.).rg*2.-1.);
+ vec2 b=(textureGrad(uRippleNormal,r2*p/17.3-wind*.10+vec2(.23,.76),r2*dx/17.3,r2*dy/17.3).rg*2.-1.);
+ vec2 slope=transpose(r1)*a*.102+transpose(r2)*b*.077;
+ if(quality>.5){vec2 c=(textureGrad(uRippleNormal,r3*p/4.7+wind*.28+vec2(.72,.14),r3*dx/4.7,r3*dy/4.7).rg*2.-1.);slope+=transpose(r3)*c*.027;}
  return slope;
 }
 `;

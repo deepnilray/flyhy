@@ -33,7 +33,7 @@ export function makeAirport(A=AIRFIELD){
  // Dry runway remains rough with two softly polished wheel paths. Rain
  // darkens porous asphalt and lowers roughness without modifying geometry.
  function weatherMaterial(material,mode='shoulder'){
-  const tracks=mode==='asphalt',paint=mode==='paint',target=tracks?.19:paint?.22:.31;
+  const tracks=mode==='asphalt',paint=mode==='paint',target=tracks?.40:paint?.43:.52;
   material.onBeforeCompile=shader=>{
    shader.uniforms.uRunwayWet=wetU;
    shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vRunwayLocal;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRunwayLocal=position;');
@@ -45,16 +45,16 @@ export function makeAirport(A=AIRFIELD){
     float track=${tracks?'exp(-pow((abs(vRunwayLocal.x)-1.9)/.75,2.))':'0.'};
     float worn=rwNoise(vRunwayLocal.xz*vec2(.32,.11));
     float saturated=rwNoise(vRunwayLocal.xz*vec2(.19,.13)+vec2(4.8,8.2));
-    float puddle=${tracks?'smoothstep(.55,.83,saturated+uRunwayWet*.13)*smoothstep(.36,.92,uRunwayWet)':'0.'};
+    float puddle=${tracks?'smoothstep(.69,.93,saturated+uRunwayWet*.07)*smoothstep(.52,.96,uRunwayWet)':'0.'};
     diffuseColor.rgb*=mix(1.,.91+.03*worn,track)*mix(1.,${paint?'.84':'.59+.10*saturated'},uRunwayWet);
     diffuseColor.rgb*=mix(1.,.78,puddle);
    `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
     float targetR=${target.toFixed(3)}+.035*(saturated-.5);
     roughnessFactor=mix(roughnessFactor,roughnessFactor*.79,track*(1.-uRunwayWet));
     roughnessFactor=mix(roughnessFactor,targetR,uRunwayWet);
-    roughnessFactor=mix(roughnessFactor,.115,puddle);
-   `).replace('#include <normal_fragment_maps>',T.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;','mapN.xy *= normalScale*mix(1.,.53,uRunwayWet)*mix(1.,.27,puddle);'));
-  };material.customProgramCacheKey=()=> 'runway-v17-film-'+mode;
+    roughnessFactor=mix(roughnessFactor,.28,puddle);
+   `).replace('#include <normal_fragment_maps>',T.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;','mapN.xy *= normalScale*mix(1.,.76,uRunwayWet)*mix(1.,.58,puddle);'));
+  };material.customProgramCacheKey=()=> 'runway-v18-porous-film-'+mode;
  }
  weatherMaterial(asphalt,'asphalt');weatherMaterial(shoulder,'shoulder');weatherMaterial(white,'paint');
  // Layered surfaces are only centimetres apart, but distant depth precision is coarser.
@@ -105,7 +105,7 @@ export function makeAirport(A=AIRFIELD){
  const streak=new T.InstancedMesh(streakGeo,streakMat,all.length);let nn=0;
  lamps.forEach((points,i)=>points.forEach(p=>{let color=new T.Color(colors[i]);halo.setMatrixAt(nn,mx.makeTranslation(p[0],p[1]+.16,p[2]));halo.setColorAt(nn,color);streak.setMatrixAt(nn,mx.makeTranslation(p[0],.109,p[2]));streak.setColorAt(nn,color);nn++;}));
  halo.computeBoundingSphere();streak.computeBoundingSphere();halo.renderOrder=3;streak.renderOrder=2;halo.visible=false;streak.visible=false;lightFX.add(halo,streak);root.add(lightFX);
- root.userData.effectInfo={runwayWeather:true,wetAsphaltRoughness:[.115,.225],wetPaintRoughness:.22,dryPaintRoughness:.64,dryAsphaltRoughness:.88,wetNormalFlattening:true,reflectivePaint:true,wetPatchGrunge:true,polishedTyreTracks:true,fogHalo:true,wetLampStreak:true,actualLights:all.length};
+ root.userData.effectInfo={runwayWeather:true,wetAsphaltRoughness:[.28,.435],wetPaintRoughness:.43,dryPaintRoughness:.64,dryAsphaltRoughness:.88,wetNormalFlattening:true,reflectivePaint:true,wetPatchGrunge:true,polishedTyreTracks:true,fogHalo:true,wetLampStreak:true,actualLights:all.length};
  root.userData.update=(camera,detail='low',wet=0,light='day',fogDensity=.000045)=>{
   wetU.value=Math.max(0,Math.min(1,Number(wet)||0));let dark=['night','dusk','polar'].includes(light),pos=camera.position||camera,dist=Math.max(0,pos.distanceTo(root.position)-A.runwayLength*.50),range=detail==='high'?2200:1350,mist=Math.max(0,Math.min(1.2,(fogDensity-.000043)*3700));
   for(const m of lampMats)m.emissiveIntensity=dark?1.32:.065;
