@@ -1,0 +1,1562 @@
+[
+  {
+    "w": 1440,
+    "h": 900,
+    "mode": "loading",
+    "candidate": false,
+    "controls": [
+      {
+        "text": "STORY",
+        "w": 250,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FREE FLIGHT",
+        "w": 250,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "J-12Touring propConcorde",
+        "w": 249,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "AccessibleFull physics",
+        "w": 249,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BEGIN SORTIE",
+        "w": 506,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "menuFont": "system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
+    "digitsFont": "ui-monospace, monospace"
+  },
+  {
+    "w": 1440,
+    "h": 900,
+    "mode": "loading",
+    "candidate": true,
+    "controls": [
+      {
+        "text": "STORY",
+        "w": 250,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FREE FLIGHT",
+        "w": 250,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "J-12Touring propConcorde",
+        "w": 249,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "AccessibleFull physics",
+        "w": 249,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BEGIN SORTIE",
+        "w": 506,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "700",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "menuFont": "B612, system-ui, sans-serif",
+    "titleFont": "B612, system-ui, sans-serif",
+    "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
+  },
+  {
+    "w": 1440,
+    "h": 900,
+    "mode": "menu",
+    "candidate": false,
+    "controls": [
+      {
+        "text": "STORY",
+        "w": 250,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FREE FLIGHT",
+        "w": 250,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "J-12Touring propConcorde",
+        "w": 249,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "AccessibleFull physics",
+        "w": 249,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BEGIN SORTIE",
+        "w": 506,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "menuFont": "system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
+    "digitsFont": "ui-monospace, monospace"
+  },
+  {
+    "w": 1440,
+    "h": 900,
+    "mode": "menu",
+    "candidate": true,
+    "controls": [
+      {
+        "text": "STORY",
+        "w": 250,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FREE FLIGHT",
+        "w": 250,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "J-12Touring propConcorde",
+        "w": 249,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "AccessibleFull physics",
+        "w": 249,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BEGIN SORTIE",
+        "w": 506,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "700",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "menuFont": "B612, system-ui, sans-serif",
+    "titleFont": "B612, system-ui, sans-serif",
+    "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
+  },
+  {
+    "w": 1440,
+    "h": 900,
+    "mode": "hud",
+    "candidate": false,
+    "controls": [
+      {
+        "text": "↑",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "←",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "→",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "↓",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "YAW L",
+        "w": 52.5,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "YAW R",
+        "w": 52.5,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "+",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "−",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BRK OFF",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "GEAR DN",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FLAP 0%",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "TRIM+",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "TRIM−",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "PAUSE",
+        "w": 48.109375,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "WIDE",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "MENU",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "menuFont": "system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
+    "digitsFont": "ui-monospace, monospace"
+  },
+  {
+    "w": 1440,
+    "h": 900,
+    "mode": "hud",
+    "candidate": true,
+    "controls": [
+      {
+        "text": "↑",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "←",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "→",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "↓",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "YAW L",
+        "w": 54.375,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "YAW R",
+        "w": 54.375,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "+",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "−",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BRK OFF",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "GEAR DN",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FLAP 0%",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "TRIM+",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "TRIM−",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "PAUSE",
+        "w": 53,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "WIDE",
+        "w": 46,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "MENU",
+        "w": 46,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "700",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "menuFont": "B612, system-ui, sans-serif",
+    "titleFont": "B612, system-ui, sans-serif",
+    "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "mode": "loading",
+    "candidate": false,
+    "controls": [
+      {
+        "text": "STORY",
+        "w": 255,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FREE FLIGHT",
+        "w": 255,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "J-12Touring propConcorde",
+        "w": 254,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "AccessibleFull physics",
+        "w": 254,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BEGIN SORTIE",
+        "w": 516,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "menuFont": "system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
+    "digitsFont": "ui-monospace, monospace"
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "mode": "loading",
+    "candidate": true,
+    "controls": [
+      {
+        "text": "STORY",
+        "w": 255,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FREE FLIGHT",
+        "w": 255,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "J-12Touring propConcorde",
+        "w": 254,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "AccessibleFull physics",
+        "w": 254,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BEGIN SORTIE",
+        "w": 516,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "700",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "menuFont": "B612, system-ui, sans-serif",
+    "titleFont": "B612, system-ui, sans-serif",
+    "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "mode": "menu",
+    "candidate": false,
+    "controls": [
+      {
+        "text": "STORY",
+        "w": 255,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FREE FLIGHT",
+        "w": 255,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "J-12Touring propConcorde",
+        "w": 254,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "AccessibleFull physics",
+        "w": 254,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BEGIN SORTIE",
+        "w": 516,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "menuFont": "system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
+    "digitsFont": "ui-monospace, monospace"
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "mode": "menu",
+    "candidate": true,
+    "controls": [
+      {
+        "text": "STORY",
+        "w": 255,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FREE FLIGHT",
+        "w": 255,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "J-12Touring propConcorde",
+        "w": 254,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "AccessibleFull physics",
+        "w": 254,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BEGIN SORTIE",
+        "w": 516,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "700",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "menuFont": "B612, system-ui, sans-serif",
+    "titleFont": "B612, system-ui, sans-serif",
+    "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "mode": "hud",
+    "candidate": false,
+    "controls": [
+      {
+        "text": "YAW L",
+        "w": 48,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "YAW R",
+        "w": 48,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "+",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "−",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BRK OFF",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "GEAR DN",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FLAP 0%",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "TRIM+",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "TRIM−",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "PAUSE",
+        "w": 48.109375,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "WIDE",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "MENU",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "menuFont": "system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
+    "digitsFont": "ui-monospace, monospace"
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "mode": "hud",
+    "candidate": true,
+    "controls": [
+      {
+        "text": "YAW L",
+        "w": 48.25,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "YAW R",
+        "w": 48.25,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "+",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "−",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BRK OFF",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "GEAR DN",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FLAP 0%",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "TRIM+",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "TRIM−",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "PAUSE",
+        "w": 53,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "WIDE",
+        "w": 46,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "MENU",
+        "w": 46,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "B612",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "700",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "menuFont": "B612, system-ui, sans-serif",
+    "titleFont": "B612, system-ui, sans-serif",
+    "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "mode": "loading",
+    "candidate": false,
+    "controls": [
+      {
+        "text": "STORY",
+        "w": 147.6875,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FREE FLIGHT",
+        "w": 147.703125,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "J-12Touring propConcorde",
+        "w": 146.6875,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "AccessibleFull physics",
+        "w": 146.703125,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BEGIN SORTIE",
+        "w": 301.390625,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "menuFont": "system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
+    "digitsFont": "ui-monospace, monospace"
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "mode": "loading",
+    "candidate": true,
+    "controls": [
+      {
+        "text": "STORY",
+        "w": 147.6875,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FREE FLIGHT",
+        "w": 147.703125,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "J-12Touring propConcorde",
+        "w": 146.6875,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "AccessibleFull physics",
+        "w": 146.703125,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BEGIN SORTIE",
+        "w": 301.390625,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "700",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "menuFont": "B612, system-ui, sans-serif",
+    "titleFont": "B612, system-ui, sans-serif",
+    "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "mode": "menu",
+    "candidate": false,
+    "controls": [
+      {
+        "text": "STORY",
+        "w": 147.6875,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FREE FLIGHT",
+        "w": 147.703125,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "J-12Touring propConcorde",
+        "w": 146.6875,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "AccessibleFull physics",
+        "w": 146.703125,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BEGIN SORTIE",
+        "w": 301.390625,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "menuFont": "system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
+    "digitsFont": "ui-monospace, monospace"
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "mode": "menu",
+    "candidate": true,
+    "controls": [
+      {
+        "text": "STORY",
+        "w": 147.6875,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FREE FLIGHT",
+        "w": 147.703125,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "J-12Touring propConcorde",
+        "w": 146.6875,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "AccessibleFull physics",
+        "w": 146.703125,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BEGIN SORTIE",
+        "w": 301.390625,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "700",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "menuFont": "B612, system-ui, sans-serif",
+    "titleFont": "B612, system-ui, sans-serif",
+    "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "mode": "hud",
+    "candidate": false,
+    "controls": [
+      {
+        "text": "YAW L",
+        "w": 48,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "YAW R",
+        "w": 48,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "+",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "−",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BRK OFF",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "GEAR DN",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FLAP 0%",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "TRIM+",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "TRIM−",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "PAUSE",
+        "w": 48.109375,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "WIDE",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "MENU",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "menuFont": "system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
+    "digitsFont": "ui-monospace, monospace"
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "mode": "hud",
+    "candidate": true,
+    "controls": [
+      {
+        "text": "YAW L",
+        "w": 48.25,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "YAW R",
+        "w": 48.25,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "+",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "−",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "BRK OFF",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "GEAR DN",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "FLAP 0%",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "TRIM+",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "TRIM−",
+        "w": 44,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "PAUSE",
+        "w": 53,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "WIDE",
+        "w": 46,
+        "h": 44,
+        "overflow": false
+      },
+      {
+        "text": "MENU",
+        "w": 46,
+        "h": 44,
+        "overflow": false
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Tektur",
+        "weight": "400 900",
+        "status": "loaded"
+      },
+      {
+        "family": "B612",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "B612",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "B612 Mono",
+        "weight": "700",
+        "status": "loaded"
+      }
+    ],
+    "digitWidths": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "menuFont": "B612, system-ui, sans-serif",
+    "titleFont": "B612, system-ui, sans-serif",
+    "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
+  }
+]

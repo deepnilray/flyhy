@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aster Coast</title>
+<link rel="stylesheet" href="./loading-v38.css">
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" crossorigin href="./base.css">
+<link rel="stylesheet" href="./aster-type.css" id="candidate-font" disabled>
+</head>
+<body>
+<canvas id="scene" aria-label="First person real-terrain cockpit"></canvas>
+<header class="instruments" aria-label="Primary instruments">
+ <div><small id="speed-kind">SPD · KT</small><strong id="ias">—</strong></div>
+ <div><small id="heading-kind">HDG · °</small><strong id="hdg">—</strong></div>
+ <div><small>ALT · FT</small><strong id="alt">—</strong></div>
+ <div><small>V/S · FPM</small><strong id="vs">—</strong></div>
+ <div class="trim-instrument"><small>TRIM</small><strong id="trim-state">—</strong></div>
+</header>
+<div class="attitude-status" aria-label="Actual aircraft pitch and bank"><span>PITCH <b id="pitch-readout">—</b></span><span>BANK <b id="bank-readout">—</b></span></div>
+<div class="phase" id="phase">PREFLIGHT</div>
+<div id="warning" class="warning" role="status" hidden></div>
+<div id="pilot-cue" class="pilot-cue" hidden></div>
+<input type="checkbox" id="cockpit-controls-visible" class="control-toggle" aria-label="Show touch flight controls"><label for="cockpit-controls-visible" class="control-visibility" aria-hidden="true"></label>
+<section class="input-bank left" aria-label="Primary flight controls">
+ <div class="stick" data-joystick aria-label="Pitch and bank stick. Pull back to raise the nose. Push forward to lower it. Keyboard W S A D or arrow keys." role="group"><i></i></div>
+ <div class="digital-flight" aria-label="Alternative keyboard controls">
+ <button data-control="pitchDown" aria-label="Push forward, nose down">↑</button>
+ <div class="roll-buttons"><button data-control="rollLeft" aria-label="Roll left">←</button><button data-control="rollRight" aria-label="Roll right">→</button></div>
+ <button data-control="pitchUp" aria-label="Pull back, nose up">↓</button>
+ <div class="rudder-buttons"><button data-control="rudderLeft" aria-label="Rudder left">YAW L</button><button data-control="rudderRight" aria-label="Rudder right">YAW R</button></div>
+ </div>
+</section>
+<section class="input-bank right" aria-label="Power, rudder and brakes">
+ <div class="power-bank">
+  <div class="power-title"><span>POWER</span><output id="power">0%</output></div>
+  <div class="power-adjust"><button data-control="powerUp" aria-label="Increase throttle by five percent">+</button><button data-control="powerDown" aria-label="Decrease throttle by five percent">−</button></div>
+  <div class="throttle-lever" data-throttle role="slider" tabindex="0" aria-label="Throttle power" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="throttle-fill"></span><span class="throttle-handle"></span></div>
+ </div>
+ <div class="rudder-row"><button data-control="brake" aria-label="Hold wheel brakes; release to disengage">BRK <output id="brake-state">OFF</output></button><div class="rudder-slider" data-rudder role="slider" tabindex="0" aria-label="Rudder, hold left or right; springs to center on release" aria-orientation="horizontal" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Centered"><span class="rudder-track"></span><span class="rudder-knob"></span></div></div>
+</section>
+<section class="input-bank config-bank" aria-label="Aircraft configuration">
+ <div class="configuration-bank">
+  <button data-control="gear" aria-label="Toggle gear">GEAR <output id="gear-state">DN</output></button>
+  <button data-control="flaps" aria-label="Cycle flaps">FLAP <output id="flap-state">0%</output></button>
+  <button data-control="trimUp" aria-label="Hold nose up trim">TRIM+</button><button data-control="trimDown" aria-label="Hold nose down trim">TRIM−</button>
+ </div>
+</section>
+<section class="launch" aria-label="Flight setup">
+ <div class="eyebrow">ASTER COAST</div>
+ <div class="setup">
+  <label><span>DEPARTURE</span><select id="departure"><option value="coast">Coast • airborne</option><option value="airport">Svolvær Helle</option><option value="leknes">Leknes</option><option data-ac07-approach value="approach-helle" hidden disabled>Helle · final approach</option><option data-ac07-approach value="approach-leknes" hidden disabled>Leknes · final approach</option></select></label>
+  <label><span>AIRCRAFT</span><select id="aircraft"><option value="jet">J-12</option><option value="prop">Touring prop</option><option value="concorde">Concorde</option></select></label>
+  <label><span>SIMULATION</span><select id="flight-mode"><option value="accessible">Accessible</option><option value="full">Full physics</option></select></label>
+  <label id="fdm-choice" hidden><span>FLIGHT ENGINE</span><select id="fdm-engine" disabled><option value="standard">Standard</option><option value="jsbsim">JSBSim AC-07 (experimental)</option></select></label>
+  <label id="weather-choice"><span>WEATHER</span><select id="weather-select"><option value="clear">Clear</option><option value="maritime">Variable coastal</option><option value="overcast">Overcast</option><option value="rain">Rain</option></select></label>
+  <label id="light-choice"><span>TIME</span><select id="light-select"><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
+ </div>
+ <details class="stick-settings">
+  <summary>Flight controls</summary>
+  <div class="stick-options">
+   <label>Stick response<select id="stick-response"><option value="precise">Fine control</option><option selected value="linear">Linear</option><option value="quick">Quick</option></select></label>
+   <label>Center dead zone<select id="stick-dead"><option value="0.05">5%</option><option selected value="0.1">10%</option><option value="0.15">15%</option><option value="0.2">20%</option></select></label>
+  </div>
+  <p>Touch: main flight stick on the left; separate right throttle and rudder. Controller left stick: pitch and bank. Controller triggers: power. Bumpers: rudder. Bottom face button: brake.</p>
+ </details>
+ <button id="start" disabled>TAKE FLIGHT</button>
+ <button id="fullscreen" type="button" hidden>FULLSCREEN</button>
+ <div class="flight-actions"><button id="pause" disabled>PAUSE</button><button id="look-view" aria-label="Wide cockpit. Switch to clear forward view">WIDE</button><details class="flight-secondary"><summary aria-label="More flight controls">•••</summary><div class="flight-extra"><button id="reset" disabled>RESET</button><button id="camera">VIEW</button></div></details></div>
+</section>
+<div id="loading">
+<section id="loadingCinema" aria-label="Aster Coast loading" data-progress="indeterminate">
+ <figure class="load-map" aria-hidden="true">
+  <svg viewBox="0 0 1600 1160" xmlns="http://www.w3.org/2000/svg">
+   <defs><pattern id="loadGrid38" width="125" height="125" patternUnits="userSpaceOnUse"><path d="M125 0H0V125" fill="none" stroke="#81949d" stroke-opacity=".16" stroke-width="1.4"/></pattern></defs>
+   <image href="./loading-relief-v38.webp" x="0" y="0" width="1600" height="1160"/>
+   <rect width="1600" height="1160" fill="url(#loadGrid38)"/>
+   <path d="M1374 352L523 534" stroke="#0c151c" stroke-width="9" stroke-linecap="round" opacity=".65" fill="none"/>
+   <path class="load-route" d="M1374 352L523 534" stroke="#dfc18d" stroke-width="3.5" stroke-linecap="round" opacity=".95" fill="none"/>
+   <g fill="none" stroke="#e3c78d" stroke-width="2.4"><circle class="load-beacon" cx="1374" cy="352" r="17"/><circle cx="523" cy="534" r="17"/></g>
+   <g fill="#e6c88f"><circle cx="1374" cy="352" r="6"/><circle cx="523" cy="534" r="6"/></g>
+   <g font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="2" paint-order="stroke" stroke="#0a1520" stroke-width="7" stroke-linejoin="round" fill="#e9d4a6">
+    <text x="1354" y="318" text-anchor="end">ENSH · SVOLVÆR</text><text x="543" y="573">ENLK · LEKNES</text>
+   </g>
+   <g class="load-compass" transform="translate(1503 1006)" fill="none" stroke="#b2c4cc" stroke-width="2"><circle r="35" stroke-opacity=".6"/><path d="M0 -35V35M-35 0H35M0 -35L8 -15L0 -20L-8 -15Z" fill="#d5c49a"/></g>
+   <text class="load-compass" x="1503" y="957" text-anchor="middle" font-family="Arial" font-weight="700" font-size="18" letter-spacing="2" fill="#d8e2e4">N</text>
+  </svg>
+ </figure>
+ <div class="load-frame" aria-hidden="true"></div>
+ <div class="load-map-header" aria-hidden="true"><strong>LOFOTEN</strong>REGIONAL FLIGHT CHART</div>
+ <div class="load-content">
+  <div class="load-brand"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M1 28 17 4h7L13 21h11l12-17h7L27 28H1Z" fill="currentColor"/><path d="M5 21h7l-5 7H0Z" fill="#e7eadc"/></svg>FLYHY</div>
+  <div class="load-center"><p class="load-kicker">NORWAY · 68° N</p><h1><span>ASTER</span><span>COAST</span></h1><p class="load-subtitle">THE LAST LIGHT</p></div>
+  <div class="load-footer"><div class="load-stage"><span class="load-stage-label">INITIALIZING</span><span class="load-count"></span></div><div class="loading-line" role="progressbar" aria-label="Terrain validation progress"><i></i></div><p id="loading-text" class="loading-status" role="status" aria-live="polite">Preparing Lofoten…</p><button type="button" id="retry" class="loading-retry" hidden>RELOAD</button></div>
+ </div>
+ <div class="load-credit" aria-hidden="true">KARTVERKET · NHM DTM · CC BY 4.0</div>
+</section>
+</div>
+<script type="module" src="fixture.js"></script></body></html>
