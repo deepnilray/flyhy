@@ -169,10 +169,10 @@ export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null
  const transformStore=createForestTransformStore(T,{lazy:new URLSearchParams(globalThis.location?.search||'').get('forestTransforms')!=='off'});
  let index=0,maxCount=1;
  for(const bucket of buckets.values())for(const species of ['birch','spruce']){
-  let trees=bucket[species];if(!trees.length)continue;trees.sort((a,b)=>a.order-b.order);const heights=transformStore.heightsFor(trees),box=new T.Box3();
+  let trees=bucket[species];if(!trees.length)continue;trees.sort((a,b)=>a.order-b.order);const heights=transformStore.heightsFor(trees),basis=transformStore.basisFor(trees),box=new T.Box3();
   for(const t of trees){p.set(t.x,t.y-.10,t.z);box.expandByPoint(p);}
   box.expandByScalar(45);const sphere=box.getBoundingSphere(new T.Sphere());maxCount=Math.max(maxCount,trees.length);
-  const c={id:index++,species,trees,heights,matrices:null,colors:null,sphere,version:0,refreshed:-9999,quality:'',revision:-1,terrainStamp:'',tileKeys:[...new Set(trees.map(t=>Math.floor(t.x/1450)+','+Math.floor(t.z/1450)))],distance:0,tiers:[null,null,null],plans:[]};
+  const c={id:index++,species,trees,heights,basis,matrices:null,colors:null,sphere,version:0,refreshed:-9999,quality:'',revision:-1,terrainStamp:'',tileKeys:[...new Set(trees.map(t=>Math.floor(t.x/1450)+','+Math.floor(t.z/1450)))],distance:0,tiers:[null,null,null],plans:[]};
   clusters.push(c);if(!transformStore.lazy)transformStore.ensure(c);
  }
  buckets.clear();
