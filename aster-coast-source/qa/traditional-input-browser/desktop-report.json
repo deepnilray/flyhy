@@ -1,0 +1,108 @@
+{
+  "width": "desktop",
+  "engine": "jsbsim",
+  "initial": {
+    "tick": 20,
+    "phase": "parked",
+    "power": 0,
+    "model": "ac07-jsbsim",
+    "pitch": 0,
+    "roll": -0.0,
+    "rudder": 0,
+    "paused": true,
+    "failed": false,
+    "position": [
+      -0.005852774159407659,
+      9.868302169311047,
+      462.3899138337037
+    ]
+  },
+  "samePausedPose": true,
+  "settingsRect": {
+    "width": 458,
+    "height": 276,
+    "scrollHeight": 276,
+    "rect": {
+      "x": 410,
+      "y": 228.8125,
+      "width": 460,
+      "height": 278.375,
+      "top": 228.8125,
+      "right": 870,
+      "bottom": 507.1875,
+      "left": 410
+    }
+  },
+  "hudBounds": {
+    "primary": {
+      "x": 452,
+      "y": 7,
+      "width": 376,
+      "height": 46.796875,
+      "top": 7,
+      "right": 828,
+      "bottom": 53.796875,
+      "left": 452
+    },
+    "chart": {
+      "x": 1133.640625,
+      "y": 7,
+      "width": 137.359375,
+      "height": 44,
+      "top": 7,
+      "right": 1271,
+      "bottom": 51,
+      "left": 1133.640625
+    },
+    "overlap": false
+  },
+  "held": {
+    "tick": 39,
+    "phase": "taxi",
+    "power": 0,
+    "model": "ac07-jsbsim",
+    "pitch": 0.4275000000000001,
+    "roll": -0.0,
+    "rudder": 0,
+    "paused": false,
+    "failed": false,
+    "position": [
+      -0.012609506779412527,
+      9.84788258766532,
+      462.09284774946906
+    ]
+  },
+  "released": {
+    "tick": 60,
+    "phase": "taxi",
+    "power": 0,
+    "model": "ac07-jsbsim",
+    "pitch": 0,
+    "roll": -0.0,
+    "rudder": 0,
+    "paused": false,
+    "failed": false,
+    "position": [
+      -0.012755912473863873,
+      9.846115082225204,
+      461.58615911373295
+    ]
+  },
+  "powered": {
+    "tick": 75,
+    "phase": "taxi",
+    "power": 0.2016666666666667,
+    "model": "ac07-jsbsim",
+    "pitch": 0,
+    "roll": -0.0,
+    "rudder": 0,
+    "paused": false,
+    "failed": false,
+    "position": [
+      -0.0121087583387407,
+      9.844601859274507,
+      461.1354120780509
+    ]
+  },
+  "errors": []
+}

@@ -1,0 +1,36 @@
+{
+  "source": "2a026e62b01161b66e336dca8c8e49746e612d73",
+  "base": "b11aabf4cacbc412eb64446fdf41596446a1219c",
+  "build": {
+    "dist/assets/index-CgcHCsQb.js": "765c40d5474e34173b8c4537412fbdaa85e51b3615cf37a5b517995b74324b87",
+    "dist/assets/index-PI4ApNsz.css": "73229d571b33f0ea01cc153cce3264dd09b42d01cd780c396c0d3c63f9ed3db9",
+    "dist/index.html": "67483b468e85ab011486884aecaa97ed90f26565ab0bad3a437472d3ae7bb3aa"
+  },
+  "screenshots": {
+    "desktop-settings.png": "1995c0b1bd24c8f85f5fa463f25b043c9657d2cdc769f42f5d85040cf011ac6f",
+    "mobile-quiet.png": "7bceffea226d36600e59d2a62273c28939824a5506324ca68bb0460cbe544cf0",
+    "desktop-strong.png": "ff3de644bf97cdccaa12d83e32bafc00c985329495acd31bed493872440cbfe6",
+    "desktop-setup.png": "93d1e59ee67eb1aa6bb03ab3648294467f6d02968a260df293ada08ef9a0c5ea",
+    "mobile-live-keyboard.png": "54f64932cb24b5a240816dac252dfa06b6b0bcd77c6f3ad37107c3bc4a56df6e",
+    "desktop-quiet.png": "10aff591388bd4edfa212eb6f9d5cc94f33bee45a1eb9a0d707526803ead5f63",
+    "mobile-standard.png": "62a536a61efc9fb7c42901349e20311a90fc598cc51f687e5d2925a0d584da99",
+    "mobile-settings.png": "136428204212be5da0ba9406532d2b3d5c8f836a662734ab8217b6b5ae55d058",
+    "desktop-live-keyboard.png": "6c6198b079c34a13ae474377714ed86b8d501cc63a2dd26fbbaad329e5247619",
+    "mobile-advanced.png": "679ad8938cc4abdb2f0dd7a79d50f592276f2caea27c2e2fddcbbc0de18bc6b0",
+    "desktop-standard.png": "dea06251c2a55223c44a361e320c3517d606e644cf61d6dd80187c314e935eb3",
+    "Aster-Coast-Traditional-Controls-Actual-Comparison.png": "7f1d6851e02d61ce5f03ec50c6b418a3914f3b28285dd015505a02a8d9b720df",
+    "mobile-setup.png": "f68f7d7d97f41ee690942f79de717efda83b9d0ef323d40c0ce1f3d245fc0f8a",
+    "desktop-advanced.png": "7168ba74236b59bf9fbcc2f940fd61473ae8bf9740cb6e746996599b0cc91f81",
+    "mobile-axis-values.png": "a587dd0145b196809ad53b43496ba5c584cd6e94a9049c15fb126dfaf4cc1b09",
+    "mobile-strong.png": "53c647bfc76d67cd89c9657b40824146008d2be967d055048c0faed5ecf85d82"
+  },
+  "desktopBrowserPass": true,
+  "mobileBrowserPass": true,
+  "physicalDevicesClaimed": false,
+  "realGamepads": "synthetic standard Gamepad API fixture; not physical hardware",
+  "desktopReport": "desktop-report.json",
+  "mobileReport": "mobile-report.json",
+  "cpuNativeModel": "actual JSBSim WASM; external deterministic QA pilot only",
+  "cpuManualTakeoffs": 8,
+  "cpuAnalogExactStates": 2400
+}

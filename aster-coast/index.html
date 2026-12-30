@@ -6,12 +6,12 @@
 <title>Aster Coast</title>
 <link rel="stylesheet" href="./loading-v38.css">
 <script defer src="./loading-cinema-bridge.js"></script>
-  <script type="module" crossorigin src="./assets/index-gsZ8gwpy.js"></script>
+  <script type="module" crossorigin src="./assets/index-Bi0eRqts.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/instruments-DT6ZG-Cl.js">
   <link rel="modulepreload" crossorigin href="./assets/render-terrain-binding-B3okD4h2.js">
   <link rel="modulepreload" crossorigin href="./assets/world-frame-DKuUpC38.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module.min-jUVdebAi.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Bu5lQChE.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-PI4ApNsz.css">
 </head>
 <body>
 <canvas id="scene" aria-label="First person real-terrain cockpit"></canvas>
@@ -65,15 +65,19 @@
  <details class="stick-settings">
   <summary>Flight controls</summary>
   <div class="stick-options">
+   <label class="control-settings-trial" hidden>Keyboard steering<select id="keyboard-steering"><option value="traditional">Traditional</option><option value="instant">Instant (legacy)</option></select></label>
+   <label class="control-settings-trial" hidden>Control backgrounds<select id="control-background"><option value="standard">Standard</option><option value="quiet">More transparent</option><option value="strong">High contrast</option></select></label>
    <label>Stick response<select id="stick-response"><option value="precise">Fine control</option><option selected value="linear">Linear</option><option value="quick">Quick</option></select></label>
    <label>Center dead zone<select id="stick-dead"><option value="0.05">5%</option><option selected value="0.1">10%</option><option value="0.15">15%</option><option value="0.2">20%</option></select></label>
   </div>
   <p>Touch: main flight stick on the left; separate right throttle and rudder. Controller left stick: pitch and bank. Triggers: power. Bumpers: rudder. Bottom face button (A/Cross): brake. Right face (B/Circle): gear. Left face (X/Square): flaps. D-pad up/down: trim. Release all controller inputs to neutral before resuming from pause or reconnecting.</p>
-  <p>Keyboard: W / ↑ nose down; S / ↓ nose up; A / ← bank left; D / → bank right; Q / E rudder left/right; Shift / + power up; Ctrl / − power down; Space / B brake; F flaps; G gear (where available); [ / ] trim down/up.</p>
+  <p>Keyboard: W / ↑ nose down; S / ↓ nose up; A / ← bank left; D / → bank right; Q / E rudder left/right; X / Shift / + power up; Z / Ctrl / − power down; Space / B brake; F flaps; G gear (where available); [ / ] trim down/up.</p>
+ <p class="control-settings-trial" hidden>Traditional: hold a direction to move the stick progressively; release to centre. A dedicated pilot input takes precedence on its own axis; overridden analogue inputs must centre before returning. No automatic yaw or runway alignment is added.</p>
+  <button class="control-settings-trial" type="button" id="close-control-settings" hidden>DONE</button>
  </details>
  <button id="start" disabled>TAKE FLIGHT</button>
  <button id="fullscreen" type="button" hidden>FULLSCREEN</button>
- <div class="flight-actions"><button id="pause" disabled>PAUSE</button><button id="look-view" aria-label="Wide cockpit. Switch to clear forward view">WIDE</button><details class="flight-secondary"><summary aria-label="More flight controls">•••</summary><div class="flight-extra"><button id="reset" disabled>RESET</button><button id="camera">VIEW</button></div></details></div>
+ <div class="flight-actions"><button id="pause" disabled>PAUSE</button><button id="look-view" aria-label="Wide cockpit. Switch to clear forward view">WIDE</button><details class="flight-secondary"><summary aria-label="More flight controls">•••</summary><div class="flight-extra"><button id="open-control-settings" type="button" hidden>CONTROLS</button><button id="reset" disabled>RESET</button><button id="camera">VIEW</button></div></details></div>
 </section>
 <div id="loading">
 <section id="loadingCinema" aria-label="Aster Coast loading" data-progress="indeterminate">
