@@ -1,0 +1,513 @@
+{
+  "base": "271af50d9ca310c74d21cbae15ee3309b49b7587",
+  "sourceCheckpoint": "ff4043a669618ca7fece9744c7eba60bbe1cf028",
+  "testDirectory": "aster-coast-autopilot-test",
+  "deploymentCommit": "bd90360f211609e6e2b4f4f994c62f94f09218e7",
+  "tree": "6bc8aad390a6e32333a9bfd33cb447376c5a5ab3",
+  "files": [
+    {
+      "path": "index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "537719548c886d93ce149d8c0d7e12e54f75db1d"
+    },
+    {
+      "path": "loading-v38.css",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6d71a9f16fc74438a1b5ccb7a7630b12d6592b7a"
+    },
+    {
+      "path": "lofoten10m.fdtpack",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ac153b5932429e6342f20535a861f0829e7ff30e"
+    },
+    {
+      "path": "loading-cinema-bridge.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0919002c096796b57be9bcb0ea35a1c6102b79a1"
+    },
+    {
+      "path": "loading-relief-v38.webp",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f7aa334aeca957328310e3e137796d919dc8bc98"
+    },
+    {
+      "path": "fdm/NOTICE.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c7f0fca9977f2a9d9283f2f9ae7a30de23ca1e50"
+    },
+    {
+      "path": "fdm/proj4.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "787a004ea0ed4a5a25d5a17d2470b4a2095b0ff5"
+    },
+    {
+      "path": "fdm/Corresponding-Source.zip",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "60c5597f2e6e21e1cac1a269f767042de760b41c"
+    },
+    {
+      "path": "cinematics/reunion-holistic-2dd1f477.vtt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "49100cb20e6b8fc52a731f2edf9b070ef5066e59"
+    },
+    {
+      "path": "cinematics/REUNION.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "58da953a21926ffef8ce9be5502f5243b0f97a63"
+    },
+    {
+      "path": "cinematics/reunion-holistic-2dd1f477.mp4",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e4f50bcb184303b581228578ebc9a5999c7ae416"
+    },
+    {
+      "path": "data/ridge-residual.gz",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8fea8f59012714ba7cfe0e28c03c1775f500c66d"
+    },
+    {
+      "path": "data/FULL_TERRAIN_PROVENANCE.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a8a07b5dcbda31caa8535c33a3aa9ca7e2bf5d55"
+    },
+    {
+      "path": "data/full-terrain-errors.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "157ab98d750a1d8d2e3c48cbd8f1880cacdb17ce"
+    },
+    {
+      "path": "data/ridge-residual-manifest.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f59ec64ea9fcb5595350955a0fb0047633f087a8"
+    },
+    {
+      "path": "data/full-terrain-manifest.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0ddfc35bb368ef5b4b751bd99c0d999298a62ec1"
+    },
+    {
+      "path": "assets/terrain-stream-QqnOl0-J.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ee2ac20b638ff803e9f329efda607a7031137f6d"
+    },
+    {
+      "path": "assets/turf-photo-uoFGJu9Q.webp",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9ffcb439c43d249fef32fab8ce3cb13545004a3e"
+    },
+    {
+      "path": "assets/terrain-photo-materials-CWIKrKAy.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5d1765a3df9f230e538c0b85cbc042103008ddc6"
+    },
+    {
+      "path": "assets/index-CNP_oFwY.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "eb46b079165881d8d5572fef5043170eaa96821a"
+    },
+    {
+      "path": "assets/render-terrain-binding-ANuvTvuB.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8b01ecb9dba0483cba048224605bf6ea1e27ca07"
+    },
+    {
+      "path": "assets/moor-photo-CDcwjBpG.webp",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "21bae44da26304ae0cf66f3c8f20cad75c95852e"
+    },
+    {
+      "path": "assets/coast-global-guarded-fHL--3ha.gz",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d03f95ce637592c15eb652875f17938bf002b457"
+    },
+    {
+      "path": "assets/README.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e0ed505fc72513506c8d8fb90f8bfdf30075aa1f"
+    },
+    {
+      "path": "assets/index-Dvx6FbfB.css",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8c8f4e59d7dc3205a997e07a073319666152eccf"
+    },
+    {
+      "path": "assets/reine-coast-distance-10m-QAxiEXg9.gz",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fda76403716f860264eb7044709235432103643f"
+    },
+    {
+      "path": "assets/three.module.min-BFWYPU13.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "02d7086fa90ca2de872c6400163e192a35fb3a3c"
+    },
+    {
+      "path": "assets/instruments-YO2RFo2U.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9f35a908599445e451969ce41d65eaa1df922083"
+    },
+    {
+      "path": "assets/leknes-sentinel2-10m-BUjl3FvE.jpg",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b5268af4d90de5d23443f86a4c7d0613d31bec5b"
+    },
+    {
+      "path": "assets/rock-relief-C-vxZVyE.png",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0a930a6ae7f4e7d928eacd5bf337682f321bfe19"
+    },
+    {
+      "path": "assets/ac07-runtime-Da6nbNE3.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5c5a17814c139304d9400e0cb7ed43231e823545"
+    },
+    {
+      "path": "assets/visual-C6Aw7l_y.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9ef509602364d24608d8817cb1e8d73035c1a86b"
+    },
+    {
+      "path": "assets/coast-local-5m-gjpn93UH.gz",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d813f48366165be722726900ebe3f00bbf505235"
+    },
+    {
+      "path": "assets/BufferGeometryUtils-DVhQKoKh.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a7fe9915e863ba14c9f9e542b9bf83e7fb2a824e"
+    },
+    {
+      "path": "assets/flyhy-assets-TvvLDZOF.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d701d40899ef7f7e1820b208e5996186064414c4"
+    },
+    {
+      "path": "assets/reine-sentinel2-relief-CezGwCpy.webp",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1df11eacd5a08265d6092c5f5756f19a0b3caba0"
+    },
+    {
+      "path": "assets/world-frame-B7WSkxxu.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "970aa20f55a55e8bbcb26a61b9198dc5defa0d3f"
+    },
+    {
+      "path": "fdm/licenses/JSBSim-LGPL2.1.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3394995abc5463238286bc53ce7608839b5d0ba7"
+    },
+    {
+      "path": "fdm/licenses/PROJ4-MIT.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d1d91072a7c370d9605b18f8a1a62e841e2842e5"
+    },
+    {
+      "path": "fdm/licenses/SDK-MIT.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b7aa618f523e3d80c7f831af5103f626aa0dbb26"
+    },
+    {
+      "path": "fdm/sdk/wasm.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "08b844ce52e698b5cdec962c8bc575d6e87fcf95"
+    },
+    {
+      "path": "fdm/sdk/wasm.d.ts",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1370a883d32492cd6a258de6a37e1f55ef8d2b20"
+    },
+    {
+      "path": "fdm/sdk/index.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9427a85da1da49f9ca7eea84471d0350cc7580a8"
+    },
+    {
+      "path": "fdm/sdk/index.d.ts",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "affa97422efd59a7be12774c3ae28d31224efd11"
+    },
+    {
+      "path": "fdm/original-ac07/licenses/FlightCraft-LICENSE.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f433b1a53f5b830a205fd2df78e2b34974656c7b"
+    },
+    {
+      "path": "fdm/original-ac07/licenses/Gokyuzu-LICENSE.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "fdm/original-ac07/licenses/PROVENANCE.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9651c0b744205ddb1a4bd7fae4ff85e535f134b5"
+    },
+    {
+      "path": "fdm/original-ac07/licenses/Gokyuzu-NOTICE.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "191aa46cae1817360ada6e700dc6bbd68a72d075"
+    },
+    {
+      "path": "fdm/original-ac07/licenses/FlightCraft-NOTICE.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6c1562e796342506db1f21550059595f0f2d890a"
+    },
+    {
+      "path": "fdm/original-ac07/engine/ac07_prop.xml",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a28bbf1a6394336c6cd130850953bb6199ac37d4"
+    },
+    {
+      "path": "fdm/original-ac07/engine/ac07_engine.xml",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "69bd8d98f950961f58867c486ab8998aea54eaec"
+    },
+    {
+      "path": "fdm/original-ac07/aircraft/ac07/ac07.xml",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1825e9448e5ab50e6615fcbbfdec833eb3503d70"
+    },
+    {
+      "path": "fdm/sdk/wasm/jsbsim_wasm.mjs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cc103f176018120fb9a1fc56a337040543aafd2c"
+    },
+    {
+      "path": "fdm/sdk/wasm/jsbsim_wasm.wasm",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d33d2b0828f502007e4d3504397bc43b92a7c6b8"
+    },
+    {
+      "path": "cinematics/reunion-licenses/LICENSE-ROCKETBOX.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13"
+    },
+    {
+      "path": "cinematics/reunion-licenses/LICENSE-CONVERSION.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a5c3b1ccca7bbe958d17644bde2ec1fc6f14c19d"
+    },
+    {
+      "path": "cinematics/reunion-licenses/THREE-LICENSE",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8ada2a5f982916b0ba4b7a0aa7de347587e745d7"
+    },
+    {
+      "path": "cinematics/reunion-licenses/LICENSE-CC0.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3bd10747cbda82f57fc8838a06c1013025c70cdc"
+    },
+    {
+      "path": "cinematics/reunion-licenses/MESHOPT_LICENSE.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a5c3b1ccca7bbe958d17644bde2ec1fc6f14c19d"
+    },
+    {
+      "path": "cinematics/reunion-licenses/REUNION-HOLISTIC-PROVENANCE.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8d0bfe208c1fb60d9b83c7486d8501c881299766"
+    },
+    {
+      "path": "assets/scenery/red-cottage.glb",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7db517d31dc921a43810b6e27c96baa26e9ac53a"
+    },
+    {
+      "path": "assets/scenery/wooden-jetty.glb",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "361a8c9a55e2aebb6103eb8889903e4ecfbe546f"
+    },
+    {
+      "path": "assets/scenery/CONVERSION_MANIFEST.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5a36ab12538d8060bdb34ff6efab7574dc4147d0"
+    },
+    {
+      "path": "assets/scenery/CABIN_PLACEMENT_QA.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b17b639d77bde5e4663ceeb25989d8e83ff79fb5"
+    },
+    {
+      "path": "assets/scenery/SOURCE_MANIFEST.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "115b78558852f83704c28b8b530ff1770bc3ae68"
+    },
+    {
+      "path": "assets/scenery/RENDER_MANIFEST.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "aaa5576e0b721cc5b5914822c52e75caa92b260d"
+    },
+    {
+      "path": "assets/scenery/young-spruce.glb",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "97018076efb634b9159f7046e25f60b9512cb61b"
+    },
+    {
+      "path": "assets/scenery/silver-birch.glb",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ec6fc6a03367dddc7e215ff8127b234d56d3c689"
+    },
+    {
+      "path": "assets/fonts/Tektur-variable.woff",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "33d44ac323e71b5b8ccd5f436fe13ce85cc202f4"
+    },
+    {
+      "path": "assets/fonts/Tektur-OFL.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3509ad01d1d0e39d386d35a774093162363f0cae"
+    },
+    {
+      "path": "assets/aircraft/CitationX-cockpit-source-textures-b.zip",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ede7e197b00a1c176901056d2e1277e13c5d4044"
+    },
+    {
+      "path": "assets/aircraft/concorde.glb",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d54aa9584a9d4c0cb73443261ac2ce75db11d624"
+    },
+    {
+      "path": "assets/aircraft/CONCORDE_COCKPIT_NOTICE.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "594bada13e01a394f0cc2701e10dae03693fb310"
+    },
+    {
+      "path": "assets/aircraft/concorde-cockpit.glb",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0343a66e748e9cdbde4ec94062f09bb9d06457f2"
+    },
+    {
+      "path": "assets/aircraft/CitationX-cockpit-source-textures-a.zip",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4edade113100ad861b62eda873ea4219181f954d"
+    },
+    {
+      "path": "assets/aircraft/Concorde-source.zip",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ef97a6af47a1f58cf329653bb871e83eca2de675"
+    },
+    {
+      "path": "assets/aircraft/citationx-paf.glb",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ece2fdf2015b954b9a923d8841aad425c13a67aa"
+    },
+    {
+      "path": "assets/aircraft/CitationX-cockpit-source-code.zip",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1cc0bd956271c8997c1da1b40d4f08ccd6a2f4f2"
+    },
+    {
+      "path": "assets/aircraft/CitationX-source.zip",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e7a590a3e319962a3aee70624d9cf01677780844"
+    },
+    {
+      "path": "assets/aircraft/CONCORDE_SOURCE_AND_LICENSE.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c1ba0e39f6c3beabdebdfcd3a394673800eb704a"
+    },
+    {
+      "path": "assets/aircraft/Concorde-cockpit-source.zip",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "00a5c3a5b9fa1fb1909e1b52be826e80df39451c"
+    },
+    {
+      "path": "assets/aircraft/citationx-cockpit.glb",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "efb00c5ca8390a5a9518c758aee56ae186fbaf92"
+    },
+    {
+      "path": "assets/aircraft/CITATION_COCKPIT_NOTICE.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2f9449a03952e17a1aa7c7006a224cf5ee476757"
+    },
+    {
+      "path": "assets/aircraft/SOURCE_AND_LICENSE.txt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "36ec09cb2a0eddfdaf981d9052b080e05f691262"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+diff --git a/aster-coast-source/src/core/input.js b/aster-coast-source/src/core/input.js
+index f6ec2ac..f6cc33d 100644
+--- a/aster-coast-source/src/core/input.js
++++ b/aster-coast-source/src/core/input.js
+@@ -35,7 +35,7 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
+  // one existing-rate tick; a held source already sampled must never add a nudge.
+  const markTrim=(id,action)=>{if(TRIM.has(action))unreadTrim.set(id,action)};
+  const finishTrim=(id,deliberate)=>{const a=unreadTrim.get(id);unreadTrim.delete(id);if(deliberate&&a)trimTap+=a==='trimUp'?1:-1};
+- try{settings=valid(JSON.parse(target.localStorage.getItem(PREF)))}catch{}
++ // Test-only settings stay in memory.
+  const response=root.querySelector?.('#stick-response'),dead=root.querySelector?.('#stick-dead');
+  if(response&&dead){response.value=settings.response;dead.value=String(settings.dead);}
+  // Standard mapping only. Device-specific axes are never guessed. Browsers can
+@@ -66,7 +66,7 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
+  };
+  const on=(node,type,fn)=>{node.addEventListener(type,fn);disposers.push(()=>node.removeEventListener(type,fn))};
+  if(response&&dead){
+-  const save=()=>{settings=valid({response:response.value,dead:dead.value});try{target.localStorage.setItem(PREF,JSON.stringify(settings))}catch{}};
++  const save=()=>{settings=valid({response:response.value,dead:dead.value});};
+   on(response,'change',save);on(dead,'change',save);
+  }
+  const down=e=>{
