@@ -1,4 +1,5 @@
 import {createTerrainSafety} from '../src/data/terrain-safety.js';
+import {shareCoarseAttribute,detachSharedCoarseAttributes} from './coarse-terrain-attribute-views.js';
 import {freezeStaticWorldMeshes} from './static-world-transforms.js';
 // Region-covering streamed terrain, with stable coarse coverage and nested render detail.
 import * as T from './vendor/three.module.min.js';
@@ -109,6 +110,7 @@ refreshFoam(m){
  const tile=m.userData.terrain;if(tile.foam){m.remove(tile.foam);tile.foam.geometry.dispose();tile.foam=null;}tile.foamReady=true;
 }
 stitch(m,forcedLevel=null){
+ detachSharedCoarseAttributes(m); // Preserve old separate-sector semantics if ever called on a base mesh.
  const tile=m.userData.terrain,n=tile.n,g=m.geometry,pa=g.attributes.position,na=g.attributes.normal,ca=g.attributes.color,aa=g.attributes.terrainAuxData,p=pa.array,norm=na.array,col=ca.array,aux=aa.array;let changed=false;
  for(const e of tile.borders){const key=(tile.cx+e.dx)+','+(tile.cz+e.dz),other=this.map.has(key)?this.map.get(key):this.baseTiles.get(key),level=forcedLevel??(other?.mesh?Math.min(n,other.n):n);if(e.level===level)continue;const stride=n/level;
   for(let i=0;i<=n;i++){const a=Math.floor(i/stride)*stride,b=Math.min(n,a+stride),t=b===a?0:(i-a)/(b-a),id=e.indices[i]*3,sk=(e.base+i)*3,h=e.heights[a]+(e.heights[b]-e.heights[a])*t;p[id+1]=h;p[sk+1]=h-340;
@@ -139,7 +141,7 @@ buildCoverage(){
  const corners=[];for(const e of[REGION_BOUNDS.minE,REGION_BOUNDS.maxE])for(const n of[REGION_BOUNDS.minN,REGION_BOUNDS.maxN])corners.push(toWorld(e,n));
  const xmin=Math.floor(Math.min(...corners.map(v=>v.x))/CHUNK),xmax=Math.floor(Math.max(...corners.map(v=>v.x))/CHUNK);
  const zmin=Math.floor(Math.min(...corners.map(v=>v.z))/CHUNK),zmax=Math.floor(Math.max(...corners.map(v=>v.z))/CHUNK);
- const sectors=new Map();let recovered=0,missingKnown=0;
+ const sectors=new Map(),shareCoarse=new URLSearchParams(globalThis.location?.search||'').get('coarseAttributeViews')!=='off';let recovered=0,missingKnown=0,coarseSharedAttributeBytes=0;
  for(let cx=xmin;cx<=xmax;cx++)for(let cz=zmin;cz<=zmax;cz++){
   const k=cx+','+cz,row=terrainErrorMap.get(k),initial=this.interactiveLite?(row?.errors[8]>80?16:8):(row?.errors[16]>80?32:row?.errors[8]>80?16:8);
   let n=Math.max(ISLAND_DETAIL.get(k)||BASE_LEVEL,row?.landGrid||BASE_LEVEL,initial);
@@ -156,7 +158,7 @@ buildCoverage(){
   for(const e of entries){e.vertexStart=count;count+=e.mesh.geometry.attributes.position.count;icount+=e.mesh.geometry.index.count;}
   for(const name of attrs){
    const input=entries[0].mesh.geometry.attributes[name],A=input.array.constructor,arr=new A(count*input.itemSize);
-   let i=0;for(const e of entries){const a=e.mesh.geometry.attributes[name].array;arr.set(a,i);i+=a.length}g.setAttribute(name,new T.BufferAttribute(arr,input.itemSize,input.normalized));
+   let i=0;for(const e of entries){const a=e.mesh.geometry.attributes[name].array;arr.set(a,i);i+=a.length}const merged=new T.BufferAttribute(arr,input.itemSize,input.normalized);g.setAttribute(name,merged);if(shareCoarse)coarseSharedAttributeBytes+=shareCoarseAttribute(entries,merged,name);
   }
   const original=new (count>65535?Uint32Array:Uint16Array)(icount);let i=0;
   for(const e of entries){e.indexStart=i;const ix=e.mesh.geometry.index.array;for(let j=0;j<ix.length;j++)original[i++]=ix[j]+e.vertexStart;e.indexCount=ix.length;}
@@ -166,7 +168,7 @@ buildCoverage(){
   this.scene.add(mesh);if(new URLSearchParams(globalThis.location?.search||'').get('staticTransforms')!=='off')freezeStaticWorldMeshes(mesh);this.baseSectors.push(sector);
  }
  if(missingKnown>0)throw Error('Terrain safety coverage incomplete: '+missingKnown+' known land tiles missing');
- this.baseReady=true;this.coverageStats={domainTiles:this.baseTiles.size,landTiles:[...this.baseTiles.values()].filter(e=>e.mesh).length,sectors:this.baseSectors.length,baseLOD:BASE_LEVEL,adaptiveIslandTiles:[...this.baseTiles.values()].filter(e=>e.geometryLevel>BASE_LEVEL&&e.mesh).length,surveyTiles:terrainErrorMap.size,recovered,missingKnown,buildMs:Math.round(performance.now()-t0)};
+ this.baseReady=true;this.coverageStats={domainTiles:this.baseTiles.size,landTiles:[...this.baseTiles.values()].filter(e=>e.mesh).length,sectors:this.baseSectors.length,baseLOD:BASE_LEVEL,adaptiveIslandTiles:[...this.baseTiles.values()].filter(e=>e.geometryLevel>BASE_LEVEL&&e.mesh).length,surveyTiles:terrainErrorMap.size,recovered,missingKnown,coarseSharedAttributeBytes,buildMs:Math.round(performance.now()-t0)};
 }
 maskBase(k,masked){
  const e=this.baseTiles.get(k);if(!e?.sector||e.masked===masked)return;
@@ -209,6 +211,7 @@ cancelMorph(k){
 }
 morph(mesh,reference,kind,k,entry){
  if(!mesh||!reference||this.morphs.size>=6)return false;
+ detachSharedCoarseAttributes(mesh);
  const n=mesh.userData.terrain.n,p=mesh.geometry.attributes.position,ids=[],from=[],to=[];
  for(let j=1;j<n;j++)for(let i=1;i<n;i++){
   const id=j*(n+1)+i,x=p.array[id*3],y=p.array[id*3+1],z=p.array[id*3+2],h=this.sampleMesh(reference,x,z);
