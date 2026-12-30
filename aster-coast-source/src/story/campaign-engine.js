@@ -106,7 +106,7 @@ export function createCampaignEngine(world) {
         "A letter with no stamp",
         "Ingrid \xB7 operations manager",
         "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid offers Trygve temporary work carrying spare parts and island post. She checks the manifest and leaves tomorrow\u2019s line blank.",
-        "Marta calls from the quay. Anders got his letter. Ingrid puts your name in pencil on tomorrow\u2019s roster.",
+        "Marta calls: Anders received Henrik’s proposal, still unsigned. Ingrid signs the post delivery and pencils your name beside Asta’s clinic cooler for the next flight back to Helle.",
         [
           legDefinition(
             "airport",
@@ -134,8 +134,8 @@ export function createCampaignEngine(world) {
         "cooler",
         "Keep the blue side up",
         "Asta \xB7 community nurse",
-        "Asta has sent a blue cooler to Leknes with a strip of yellow tape across the lid. Routine clinic supplies. The clouds have settled on the hills, and Eirik is waiting at Helle. The tape reads: BLUE SIDE UP, PLEASE.",
-        "The yellow tape is unbroken. Eirik sends the cooler onward and offers you the coffee he promised. Over the radio Ingrid uses your name, not your call sign.",
+        "The post is signed for, but Trygve’s name is still in pencil. Asta has sent a blue cooler to Leknes, sealed with yellow tape. Carry the routine clinic supplies back to Helle with the seal intact; an alternative is available if the low cloud closes the route.",
+        "At Helle, Asta confirms the seal is unbroken. Eirik offers coffee and sends the cooler onward. Signe asks whether Leif and Nora can travel to the appointment at Gravdal on tomorrow’s charter.",
         [
           legDefinition(
             "leknes",
@@ -147,13 +147,13 @@ export function createCampaignEngine(world) {
             [4],
             !1,
             {
-              dispatcher: "Eirik",
+              dispatcher: "Asta",
               dispatch:
-                "\u201CI\u2019ve got a kettle and a dry apron jacket. Neither is going anywhere.\u201D",
+                "“The post is signed for. Bring the cooler to Helle with its seal intact. We have an alternative if the cloud closes.”",
               decision:
                 "Keep the direct route if visibility is poor; \xD8rsv\xE5gv\xE6r is an optional checkpoint, never a requirement.",
-              via: "\xD8rsv\xE5gv\xE6r logged. Eirik has poured two cups, not timed the arrival.",
-              direct: "Straight to Helle. Eirik has already poured your coffee.",
+              via: "Ørsvågvær logged. The clinic seal was checked at Helle, and Signe asked about tomorrow’s two seats.",
+              direct: "Direct to Helle. Asta confirmed the seal; Signe asked about tomorrow’s two seats.",
             },
           ),
         ],
@@ -162,26 +162,26 @@ export function createCampaignEngine(world) {
         "classroom",
         "A map drawn in blue",
         "Liv \xB7 schoolteacher",
-        "Liv\u2019s two pupils have drawn the islands as a chain of sausages. One asks whether Henningsv\xE6r really looks like a hook. The lesson is in Leknes; the route is your decision.",
-        "Liv folds a drawing into your hand: blue water, yellow wings, a plane much too large for its islands. There is a tiny figure in the cockpit. You tuck it into the flight notes.",
+        "Signe asked about two seats after yesterday’s clinic delivery. Ingrid has checked the connections: Leif can accompany Nora to Gravdal, and Liv has the school visit list for the same flight to Leknes. Henrik is offering a cheaper alternative; the families keep that choice.",
+        "Nora makes her onward appointment. Leif keeps Henrik’s offer open rather than signing an agreement. Nora gives Trygve a drawing: blue islands, yellow wings, a tiny figure in the cockpit.",
         [
           legDefinition(
             "airport",
             "leknes",
-            "School visit passengers",
+            "School visit and onward appointment passengers",
             "jet",
             "maritime",
             "day",
             [3],
             !1,
             {
-              dispatcher: "Liv",
+              dispatcher: "Ingrid",
               dispatch:
-                "\u201COne has brought a ruler. The other has brought twelve questions. You can answer the easy ones.\u201D",
+                "“The seats Signe asked for are confirmed. Leif and Nora travel with Liv’s school group to Leknes.”",
               decision:
                 "Fly directly or log Henningsv\xE6r if conditions permit a safe view. The school visit comes first.",
-              via: "The pupils draw a hook where Henningsv\xE6r belongs. They still get the scale spectacularly wrong.",
-              direct: "No Henningsv\xE6r on the route. The drawing has yellow wings anyway.",
+              via: "Henningsvær logged. The appointment and school visit both go ahead; Nora gives Trygve her drawing.",
+              direct: "Direct to Leknes. Nora makes her appointment and gives Trygve her drawing.",
             },
           ),
         ],
@@ -190,8 +190,8 @@ export function createCampaignEngine(world) {
         "catch",
         "When the pump stops",
         "Signe \xB7 fishing cooperative",
-        "Snow starts while Signe is counting the day\u2019s fishery samples. Anders calls: the harbour pump has stopped. Two different problems, one aircraft, and only one set of cargo ready.",
-        "Signe checks the sealed samples one by one. Then she shows you the part number Anders wrote on the back of a receipt. If someone finds it in Leknes, could you carry it home?",
+        "Nora made her appointment yesterday. Now Leif’s fishery order is in Signe’s sealed shipment from Leknes to Helle. Snow has delayed departure. Anders’s harbour pump has also stopped, but its replacement part has not been found.",
+        "The samples are delivered, but the buyer rejects part of the delayed shipment. Signe records the loss and gives Trygve the receipt with Anders’s pump part number. Anders calls to ask why Trygve has not come home.",
         [
           legDefinition(
             "leknes",
@@ -203,14 +203,14 @@ export function createCampaignEngine(world) {
             [2],
             !1,
             {
-              dispatcher: "Ingrid",
+              dispatcher: "Signe",
               dispatch:
-                "\u201CSnow. Forget the clock. Signe can count samples; I can count landings.\u201D",
+                "“Leif’s order is waiting. Snow has held the flight. I need the real arrival time, not a promise.”",
               decision:
                 "Take the simpler route in snow, or count the optional Kabelv\xE5g waypoint only if it remains sensible.",
-              via: "Kabelv\xE5g recorded. Signe has ticked the last sample off her list.",
+              via: "Kabelvåg recorded. The shipment arrived, but the buyer rejected part of the samples and the order was lost. Signe recorded the delay and handed over Anders’s receipt.",
               direct:
-                "No checkpoint. Every sample has a tick beside it. That is Signe\u2019s entire drawing of the day.",
+                "Direct to Helle. The buyer rejected part of the delayed shipment and the order was lost; Signe recorded the loss and handed over Anders’s receipt.",
             },
           ),
         ],
@@ -219,8 +219,8 @@ export function createCampaignEngine(world) {
         "ferry",
         "The kettle is still on",
         "Eirik \xB7 airport rescue crew",
-        "Rain has displaced the ferry timetable. The island crew have already brought passengers and essentials to Helle. A man keeps looking at his watch. Ingrid has arranged the westbound charter; Eirik is on duty.",
-        "At Leknes the passenger finally stops checking his watch. Eirik hears your arrival report at Helle and says the kettle is still on.",
+        "After Signe lost yesterday’s order, rain disrupts the ferry timetable. Passengers and essentials are at Helle for a westbound flight to Leknes. Henrik travels with them to observe the service; Eirik is on duty.",
+        "The passengers make their connections at Leknes. Later the old investigation finding is circulated, and a meeting forces Trygve and Elias to account for the false report. The operator reviews Trygve’s eligibility independently; he can fly, but trust still has to be earned.",
         [
           legDefinition(
             "airport",
@@ -232,13 +232,13 @@ export function createCampaignEngine(world) {
             [4],
             !1,
             {
-              dispatcher: "Eirik",
+              dispatcher: "Ingrid",
               dispatch:
-                "\u201CI\u2019ve seen that look. It\u2019s a watch, not a weather forecast.\u201D",
+                "“Henrik is travelling with the passengers after yesterday’s delay. Record when you actually depart, not when the ferry was due.”",
               decision:
                 "Use the direct route if conditions warrant. \xD8rsv\xE5gv\xE6r is optional; the only obligation is a safe delivery.",
-              via: "\xD8rsv\xE5gv\xE6r logged. The passenger\u2019s watch has disappeared into his coat.",
-              direct: "Leknes, direct. The passenger puts his watch in his pocket.",
+              via: "Ørsvågvær logged and passengers connected at Leknes. Later, the investigation finding is circulated; the eligibility review follows.",
+              direct: "Direct to Leknes, passengers connected. Later, the investigation finding is circulated; the eligibility review follows.",
             },
           ),
         ],
@@ -247,8 +247,8 @@ export function createCampaignEngine(world) {
         "repair",
         "Part number 47",
         "Anders \xB7 harbour mechanic",
-        "Anders has found the matching pump component in Leknes. Its box is smaller than the trouble it has caused. Marta adds a replacement bulb for the harbour hall. The rain has eased; the evening may yet clear.",
-        "Later, Anders sends a message containing only three words: It turns again. Marta says the hall has a new bulb. Ingrid asks whether you remember what a day off is.",
+        "The independent review confirms Trygve can continue flying. The pump component on Anders’s receipt has turned up in Leknes, and Marta adds a replacement bulb for the harbour hall. Carry both to Helle for onward delivery to Skrova.",
+        "Eirik receives the component and bulb at Helle for onward delivery. Later Anders confirms the pump turns again and talks to Trygve about trust. The hall has its new bulb.",
         [
           legDefinition(
             "leknes",
@@ -262,11 +262,11 @@ export function createCampaignEngine(world) {
             {
               dispatcher: "Anders",
               dispatch:
-                "\u201CCheck the label. Forty-seven. Not forty-seven B. I\u2019m not taking it apart twice.\u201D",
+                "“The part from the receipt is here. Forty-seven. Not forty-seven B. Bring it to Helle.”",
               decision:
                 "The showers have eased; Kabelv\xE5g is an optional check-in on the way home. Staying direct is equally valid.",
-              via: "Kabelv\xE5g logged. Marta says a break in the clouds lit the ferry.",
-              direct: "Direct return. Part number forty-seven is where Anders needs it.",
+              via: "Kabelvåg logged. The pump component and hall bulb arrived at Helle for onward delivery; Anders confirms the repair.",
+              direct: "Direct return. The pump component and hall bulb reached Helle for onward delivery; Anders confirms the repair.",
             },
           ),
         ],
@@ -275,7 +275,7 @@ export function createCampaignEngine(world) {
         "harbour",
         "The light at the quay",
         "The Skrova community",
-        "A regional medical transfer is authorized after patients are brought ashore from Skrova. Carry the patients under medical-team care to Leknes, then return replacement supplies and the support team to Helle.",
+        "The harbour pump is working again, but rescue crews are bringing patients ashore from Skrova. A regional transfer is authorized: patients under medical-team care to Leknes, then replacement supplies and the support team back to Helle.",
         "Several weeks later, Skrova residents return after safety checks and repairs. Anders is recovering and Henrik’s mother is home. The hall lamp is on, Nora’s drawing hangs beside the post list, and Ingrid puts your name in ink.",
         [
           legDefinition(
@@ -290,11 +290,11 @@ export function createCampaignEngine(world) {
             {
               dispatcher: "Ingrid",
               story:
-                "The response coordinators have assessed and authorized the transfer. Medical staff account for the patients and equipment, and alternatives remain available.",
+                "The pump is repaired, but rescue crews are bringing patients ashore from Skrova. Henrik’s mother is among them. Coordinators assess the transfer to Leknes with medical staff responsible for the patients and alternatives still available.",
               arrival:
                 "Medical staff receive the patients at Leknes for onward care at Gravdal. Replacement supplies and the support team are ready for Helle.",
               dispatch:
-                "“We are waiting for the authorized transfer.”",
+                "“Henrik’s mother is among the patients. We wait until the medical team and coordinators authorize the transfer.”",
               decision: "Henningsvær is optional; the medical transfer takes priority.",
               via: "Henningsvær logged. The medical team receives the patients at Leknes.",
               direct: "Direct transfer. Medical staff receive the patients at Leknes.",
@@ -312,11 +312,11 @@ export function createCampaignEngine(world) {
             {
               dispatcher: "Elias",
               story:
-                "The medical team has taken the patients onward under their care. Replacement supplies and a support team need to return to Helle.",
+                "Patients have reached Leknes and medical staff are taking Anders and Henrik’s mother onward to Gravdal. Replacement supplies and a support team are ready for the return to Helle. Elias insists the final flight record includes every wait and decision.",
               arrival:
                 "Replacement supplies and the support team return to Helle. The regional response continues; the recorded decisions and times are signed.",
               dispatch:
-                "“Whatever happens, we report exactly what happened.”",
+                "“The patients are with the medical team. One more leg to Helle; whatever happens, we report exactly what happened.”",
               decision:
                 "Log Svolv\xE6r if conditions allow, or fly directly home to Helle. There is no reward for risking the arrival.",
               via: "Svolv\xE6r goes into the logbook beside your eighth receipt.",
@@ -514,23 +514,23 @@ export function createCampaignEngine(world) {
         ],
         "cooler-1": [
           "Eirik",
-          "Tape\u2019s unbroken. Asta has the ferry crew waiting. Coffee?",
+          "Tape’s unbroken. Asta has the next connection arranged. Signe needs two seats tomorrow. Coffee?",
         ],
         "classroom-1": [
           "Liv",
-          "They made the wings yellow. Apparently that\u2019s the right colour for a plane.",
+          "Nora made her appointment, and her drawing has yellow wings. Keep it with your flight notes.",
         ],
         "catch-1": [
           "Signe",
-          "Samples signed. Here\u2019s Anders\u2019s receipt. Forty-seven. Not B.",
+          "Samples received; the buyer rejected part of the late shipment and the order was lost. Record it. Here’s Anders’s pump receipt.",
         ],
         "ferry-1": [
           "Eirik",
-          "Last passenger checked in. The man with the watch has finally stopped looking at it.",
+          "Passengers connected. The investigation finding came out; the independent eligibility review is complete.",
         ],
         "repair-1": [
           "Anders",
-          "Forty-seven. Good. I\u2019m not taking that thing apart a third time.",
+          "Forty-seven. It turns again. Marta has the bulb for the hall.",
         ],
         "harbour-1": [
           "Response coordinator",

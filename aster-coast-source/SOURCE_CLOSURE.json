@@ -1286,8 +1286,8 @@
   },
   {
     "path": "src/story/campaign-engine.js",
-    "bytes": 34306,
-    "sha256": "fe2df707cafcb184bf513652ecfffb73364a463336d40d5770820613bf3b69ce"
+    "bytes": 35883,
+    "sha256": "de17d473c3f57aae2d660557721c74ea0092d11f7722927d7eb31e9a2d6fe271"
   },
   {
     "path": "src/story/campaign-storage.js",
@@ -1306,8 +1306,8 @@
   },
   {
     "path": "src/story/last-light.js",
-    "bytes": 12227,
-    "sha256": "a9a13766e0b72528330cdab4a3e8df85a04ef12988ce83a9ec2c765abefde253"
+    "bytes": 13241,
+    "sha256": "d39544a323c2561b354c7989ce2fc709d1e6faddcce308b6c289787dfa6e255f"
   },
   {
     "path": "src/story/offline-media.js",
