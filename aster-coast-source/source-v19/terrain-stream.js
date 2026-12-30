@@ -1,5 +1,6 @@
 import {createTerrainSafety} from '../src/data/terrain-safety.js';
 import {shareCoarseAttribute,detachSharedCoarseAttributes} from './coarse-terrain-attribute-views.js';
+import {compactCoarseSectorRanges} from './coarse-sector-index-updates.js';
 import {freezeStaticWorldMeshes} from './static-world-transforms.js';
 // Region-covering streamed terrain, with stable coarse coverage and nested render detail.
 import * as T from './vendor/three.module.min.js';
@@ -141,7 +142,10 @@ buildCoverage(){
  const corners=[];for(const e of[REGION_BOUNDS.minE,REGION_BOUNDS.maxE])for(const n of[REGION_BOUNDS.minN,REGION_BOUNDS.maxN])corners.push(toWorld(e,n));
  const xmin=Math.floor(Math.min(...corners.map(v=>v.x))/CHUNK),xmax=Math.floor(Math.max(...corners.map(v=>v.x))/CHUNK);
  const zmin=Math.floor(Math.min(...corners.map(v=>v.z))/CHUNK),zmax=Math.floor(Math.max(...corners.map(v=>v.z))/CHUNK);
- const sectors=new Map(),shareCoarse=new URLSearchParams(globalThis.location?.search||'').get('coarseAttributeViews')!=='off';let recovered=0,missingKnown=0,coarseSharedAttributeBytes=0;
+ const query=new URLSearchParams(globalThis.location?.search||''),sectors=new Map(),shareCoarse=query.get('coarseAttributeViews')!=='off';
+ this.coarseIndexRanges=query.get('coarseIndexRanges')!=='off';this.coarseDirtySectors=new Set();
+ this.coarseIndexStats={dirtySectors:0,legacyBytes:0,requestedRangeBytes:0,copiedElements:0,drawRangeOnly:0};
+ let recovered=0,missingKnown=0,coarseSharedAttributeBytes=0;
  for(let cx=xmin;cx<=xmax;cx++)for(let cz=zmin;cz<=zmax;cz++){
   const k=cx+','+cz,row=terrainErrorMap.get(k),initial=this.interactiveLite?(row?.errors[8]>80?16:8):(row?.errors[16]>80?32:row?.errors[8]>80?16:8);
   let n=Math.max(ISLAND_DETAIL.get(k)||BASE_LEVEL,row?.landGrid||BASE_LEVEL,initial);
@@ -161,7 +165,7 @@ buildCoverage(){
    let i=0;for(const e of entries){const a=e.mesh.geometry.attributes[name].array;arr.set(a,i);i+=a.length}const merged=new T.BufferAttribute(arr,input.itemSize,input.normalized);g.setAttribute(name,merged);if(shareCoarse)coarseSharedAttributeBytes+=shareCoarseAttribute(entries,merged,name);
   }
   const original=new (count>65535?Uint32Array:Uint16Array)(icount);let i=0;
-  for(const e of entries){e.indexStart=i;const ix=e.mesh.geometry.index.array;for(let j=0;j<ix.length;j++)original[i++]=ix[j]+e.vertexStart;e.indexCount=ix.length;}
+  for(const e of entries){e.indexStart=i;const ix=e.mesh.geometry.index.array;for(let j=0;j<ix.length;j++)original[i++]=ix[j]+e.vertexStart;e.indexCount=ix.length;e.compactStart=e.indexStart;}
   const index=new T.BufferAttribute(original.slice(),1).setUsage(T.DynamicDrawUsage);g.setIndex(index);g.computeBoundingSphere();
   const mesh=new T.Mesh(g,this.mat);mesh.frustumCulled=true;mesh.name='Measured DEM permanent coarse terrain sector';
   const sector={entries,mesh,original,dirty:false,count:icount};for(const e of entries)e.sector=sector;
@@ -172,9 +176,14 @@ buildCoverage(){
 }
 maskBase(k,masked){
  const e=this.baseTiles.get(k);if(!e?.sector||e.masked===masked)return;
- e.masked=masked;e.sector.dirty=true;
+ e.masked=masked;e.sector.dirty=true;if(this.coarseIndexRanges)this.coarseDirtySectors.add(e.sector);
 }
 flushCoverage(){
+ if(this.coarseIndexRanges){
+  const dirty=this.coarseDirtySectors;if(!dirty?.size)return;
+  for(const s of dirty){s.dirty=false;const work=compactCoarseSectorRanges(s),stats=this.coarseIndexStats;stats.dirtySectors++;stats.legacyBytes+=work.legacyBytes;stats.requestedRangeBytes+=work.rangeBytes;stats.copiedElements+=work.copiedElements;if(!work.rangeBytes)stats.drawRangeOnly++;}
+  dirty.clear();return;
+ }
  for(const s of this.baseSectors){if(!s.dirty)continue;s.dirty=false;let i=0;const index=s.mesh.geometry.index;
   for(const e of s.entries)if(!e.masked){const a=s.original.subarray(e.indexStart,e.indexStart+e.indexCount);index.array.set(a,i);i+=a.length}
   s.mesh.geometry.setDrawRange(0,i);s.mesh.visible=i>0;index.needsUpdate=true;s.count=i;
@@ -389,6 +398,6 @@ coverageInfo(camera){
  let baseVisible=0,baseTriangles=0,masked=0,activeTri=0,activeVisible=0;const fr=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
  for(const s of this.baseSectors){for(const e of s.entries)if(e.masked)masked++;if(s.mesh.visible&&fr.intersectsObject(s.mesh)){baseVisible++;baseTriangles+=s.count/3}}
  for(const e of this.map.values())if(e.mesh&&fr.intersectsObject(e.mesh)){activeVisible++;activeTri+=e.mesh.geometry.index.count/3}
- return {...this.coverageStats,baseVisible,baseTriangles,masked,activeVisible,activeTriangles:activeTri,liveDetail:this.map.size,pending:this.pending.length,cache:this.cache.size,cacheBytes:this.cacheBytes||0,cacheBudgetBytes:this.cacheBudget(),cacheEvictions:this.cacheEvictions||0,lod:this.lodStats||null,built:this.built,reused:this.reused,morphs:this.morphs.size,morphCount:this.morphed,preemptions:this.preemptions,safety:this.safety?.stats||null};
+ return {...this.coverageStats,coarseIndex:this.coarseIndexRanges?{...this.coarseIndexStats}:null,baseVisible,baseTriangles,masked,activeVisible,activeTriangles:activeTri,liveDetail:this.map.size,pending:this.pending.length,cache:this.cache.size,cacheBytes:this.cacheBytes||0,cacheBudgetBytes:this.cacheBudget(),cacheEvictions:this.cacheEvictions||0,lod:this.lodStats||null,built:this.built,reused:this.reused,morphs:this.morphs.size,morphCount:this.morphed,preemptions:this.preemptions,safety:this.safety?.stats||null};
 }
 }
