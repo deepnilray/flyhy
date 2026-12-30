@@ -1,0 +1,132 @@
+{
+  "pass": true,
+  "results": [
+    {
+      "name": "ground-windy",
+      "phase": "taxi",
+      "kind": "GS",
+      "ias": 44.708411999999996,
+      "gs": 21.382284,
+      "tas": 48.5961,
+      "display": 21.382284,
+      "actualNeedleDeg": 80.13058527272727,
+      "priorNeedleDeg": 108.758106,
+      "altitudeFeet": 721.7848,
+      "verticalFpm": 393.7008
+    },
+    {
+      "name": "air-custom-tas",
+      "phase": "airborne",
+      "kind": "TAS",
+      "ias": 87.47297999999999,
+      "gs": 21.382284,
+      "tas": 97.1922,
+      "display": 97.1922,
+      "actualNeedleDeg": 27.646797272727277,
+      "priorNeedleDeg": 15.718663636363646,
+      "altitudeFeet": 721.7848,
+      "verticalFpm": -196.8504
+    },
+    {
+      "name": "native-zero-speed",
+      "phase": "parked",
+      "kind": "GS",
+      "ias": 0,
+      "gs": 0,
+      "tas": 0,
+      "display": 0,
+      "actualNeedleDeg": 135,
+      "priorNeedleDeg": 135,
+      "altitudeFeet": 721.7848,
+      "verticalFpm": 393.7008
+    },
+    {
+      "name": "accessible-parked-headwind",
+      "phase": "parked",
+      "kind": "GS",
+      "ias": 23.28133059355204,
+      "gs": 0.03451679741741453,
+      "tas": 23.29235669436712,
+      "display": 0.03451679741741453,
+      "actualNeedleDeg": 106.42745790791342,
+      "priorNeedleDeg": 134.9576384758968,
+      "altitudeFeet": 32.371239569287084,
+      "verticalFpm": -0.10964824460946129
+    },
+    {
+      "name": "accessible-taxi-tailwind",
+      "phase": "taxi",
+      "kind": "GS",
+      "ias": 17.427015096838325,
+      "gs": 5.890906095365275,
+      "tas": 17.435251668247275,
+      "display": 5.890906095365275,
+      "actualNeedleDeg": 113.61229965388024,
+      "priorNeedleDeg": 127.77025161023353,
+      "altitudeFeet": 32.29950690064819,
+      "verticalFpm": -2.727040422730112
+    },
+    {
+      "name": "accessible-airborne-crosswind",
+      "phase": "airborne",
+      "kind": "IAS",
+      "ias": 94.27363960524399,
+      "gs": 93.86582321227523,
+      "tas": 95.91327628242196,
+      "display": 94.27363960524399,
+      "actualNeedleDeg": 19.30053321174603,
+      "priorNeedleDeg": 19.30053321174603,
+      "altitudeFeet": 1181.3164290354794,
+      "verticalFpm": -10.693071865619594
+    },
+    {
+      "name": "full-parked-headwind",
+      "phase": "parked",
+      "kind": "GS",
+      "ias": 23.281328392701155,
+      "gs": 0.03451892310135994,
+      "tas": 23.292354492482577,
+      "display": 0.03451892310135994,
+      "actualNeedleDeg": 106.42746060895767,
+      "priorNeedleDeg": 134.95763586710288,
+      "altitudeFeet": 32.371239580462955,
+      "verticalFpm": -0.10973080190675755
+    },
+    {
+      "name": "full-taxi-tailwind",
+      "phase": "taxi",
+      "kind": "GS",
+      "ias": 17.427032790848198,
+      "gs": 5.890884007393296,
+      "tas": 17.43526934141425,
+      "display": 5.890884007393296,
+      "actualNeedleDeg": 113.61227793850449,
+      "priorNeedleDeg": 127.77027871819914,
+      "altitudeFeet": 32.29939237031959,
+      "verticalFpm": -2.71065163234105
+    },
+    {
+      "name": "full-airborne-crosswind",
+      "phase": "airborne",
+      "kind": "IAS",
+      "ias": 94.20344029638004,
+      "gs": 93.82504658853085,
+      "tas": 95.84235608039103,
+      "display": 94.20344029638004,
+      "actualNeedleDeg": 19.386686908988143,
+      "priorNeedleDeg": 19.386686908988143,
+      "altitudeFeet": 1181.6613235190257,
+      "verticalFpm": 42.128878753522706
+    },
+    {
+      "name": "native fallback knots",
+      "ias": 42,
+      "actualNeedleDeg": 83.45454545454544
+    },
+    {
+      "name": "native/custom fallback m/s",
+      "ias": 44.708411999999996,
+      "actualNeedleDeg": 80.13058527272727
+    }
+  ]
+}
