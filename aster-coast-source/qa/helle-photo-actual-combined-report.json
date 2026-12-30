@@ -1,0 +1,732 @@
+{
+  "pass": true,
+  "baselineCommit": "b11aabf4cacbc412eb64446fdf41596446a1219c",
+  "candidateCommit": "520dc53f8f65b9ebf8d043c6fd400393572bccc6",
+  "qaCommit": "d6affccca89ba8d2835b411754c78ef7ff8b21c9",
+  "browser": "Chromium 156.0.8078.159 SwiftShader, actual WebGL2",
+  "baseline": {
+    "mode": "baseline",
+    "fixture": {
+      "east": 486288,
+      "north": 7569949,
+      "altitude": 550,
+      "heading": -0.9,
+      "pitch": -0.12
+    },
+    "captures": [
+      {
+        "label": "low",
+        "capture": {
+          "ms": 6.399999999906868
+        },
+        "info": {
+          "photo": {
+            "model": "guarded N50 shared signed coastline",
+            "enabled": true,
+            "texture": [
+              4096,
+              3295
+            ],
+            "atlasBytes": 13496320,
+            "localReineDistance": {
+              "step": 10,
+              "atlasBytesAdded": 0,
+              "source": "Kartverket N50 Kystkontur"
+            },
+            "photoRegion": "leknes",
+            "photoSwitches": 0,
+            "photoTierSwitches": 0,
+            "photoLoading": false,
+            "photoNative": [
+              2400,
+              2400
+            ],
+            "photoTier": [
+              800,
+              800
+            ],
+            "photoAnisotropy": 1,
+            "photoGPUEstimatedBytes": 3413334,
+            "netSamplerChange": {
+              "terrain": 0,
+              "sea": -1
+            },
+            "packedDistanceBytes": 6589383,
+            "signedNibbleBytes": 5382000,
+            "gpuMaxFragmentSamplers": 32,
+            "collisionCorrections": 0,
+            "sourceConflicts": 0
+          },
+          "renderTier": "low",
+          "view": {
+            "mode": "chase",
+            "interior": false,
+            "verticalFov": 54,
+            "position": [
+              10.891866775821164,
+              558.9916641603036,
+              7.585128952866919
+            ]
+          },
+          "camera": {
+            "matrix": [
+              0.5360088206078263,
+              -0.009189919486609494,
+              -0.8441623597451126,
+              0,
+              -0.27244579915109857,
+              0.9445547175221363,
+              -0.18327485406240707,
+              0,
+              0.7990418204046185,
+              0.32822542708709657,
+              0.5037859051799352,
+              0,
+              10.891866775821164,
+              558.9916641603036,
+              7.585128952866919,
+              1
+            ],
+            "projection": [
+              1.4558389324297447,
+              0,
+              0,
+              0,
+              0,
+              2.588158102097324,
+              0,
+              0,
+              0,
+              0,
+              -1.0000129231604264,
+              -1,
+              0,
+              0,
+              -0.8400054277273792,
+              0
+            ]
+          },
+          "memory": {
+            "textures": 87,
+            "geometries": 241,
+            "heap": 439141831
+          },
+          "render": {
+            "calls": 201,
+            "triangles": 256912
+          },
+          "terrain": {
+            "built": 27,
+            "morphed": 22,
+            "tiles": 24,
+            "pending": 0,
+            "morphs": 0
+          }
+        },
+        "events": {
+          "fetch": [
+            "http://127.0.0.1:4195/assets/leknes-sentinel2-10m-BUjl3FvE.jpg"
+          ],
+          "decode": [
+            {
+              "id": 1,
+              "bytes": 1182734,
+              "type": "image/jpeg",
+              "width": 800,
+              "height": 800
+            }
+          ],
+          "close": []
+        },
+        "timingsMs": [
+          5.300000000046566,
+          6,
+          5
+        ]
+      },
+      {
+        "label": "high",
+        "capture": {
+          "ms": 4.699999999953434
+        },
+        "info": {
+          "photo": {
+            "model": "guarded N50 shared signed coastline",
+            "enabled": true,
+            "texture": [
+              4096,
+              3295
+            ],
+            "atlasBytes": 13496320,
+            "localReineDistance": {
+              "step": 10,
+              "atlasBytesAdded": 0,
+              "source": "Kartverket N50 Kystkontur"
+            },
+            "photoRegion": "leknes",
+            "photoSwitches": 0,
+            "photoTierSwitches": 1,
+            "photoLoading": false,
+            "photoNative": [
+              2400,
+              2400
+            ],
+            "photoTier": [
+              2400,
+              2400
+            ],
+            "photoAnisotropy": 1,
+            "photoGPUEstimatedBytes": 30720000,
+            "netSamplerChange": {
+              "terrain": 0,
+              "sea": -1
+            },
+            "packedDistanceBytes": 6589383,
+            "signedNibbleBytes": 5382000,
+            "gpuMaxFragmentSamplers": 32,
+            "collisionCorrections": 0,
+            "sourceConflicts": 0
+          },
+          "renderTier": "high",
+          "view": {
+            "mode": "chase",
+            "interior": false,
+            "verticalFov": 54,
+            "position": [
+              10.891866775821164,
+              558.9916641603036,
+              7.585128952866919
+            ]
+          },
+          "camera": {
+            "matrix": [
+              0.5360088206078263,
+              -0.009189919486609494,
+              -0.8441623597451126,
+              0,
+              -0.27244579915109857,
+              0.9445547175221363,
+              -0.18327485406240707,
+              0,
+              0.7990418204046185,
+              0.32822542708709657,
+              0.5037859051799352,
+              0,
+              10.891866775821164,
+              558.9916641603036,
+              7.585128952866919,
+              1
+            ],
+            "projection": [
+              1.4558389324297447,
+              0,
+              0,
+              0,
+              0,
+              2.588158102097324,
+              0,
+              0,
+              0,
+              0,
+              -1.0000129231604264,
+              -1,
+              0,
+              0,
+              -0.8400054277273792,
+              0
+            ]
+          },
+          "memory": {
+            "textures": 94,
+            "geometries": 280,
+            "heap": 450669497
+          },
+          "render": {
+            "calls": 197,
+            "triangles": 270775
+          },
+          "terrain": {
+            "built": 36,
+            "morphed": 37,
+            "tiles": 14,
+            "pending": 0,
+            "morphs": 0
+          }
+        },
+        "events": {
+          "fetch": [
+            "http://127.0.0.1:4195/assets/leknes-sentinel2-10m-BUjl3FvE.jpg"
+          ],
+          "decode": [
+            {
+              "id": 1,
+              "bytes": 1182734,
+              "type": "image/jpeg",
+              "width": 800,
+              "height": 800
+            },
+            {
+              "id": 2,
+              "bytes": 1182734,
+              "type": "image/jpeg",
+              "width": 2400,
+              "height": 2400
+            }
+          ],
+          "close": [
+            {
+              "id": 1,
+              "bytes": 1182734,
+              "type": "image/jpeg",
+              "width": 800,
+              "height": 800
+            }
+          ]
+        },
+        "timingsMs": [
+          6.100000000093132,
+          4.7999999998137355,
+          4.100000000093132
+        ]
+      }
+    ],
+    "errors": [],
+    "initial": {
+      "photo": {
+        "model": "guarded N50 shared signed coastline",
+        "enabled": true,
+        "texture": [
+          4096,
+          3295
+        ],
+        "atlasBytes": 13496320,
+        "localReineDistance": {
+          "step": 10,
+          "atlasBytesAdded": 0,
+          "source": "Kartverket N50 Kystkontur"
+        },
+        "photoRegion": "leknes",
+        "photoSwitches": 0,
+        "photoTierSwitches": 0,
+        "photoLoading": false,
+        "photoNative": [
+          2400,
+          2400
+        ],
+        "photoTier": [
+          800,
+          800
+        ],
+        "photoAnisotropy": 1,
+        "photoGPUEstimatedBytes": 3413334,
+        "netSamplerChange": {
+          "terrain": 0,
+          "sea": -1
+        },
+        "packedDistanceBytes": 6589383,
+        "signedNibbleBytes": 5382000,
+        "gpuMaxFragmentSamplers": 32,
+        "collisionCorrections": 0,
+        "sourceConflicts": 0
+      },
+      "events": {
+        "fetch": [
+          "http://127.0.0.1:4195/assets/leknes-sentinel2-10m-BUjl3FvE.jpg"
+        ],
+        "decode": [
+          {
+            "id": 1,
+            "bytes": 1182734,
+            "type": "image/jpeg",
+            "width": 800,
+            "height": 800
+          }
+        ],
+        "close": []
+      }
+    },
+    "pass": true
+  },
+  "candidate": {
+    "mode": "candidate",
+    "fixture": {
+      "east": 486288,
+      "north": 7569949,
+      "altitude": 550,
+      "heading": -0.9,
+      "pitch": -0.12
+    },
+    "captures": [
+      {
+        "label": "low",
+        "capture": {
+          "ms": 5.5
+        },
+        "info": {
+          "photo": {
+            "model": "guarded N50 shared signed coastline",
+            "enabled": true,
+            "texture": [
+              4096,
+              3295
+            ],
+            "atlasBytes": 13496320,
+            "localReineDistance": {
+              "step": 10,
+              "atlasBytesAdded": 0,
+              "source": "Kartverket N50 Kystkontur"
+            },
+            "photoRegion": "leknes",
+            "photoSwitches": 0,
+            "photoTierSwitches": 0,
+            "photoLoading": false,
+            "photoNative": [
+              2400,
+              2400
+            ],
+            "photoTier": [
+              800,
+              800
+            ],
+            "photoAnisotropy": 1,
+            "photoGPUEstimatedBytes": 3413334,
+            "netSamplerChange": {
+              "terrain": 0,
+              "sea": -1
+            },
+            "packedDistanceBytes": 6589383,
+            "signedNibbleBytes": 5382000,
+            "gpuMaxFragmentSamplers": 32,
+            "collisionCorrections": 0,
+            "sourceConflicts": 0
+          },
+          "renderTier": "low",
+          "view": {
+            "mode": "chase",
+            "interior": false,
+            "verticalFov": 54,
+            "position": [
+              10.891866775821164,
+              558.9916641603036,
+              7.585128952866919
+            ]
+          },
+          "camera": {
+            "matrix": [
+              0.5360088206078263,
+              -0.009189919486609494,
+              -0.8441623597451126,
+              0,
+              -0.27244579915109857,
+              0.9445547175221363,
+              -0.18327485406240707,
+              0,
+              0.7990418204046185,
+              0.32822542708709657,
+              0.5037859051799352,
+              0,
+              10.891866775821164,
+              558.9916641603036,
+              7.585128952866919,
+              1
+            ],
+            "projection": [
+              1.4558389324297447,
+              0,
+              0,
+              0,
+              0,
+              2.588158102097324,
+              0,
+              0,
+              0,
+              0,
+              -1.0000129231604264,
+              -1,
+              0,
+              0,
+              -0.8400054277273792,
+              0
+            ]
+          },
+          "memory": {
+            "textures": 87,
+            "geometries": 241,
+            "heap": 455620904
+          },
+          "render": {
+            "calls": 201,
+            "triangles": 256912
+          },
+          "terrain": {
+            "built": 27,
+            "morphed": 22,
+            "tiles": 24,
+            "pending": 0,
+            "morphs": 0
+          }
+        },
+        "events": {
+          "fetch": [
+            "http://127.0.0.1:4196/assets/leknes-sentinel2-10m-BUjl3FvE.jpg"
+          ],
+          "decode": [
+            {
+              "id": 1,
+              "bytes": 1182734,
+              "type": "image/jpeg",
+              "width": 800,
+              "height": 800
+            }
+          ],
+          "close": []
+        },
+        "timingsMs": [
+          5.400000000139698,
+          4.800000000046566,
+          5.400000000139698
+        ]
+      },
+      {
+        "label": "high",
+        "capture": {
+          "ms": 3.6000000000931323
+        },
+        "info": {
+          "photo": {
+            "model": "guarded N50 shared signed coastline",
+            "enabled": true,
+            "texture": [
+              4096,
+              3295
+            ],
+            "atlasBytes": 13496320,
+            "localReineDistance": {
+              "step": 10,
+              "atlasBytesAdded": 0,
+              "source": "Kartverket N50 Kystkontur"
+            },
+            "photoRegion": "helle",
+            "photoSwitches": 1,
+            "photoTierSwitches": 0,
+            "photoLoading": false,
+            "photoNative": [
+              1600,
+              1600
+            ],
+            "photoTier": [
+              1600,
+              1600
+            ],
+            "photoAnisotropy": 4,
+            "photoGPUEstimatedBytes": 13653334,
+            "netSamplerChange": {
+              "terrain": 0,
+              "sea": -1
+            },
+            "packedDistanceBytes": 6589383,
+            "signedNibbleBytes": 5382000,
+            "gpuMaxFragmentSamplers": 32,
+            "collisionCorrections": 0,
+            "sourceConflicts": 0
+          },
+          "renderTier": "high",
+          "view": {
+            "mode": "chase",
+            "interior": false,
+            "verticalFov": 54,
+            "position": [
+              10.891866775821164,
+              558.9916641603036,
+              7.585128952866919
+            ]
+          },
+          "camera": {
+            "matrix": [
+              0.5360088206078263,
+              -0.009189919486609494,
+              -0.8441623597451126,
+              0,
+              -0.27244579915109857,
+              0.9445547175221363,
+              -0.18327485406240707,
+              0,
+              0.7990418204046185,
+              0.32822542708709657,
+              0.5037859051799352,
+              0,
+              10.891866775821164,
+              558.9916641603036,
+              7.585128952866919,
+              1
+            ],
+            "projection": [
+              1.4558389324297447,
+              0,
+              0,
+              0,
+              0,
+              2.588158102097324,
+              0,
+              0,
+              0,
+              0,
+              -1.0000129231604264,
+              -1,
+              0,
+              0,
+              -0.8400054277273792,
+              0
+            ]
+          },
+          "memory": {
+            "textures": 94,
+            "geometries": 280,
+            "heap": 452804727
+          },
+          "render": {
+            "calls": 197,
+            "triangles": 270775
+          },
+          "terrain": {
+            "built": 36,
+            "morphed": 37,
+            "tiles": 14,
+            "pending": 0,
+            "morphs": 0
+          }
+        },
+        "events": {
+          "fetch": [
+            "http://127.0.0.1:4196/assets/leknes-sentinel2-10m-BUjl3FvE.jpg",
+            "http://127.0.0.1:4196/assets/helle-sentinel2-relief-BIZ-3Atx.webp"
+          ],
+          "decode": [
+            {
+              "id": 1,
+              "bytes": 1182734,
+              "type": "image/jpeg",
+              "width": 800,
+              "height": 800
+            },
+            {
+              "id": 2,
+              "bytes": 856402,
+              "type": "image/webp",
+              "width": 1600,
+              "height": 1600
+            }
+          ],
+          "close": [
+            {
+              "id": 1,
+              "bytes": 1182734,
+              "type": "image/jpeg",
+              "width": 800,
+              "height": 800
+            }
+          ]
+        },
+        "timingsMs": [
+          6.5,
+          4.400000000139698,
+          4.5
+        ]
+      }
+    ],
+    "errors": [],
+    "initial": {
+      "photo": {
+        "model": "guarded N50 shared signed coastline",
+        "enabled": true,
+        "texture": [
+          4096,
+          3295
+        ],
+        "atlasBytes": 13496320,
+        "localReineDistance": {
+          "step": 10,
+          "atlasBytesAdded": 0,
+          "source": "Kartverket N50 Kystkontur"
+        },
+        "photoRegion": "leknes",
+        "photoSwitches": 0,
+        "photoTierSwitches": 0,
+        "photoLoading": false,
+        "photoNative": [
+          2400,
+          2400
+        ],
+        "photoTier": [
+          800,
+          800
+        ],
+        "photoAnisotropy": 1,
+        "photoGPUEstimatedBytes": 3413334,
+        "netSamplerChange": {
+          "terrain": 0,
+          "sea": -1
+        },
+        "packedDistanceBytes": 6589383,
+        "signedNibbleBytes": 5382000,
+        "gpuMaxFragmentSamplers": 32,
+        "collisionCorrections": 0,
+        "sourceConflicts": 0
+      },
+      "events": {
+        "fetch": [
+          "http://127.0.0.1:4196/assets/leknes-sentinel2-10m-BUjl3FvE.jpg"
+        ],
+        "decode": [
+          {
+            "id": 1,
+            "bytes": 1182734,
+            "type": "image/jpeg",
+            "width": 800,
+            "height": 800
+          }
+        ],
+        "close": []
+      }
+    },
+    "pass": true
+  },
+  "comparisons": [
+    {
+      "tier": "low",
+      "pixelShape": [
+        518,
+        921,
+        3
+      ],
+      "cameraExact": true,
+      "terrainExact": true,
+      "renderCountersExact": true,
+      "textureCountEqual": true,
+      "changedPixels": 0,
+      "mae": 0,
+      "maximumChannelDifference": 0,
+      "baselineSHA256": "20ed0a5aff085a87d8521d11a6e60d5678548dbb95cb5502f338463fbe703352",
+      "candidateSHA256": "20ed0a5aff085a87d8521d11a6e60d5678548dbb95cb5502f338463fbe703352"
+    },
+    {
+      "tier": "high",
+      "pixelShape": [
+        518,
+        921,
+        3
+      ],
+      "cameraExact": true,
+      "terrainExact": true,
+      "renderCountersExact": true,
+      "textureCountEqual": true,
+      "changedPixels": 339607,
+      "mae": 4.586317122147741,
+      "maximumChannelDifference": 59,
+      "baselineSHA256": "f202e16fb00adb953cf951cc1bcbe9e01811592ed199bab530d3a6439cfd2a83",
+      "candidateSHA256": "bca28ab9927c591dac0f550b82263b70318c29fa19a0bf299e75665a9312908e"
+    }
+  ],
+  "montageLibraryId": "libfile_46f8fe376ec4819192b4774e80dcb20d",
+  "notes": "Low PNG byte-identical. High intentional photo enhancement, same measured geometry/camera/render draws/texture count. One Helle fetch only after explicit High. Estimated active photo RGBA+mips 30,720,000 -> 13,653,334 B, reduction 17,066,666 B; no claim for total GPU heap or physical FPS. High visual improvement modest: sharper real rock/land colour, still stylized. No changes to physics or water."
+}
