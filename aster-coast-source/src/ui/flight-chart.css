@@ -3,7 +3,7 @@ body[data-running=true] .flight-chart{display:block}
 .flight-chart button{min-height:44px;min-width:44px;pointer-events:auto;background:#152933e8}
 .chart-body{pointer-events:auto;width:min(192px,29vw);max-width:192px;background:#10232eea;padding:5px;margin-top:4px;border:1px solid #617b89;display:grid;grid-template-columns:repeat(2,minmax(44px,1fr));gap:4px;border-radius:3px}
 .chart-body>button{min-width:44px;min-height:44px;padding:3px 2px;font:700 9px ui-monospace,monospace;white-space:nowrap}
-.chart-body canvas{grid-column:1/-1;width:100%;height:auto;display:block;image-rendering:pixelated;border:1px solid #6b8a96}
+.chart-body canvas{grid-column:1/-1;width:100%;height:auto;display:block;image-rendering:auto;border:1px solid #6b8a96}
 .chart-body .chart-scale{grid-column:1/-1;font:700 9px ui-monospace,monospace;color:#c5dbe2;text-align:center}
 body:has(.flight-chart [aria-expanded=true]) .story-cue{display:none}
 @media(max-height:430px){.chart-body{width:clamp(100px,21vw,152px)}.chart-body button{min-height:44px}}
