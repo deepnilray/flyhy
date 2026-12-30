@@ -275,13 +275,13 @@ export function createCampaignEngine(world) {
         "harbour",
         "The light at the quay",
         "The Skrova community",
-        "The hall is nearly ready. An extension cable and the celebration boxes are still in Leknes. Make the outward collection, then bring the visiting friends and last boxes back to Helle.",
-        "The last ferry ties up at Skrova. The pump hums. In the hall, someone has pinned a yellow-winged aeroplane beside the post list. Ingrid sends a photograph of next week\u2019s roster. This time your name is in ink.",
+        "A regional medical transfer is authorized after patients are brought ashore from Skrova. Carry the patients under medical-team care to Leknes, then return replacement supplies and the support team to Helle.",
+        "Several weeks later, Skrova residents return after safety checks and repairs. Anders is recovering and Henrik’s mother is home. The hall lamp is on, Nora’s drawing hangs beside the post list, and Ingrid puts your name in ink.",
         [
           legDefinition(
             "airport",
             "leknes",
-            "Harbour-hall equipment collection",
+            "Authorized medical transfer to Leknes",
             "prop",
             "maritime",
             "day",
@@ -290,31 +290,33 @@ export function createCampaignEngine(world) {
             {
               dispatcher: "Ingrid",
               story:
-                "Ingrid has drawn a line through every item except two: cable, boxes. The drawing with the yellow wings is still beside your flight notes. The last outward collection is ready.",
+                "The response coordinators have assessed and authorized the transfer. Medical staff account for the patients and equipment, and alternatives remain available.",
               arrival:
-                "Cable and boxes checked. Ingrid has the return passengers ready. One more empty line in the log.",
+                "Medical staff receive the patients at Leknes for onward care at Gravdal. Replacement supplies and the support team are ready for Helle.",
               dispatch:
-                "\u201CCable. Boxes. Then back here. Your list is shorter than mine.\u201D",
-              decision: "Henningsv\xE6r is optional; the pickup takes priority.",
-              via: "Henningsv\xE6r logged. Ingrid\u2019s first two boxes are crossed out.",
-              direct: "Cable and boxes collected. Two lines crossed out; one left.",
+                "“We are waiting for the authorized transfer.”",
+              decision: "Henningsvær is optional; the medical transfer takes priority.",
+              via: "Henningsvær logged. The medical team receives the patients at Leknes.",
+              direct: "Direct transfer. Medical staff receive the patients at Leknes.",
             },
           ),
           legDefinition(
             "leknes",
             "airport",
-            "Visiting friends and the final harbour boxes",
+            "Replacement supplies and regional support team",
             "jet",
             "clear",
             "golden",
             [1],
             !1,
             {
-              dispatcher: "Marta",
+              dispatcher: "Elias",
               story:
-                "Marta calls from Skrova. The lamp works, the coffee is boiling, and the ferry crew is ready at Helle. Liv and the visiting friends have taken their seats. Eirik has the last receipt.",
+                "The medical team has taken the patients onward under their care. Replacement supplies and a support team need to return to Helle.",
+              arrival:
+                "Replacement supplies and the support team return to Helle. The regional response continues; the recorded decisions and times are signed.",
               dispatch:
-                "\u201CI put your cup out. It\u2019ll still be there when you come.\u201D",
+                "“Whatever happens, we report exactly what happened.”",
               decision:
                 "Log Svolv\xE6r if conditions allow, or fly directly home to Helle. There is no reward for risking the arrival.",
               via: "Svolv\xE6r goes into the logbook beside your eighth receipt.",
@@ -531,10 +533,10 @@ export function createCampaignEngine(world) {
           "Forty-seven. Good. I\u2019m not taking that thing apart a third time.",
         ],
         "harbour-1": [
-          "Ingrid",
-          "Cable, boxes, checked. I\u2019ve one line left on the entire sheet.",
+          "Response coordinator",
+          "Medical staff received the patients at Leknes for onward care at Gravdal.",
         ],
-        "harbour-2": ["Eirik", "There you are. Eight receipts. You can put your pen down."],
+        "harbour-2": ["Ingrid", "The record states the waits, alternatives, decisions and actual times. Sign it."],
       },
       [m, b] = l[t.id] || ["Operations", c],
       T = (i && (i.optionalWaypoints?.length ? o.via : o.direct)) || "",
