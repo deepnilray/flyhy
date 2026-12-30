@@ -2,7 +2,6 @@
 // One source classification, used by both terrain and sea materials; no
 // duplicate renderer, no replacement mesh, no DEM or physics mutation.
 import * as T from '../../source-v19/vendor/three.module.min.js';
-import {releaseCoastalDistanceSources,restoreCoastalDistanceSources} from '../../source-v19/coastal-water.js';
 import {FRAME,toProjected} from './world-frame.js';
 const G=Object.freeze({width:2760,height:2000,minE:415200,maxN:7588200,step:30,size:5520000});
 const L=Object.freeze({width:2280,height:2300,minE:439000,maxN:7558100,step:5,size:5244000});
@@ -144,7 +143,7 @@ export function specializeInlandLakeDistance(shader){
  if(/\buCoastDistance\b|\buWestCoastDistance\b|\bcoastDistanceMeters\b/.test(out))throw Error('Unexpected inland coast sampler use');
  return out;
 }
-export function installCoastalRenderContract(view,prepared,terrain,{enabled=true,releaseLegacyDistance=new URLSearchParams(globalThis.location?.search||'').get('coastDistanceRelease')==='on'}={}){
+export function installCoastalRenderContract(view,prepared,terrain,{enabled=true,releaseLegacyDistance=new URLSearchParams(globalThis.location?.search||'').get('coastDistanceRelease')==='on',legacyDistanceOwnership=null}={}){
  const max=view.renderer.capabilities.maxTextureSize;
  // One R8 texture places both original distance maps into separate
  // rectangles, then packs confidence nibbles in the remaining rows.
@@ -322,7 +321,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
   sea.fragmentShader=replaceChecked(sea.fragmentShader,'vec3 foamTint=vec3(.70,.79,.83)*surfaceDiffuse;',`whitewater*=mix(1.,.16,reineDistanceGate(p)*(1.-smoothstep(.12,.60,uWetness+uRainRate*.25))*(1.-lake));
   vec3 foamTint=vec3(.70,.79,.83)*surfaceDiffuse;`);
   sea.needsUpdate=true;
-  if(releaseLegacyDistance&&view.lakes?.traverse){
+  if(releaseLegacyDistance&&legacyDistanceOwnership&&view.lakes?.traverse){
    // No other shaders in the current atmo/terrain integration use the
    // legacy coast samplers. Inland materials share one immutable lake
    // uniform; retain originals on any unrecognized source configuration.
@@ -332,7 +331,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
     if(plans.length){
      lakeRestores=plans;
      for(const plan of plans){plan.m.fragmentShader=plan.shader;plan.m.needsUpdate=true;}
-     releasedDistanceBytes=releaseCoastalDistanceSources(eastTexture,westTexture);
+     releasedDistanceBytes=legacyDistanceOwnership.release(eastTexture,westTexture);
      if(releasedDistanceBytes===distanceBytes)east=west=eastTexture=westTexture=null;
      else {for(const plan of lakeRestores){plan.m.fragmentShader=plan.original;plan.m.needsUpdate=true;}lakeRestores=[];}
     }
@@ -364,7 +363,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
    // A terminal renderer teardown does not need dead source textures.
    // For the optional nonterminal restoration, rehydrate exact source
    // bytes first, then restore original shaders; await the returned promise.
-   if(releasedDistanceBytes&&!terminal)return restoreCoastalDistanceSources().then(finish,error=>{disposed=false;photoDisposed=false;throw error;});
+   if(releasedDistanceBytes&&!terminal)return legacyDistanceOwnership.restore().then(finish,error=>{disposed=false;photoDisposed=false;throw error;});
    finish();
   }
  });
