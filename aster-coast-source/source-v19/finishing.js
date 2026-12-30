@@ -1,3 +1,4 @@
+import {createWholeTerrainBoxCull} from './whole-terrain-box-cull.js';
 // Optional selective HDR finishing, original code for Flyhy.
 // A high-end pass only: direct rendering retained on low/mobile/software and any
 // unsupported or over-budget device.  All samples are linear until final ACES & sRGB.
@@ -359,6 +360,7 @@ export function installFinishing(renderer,{scene,getState,advanced=null}){
     return '';
   }
   const forwardCull=createForwardTerrainCull(scene.userData.visibilityTerrain);
+  const wholeBoxCull=createWholeTerrainBoxCull(scene.userData.visibilityTerrain),wholeBoxEnabled=screenQuery.get('wholeSectorBox')==='on';
   // Stable original sector buffers remain authoritative on all devices.
   // Index-buffer swapping is experimental and must be explicitly enabled.
   const forwardCullEnabled=new URLSearchParams(location.search).get('forwardCull')==='on';
@@ -368,7 +370,9 @@ export function installFinishing(renderer,{scene,getState,advanced=null}){
     if(resources)cleanup();ssr.disable('direct/low path');contactAO.disable(reason);smaa.disable();visibilityHints.disable();skinPost.disable(reason);stats.skinScatter=skinPost.info();advanced?.disable();fogPost?.disable();mist?.setPostActive(false);havePose=false;stats.ultra=false;stats.depth=false;stats.effects=[];
     // Direct Low only; offscreen calls bypass this wrapper. Reflections/GI and
     // all shadow casters retain original visibility. No view-quality change.
-    forwardCull.run(cam,()=>baseRender(sc,cam),forwardCullEnabled&&s.detail==='low'&&s.mode==='cockpit'&&!s.photo);
+    const lowMain=s.detail==='low'&&s.mode==='cockpit'&&!s.photo;
+    wholeBoxCull.run(cam,()=>forwardCull.run(cam,()=>baseRender(sc,cam),forwardCullEnabled&&lowMain),wholeBoxEnabled&&lowMain&&!forwardCullEnabled);
+    stats.wholeBoxCull=wholeBoxCull.info();
     stats.forwardCull=forwardCull.info();
     stats.sceneDraws=renderer.info.render.calls;stats.sceneTriangles=renderer.info.render.triangles;
   }
