@@ -23,21 +23,23 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const recoverFinale=()=>recoverLegacyEpilogue(history,store.state,engine.legs.length);recoverFinale();
  const journal=createJournal({placeCount:flight.points().length,storage:local,onNotice:notice});
  const $=id=>root.getElementById(id);
- // Lazily create a small independent loading status. The movie and offline
- // dialogue have already closed before it is ever shown.
+ // Reuse the approved, already loaded boot cinema. No new artwork,
+ // fonts, animations or effects; only real sortie preparation status.
  let launchPanel=null,launchStatus=null,launchMenu=null,launchMenuInert=false;
  function launchProgress(message){
   if(!root.createElement||!root.body)return;
   if(!launchPanel){
-   launchPanel=root.createElement('section');launchPanel.className='sortie-readiness';launchPanel.hidden=true;launchPanel.setAttribute('role','status');launchPanel.setAttribute('aria-live','polite');
-   const mark=root.createElement('span');mark.className='sortie-readiness-mark';mark.textContent='ASTER COAST · DEPARTURE';
-   const title=root.createElement('h2');title.textContent='Preparing your flight';
-   launchStatus=root.createElement('p');launchPanel.append(mark,title,launchStatus);root.body.append(launchPanel);
+   launchPanel=$('loading');launchStatus=$('loading-text');
+   if(!launchPanel||!launchStatus)return;
+   launchMenu=root.querySelector?.('.launch');if(launchMenu){launchMenuInert=!!launchMenu.inert;launchMenu.inert=true}
+   launchPanel.dataset.sortieReadiness='true';launchPanel.hidden=false;
   }
-  if(launchPanel.hidden){launchMenu=root.querySelector?.('.launch');if(launchMenu){launchMenuInert=!!launchMenu.inert;launchMenu.inert=true}launchPanel.hidden=false}
   launchStatus.textContent=message;
  }
- function closeLaunchProgress(){if(launchPanel)launchPanel.hidden=true;if(launchMenu){launchMenu.inert=launchMenuInert;launchMenu=null}}
+ function closeLaunchProgress(){
+  if(launchPanel){delete launchPanel.dataset.sortieReadiness;if($('retry')?.hidden!==false)launchPanel.hidden=true;launchPanel=null;launchStatus=null}
+  if(launchMenu){launchMenu.inert=launchMenuInert;launchMenu=null}
+ }
  const paintProgress=()=>!launchPanel?Promise.resolve():new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);resolve()};const timer=setTimeout(finish,40);globalThis.requestAnimationFrame?.(()=>setTimeout(finish,0))});
 
  const mode=()=>$('flight-mode').value;

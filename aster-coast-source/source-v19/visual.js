@@ -1,3 +1,4 @@
+export {prepareOsmSource,releaseOsmSource} from './lofoten-osm-data.js';
 import {createCampaignApron} from './campaign-apron.js';
 import {terrainProfile,installEmergencyTerrain} from './terrain-compat.js';
 import {makeQuarterCloudPass} from './cloud-quarter.js';

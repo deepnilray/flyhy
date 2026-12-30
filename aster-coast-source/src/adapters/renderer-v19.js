@@ -12,7 +12,7 @@ async function readRows(baseURL){
 export async function createRenderer({canvas,state,terrain,baseURL=document.baseURI,onLost=()=>{},settings={}}){
  if(!terrain.terrainInfo().verified)throw Error('Finalize terrain before visual allocation');
  bindRenderTerrain({rawHeight:terrain.rawHeight,mappedSurface:terrain.mappedSurface,detailResolution:terrain.detailResolution});
- const [{installTerrainErrorRows},{WebGLView},{loadFlyhyAssets},{prepareTerrainPhotoMaterials}]=await Promise.all([
+ const [{installTerrainErrorRows},{WebGLView,prepareOsmSource,releaseOsmSource},{loadFlyhyAssets},{prepareTerrainPhotoMaterials}]=await Promise.all([
   import('../../source-v19/terrain-stream.js'),import('../../source-v19/visual.js'),import('../../source-v19/flyhy-assets.js'),import('../../source-v19/terrain-photo-materials.js')
  ]);
  installTerrainErrorRows(await readRows(baseURL));
@@ -22,7 +22,10 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  const [assets,coastData]=await Promise.all([loadFlyhyAssets(state.aircraft),prepareCoastalRenderContract({quality:startingTier,position:state}),prepareTerrainPhotoMaterials()]);
  // Initialize camera, terrain and effects without submitting the not-yet-authoritative hidden frame.
  // The first presentation below occurs only after installing the measured coast/photo shaders.
- const view=new WebGLView(canvas,state,{...DEFAULTS,...settings,initialDetail:startingTier},assets,{deferFirstPresentation:true});
+ // All OSM readers build derived scenery, guards and mapped apron synchronously.
+ await prepareOsmSource();
+ let view;
+ try{view=new WebGLView(canvas,state,{...DEFAULTS,...settings,initialDetail:startingTier},assets,{deferFirstPresentation:true});}finally{releaseOsmSource();}
  const quality=auto?createAdaptiveQuality(deviceQualityPolicy({...signals,software:view.software})):null;
  let lastDrawTime=null;
  const coast=installCoastalRenderContract(view,coastData,terrain);

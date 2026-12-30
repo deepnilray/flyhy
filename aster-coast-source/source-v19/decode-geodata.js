@@ -1,1 +1,10 @@
-export async function decodeGeoJSON(b64){const a=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream("gzip"))).text());}
+// Exact atob semantics, direct typed-array population without per-byte map callback.
+export function decodeGeoBytes(b64){
+ const text=atob(b64),bytes=new Uint8Array(text.length);
+ for(let i=0;i<text.length;i++)bytes[i]=text.charCodeAt(i);
+ return bytes;
+}
+export async function decodeGeoJSON(b64){
+ const a=decodeGeoBytes(b64);
+ return JSON.parse(await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+}
