@@ -215,7 +215,7 @@ export function createInput(root=document,{target=window,onAction=()=>{},profile
  // Queue latest target even if the touch begins and ends before a physics tick.
  for(const el of levers){
   const clamp=v=>Math.max(0,Math.min(1,v));
-  const set=(v,owner=null)=>{throttleTarget=clamp(v);throttleOwner=owner;powerEdges.length=0;el.style.setProperty('--lever-request',String(throttleTarget));};
+  const set=(v,owner=null)=>{throttleTarget=clamp(v);throttleOwner=owner;el.style.setProperty('--lever-request',String(throttleTarget));};
   const value=e=>{const b=el.getBoundingClientRect();return (b.bottom-e.clientY)/Math.max(1,b.height)};
   on(el,'pointerdown',e=>{
    if(e.button!==0||throttlePointers.size)return;e.preventDefault();
