@@ -303,6 +303,49 @@ export function makeCockpit(){let group=new T.Group(),{mesh,tube,sphere}=builder
  // Original transparent windscreen with physical sky reflection, no refraction pass.
  const windshield=new T.BufferGeometry(),wp=[],wi=[];for(let j=0;j<=12;j++){let u=j/12;for(let i=0;i<=16;i++){let t=i/16,x=(t-.5)*(.86-.04*u),y=.81+u*(.60+.13*Math.sin(t*Math.PI)),z=-1.1+.61*u;wp.push(x,y,z);}}for(let j=0;j<12;j++)for(let i=0;i<16;i++){let a=j*17+i,b=a+17;wi.push(a,a+1,b,a+1,b+1,b);}windshield.setAttribute('position',new T.Float32BufferAttribute(wp,3));windshield.setIndex(wi);let wu=[];for(let j=0;j<=12;j++)for(let i=0;i<=16;i++)wu.push(i/16,j/12);windshield.setAttribute('uv',new T.Float32BufferAttribute(wu,2));windshield.computeVertexNormals();const wind=mesh(windshield,new T.MeshPhysicalMaterial({color:0xa6c0cc,roughness:.07,metalness:0,clearcoat:.05,clearcoatRoughness:.16,transparent:true,opacity:.065,depthWrite:false,side:T.DoubleSide,envMapIntensity:.7,...componentMaps('glass',.025)}));wind.renderOrder=5;
  
+// Original cockpit construction detail. Layered recessed gauge hardware,
+// seat/sidewall padding and trim follow the existing AC-07 geometry; keep the
+// sightline and all original instrument faces/needle pivots untouched.
+const detail=new T.Group();detail.name='AC07 interior detailing';const db=builder(detail);
+const padded=std(0x343532,.90,0,componentMaps('leather',.20));
+for(let side of [-1,1]){
+ // Sidewall leather panel and rounded sill terminate at the actual A pillar.
+ db.mesh(new T.BoxGeometry(.025,.22,.66),padded,[side*.435,.60,-.43]);
+ db.tube([side*.432,.721,-.74],[side*.432,.721,-.10],.012,padded);
+ db.tube([side*.425,.828,-1.08],[side*.405,1.375,-.49],.009,dark);
+ // Low side seat bolster and seam stay below the window and the pilot eye.
+ db.mesh(new T.CapsuleGeometry(.042,.37,3,8),padded,[side*.36,.31,-.15]).rotation.x=Math.PI/2;
+ db.tube([side*.357,.354,-.34],[side*.357,.354,.04],.006,trim);
+ for(let y of [.55,.90]){const screw=db.mesh(new T.CylinderGeometry(.009,.009,.004,10),trim,[side*.405,y,-.895]);screw.rotation.x=Math.PI/2;}
+}
+// Behind the existing rim: concentric lip, lower bezel recess and two
+// restrained attachment screws. No opaque geometry crosses the glass dial.
+for(let x of [-.30,0,.30]){
+ db.mesh(new T.TorusGeometry(.109,.0035,5,32),dark,[x,.83,-.914]);
+ for(let a of [Math.PI*1.25,Math.PI*1.75]){
+  const screw=db.mesh(new T.CylinderGeometry(.005,.005,.003,8),trim,[x+Math.cos(a)*.121,.83+Math.sin(a)*.121,-.897]);screw.rotation.x=Math.PI/2;
+ }
+}
+// Upper trim follows the existing canopy arch; it does not create a new
+// projection into the windscreen. Main arch and windshield stay unchanged.
+const innerArch=new T.CatmullRomCurve3([new T.Vector3(-.405,1.378,-.482),new T.Vector3(-.21,1.494,-.492),new T.Vector3(0,1.534,-.492),new T.Vector3(.21,1.494,-.492),new T.Vector3(.405,1.378,-.482)]);
+db.mesh(new T.TubeGeometry(innerArch,24,.006,5,false),dark);
+// Two small usable-state indicators in the unused strip between gauges and
+// the existing electronic readout. No new flight controls or opaque dials.
+// Physical flap slider follows actual flap position; trim wheel follows the
+// current trim state. Both sit wholly below the three gauge faces.
+const switchBase=std(0x151e20,.86),switchMetal=trim,switchIvory=cream;
+const flapX=-.19,flapY=.695;
+db.mesh(new T.BoxGeometry(.122,.025,.011),switchBase,[flapX,flapY,-.909]);
+db.mesh(new T.BoxGeometry(.092,.003,.003),switchMetal,[flapX,flapY,-.901]);
+for(let dx of [-.045,0,.045])db.mesh(new T.BoxGeometry(.002,.008,.003),switchIvory,[flapX+dx,flapY-.008,-.900]);
+const flapIndicator=new T.Group();flapIndicator.name='AC07 actual flap position';const fb=builder(flapIndicator);fb.mesh(new T.BoxGeometry(.011,.009,.023),switchMetal);fb.mesh(new T.BoxGeometry(.017,.015,.009),switchIvory,[0,0,.013]);flapIndicator.position.set(flapX-.044,flapY,-.897);detail.add(flapIndicator);
+const trimX=.218,trimY=.695;
+db.mesh(new T.TorusGeometry(.018,.003,5,24),switchMetal,[trimX,trimY,-.902]);
+const trimIndicator=new T.Group();trimIndicator.name='AC07 actual trim position';const tb=builder(trimIndicator);tb.mesh(new T.CylinderGeometry(.014,.014,.012,12),switchBase).rotation.x=Math.PI/2;tb.mesh(new T.BoxGeometry(.003,.011,.003),switchIvory,[0,.006,.008]);trimIndicator.position.set(trimX,trimY,-.896);detail.add(trimIndicator);
+// The status-panel fasteners are outside its visible 0.74m face.
+for(const side of [-1,1]){const screw=db.mesh(new T.CylinderGeometry(.006,.006,.003,10),trim,[side*.386,.59,-.897]);screw.rotation.x=Math.PI/2;}
+merge(detail);group.add(detail);
 let rotor=makeRotor();rotor.position.set(0,.20,-4.06);group.add(rotor);
 let control=new T.Group(),cb=builder(control),sleeve=std(0x39413d,.94,0,componentMaps('cloth',.24)),cuff=std(0x282e2c,.94,0,componentMaps('cloth',.23)),hand=std(0x454843,.56,0,componentMaps('leather',.25)),grip=std(0x232b30,.76,0,componentMaps('rubber',.20));
 cb.tube([0,.37,-.43],[0,.64,-.50],.035,grip);cb.tube([-.20,.64,-.50],[.20,.64,-.50],.027,grip);
@@ -325,4 +368,4 @@ group.add(control);
 let needles=[];function gauge(x,y,r,label){let z=-.915;mesh(new T.TorusGeometry(r,.011,8,40),trim,[x,y,z]);mesh(new T.CircleGeometry(r-.008,40),black,[x,y,z+.002]);let c=document.createElement('canvas');c.width=c.height=192;let d=c.getContext('2d');d.scale(1.5,1.5);d.fillStyle='#e8e2cf';d.strokeStyle='#ddddc9';d.lineWidth=1.5;d.textAlign='center';d.font='bold 11px Arial';d.fillText(label==='ALT'?'ALT kft':label,64,89);for(let j=0;j<=12;j++){let a=-Math.PI*.75+j/12*Math.PI*1.5,sx=64+Math.sin(a)*49,sy=64-Math.cos(a)*49,rr=j%2===0?40:44;d.beginPath();d.moveTo(sx,sy);d.lineTo(64+Math.sin(a)*rr,64-Math.cos(a)*rr);d.stroke();if(j%3===0){d.font='bold 9px Arial';let value=label==='KTS'?Math.round(j/12*220):label==='ALT'?Math.round(j/12*20):[-5,-2.5,0,2.5,5][j/3];d.fillText(String(value),64+Math.sin(a)*32,67-Math.cos(a)*32)}}if(label==='KTS'){d.strokeStyle='#638874';d.lineWidth=3;d.beginPath();d.arc(64,64,49,-Math.PI*.56,Math.PI*.16);d.stroke()}let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;mesh(new T.PlaneGeometry(r*1.91,r*1.91),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}),[x,y,z+.006]);let needle=new T.Group();needle.position.set(x,y,z+.010);group.add(needle);let tip=new T.Mesh(new T.BoxGeometry(.009,r*.72,.006),cream);tip.position.y=r*.30;needle.add(tip);needles.push(needle)}
 gauge(-.30,.83,.102,'KTS');gauge(0,.83,.102,'ALT');gauge(.30,.83,.102,'V/S');
  // Thin instrument captions sharing one generated canvas, with placard and status labels.
- const cap=document.createElement('canvas');cap.width=512;cap.height=64;const tx=cap.getContext('2d');tx.textAlign='center';tx.fillStyle='#d9d9c9';tx.font='bold 22px monospace';tx.fillText('AC-07  •  FLIGHT SYSTEMS',256,23);tx.font='15px monospace';tx.fillStyle='#92a1a4';tx.fillText('AIR SPEED         ALTITUDE        VERTICAL SPEED',256,52);const ct=new T.CanvasTexture(cap);ct.colorSpace=T.SRGBColorSpace;mesh(new T.PlaneGeometry(.78,.087),new T.MeshBasicMaterial({map:ct,transparent:true,depthWrite:false}),[0,.961,-.903]);let c=document.createElement('canvas');c.width=512;c.height=108;let d=c.getContext('2d'),tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;mesh(new T.PlaneGeometry(.74,.145),new T.MeshBasicMaterial({map:tex}),[0,.59,-.895]);let last='';function update(f,dt){updateRotor(rotor,f,dt);control.rotation.z=(f.controlRoll||0)*.19;control.rotation.x=(f.controlPitch||0)*.12;control.position.y=Math.sin((f.propPhase||0)*2)*.00085*clamp((f.rpm||0)/1000,0,1);const m=f.instrumentReadout||{speedKind:'TAS',speedKnots:f.speed*1.943844,altitudeFeet:f.y*3.28084,verticalFpm:f.vertical*196.8504,headingDeg:(f.heading*180/Math.PI+12.47+360)%360};needles[0].rotation.z=analogNeedle(m.speedKnots,0,220);needles[1].rotation.z=analogNeedle(m.altitudeFeet,0,20000);needles[2].rotation.z=analogNeedle(m.verticalFpm,-5000,5000);let a=[Math.round(m.speedKnots),Math.round(m.altitudeFeet),Math.round(m.headingDeg)%360],str=m.speedKind+'|'+a.join('|');if(str===last)return;last=str;d.fillStyle='#122a2b';d.fillRect(0,0,512,108);d.font='600 20px monospace';d.fillStyle='#a8c7b8';[m.speedKind+' KT','ALT FT','HDG'].forEach((x,i)=>d.fillText(x,[23,177,377][i],29));d.font='bold 39px monospace';d.fillStyle='#f0e1a1';a.forEach((x,i)=>d.fillText(String(x),[23,177,377][i],78));tex.needsUpdate=true}merge(group);return{group,update}}
+ const cap=document.createElement('canvas');cap.width=512;cap.height=64;const tx=cap.getContext('2d');tx.textAlign='center';tx.fillStyle='#d9d9c9';tx.font='bold 22px monospace';tx.fillText('AC-07  •  FLIGHT SYSTEMS',256,23);tx.font='15px monospace';tx.fillStyle='#92a1a4';tx.fillText('AIR SPEED         ALTITUDE        VERTICAL SPEED',256,52);const ct=new T.CanvasTexture(cap);ct.colorSpace=T.SRGBColorSpace;mesh(new T.PlaneGeometry(.78,.087),new T.MeshBasicMaterial({map:ct,transparent:true,depthWrite:false}),[0,.961,-.903]);let c=document.createElement('canvas');c.width=512;c.height=108;let d=c.getContext('2d'),tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;mesh(new T.PlaneGeometry(.74,.145),new T.MeshBasicMaterial({map:tex}),[0,.59,-.895]);let last='';function update(f,dt){updateRotor(rotor,f,dt);flapIndicator.position.x=flapX-.044+.088*clamp(Number(f.flaps)||0,0,1);const trimPosition=f.fdmModel==='ac07-jsbsim'?(Number(f.trimNorm)||0)/.6:(Number(f.trimAlpha)||0)/.12;trimIndicator.rotation.z=-clamp(trimPosition,-1,1)*Math.PI*.75;control.rotation.z=(f.controlRoll||0)*.19;control.rotation.x=(f.controlPitch||0)*.12;control.position.y=Math.sin((f.propPhase||0)*2)*.00085*clamp((f.rpm||0)/1000,0,1);const m=f.instrumentReadout||{speedKind:'TAS',speedKnots:f.speed*1.943844,altitudeFeet:f.y*3.28084,verticalFpm:f.vertical*196.8504,headingDeg:(f.heading*180/Math.PI+12.47+360)%360};needles[0].rotation.z=analogNeedle(m.speedKnots,0,220);needles[1].rotation.z=analogNeedle(m.altitudeFeet,0,20000);needles[2].rotation.z=analogNeedle(m.verticalFpm,-5000,5000);let a=[Math.round(m.speedKnots),Math.round(m.altitudeFeet),Math.round(m.headingDeg)%360],str=m.speedKind+'|'+a.join('|');if(str===last)return;last=str;d.fillStyle='#122a2b';d.fillRect(0,0,512,108);d.font='600 20px monospace';d.fillStyle='#a8c7b8';[m.speedKind+' KT','ALT FT','HDG'].forEach((x,i)=>d.fillText(x,[23,177,377][i],29));d.font='bold 39px monospace';d.fillStyle='#f0e1a1';a.forEach((x,i)=>d.fillText(String(x),[23,177,377][i],78));tex.needsUpdate=true}merge(group);return{group,update}}
