@@ -1,0 +1,784 @@
+{
+  "kind": "baseline",
+  "tier": "low",
+  "errors": [],
+  "captures": [
+    {
+      "warmCount": 64,
+      "sha": "07217645bcbcfd3a459fc3e1c08abae7783d649ab39dc9cec5b192a131f6827e",
+      "camera": {
+        "matrix": [
+          0.3929576554588259,
+          0.0006893478470341562,
+          -0.9195563092143128,
+          0,
+          0.022874135724016226,
+          0.999682956144226,
+          0.01052431041070228,
+          0,
+          0.9192720244471612,
+          -0.025169664167154097,
+          0.3928173024123691,
+          0,
+          -1099.8297654807438,
+          361.1847459955087,
+          3000.0736351437854,
+          1
+        ],
+        "projection": [
+          0.7115489761702456,
+          0,
+          0,
+          0,
+          0,
+          1.539864963814583,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "pose": [
+        -1100.0000000003106,
+        359.9999999998838,
+        3000.0000000013697,
+        0.07180514568438501,
+        0.0006911288594250163,
+        -1.1670000252378865,
+        48.1521487009659,
+        0
+      ],
+      "detail": "low",
+      "skyline": {
+        "active": true,
+        "reason": "ready",
+        "alpha": 0.713,
+        "panoramas": 3,
+        "storedPixels": 7505,
+        "terrainSamples": 24164,
+        "resolution": [
+          960,
+          192
+        ],
+        "distances": [
+          [
+            14500,
+            24000
+          ],
+          [
+            24000,
+            36500
+          ],
+          [
+            36500,
+            58000
+          ]
+        ],
+        "eligibleSectors": 81,
+        "built": 1,
+        "progress": 0,
+        "bakeMs": 62.6999999997206,
+        "elapsedMs": 4937,
+        "workMs": 0,
+        "curvature": true,
+        "curvatureDrop40km": 125.5688110178093,
+        "collisionUnchanged": true
+      },
+      "coverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 1306,
+        "baseVisible": 99,
+        "baseTriangles": 416960,
+        "masked": 6,
+        "activeVisible": 6,
+        "activeTriangles": 10496,
+        "liveDetail": 11,
+        "pending": 0,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 4194304,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "projected-dem-error",
+          "targetPx": 5.6,
+          "peakSelectedErrorPx": 6.5,
+          "visibleAboveTarget": 0,
+          "recentKept": 0,
+          "enhanced128Tiles": 0,
+          "pixelScale": 300,
+          "visibleCandidates": 29,
+          "refinedVisible": 4,
+          "peakBaseErrorPx": 14.9,
+          "baseKept": 16,
+          "expandedDetail": 2,
+          "requestedTriangles": 22016,
+          "triangleBudget": 44000,
+          "candidates": 4
+        },
+        "built": 11,
+        "reused": 0,
+        "morphs": 0,
+        "morphCount": 4,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 33,
+          "maxGap": 0,
+          "visibleGap": 0,
+          "ms": 0.4,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "render": {
+        "calls": 220,
+        "triangles": 522504
+      },
+      "memory": {
+        "geometries": 226,
+        "textures": 77
+      },
+      "coast": {
+        "model": "guarded N50 shared signed coastline",
+        "enabled": true,
+        "texture": [
+          4096,
+          3295
+        ],
+        "atlasBytes": 13496320,
+        "localReineDistance": {
+          "step": 10,
+          "atlasBytesAdded": 0,
+          "source": "Kartverket N50 Kystkontur"
+        },
+        "photoRegion": "leknes",
+        "photoSwitches": 0,
+        "photoTierSwitches": 0,
+        "photoLoading": false,
+        "photoNative": [
+          2400,
+          2400
+        ],
+        "photoTier": [
+          800,
+          800
+        ],
+        "photoAnisotropy": 1,
+        "photoGPUEstimatedBytes": 3413334,
+        "netSamplerChange": {
+          "terrain": 0,
+          "sea": -1
+        },
+        "packedDistanceBytes": 6589383,
+        "signedNibbleBytes": 5382000,
+        "gpuMaxFragmentSamplers": 16,
+        "collisionCorrections": 0,
+        "sourceConflicts": 0
+      },
+      "size": [
+        607,
+        280
+      ],
+      "pending": 0,
+      "job": false,
+      "morphs": 0
+    },
+    {
+      "warmCount": 128,
+      "sha": "5be191907a0aace487e660337c1398bd831edce06794878650e72ab32740b2db",
+      "camera": {
+        "matrix": [
+          0.3929576554588259,
+          0.0006893478470341562,
+          -0.9195563092143128,
+          0,
+          0.022874135724016226,
+          0.999682956144226,
+          0.01052431041070228,
+          0,
+          0.9192720244471612,
+          -0.025169664167154097,
+          0.3928173024123691,
+          0,
+          -1099.8297654807438,
+          361.1847459955087,
+          3000.0736351437854,
+          1
+        ],
+        "projection": [
+          0.7115489761702456,
+          0,
+          0,
+          0,
+          0,
+          1.539864963814583,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "pose": [
+        -1100.0000000003106,
+        359.9999999998838,
+        3000.0000000013697,
+        0.07180514568438501,
+        0.0006911288594250163,
+        -1.1670000252378865,
+        48.1521487009659,
+        0
+      ],
+      "detail": "low",
+      "skyline": {
+        "active": true,
+        "reason": "ready",
+        "alpha": 1,
+        "panoramas": 3,
+        "storedPixels": 7505,
+        "terrainSamples": 24164,
+        "resolution": [
+          960,
+          192
+        ],
+        "distances": [
+          [
+            14500,
+            24000
+          ],
+          [
+            24000,
+            36500
+          ],
+          [
+            36500,
+            58000
+          ]
+        ],
+        "eligibleSectors": 81,
+        "built": 1,
+        "progress": 0,
+        "bakeMs": 62.6999999997206,
+        "elapsedMs": 4937,
+        "workMs": 0,
+        "curvature": true,
+        "curvatureDrop40km": 125.5688110178093,
+        "collisionUnchanged": true
+      },
+      "coverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 1306,
+        "baseVisible": 99,
+        "baseTriangles": 416960,
+        "masked": 6,
+        "activeVisible": 6,
+        "activeTriangles": 10496,
+        "liveDetail": 11,
+        "pending": 0,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 4194304,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "projected-dem-error",
+          "targetPx": 5.6,
+          "peakSelectedErrorPx": 6.5,
+          "visibleAboveTarget": 0,
+          "recentKept": 0,
+          "enhanced128Tiles": 0,
+          "pixelScale": 300,
+          "visibleCandidates": 29,
+          "refinedVisible": 4,
+          "peakBaseErrorPx": 14.9,
+          "baseKept": 16,
+          "expandedDetail": 2,
+          "requestedTriangles": 22016,
+          "triangleBudget": 44000,
+          "candidates": 4
+        },
+        "built": 11,
+        "reused": 0,
+        "morphs": 0,
+        "morphCount": 4,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 33,
+          "maxGap": 0,
+          "visibleGap": 0,
+          "ms": 0.4,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "render": {
+        "calls": 158,
+        "triangles": 313480
+      },
+      "memory": {
+        "geometries": 226,
+        "textures": 77
+      },
+      "coast": {
+        "model": "guarded N50 shared signed coastline",
+        "enabled": true,
+        "texture": [
+          4096,
+          3295
+        ],
+        "atlasBytes": 13496320,
+        "localReineDistance": {
+          "step": 10,
+          "atlasBytesAdded": 0,
+          "source": "Kartverket N50 Kystkontur"
+        },
+        "photoRegion": "leknes",
+        "photoSwitches": 0,
+        "photoTierSwitches": 0,
+        "photoLoading": false,
+        "photoNative": [
+          2400,
+          2400
+        ],
+        "photoTier": [
+          800,
+          800
+        ],
+        "photoAnisotropy": 1,
+        "photoGPUEstimatedBytes": 3413334,
+        "netSamplerChange": {
+          "terrain": 0,
+          "sea": -1
+        },
+        "packedDistanceBytes": 6589383,
+        "signedNibbleBytes": 5382000,
+        "gpuMaxFragmentSamplers": 16,
+        "collisionCorrections": 0,
+        "sourceConflicts": 0
+      },
+      "size": [
+        607,
+        280
+      ],
+      "pending": 0,
+      "job": false,
+      "morphs": 0
+    },
+    {
+      "warmCount": 192,
+      "sha": "46ed17cb7feae965f75e68d350ffcadfae299d784d8097de675a50eeb06e674d",
+      "camera": {
+        "matrix": [
+          0.3929576554588259,
+          0.0006893478470341562,
+          -0.9195563092143128,
+          0,
+          0.022874135724016226,
+          0.999682956144226,
+          0.01052431041070228,
+          0,
+          0.9192720244471612,
+          -0.025169664167154097,
+          0.3928173024123691,
+          0,
+          -1099.8297654807438,
+          361.1847459955087,
+          3000.0736351437854,
+          1
+        ],
+        "projection": [
+          0.7115489761702456,
+          0,
+          0,
+          0,
+          0,
+          1.539864963814583,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "pose": [
+        -1100.0000000003106,
+        359.9999999998838,
+        3000.0000000013697,
+        0.07180514568438501,
+        0.0006911288594250163,
+        -1.1670000252378865,
+        48.1521487009659,
+        0
+      ],
+      "detail": "low",
+      "skyline": {
+        "active": true,
+        "reason": "ready",
+        "alpha": 1,
+        "panoramas": 3,
+        "storedPixels": 7505,
+        "terrainSamples": 24164,
+        "resolution": [
+          960,
+          192
+        ],
+        "distances": [
+          [
+            14500,
+            24000
+          ],
+          [
+            24000,
+            36500
+          ],
+          [
+            36500,
+            58000
+          ]
+        ],
+        "eligibleSectors": 81,
+        "built": 1,
+        "progress": 0,
+        "bakeMs": 62.6999999997206,
+        "elapsedMs": 4937,
+        "workMs": 0,
+        "curvature": true,
+        "curvatureDrop40km": 125.5688110178093,
+        "collisionUnchanged": true
+      },
+      "coverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 1306,
+        "baseVisible": 99,
+        "baseTriangles": 416960,
+        "masked": 6,
+        "activeVisible": 6,
+        "activeTriangles": 10496,
+        "liveDetail": 11,
+        "pending": 0,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 4194304,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "projected-dem-error",
+          "targetPx": 5.6,
+          "peakSelectedErrorPx": 6.5,
+          "visibleAboveTarget": 0,
+          "recentKept": 0,
+          "enhanced128Tiles": 0,
+          "pixelScale": 300,
+          "visibleCandidates": 29,
+          "refinedVisible": 4,
+          "peakBaseErrorPx": 14.9,
+          "baseKept": 16,
+          "expandedDetail": 2,
+          "requestedTriangles": 22016,
+          "triangleBudget": 44000,
+          "candidates": 4
+        },
+        "built": 11,
+        "reused": 0,
+        "morphs": 0,
+        "morphCount": 4,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 33,
+          "maxGap": 0,
+          "visibleGap": 0,
+          "ms": 0.4,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "render": {
+        "calls": 158,
+        "triangles": 313480
+      },
+      "memory": {
+        "geometries": 226,
+        "textures": 77
+      },
+      "coast": {
+        "model": "guarded N50 shared signed coastline",
+        "enabled": true,
+        "texture": [
+          4096,
+          3295
+        ],
+        "atlasBytes": 13496320,
+        "localReineDistance": {
+          "step": 10,
+          "atlasBytesAdded": 0,
+          "source": "Kartverket N50 Kystkontur"
+        },
+        "photoRegion": "leknes",
+        "photoSwitches": 0,
+        "photoTierSwitches": 0,
+        "photoLoading": false,
+        "photoNative": [
+          2400,
+          2400
+        ],
+        "photoTier": [
+          800,
+          800
+        ],
+        "photoAnisotropy": 1,
+        "photoGPUEstimatedBytes": 3413334,
+        "netSamplerChange": {
+          "terrain": 0,
+          "sea": -1
+        },
+        "packedDistanceBytes": 6589383,
+        "signedNibbleBytes": 5382000,
+        "gpuMaxFragmentSamplers": 16,
+        "collisionCorrections": 0,
+        "sourceConflicts": 0
+      },
+      "size": [
+        607,
+        280
+      ],
+      "pending": 0,
+      "job": false,
+      "morphs": 0
+    },
+    {
+      "warmCount": 256,
+      "sha": "095580a63c851d5f7680148643719c441b0356a7d96fcf6d8a956ed367bc746f",
+      "camera": {
+        "matrix": [
+          0.3929576554588259,
+          0.0006893478470341562,
+          -0.9195563092143128,
+          0,
+          0.022874135724016226,
+          0.999682956144226,
+          0.01052431041070228,
+          0,
+          0.9192720244471612,
+          -0.025169664167154097,
+          0.3928173024123691,
+          0,
+          -1099.8297654807438,
+          361.1847459955087,
+          3000.0736351437854,
+          1
+        ],
+        "projection": [
+          0.7115489761702456,
+          0,
+          0,
+          0,
+          0,
+          1.539864963814583,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "pose": [
+        -1100.0000000003106,
+        359.9999999998838,
+        3000.0000000013697,
+        0.07180514568438501,
+        0.0006911288594250163,
+        -1.1670000252378865,
+        48.1521487009659,
+        0
+      ],
+      "detail": "low",
+      "skyline": {
+        "active": true,
+        "reason": "ready",
+        "alpha": 1,
+        "panoramas": 3,
+        "storedPixels": 7505,
+        "terrainSamples": 24164,
+        "resolution": [
+          960,
+          192
+        ],
+        "distances": [
+          [
+            14500,
+            24000
+          ],
+          [
+            24000,
+            36500
+          ],
+          [
+            36500,
+            58000
+          ]
+        ],
+        "eligibleSectors": 81,
+        "built": 1,
+        "progress": 0,
+        "bakeMs": 62.6999999997206,
+        "elapsedMs": 4937,
+        "workMs": 0,
+        "curvature": true,
+        "curvatureDrop40km": 125.5688110178093,
+        "collisionUnchanged": true
+      },
+      "coverage": {
+        "domainTiles": 3564,
+        "landTiles": 954,
+        "sectors": 140,
+        "baseLOD": 8,
+        "adaptiveIslandTiles": 374,
+        "surveyTiles": 954,
+        "recovered": 0,
+        "missingKnown": 0,
+        "buildMs": 1306,
+        "baseVisible": 99,
+        "baseTriangles": 416960,
+        "masked": 6,
+        "activeVisible": 6,
+        "activeTriangles": 10496,
+        "liveDetail": 11,
+        "pending": 0,
+        "cache": 0,
+        "cacheBytes": 0,
+        "cacheBudgetBytes": 4194304,
+        "cacheEvictions": 0,
+        "lod": {
+          "mode": "projected-dem-error",
+          "targetPx": 5.6,
+          "peakSelectedErrorPx": 6.5,
+          "visibleAboveTarget": 0,
+          "recentKept": 0,
+          "enhanced128Tiles": 0,
+          "pixelScale": 300,
+          "visibleCandidates": 29,
+          "refinedVisible": 4,
+          "peakBaseErrorPx": 14.9,
+          "baseKept": 16,
+          "expandedDetail": 2,
+          "requestedTriangles": 22016,
+          "triangleBudget": 44000,
+          "candidates": 4
+        },
+        "built": 11,
+        "reused": 0,
+        "morphs": 0,
+        "morphCount": 4,
+        "preemptions": 0,
+        "safety": {
+          "built": 0,
+          "evicted": 0,
+          "probes": 33,
+          "maxGap": 0,
+          "visibleGap": 0,
+          "ms": 0.4,
+          "active": 0,
+          "revision": 0
+        }
+      },
+      "render": {
+        "calls": 158,
+        "triangles": 313480
+      },
+      "memory": {
+        "geometries": 226,
+        "textures": 77
+      },
+      "coast": {
+        "model": "guarded N50 shared signed coastline",
+        "enabled": true,
+        "texture": [
+          4096,
+          3295
+        ],
+        "atlasBytes": 13496320,
+        "localReineDistance": {
+          "step": 10,
+          "atlasBytesAdded": 0,
+          "source": "Kartverket N50 Kystkontur"
+        },
+        "photoRegion": "leknes",
+        "photoSwitches": 0,
+        "photoTierSwitches": 0,
+        "photoLoading": false,
+        "photoNative": [
+          2400,
+          2400
+        ],
+        "photoTier": [
+          800,
+          800
+        ],
+        "photoAnisotropy": 1,
+        "photoGPUEstimatedBytes": 3413334,
+        "netSamplerChange": {
+          "terrain": 0,
+          "sea": -1
+        },
+        "packedDistanceBytes": 6589383,
+        "signedNibbleBytes": 5382000,
+        "gpuMaxFragmentSamplers": 16,
+        "collisionCorrections": 0,
+        "sourceConflicts": 0
+      },
+      "size": [
+        607,
+        280
+      ],
+      "pending": 0,
+      "job": false,
+      "morphs": 0
+    }
+  ],
+  "pass": true
+}
