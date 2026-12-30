@@ -1,0 +1,47 @@
+{
+  "pass": true,
+  "scope": "Actual N50 geometry and bound 10m DEM; candidate preserves original vertex/normal/color/UV/aux prefix byte-exact, all uncut index order, no positive area in guard. Browser visual/triangle performance pending.",
+  "baseline": {
+    "triangles": 155532,
+    "vertices": 237207,
+    "polygons": 40763,
+    "omitted": 10100,
+    "bad": 0,
+    "chunks": 288,
+    "minFloor": 0.18,
+    "maxFloor": 0.85
+  },
+  "candidate": {
+    "triangles": 155674,
+    "vertices": 237532,
+    "polygons": 40792,
+    "omitted": 10100,
+    "bad": 0,
+    "chunks": 288,
+    "minFloor": 0.18,
+    "maxFloor": 0.85,
+    "guardClip": {
+      "enabled": true,
+      "faces": 101,
+      "recoveredArea": 40345.14776866413,
+      "removedInsideArea": 42.469667168606975,
+      "addedTriangles": 143,
+      "removedTriangles": 1,
+      "addedVertices": 325,
+      "affectedSectors": 1
+    }
+  },
+  "oldPrefix": 237207,
+  "checks": 1440,
+  "faces": 155531,
+  "newTriangles": 143,
+  "removed": 1,
+  "baseCrossings": 1,
+  "newCrossings": 0,
+  "baseInside": 42.4697074067426,
+  "newInside": 0,
+  "areaOutsideGain": 40345.14915859228,
+  "randomCases": 4431,
+  "maxAreaError": 3.637978807091713e-11,
+  "maxBaryError": 2.8421709430404007e-13
+}
