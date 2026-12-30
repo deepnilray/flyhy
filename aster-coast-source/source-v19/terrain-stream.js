@@ -1,4 +1,5 @@
 import {createTerrainSafety} from '../src/data/terrain-safety.js';
+import {freezeStaticWorldMeshes} from './static-world-transforms.js';
 // Region-covering streamed terrain, with stable coarse coverage and nested render detail.
 import * as T from './vendor/three.module.min.js';
 import {terrainHeight, terrainColor} from './world.js';
@@ -162,7 +163,7 @@ buildCoverage(){
   const index=new T.BufferAttribute(original.slice(),1).setUsage(T.DynamicDrawUsage);g.setIndex(index);g.computeBoundingSphere();
   const mesh=new T.Mesh(g,this.mat);mesh.frustumCulled=true;mesh.name='Measured DEM permanent coarse terrain sector';
   const sector={entries,mesh,original,dirty:false,count:icount};for(const e of entries)e.sector=sector;
-  this.scene.add(mesh);this.baseSectors.push(sector);
+  this.scene.add(mesh);if(new URLSearchParams(globalThis.location?.search||'').get('staticTransforms')!=='off')freezeStaticWorldMeshes(mesh);this.baseSectors.push(sector);
  }
  if(missingKnown>0)throw Error('Terrain safety coverage incomplete: '+missingKnown+' known land tiles missing');
  this.baseReady=true;this.coverageStats={domainTiles:this.baseTiles.size,landTiles:[...this.baseTiles.values()].filter(e=>e.mesh).length,sectors:this.baseSectors.length,baseLOD:BASE_LEVEL,adaptiveIslandTiles:[...this.baseTiles.values()].filter(e=>e.geometryLevel>BASE_LEVEL&&e.mesh).length,surveyTiles:terrainErrorMap.size,recovered,missingKnown,buildMs:Math.round(performance.now()-t0)};
