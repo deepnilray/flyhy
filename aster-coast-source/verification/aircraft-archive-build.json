@@ -1,0 +1,33 @@
+{
+  "base": "41c0f399c94ca6ebe3832df5cbce8c9d71c1419b",
+  "source": "04a329e4e293dc80e190cc7be170696f5b44999b",
+  "actualDirectBrowser": "641a7c383a841662694788715d0f1c59d2ecde59",
+  "defaultTestsPassed": 37,
+  "buildSeconds": 5.21,
+  "distFiles": 94,
+  "byteIdentical": 90,
+  "changed": [
+    {
+      "path": "assets/flyhy-assets-Bjgnwe-V.js",
+      "sha256": "982178627cafab19b811763f6602491a460eef8eff9ad6ea0526aa6df1b26ab8",
+      "size": 70969
+    },
+    {
+      "path": "assets/index-DBWBQM_e.js",
+      "sha256": "5ff47f1bcc59af284777d1891a1eec173df004862c8d7887b64708a6f4a1b543",
+      "size": 1222974
+    },
+    {
+      "path": "assets/visual-CqMbCMbA.js",
+      "sha256": "f7d292b0b5e6332c8fd4081c2f22cb1389f9542d10f298addad476cc17fee750",
+      "size": 4741755
+    },
+    {
+      "path": "index.html",
+      "sha256": "c5f0dafae4e7ea07ba4285237502e1f24a51a5e87d16fed0752146127245e7be",
+      "size": 10565
+    }
+  ],
+  "preservedOldHashedFiles": true,
+  "scope": "Separate actual civilian archive candidate, direct CPU-only Chromium pixel/closure gate PASS, whole-game switch/context loss and independent review still pending. Not for deployment."
+}
