@@ -1,0 +1,1222 @@
+{
+  "status": "partial visual improvement, not complete runway visibility fix",
+  "base": "a73b04c133c6dc871b5c479817786682a6debb9b",
+  "candidate": "b26efdea521b368d3b05837b6ede48ba2add91ab",
+  "sourceBlobs": [
+    "2deefcc3e7dee983f231fabf1d6c89af4361e953",
+    "d6d8b6b6fd6d16d3069690cdd8d24ac7302fa900"
+  ],
+  "test": "Actual instrumented WebGL fixed camera snapshots. State fixture chooses approach poses; not actual flown approach. 844x390 browser, actual rendering Low 607x280, identical camera; tiles may differ as async streaming. Zero observed console errors both. Compare runway crops, not whole-frame pixel parity.",
+  "matchedCameras": 23,
+  "baseline": {
+    "airport-5000-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          0,
+          273.2612686036134,
+          5403.309404421186
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-3000-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          0,
+          168.445710037531,
+          3403.3094044211857
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 7,
+        "visible": 7,
+        "culled": 0,
+        "terrainTriangles": 16128,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-1000-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -0.2727965463024746,
+          63.86028025648637,
+          1403.1068306673972
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 8,
+        "visible": 7,
+        "culled": 1,
+        "terrainTriangles": 18432,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-500-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -0.28,
+          37.66246738562125,
+          903.1014815136944
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 9,
+        "visible": 5,
+        "culled": 4,
+        "terrainTriangles": 19072,
+        "visibleTerrainTriangles": 9856
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-100-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -0.28,
+          16.69935567240477,
+          503.1014815136944
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 9,
+        "visible": 5,
+        "culled": 4,
+        "terrainTriangles": 19072,
+        "visibleTerrainTriangles": 9856
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-5000-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -42357.958762450835,
+          286.97844706740676,
+          24133.394413135713
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-3000-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -41802.876177816324,
+          182.16288850132435,
+          22211.96699472109
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-1000-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -41247.98266241909,
+          77.55869178370413,
+          20290.291293763723
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-500-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -41109.23423966933,
+          51.379645849414594,
+          19809.90525575328
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-100-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -40998.217722742425,
+          30.41653413619811,
+          19425.619772070357
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 7,
+        "visible": 7,
+        "culled": 0,
+        "terrainTriangles": 16128,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-5000-1-dusk-rain-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          0,
+          273.2612686036134,
+          5403.309404421186
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-1000-1-dusk-rain-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -0.2727965463024746,
+          63.86028025648637,
+          1403.1068306673972
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 8,
+        "visible": 7,
+        "culled": 1,
+        "terrainTriangles": 18432,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-5000-1-night-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          0,
+          273.2612686036134,
+          5403.309404421186
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-1000-1-night-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -0.2727965463024746,
+          63.86028025648637,
+          1403.1068306673972
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 8,
+        "visible": 7,
+        "culled": 1,
+        "terrainTriangles": 18432,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-5000-1-dusk-rain-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -42357.958762450835,
+          286.97844706740676,
+          24133.394413135713
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-1000-1-dusk-rain-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -41247.98266241909,
+          77.55869178370413,
+          20290.291293763723
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-5000-1-night-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -42357.958762450835,
+          286.97844706740676,
+          24133.394413135713
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 7,
+        "visible": 7,
+        "culled": 0,
+        "terrainTriangles": 16128,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-1000-1-night-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -41247.98266241909,
+          77.55869178370413,
+          20290.291293763723
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 8,
+        "visible": 7,
+        "culled": 1,
+        "terrainTriangles": 18432,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-1000--1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          0.2770454786489297,
+          59.29217763872207,
+          -1403.1036754875142
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 9,
+        "visible": 7,
+        "culled": 2,
+        "terrainTriangles": 20736,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-1000--1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -40420.17147029254,
+          76.9371233792686,
+          17426.70264545203
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 7,
+        "visible": 1,
+        "culled": 6,
+        "terrainTriangles": 16128,
+        "visibleTerrainTriangles": 2304
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-1000-1-day-clear-wide-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "wide",
+        "interior": true,
+        "verticalFov": 72.81991365756187,
+        "position": [
+          -0.2727965463024746,
+          63.86028025648637,
+          1403.1068306673972
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 9,
+        "visible": 7,
+        "culled": 2,
+        "terrainTriangles": 20736,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-1000-1-day-clear-wide-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "wide",
+        "interior": true,
+        "verticalFov": 72.26375165009524,
+        "position": [
+          -41247.98266241909,
+          77.55869178370413,
+          20290.291293763723
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 7,
+        "visible": 7,
+        "culled": 0,
+        "terrainTriangles": 16128,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-1000-1-day-clear-clear-true": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          0,
+          357.4434,
+          1000.1
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 10,
+        "visible": 6,
+        "culled": 4,
+        "terrainTriangles": 21376,
+        "visibleTerrainTriangles": 12160
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    }
+  },
+  "candidateFrames": {
+    "airport-5000-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          0,
+          273.2612686036134,
+          5403.309404421186
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-3000-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          0,
+          168.445710037531,
+          3403.3094044211857
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-1000-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -0.2727965463024746,
+          63.86028025648637,
+          1403.1068306673972
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 7,
+        "visible": 6,
+        "culled": 1,
+        "terrainTriangles": 16128,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-500-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -0.28,
+          37.66246738562125,
+          903.1014815136944
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 8,
+        "visible": 4,
+        "culled": 4,
+        "terrainTriangles": 18432,
+        "visibleTerrainTriangles": 9216
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-100-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -0.28,
+          16.69935567240477,
+          503.1014815136944
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 9,
+        "visible": 5,
+        "culled": 4,
+        "terrainTriangles": 19072,
+        "visibleTerrainTriangles": 9856
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-5000-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -42357.958762450835,
+          286.97844706740676,
+          24133.394413135713
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-3000-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -41802.876177816324,
+          182.16288850132435,
+          22211.96699472109
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-1000-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -41247.98266241909,
+          77.55869178370413,
+          20290.291293763723
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-500-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -41109.23423966933,
+          51.379645849414594,
+          19809.90525575328
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-100-1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -40998.217722742425,
+          30.41653413619811,
+          19425.619772070357
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 7,
+        "visible": 7,
+        "culled": 0,
+        "terrainTriangles": 16128,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-5000-1-dusk-rain-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          0,
+          273.2612686036134,
+          5403.309404421186
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-1000-1-dusk-rain-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -0.2727965463024746,
+          63.86028025648637,
+          1403.1068306673972
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 8,
+        "visible": 7,
+        "culled": 1,
+        "terrainTriangles": 18432,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-5000-1-night-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          0,
+          273.2612686036134,
+          5403.309404421186
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-1000-1-night-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -0.2727965463024746,
+          63.86028025648637,
+          1403.1068306673972
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 8,
+        "visible": 7,
+        "culled": 1,
+        "terrainTriangles": 18432,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-5000-1-dusk-rain-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -42357.958762450835,
+          286.97844706740676,
+          24133.394413135713
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-1000-1-dusk-rain-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -41247.98266241909,
+          77.55869178370413,
+          20290.291293763723
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 6,
+        "visible": 6,
+        "culled": 0,
+        "terrainTriangles": 13824,
+        "visibleTerrainTriangles": 13824
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-5000-1-night-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -42357.958762450835,
+          286.97844706740676,
+          24133.394413135713
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 7,
+        "visible": 7,
+        "culled": 0,
+        "terrainTriangles": 16128,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-1000-1-night-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -41247.98266241909,
+          77.55869178370413,
+          20290.291293763723
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 8,
+        "visible": 7,
+        "culled": 1,
+        "terrainTriangles": 18432,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-1000--1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          0.2770454786489297,
+          59.29217763872207,
+          -1403.1036754875142
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 9,
+        "visible": 7,
+        "culled": 2,
+        "terrainTriangles": 20736,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-1000--1-day-clear-clear-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          -40420.17147029254,
+          76.9371233792686,
+          17426.70264545203
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 7,
+        "visible": 1,
+        "culled": 6,
+        "terrainTriangles": 16128,
+        "visibleTerrainTriangles": 2304
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-1000-1-day-clear-wide-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "wide",
+        "interior": true,
+        "verticalFov": 72.81991365756187,
+        "position": [
+          -0.2727965463024746,
+          63.86028025648637,
+          1403.1068306673972
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 9,
+        "visible": 7,
+        "culled": 2,
+        "terrainTriangles": 20736,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "leknes-1000-1-day-clear-wide-false": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "wide",
+        "interior": true,
+        "verticalFov": 72.26375165009524,
+        "position": [
+          -41247.98266241909,
+          77.55869178370413,
+          20290.291293763723
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 7,
+        "visible": 7,
+        "culled": 0,
+        "terrainTriangles": 16128,
+        "visibleTerrainTriangles": 16128
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    },
+    "airport-1000-1-day-clear-clear-true": {
+      "camera": {
+        "mode": "cockpit",
+        "cockpitView": "clear",
+        "interior": false,
+        "verticalFov": 61,
+        "position": [
+          0,
+          357.4434,
+          1000.1
+        ]
+      },
+      "terrain": {
+        "enabled": true,
+        "active": 10,
+        "visible": 6,
+        "culled": 4,
+        "terrainTriangles": 21376,
+        "visibleTerrainTriangles": 12160
+      },
+      "mode": "WebGL2",
+      "size": [
+        607,
+        280
+      ]
+    }
+  },
+  "findings": [
+    "Existing terrain shader clips modeled runway footprint. Coarse geometry alone would intersect it but exact rendered ray audit accounting for clip found no blockage at sampled positions.",
+    "Native screen projection at 1280x720 gives far runway 3.7 by 4.7-5.9 px at 5 km, 6.2 by 7.3-9 at 3 km, 19 by 16-20 at 1 km; actual Low renderer even smaller.",
+    "Existing light fixture halos previously disabled in day and limited 780m low/1550m high. Candidate maintains actual positions, depth, near light appearance; only visible far image footprint, weather/lighting attenuation, existing batched halo draw.",
+    "Helle 5 km night and dusk rain actual light pixels more visible. 1 km modest improvement. 100m close appearance preserved visually. Day 5km runway remains hard to discern, 1–3km barely improved. Do not claim complete visibility.",
+    "Leknes visible preexisting yellow aerial ring is unrelated and unchanged. No added navigation rings or fabricated lights."
+  ],
+  "evidence": {
+    "comparison": "libfile_3c2796b206dc819181a1042aabb843cf",
+    "baseline": "libfile_0a9f0a7a93388191bdfe69b9ed21c6a2"
+  }
+}
