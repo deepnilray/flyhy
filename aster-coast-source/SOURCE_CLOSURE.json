@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1129,
-    "sha256": "c71a071800362dbaf41cfe059a74157c7d2ad28fcb7a6091562f2df90e5db1a4"
+    "bytes": 1310,
+    "sha256": "2339347fbee49e6f7b166ac1fad2ad07f475652397b0a3fa51d1d2f6a3990a99"
   },
   {
     "path": "public/assets/README.md",
@@ -300,16 +300,6 @@
     "sha256": "6bf91e2e43a2e718470fae93980a980fc0261df1057d761ecb0ae5a74227f74d"
   },
   {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
-    "bytes": 122471,
-    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
-  },
-  {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
-    "bytes": 1588236,
-    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
-  },
-  {
     "path": "public/fdm/sdk/wasm.d.ts",
     "bytes": 487,
     "sha256": "b7bbbab6f5e6b0b297dfeff117351e53d4d8598fecde7e805ea9aee7b2923353"
@@ -323,6 +313,16 @@
     "path": "public/fdm/sdk/wasm.js.map",
     "bytes": 751,
     "sha256": "d75a89efd5b3cf07ebfbe70d321f55c01bd8cdde1be50a15d1dcfad21a7ca763"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
+    "bytes": 122471,
+    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
+    "bytes": 1588236,
+    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
   },
   {
     "path": "public/loading-cinema-bridge.js",
@@ -741,8 +741,8 @@
   },
   {
     "path": "source-v19/lofoten-osm-data.js",
-    "bytes": 1858147,
-    "sha256": "e9d888bea40b11167d85bacc60680b25b194c60895ec1f40c77a69e0b52d7a8f"
+    "bytes": 1858753,
+    "sha256": "14515cf628270ef175671b298b9c7298490529dddb9338cfcad95c0bd7987c4d"
   },
   {
     "path": "source-v19/lofoten-region-data.js",
@@ -1011,8 +1011,8 @@
   },
   {
     "path": "source-v19/visual.js",
-    "bytes": 40187,
-    "sha256": "d3d2326abd8af507f5e45c2b19caf4c18a7f279def0b5e2fa0c956a1380efd92"
+    "bytes": 40260,
+    "sha256": "57b681def0c7ca08065911efc3ff5c0ede048c375f06287d2566acbd0cde787c"
   },
   {
     "path": "source-v19/west-coast-distance-data.js",
@@ -1076,8 +1076,8 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 4672,
-    "sha256": "2939f599aae46106b77d6020da600820e8ab3a9dae5191bcf3fba53cd159204b"
+    "bytes": 4853,
+    "sha256": "effda34cc638facc08048ebe2c869ceafda88858848e5dff0054e25da8b1336b"
   },
   {
     "path": "src/core/accessible-command.js",
@@ -1448,6 +1448,11 @@
     "path": "tests/offline-story-ui-fixture.html",
     "bytes": 980,
     "sha256": "1580f9f3afef7a76c9cc1283577e4fbdb81db0f0348c6a751150bcbb423ec3a7"
+  },
+  {
+    "path": "tests/osm-source-lifecycle.mjs",
+    "bytes": 1793,
+    "sha256": "48adb3984abf79c9228a7c1cfd6cf72a877140b92295dd520bf7f1385a69eac0"
   },
   {
     "path": "tests/parallel-sun-contracts.mjs",
