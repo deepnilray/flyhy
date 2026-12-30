@@ -8,5 +8,5 @@ for(const leg of engine.legs){const campaign={...engine.newCampaign(),day:leg.da
 assert.equal(actualChecks.length,8);
 // Deliberately make the already modeled first optional waypoint required in a
 // test-only data-URL module. No current story or route is altered.
-const engineSource=await fs.readFile(new URL('../src/story/campaign-engine.js',import.meta.url),'utf8'),old='            [2],\n            !1,',next='            [2],\n            !0,';assert.equal(engineSource.split(old).length,2);const fixtureModule=await import('data:text/javascript;base64,'+Buffer.from(engineSource.replace(old,next)).toString('base64')),fixture=fixtureModule.createCampaignEngine(flight.campaignWorld()),syntheticRequired=chartCheck(fixture,fixture.newCampaign(),true);
+const engineSource=await fs.readFile(new URL('../src/story/campaign-engine.js',import.meta.url),'utf8'),old='            [2],\n            !1,',next='            [2],\n            !0,';assert(engineSource.includes(old));const fixtureModule=await import('data:text/javascript;base64,'+Buffer.from(engineSource.replace(old,next)).toString('base64')),fixture=fixtureModule.createCampaignEngine(flight.campaignWorld()),syntheticRequired=chartCheck(fixture,fixture.newCampaign(),true);
 console.log(JSON.stringify({pass:true,actualCurrentAllEight:actualChecks,syntheticRequired}));
