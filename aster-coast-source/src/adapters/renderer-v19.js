@@ -50,7 +50,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
    async ctxCycle(){
     const ext=gl().getExtension('WEBGL_lose_context');if(!ext)return {supported:false};
     const wait=name=>new Promise((resolve,reject)=>{const handler=()=>{clearTimeout(timer);resolve();};const timer=setTimeout(()=>{canvas.removeEventListener(name,handler);reject(Error(name+' timeout'));},20000);canvas.addEventListener(name,handler,{once:true});});
-    const before=info(),lost=wait('webglcontextlost');ext.loseContext();await lost;const restored=wait('webglcontextrestored');ext.restoreContext();await restored;
+    const before=info(),lost=wait('webglcontextlost');ext.loseContext();await lost;await new Promise(resolve=>setTimeout(resolve,1000));const restored=wait('webglcontextrestored');ext.restoreContext();await restored;
     return {supported:true,before,restored:true,lost:gl().isContextLost()};
    }
   };
