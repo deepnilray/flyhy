@@ -752,6 +752,7 @@ export function createCampaignEngine(world) {
       ? {
           ...o,
           type: "checkpoint",
+          destination: a.destination,
           d: physicalMetres(Math.hypot((t?.x ?? o.x) - o.x, (t?.z ?? o.z) - o.z)),
         }
       : {
