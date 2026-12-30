@@ -15,7 +15,8 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const local=(()=>{try{return globalThis.localStorage}catch{return null}})();
  const history=createLastLightHistory(local),scenes=createOfflineStory(root,history);
  const film=openingFilm?createOpeningFilm(root,openingFilm):null,filmKey='aster-coast-opening-film-'+(openingFilm?.sha256||'unregistered');
- let filmPlayed=false,filmWatched=false;try{const f=local?.getItem(filmKey);filmPlayed=f==='watched'||f==='skipped';filmWatched=f==='watched'}catch{}
+ // Keep the approved Day 1 movie and its fallback as the only introduction for this launch.
+ let dayOnePresented=false,filmPlayed=false,filmWatched=false;try{const f=local?.getItem(filmKey);filmPlayed=f==='watched'||f==='skipped';filmWatched=f==='watched'}catch{}
  const freeze=()=>session?.suspendPresentation(true),release=()=>session?.suspendPresentation(false);
  const store=createCampaignStore({engine,storage:local,onNotice:notice});
  const recoverFinale=()=>recoverLegacyEpilogue(history,store.state,engine.legs.length);recoverFinale();
@@ -42,6 +43,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  }
  function campaignReturn(){
   if(!active)return;
+  scenePlayed=null;
   if(ui.story&&store.owned&&store.state.status==='active'&&store.check()){
    engine.resetSortie(store.state);store.save();
   }
@@ -57,7 +59,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   if(startsFlight)try{onStart()}catch{}
   busy=true;++previewSeq;$('start').disabled=true;let retryPreview=false;const initialKey=choiceKey();
   try{
-   if(!ui.story){const opts=freeChoice(),key=choiceKey(),next=await makeState(opts);if(choiceKey()!==key){flight.disposeState(next);retryPreview=true;return}current=next;release();session.setEnvironment(env(opts));session.reset(current);journal.start();active=true;ui.setRunning(true);session.start();return}
+   if(!ui.story){const opts=freeChoice(),key=choiceKey(),next=await makeState(opts);if(choiceKey()!==key){flight.disposeState(next);retryPreview=true;return}current=next;release();session.setEnvironment(env(opts));session.reset(current);journal.start();dayOnePresented=false;active=true;ui.setRunning(true);session.start();return}
    recoverFinale();
    if(store.state.status==='finished'&&history.epilogueStatus()==='pending'){
     // Use the existing exclusive campaign lease throughout the final
@@ -72,19 +74,21 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    if(store.state.status==='finished'&&!restartArmed){restartArmed=true;notice('Restart clears the saved story. Select RESTART STORY once more to confirm.');return}
    const pending=engine.currentMission(store.state);
    if(pending?.id==='letters-1'&&film&&!filmPlayed&&['ready','failed','active'].includes(store.state.status)&&freeze()){
-    let opened=false;try{opened=film.show(result=>{if(result==='menu')return;filmPlayed=true;filmWatched=result==='finished';if(result!=='error')try{local?.setItem(filmKey,filmWatched?'watched':'skipped')}catch{}if(result==='error')notice('Opening film unavailable; continuing with the story transcript.');void start()})}catch{filmPlayed=true;filmWatched=false;film.close();notice('Opening film unavailable; continuing with the story transcript.')}
+    let opened=false;try{opened=film.show(result=>{if(result==='menu')return;dayOnePresented=true;filmPlayed=true;filmWatched=result==='finished';if(result!=='error')try{local?.setItem(filmKey,filmWatched?'watched':'skipped')}catch{}if(result==='error')notice('Opening film unavailable; continuing with the story transcript.');void start()})}catch{dayOnePresented=true;filmPlayed=true;filmWatched=false;film.close();notice('Opening film unavailable; continuing with the story transcript.')}
     if(opened)return;
    }
    if(['ready','failed','active'].includes(store.state.status)&&pending&&scenePlayed!==pending.id){
     if(!freeze())throw Error('Unable to suspend live world presentation for story');
-    if(scenes.opening(pending,session,result=>{if(result==='menu'){scenePlayed=null;return}scenePlayed=pending.id;void start()},{brief:filmWatched}))return;
+    if(scenes.opening(pending,session,result=>{if(result==='menu'){scenePlayed=null;return}if(!ui.story||engine.currentMission(store.state)?.id!==pending.id){scenePlayed=null;void preview();return}
+     scenePlayed=pending.id;void start()},{brief:filmWatched,skipPrelude:pending.id==='letters-1'&&dayOnePresented}))return;
+    throw Error('The opening could not start. Select Begin Sortie to retry.');
    }
    if(!await store.acquire()){ui.updateMenu();return}
    if(!ui.story){store.relinquish();retryPreview=true;return}
    if(!store.check()){store.relinquish();ui.updateMenu();return}
    if(store.state.status==='finished'){
     if(!store.restart()){store.relinquish();return}
-    restartArmed=false;scenePlayed=null;history.reset();filmPlayed=filmWatched=false;try{local?.removeItem(filmKey)}catch{}store.relinquish();ui.updateMenu();retryPreview=true;return
+    restartArmed=false;scenePlayed=null;history.reset();dayOnePresented=filmPlayed=filmWatched=false;try{local?.removeItem(filmKey)}catch{}store.relinquish();ui.updateMenu();retryPreview=true;return
    }
    const s=store.state;
    if(s.status==='day-complete'||s.status==='leg-complete'){
@@ -95,6 +99,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
     if(advanced&&store.save()){store.relinquish();ui.updateMenu();retryPreview=true;return}
     store.relinquish();ui.updateMenu();return
    }
+   if(engine.currentMission(s)?.id!==scenePlayed){store.relinquish();retryPreview=true;return}
    if(s.status==='active')engine.resetSortie(s);
    // The recommendation changes only with mission identity, not a retry.
    ui.updateMenu();
@@ -104,7 +109,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    const observed=engine.updateSortie(s,current);
    if(observed.failed){store.save();store.relinquish();ui.updateMenu();notice(observed.reason);return}
    if(!store.save()){store.relinquish();ui.updateMenu();return}
-   release();session.setEnvironment(env(launch));session.reset(current);journal.start();active=true;ui.setRunning(true);ui.observe(current);session.start();
+   release();session.setEnvironment(env(launch));session.reset(current);journal.start();dayOnePresented=false;active=true;ui.setRunning(true);ui.observe(current);session.start();
   }catch(err){ui.notice('Sortie could not start: '+String(err?.message||err));if(active)stop();if(store.owned)store.relinquish()}
   finally{busy=false;$('start').disabled=false;if(!active&&(retryPreview||choiceKey()!==initialKey))void preview()}
  }
@@ -114,6 +119,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   if(ui.story){
    const result=engine.updateSortie(store.state,state);
    if(result.legCompleted||result.failed){
+    scenePlayed=null;
     const saved=store.save(),finale=!!(result.finished&&saved);
     if(finale)history.beginEpilogue();
     if(!saved)notice('This sortie could not be saved because the stored story changed.');
@@ -147,7 +153,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  });
  globalThis.addEventListener('pageshow',e=>{
   if(!e.persisted)return;
-  if(active){stop();store.reload();ui.updateMenu();notice('Previous sortie was paused when this page was closed. Start it again to continue safely.')}
+  if(active){scenePlayed=null;stop();store.reload();ui.updateMenu();notice('Previous sortie was paused when this page was closed. Start it again to continue safely.')}
   else{store.reload();recoverFinale();ui.updateMenu();void preview()}
  });
  return Object.freeze({

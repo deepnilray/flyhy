@@ -1,3 +1,4 @@
+import {directorCuts} from './directors-cuts.js';
 import '../ui/offline-story.css';
 import {opening,arrival,epilogue} from './last-light.js';
 import {sceneStills,sceneFilms} from './offline-media.js';
@@ -6,7 +7,8 @@ export function createOfflineStory(root,history){
  const el=(tag,cls,txt='')=>{const n=root.createElement(tag);n.className=cls;n.textContent=txt;return n};
  // Instantiation registers a hidden player but no media URLs or preloads.
  const films=Object.fromEntries(Object.entries(sceneFilms).map(([key,asset])=>[key,createOpeningFilm(root,asset)]));
- const activeFilm=()=>Object.values(films).find(f=>f.active);
+ let prologue=null;
+ const activeFilm=()=>prologue?.active?prologue:Object.values(films).find(f=>f.active);
  const panel=el('section','offline-story');panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','The Last Light story scene');
  const still=el('img','offline-still');still.hidden=true;still.alt='';const heading=el('header','offline-heading'),kicker=el('span','offline-kicker'),title=el('h1','offline-title');heading.append(kicker,title);
  const footer=el('footer','offline-footer'),speaker=el('strong','offline-speaker'),line=el('p','offline-line'),choices=el('div','offline-choices'),actions=el('div','offline-actions');line.setAttribute('aria-live','polite');choices.setAttribute('role','group');choices.setAttribute('aria-label','Trygve’s response');
@@ -39,9 +41,34 @@ export function createOfflineStory(root,history){
   if(kind==='epilogue'&&reason!=='menu')history.completeEpilogue();
   phase='idle';mission=null;entries=[];i=0;choice=null;session=null;stillKey=null;panel.hidden=true;still.hidden=true;still.removeAttribute('src');delete panel.dataset.still;for(const [n,v]of locked)n.inert=v;locked=[];oldFocus?.focus?.({preventScroll:true});cb?.(reason);
  }
+ // One short film leads into the existing interactive script. Keep the
+ // campaign clock suspended until the player explicitly leaves the script.
+ function present(skipPrelude=false){
+  const cut=directorCuts[stillKey],token=sequence;
+  let delivered=false;
+  const reveal=()=>{
+   paint();
+   (choice?choices.firstElementChild:next)?.focus({preventScroll:true});
+  };
+  if(skipPrelude||!cut||(phase==='epilogue'&&history.film('epilogue'))){reveal();return}
+  function complete(reason){
+   if(delivered||sequence!==token||phase==='idle')return;
+   delivered=true;
+   const player=prologue;
+   prologue=null;
+   player?.dispose();
+   if(reason==='menu'){finish('menu');return}
+   if(reason==='error')entries.unshift(...cut.lines);
+   reveal();
+  }
+  try{
+   prologue=createOpeningFilm(root,cut);
+   if(!prologue.show(complete))complete('error');
+  }catch{complete('error')}
+ }
  function beginEpilogue(){
   if(!history.beginEpilogue()){finish('continue');return}
-  phase='epilogue';entries=epilogue(history);i=0;title.textContent='The Last Light';setStill('epilogue');paint();
+  phase='epilogue';entries=epilogue(history);i=0;title.textContent='The Last Light';setStill('epilogue');present();
  }
  function openFilm(entry){
   const player=films[entry.film],token=sequence;if(!player||activeFilm())return;
@@ -61,14 +88,14 @@ export function createOfflineStory(root,history){
   }catch{if(player.active){player.close();return}history.recordFilm(entry.film,'error');entries.splice(i,1,...entry.fallback);paint();}
  }
  function advance(){if(phase==='idle'||choice||activeFilm())return;const entry=resolveEntry();if(entry?.film){openFilm(entry);return}if(++i<entries.length){paint();return}if(phase==='arrival'&&mission.id==='harbour-2'){beginEpilogue();return}finish('continue')}
- next.addEventListener('click',advance);back.addEventListener('click',()=>finish('menu'));skip.addEventListener('click',()=>{if(phase==='arrival'&&mission.id==='harbour-2'){beginEpilogue();return}finish('skip')});
+ next.addEventListener('click',advance);back.addEventListener('click',()=>finish('menu'));skip.addEventListener('click',()=>{if(activeFilm())return;if(phase==='arrival'&&mission.id==='harbour-2'){beginEpilogue();return}finish('skip')});
  root.addEventListener('keydown',e=>{if(phase==='idle'||activeFilm())return;if(e.code==='Escape'){e.preventDefault();e.stopPropagation();finish('menu')}else if(e.code==='Space'&&!e.target.closest?.('button')&&!choice){e.preventDefault();e.stopPropagation();advance()}else if(e.code==='Tab'){const bs=[...panel.querySelectorAll('button')].filter(b=>!b.hidden&&!b.parentElement.hidden),n=bs.indexOf(root.activeElement);if(e.shiftKey&&n<=0){e.preventDefault();bs.at(-1)?.focus()}else if(!e.shiftKey&&n===bs.length-1){e.preventDefault();bs[0]?.focus()}}},true);
- function show(m,kind,currentSession,cb,brief=false){
+ function show(m,kind,currentSession,cb,brief=false,skipPrelude=false){
   if(phase!=='idle'||activeFilm()||!m)return false;
   if(currentSession?.suspendPresentation&&!currentSession.suspendPresentation(true))return false;
   if(kind==='epilogue'&&history.epilogueStatus()!=='pending')return false;
   if(kind==='arrival'&&m.id==='harbour-2')history.beginEpilogue();
-  mission=m;session=currentSession;phase=kind;entries=kind==='opening'?opening(m,history,{brief}):kind==='epilogue'?epilogue(history):arrival(m,history);i=0;callback=cb;++sequence;oldFocus=root.activeElement;locked=[...root.body.children].filter(x=>x!==panel).map(x=>[x,!!x.inert]);for(const[n]of locked)n.inert=true;panel.hidden=false;title.textContent=kind==='epilogue'?'The Last Light':m.title;setStill(kind==='epilogue'?'epilogue':m.id+':'+kind);paint();(choice?choices.firstElementChild:next).focus({preventScroll:true});return true;
+  mission=m;session=currentSession;phase=kind;entries=kind==='opening'?opening(m,history,{brief}):kind==='epilogue'?epilogue(history):arrival(m,history);i=0;callback=cb;++sequence;oldFocus=root.activeElement;locked=[...root.body.children].filter(x=>x!==panel).map(x=>[x,!!x.inert]);for(const[n]of locked)n.inert=true;panel.hidden=false;title.textContent=kind==='epilogue'?'The Last Light':m.title;setStill(kind==='epilogue'?'epilogue':m.id+':'+kind);present(skipPrelude);return true;
  }
- return Object.freeze({get active(){return phase!=='idle'},opening:(m,s,cb,opts={})=>show(m,'opening',s,cb,!!opts.brief),arrival:(m,s,cb)=>show(m,'arrival',s,cb),resumeEpilogue:(m,s,cb)=>show(m,'epilogue',s,cb),snapshot:()=>({phase,mission:mission?.id||null,index:i,choice,still:stillKey,film:films.epilogue?.snapshot()??null,filmPending:entries[i]?.film??null,history:history.snapshot()}),close:()=>finish('menu')});
+ return Object.freeze({get active(){return phase!=='idle'},opening:(m,s,cb,opts={})=>show(m,'opening',s,cb,!!opts.brief,!!opts.skipPrelude),arrival:(m,s,cb)=>show(m,'arrival',s,cb),resumeEpilogue:(m,s,cb)=>show(m,'epilogue',s,cb),snapshot:()=>({phase,mission:mission?.id||null,index:i,choice,still:stillKey,film:(activeFilm()||films.epilogue)?.snapshot()??null,filmPending:entries[i]?.film??null,history:history.snapshot()}),close:()=>finish('menu')});
 }

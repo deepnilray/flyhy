@@ -146,18 +146,98 @@
   },
   {
     "path": "public/cinematics/REUNION.md",
-    "bytes": 541,
-    "sha256": "c7dff19dde7c6f18c851628b784e8d56560ae777c0eba6d5f8f60b06725a66e9"
+    "bytes": 1516,
+    "sha256": "3fba3f38541cf3dc4b151179c76a3a72e44e59018eafc0b81025ca40e9c1dfb1"
   },
   {
-    "path": "public/cinematics/reunion-holistic-2dd1f477.mp4",
-    "bytes": 1842526,
-    "sha256": "2dd1f477d0ecb0e60b3509245406f44a40a0b47ad7d14393e38293c4345dee97"
+    "path": "public/cinematics/day1-aa44d865.mp4",
+    "bytes": 5183801,
+    "sha256": "aa44d865fbc80f5324259abd6de3216db196c8cdbdef42abd0d73fd41c980ce6"
   },
   {
-    "path": "public/cinematics/reunion-holistic-2dd1f477.vtt",
-    "bytes": 256,
-    "sha256": "2d1d8b2af3efda531e78324a84f11072e40f3bf94c21c1101f713d9ef20adf25"
+    "path": "public/cinematics/last-light/01-pencil.mp4",
+    "bytes": 1041117,
+    "sha256": "b3752f712d8f6b4b289dc2999991b28e7b7ab0159b8643dbba7c7b58788fcfe9"
+  },
+  {
+    "path": "public/cinematics/last-light/02-the-post.mp4",
+    "bytes": 994211,
+    "sha256": "c5cd726dfc918b6260a1c443a04eb4db9de2d973902d2f92fcccf7ebd35ebdae"
+  },
+  {
+    "path": "public/cinematics/last-light/03-yellow-tape.mp4",
+    "bytes": 1101256,
+    "sha256": "e40610668ea315de10092107bafa52625e34aa8d0fb5261adfe1f8c3fc3b8a0c"
+  },
+  {
+    "path": "public/cinematics/last-light/04-two-cups.mp4",
+    "bytes": 1318627,
+    "sha256": "1c27860ff54549c328f5a518b5a2b4aa4437c72ded71d969bb38a71ca81d5433"
+  },
+  {
+    "path": "public/cinematics/last-light/05-two-seats.mp4",
+    "bytes": 1297850,
+    "sha256": "fffd399bfbc0c521a0b26a669110b0c469a3a963235542500ef8fe94175615a2"
+  },
+  {
+    "path": "public/cinematics/last-light/06-yellow-wings.mp4",
+    "bytes": 1275444,
+    "sha256": "a74fffa6ef6416b69962c056a863a6d9a8f14bccbc724c8bdb5fa5bacaaae4db"
+  },
+  {
+    "path": "public/cinematics/last-light/07-the-buyer.mp4",
+    "bytes": 1011747,
+    "sha256": "46368ccad20551ae0d03f2644e6dc55d8b25ea3db9bb3c2354954ff883ca49b5"
+  },
+  {
+    "path": "public/cinematics/last-light/08-the-cost.mp4",
+    "bytes": 2142720,
+    "sha256": "f56a0fcec39720ce46826bcc5ca40378d411aec2cdf47097b769d35395dd3443"
+  },
+  {
+    "path": "public/cinematics/last-light/09-the-watch.mp4",
+    "bytes": 1105911,
+    "sha256": "0fe721fede382b394e5cec75465d9f2146289c6e59f231ce604010682f118e31"
+  },
+  {
+    "path": "public/cinematics/last-light/10-on-the-record.mp4",
+    "bytes": 3144033,
+    "sha256": "0b5405392707d344f17a31e20fac28fab9b9e373e07d346081db1d53a96c001e"
+  },
+  {
+    "path": "public/cinematics/last-light/11-forty-seven.mp4",
+    "bytes": 1015473,
+    "sha256": "515fa7299ee1b5ab298189f1464e829a733181f3c5320b519c38ab75828beb15"
+  },
+  {
+    "path": "public/cinematics/last-light/12-the-line.mp4",
+    "bytes": 1028743,
+    "sha256": "d46b4a0354a946e0fbb34717f983886c052c9797d336d182fcde9b5b515bce37"
+  },
+  {
+    "path": "public/cinematics/last-light/13-the-list.mp4",
+    "bytes": 1184962,
+    "sha256": "70500a32961ceba3659033ed3ba759097c38bf4040283a22e5ada6854ede69e8"
+  },
+  {
+    "path": "public/cinematics/last-light/14-outside-arrivals.mp4",
+    "bytes": 1039237,
+    "sha256": "176f63200c7dfbba324651876bf49621ff3f5e1b52abf97ca10186bb5b2a29e9"
+  },
+  {
+    "path": "public/cinematics/last-light/15-the-return.mp4",
+    "bytes": 1374456,
+    "sha256": "85f5154c0ecf7a743aa36b6eeec761ff6199630191b4bf4d2f18b54ac8df6fb2"
+  },
+  {
+    "path": "public/cinematics/last-light/16-the-signature.mp4",
+    "bytes": 1388240,
+    "sha256": "43da4323522c16fb9e7e37d402cd21a6e7d712d2f739a0e442e30bc6daf58df0"
+  },
+  {
+    "path": "public/cinematics/last-light/17-a-light-above-the-door.mp4",
+    "bytes": 1143174,
+    "sha256": "eb2df3434457e02d2618261d3b28be3b6791be8452bc81cbc84bd9d6533d2d4b"
   },
   {
     "path": "public/cinematics/reunion-licenses/LICENSE-CC0.txt",
@@ -188,6 +268,16 @@
     "path": "public/cinematics/reunion-licenses/THREE-LICENSE",
     "bytes": 1081,
     "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  {
+    "path": "public/cinematics/reunion-synced-1fde3670.mp4",
+    "bytes": 2459954,
+    "sha256": "1fde3670e06052a5d7362c93897cb2862ad60482f45f7630ca05d8813bdd665f"
+  },
+  {
+    "path": "public/cinematics/reunion-synced-1fde3670.vtt",
+    "bytes": 256,
+    "sha256": "2d1d8b2af3efda531e78324a84f11072e40f3bf94c21c1101f713d9ef20adf25"
   },
   {
     "path": "public/data/FULL_TERRAIN_PROVENANCE.md",
@@ -361,8 +451,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 5109,
-    "sha256": "a30d7f87a86bdbebc5a3e1939e5cd7b2b35f624e56b83446670e3af0395369e6"
+    "bytes": 5227,
+    "sha256": "246e1859fafaa80917c218b27f242712a04810ea11e2edebd8828324dba7586a"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1251,13 +1341,18 @@
   },
   {
     "path": "src/story/campaign-engine.js",
-    "bytes": 34027,
-    "sha256": "9917c085f71b6d1218fb55a3c7d018b9e72a2cebd8f6cf8b5ef39a871966da55"
+    "bytes": 34098,
+    "sha256": "459f5c96d84921b6fcdb245f520d5ed7d9eb5066c47278c0cf5183d8330eed21"
   },
   {
     "path": "src/story/campaign-storage.js",
     "bytes": 3987,
     "sha256": "46f32074ffb9bbc6cbee34e5ae412eed10a60b4eedc25f4298b088a3c13020ea"
+  },
+  {
+    "path": "src/story/directors-cuts.js",
+    "bytes": 8955,
+    "sha256": "c609c03854e968aa8c125caec488cfc5f2d31ce438644a385aaf9a3d3214ad60"
   },
   {
     "path": "src/story/ground-motion.js",
@@ -1271,23 +1366,23 @@
   },
   {
     "path": "src/story/last-light.js",
-    "bytes": 12218,
-    "sha256": "ae162ce41e0ead33a5fa3ca8149cbdc3690a17f93b0b7f8bfd6c29e39756fcea"
+    "bytes": 12227,
+    "sha256": "a9a13766e0b72528330cdab4a3e8df85a04ef12988ce83a9ec2c765abefde253"
   },
   {
     "path": "src/story/offline-media.js",
-    "bytes": 517,
-    "sha256": "da89d472de55418a9c2ef17f56d05a28ab6598b14b5423fe8ec98e6eccd8d9d5"
+    "bytes": 739,
+    "sha256": "e87495d59b98367434e50fe5991052446ddc9e22e080337a4bfaa88a1c08dfc5"
   },
   {
     "path": "src/story/offline-story.js",
-    "bytes": 7748,
-    "sha256": "76f1f8173ac1233ef9a5f9b6c3e82a4e959c2546f4f51e6b56d2e25c229a65d3"
+    "bytes": 8745,
+    "sha256": "4ab3f589e2f890234c0adf0f81ce64e244351ce8721f9dfa84d0b9670cb2f497"
   },
   {
     "path": "src/story/opening-film.js",
-    "bytes": 6971,
-    "sha256": "a69bc37e6a1eff6a8463c7c3c9804d8685f3d677e620d5af6a3e427cced1ed49"
+    "bytes": 7434,
+    "sha256": "6f943f72f605c1b9646d665a0c2722c8008c2c702c6ccc9b942d329e4bb444cc"
   },
   {
     "path": "src/story/pilot-journal-events.js",
@@ -1296,8 +1391,8 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 13063,
-    "sha256": "886d6b673cdf468047b12494f36929cb4ca6ac501a88a265811add5f1d7defea"
+    "bytes": 13770,
+    "sha256": "1d6de8376a0ebe082cdadcb73ead42453789251b930f0ae94519cc1b12325534"
   },
   {
     "path": "src/style.css",
@@ -1390,9 +1485,24 @@
     "sha256": "4c570c501053d795878df9c9c34b7b9aa9a5af6c303b09db8e4c74ebe30548da"
   },
   {
+    "path": "tests/day1-film-browser.cjs",
+    "bytes": 5528,
+    "sha256": "8636accc88e88fa6470fe7474caf57d9d6454090c1ad9895f29838353514cebc"
+  },
+  {
     "path": "tests/departure-advisory.mjs",
     "bytes": 921,
     "sha256": "a7d6f8e408e3eda2e646cd126cb560bef42a2f4a0e76aeb11b7cbffcb239c515"
+  },
+  {
+    "path": "tests/directors-cut-ui.cjs",
+    "bytes": 3056,
+    "sha256": "9bbbbb5ed4fbfbda54ed1d42c89801bea7e9710fa7ccb0c6b2cbded2eda4bcf1"
+  },
+  {
+    "path": "tests/directors-cut.cjs",
+    "bytes": 5129,
+    "sha256": "bdf0e15da25131b3ab4990080ba856f54442ac2e5444314732ddf124ca038343"
   },
   {
     "path": "tests/forward-terrain-cull.mjs",
@@ -1411,8 +1521,13 @@
   },
   {
     "path": "tests/last-light-contracts.mjs",
-    "bytes": 3522,
-    "sha256": "326ffd8556b75b1afed067ca8bf54f7c6bf45f62eb927278fa081c748d3f80d5"
+    "bytes": 4051,
+    "sha256": "4c26bb6e4fea2dc7acbc1062f54921739732dd9c96926aee2f9dccb948679278"
+  },
+  {
+    "path": "tests/legacy-directors-cut.cjs",
+    "bytes": 2147,
+    "sha256": "a5af5522e2baf9dfa9259b9d1ec11666c9130e934005c6a9f86624906c144b36"
   },
   {
     "path": "tests/mobile-terrain-compat.mjs",
@@ -1431,13 +1546,13 @@
   },
   {
     "path": "tests/offline-film-fixture.html",
-    "bytes": 797,
-    "sha256": "3a9e9b55960c166eaed4979a322611349b9f124a252a168e12a479aeb40ea9f3"
+    "bytes": 791,
+    "sha256": "0789fce0c45211f9ffdb5fa70369297fd7ec9ff2fc3063aad0bb451cf75f5999"
   },
   {
     "path": "tests/offline-story-browser.cjs",
-    "bytes": 3475,
-    "sha256": "f6aeb681f971fa445e681292544720c796aa31e5187cddf4ae20d78a722ae725"
+    "bytes": 3664,
+    "sha256": "9f2d0a69b27d2386083c2d085ba4c7ba3f1bf345a151bc1f400ee6d3de367fd4"
   },
   {
     "path": "tests/offline-story-ui-browser.cjs",
@@ -1461,13 +1576,13 @@
   },
   {
     "path": "tests/reunion-film-browser.cjs",
-    "bytes": 4903,
-    "sha256": "3ca8be5d4c81d90eb7d2652d80d5c32f8b3123fd4ef39e4f20db9862c034f9f4"
+    "bytes": 5085,
+    "sha256": "dd95b10fab975942308b483d0d726775475896514b13031dedadb8bc57757999"
   },
   {
     "path": "tests/reunion-production-browser.cjs",
-    "bytes": 11140,
-    "sha256": "b85fe0dc90cc58bf5974c30bba1d6ce809fdcd428d60467349abdd1ec1bbe94c"
+    "bytes": 11432,
+    "sha256": "e45f1c0a7c9b0bbe1c6a5597d6a8ab90073216986bec69861711bc7529e3461b"
   },
   {
     "path": "tests/runway-view-contract.mjs",
