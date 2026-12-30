@@ -1,3 +1,4 @@
+import {coastalSnapshot} from '../core/coastal-weather.js';
 import {createOfflineStory} from './offline-story.js';
 import {createLastLightHistory} from './last-light.js';
 import {createOpeningFilm} from './opening-film.js';
@@ -51,7 +52,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const choice=()=>ui.story?missionChoice():freeChoice();
  const choiceKey=()=>JSON.stringify([ui.story,choice()]);
  const makeState=async opts=>{await session?.prepareAircraft?.(opts.aircraft);const f=opts.fdm==='jsbsim'?await flight.spawnAc07(opts):flight.spawn(opts);f.cam='cockpit';f.zoom=1;return f};
- const env=opts=>({weather:opts.weather??'clear',light:opts.light??'day'});
+ const env=opts=>({weather:opts.weather==='live'?'maritime':opts.weather??'clear',light:opts.light??'day',...opts.snapshot});
  async function preview(){
   limitFdm();if(!session||active||busy||scenes.active||film?.active)return;
   // The renderer already drew a static initial preview; no continuous world on menus.
@@ -83,6 +84,11 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
     launchProgress('Preparing selected aircraft');await paintProgress();
     try{
      next=await makeState(opts);
+     if(opts.weather==='live'){
+      launchProgress('Checking coastal weather…');
+      opts.snapshot=await coastalSnapshot(next);
+      launchProgress(opts.snapshot.source);
+     }
      if(choiceKey()!==key){retryPreview=true;return}
      if(session.prepareSortie){await session.prepareSortie(next,env(opts),launchProgress);prepared=true}
      if(choiceKey()!==key){retryPreview=true;return}

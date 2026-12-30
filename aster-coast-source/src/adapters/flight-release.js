@@ -1,3 +1,4 @@
+import {coastalWind} from '../core/coastal-weather.js';
 import {createFullFlightDynamics} from '../core/full-flight-dynamics.js';
 import {instrumentReadout} from "../core/instruments.js";
 // Transitional opaque V48 / FLY-017 solver; all callers see the named contract.
@@ -55,6 +56,7 @@ export function makeFlightRelease(){
    surfaceElevation:release.D,nearestAirfield:release.z,aircraftProfiles:release.J,helle:release.x,leknes:release.p}),
   maritimeWeather:state=>release.f({time:state.time,x:state.x,z:state.z}),
   environmentCommand(state,environment){const weather=environment?.weather??'clear';
+   if(environment?.stations)return {weather,wind:coastalWind(state,environment.stations),wetness:weather==='rain'?1:0};
    const maritime=weather==='maritime'?release.f({time:state.time,x:state.x,z:state.z}):null;
    return {weather,...(maritime?{wind:maritime.wind,wetness:maritime.wet}:{})};
   },

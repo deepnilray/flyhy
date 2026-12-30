@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {decodeCoast,coastalWind,coastalSnapshot} from '../src/core/coastal-weather.js';
+const now=Date.now(),p={x:0,z:0,time:0};
+const row=d=>({current:{time:now/1000,wind_direction_10m:d,wind_speed_10m:8,wind_gusts_10m:8,precipitation:1,cloud_cover:81},current_units:{wind_speed_10m:'m/s',wind_gusts_10m:'m/s',precipitation:'mm'}});
+const data=[row(359),row(1)];
+assert.throws(()=>decodeCoast(data,now+4000000));
+assert.throws(()=>decodeCoast([row(null),row(10)],now));
+const offline=await coastalSnapshot(p,async()=>{throw Error('offline')});
+assert.equal(offline.weather,'maritime');
+const result=await coastalSnapshot(p,async()=>({ok:true,json:async()=>data}));
+assert.equal(result.weather,'rain');
+const v=coastalWind({...p,x:-20417,z:9429},result.stations);
+assert(v.z>7&&Math.hypot(v.x,v.z)>7.9);
+assert.deepEqual(coastalWind(p,result.stations),coastalWind(p,result.stations));
+console.log('PASS fixed-location coastal weather, north wrap, stale/malformed inputs, offline fallback');

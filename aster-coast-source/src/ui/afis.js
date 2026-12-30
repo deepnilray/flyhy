@@ -1,3 +1,4 @@
+import {coastalWind} from '../core/coastal-weather.js';
 import {FRAME} from '../data/world-frame.js';
 import './afis.css';
 const GROUND=new Set(['parked','taxi','takeoff','landed']);
@@ -29,13 +30,13 @@ export function informationReport(state,airfields,missionRoute,environment,marit
  const a=selectInformationAirport(state,airfields,missionRoute);
  if(!a)return null;
  const service=a.id==='airport'?'Helle Information':a.id==='leknes'?'Leknes Information':a.name+' Information';
- const weather=environment?.weather??'clear',wind=informationWind(state,a,weather,maritimeWeather);
+ const weather=environment?.weather??'clear',wind=environment?.stations?informationWind(state,a,'maritime',s=>({wind:coastalWind(s,environment.stations)})):informationWind(state,a,weather,maritimeWeather);
  // No runway designation, clearance, traffic availability, or instructions are
  // invented when these are not modeled and verified.
  const windText=wind?(wind.speedKnots<1?'Wind calm.':'Wind approximately '+String(wind.fromDeg===0?360:wind.fromDeg).padStart(3,'0')+' degrees, '+wind.speedKnots+' knots.'):null;
  const position=GROUND.has(state.phase)?'on the ground':Math.hypot(state.x-a.x,state.z-a.z)/1852<.1?'overhead':(Math.hypot(state.x-a.x,state.z-a.z)/1852).toFixed(1)+' NM away';
  const pilot=service+', Aster Coast, '+position+', request information.';
- const response=['Aster Coast, '+service+'.',WEATHER[weather]?WEATHER[weather]+'.':null,windText,Number.isFinite(a.runwayLength)?'Runway length '+Math.round(a.runwayLength)+' metres.':null].filter(Boolean).join(' ');
+ const response=['Aster Coast, '+service+'.',environment?.source,WEATHER[weather]?WEATHER[weather]+'.':null,windText,Number.isFinite(a.runwayLength)?'Runway length '+Math.round(a.runwayLength)+' metres.':null].filter(Boolean).join(' ');
  return {airport:a.id,service,pilot,response,weather,wind};
 }
 export function createAFIS({flight,missionRoute,chartPanel=document.querySelector('.flight-chart')}){
