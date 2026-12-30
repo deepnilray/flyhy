@@ -278,7 +278,8 @@ vec4 triplanarRock(vec3 p,vec3 n,float invScale,vec3 pdx,vec3 pdy){
  // Respect authored regional colors and airfield geometry, but avoid uniform green mountains.
  layer=mix(layer,diffuseColor.rgb,.13);
  float wet=smoothstep(-1.,1.,h)*(1.-smoothstep(1.5,5.5,h));
- float marineWet=(1.-smoothstep(2.,18.,coastDistanceMeters(xy)))*(1.-smoothstep(.7,5.,h))*(1.-field);
+ // Reuse the exact earlier geographic shoreline distance: avoid a duplicate packed atlas lookup.
+ float marineWet=(1.-smoothstep(2.,18.,coastDistance))*(1.-smoothstep(.7,5.,h))*(1.-field);
  layer*=grain*(.81+.39*macro)*(1.-.22*valley)*detailAO*(1.-.20*wet);
  float fieldSpeck=.92+.14*macroB.a;
  layer=mix(layer,vec3(.12,.145,.069)*fieldSpeck,field);
