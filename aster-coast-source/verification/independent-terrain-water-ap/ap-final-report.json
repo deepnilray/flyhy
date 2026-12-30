@@ -1,0 +1,1152 @@
+{
+  "mode": "ap",
+  "checks": [
+    {
+      "name": "AP fresh isolated one-mission menu",
+      "data": {
+        "v": {
+          "tick": 0,
+          "running": false,
+          "paused": true,
+          "frozen": true,
+          "frames": 0,
+          "callbacks": 0,
+          "phase": "parked",
+          "fdm": "ac07-jsbsim",
+          "mode": "full",
+          "throttle": 0,
+          "controlPitch": 0,
+          "roll": -1.766595126197601e-17,
+          "fdmRoll": 1.766595126197601e-17,
+          "groundSpeed": 0,
+          "warning": "",
+          "time": 0,
+          "mission": "letters-1",
+          "campaign": {
+            "version": 1,
+            "day": 1,
+            "leg": 0,
+            "status": "ready",
+            "attempts": 0,
+            "attemptsThisLeg": 0,
+            "retries": 0,
+            "completed": [],
+            "attempt": null,
+            "reason": "",
+            "resumeNotice": ""
+          },
+          "story": {
+            "phase": "idle",
+            "mission": null,
+            "index": 0,
+            "choice": null,
+            "still": null,
+            "film": {
+              "active": false,
+              "failed": false,
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "time": 0,
+              "duration": null,
+              "readyState": 0,
+              "source": null,
+              "captions": true
+            },
+            "filmPending": null,
+            "history": {
+              "version": 1,
+              "choices": {},
+              "films": {},
+              "epilogue": "unseen"
+            }
+          },
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": false
+          },
+          "testPilot": {
+            "enabled": false,
+            "phase": "takeoff",
+            "used": false
+          },
+          "renderer": {
+            "mode": "WebGL2",
+            "detail": "low",
+            "software": true,
+            "camera": {
+              "mode": "cockpit",
+              "cockpitView": "wide",
+              "interior": true,
+              "verticalFov": 73,
+              "position": [
+                -0.2800000103176057,
+                11.440018761974866,
+                462.6506804651942
+              ]
+            },
+            "coastal": {
+              "model": "guarded N50 shared signed coastline",
+              "enabled": true,
+              "texture": [
+                4096,
+                3295
+              ],
+              "atlasBytes": 13496320,
+              "localReineDistance": {
+                "step": 10,
+                "atlasBytesAdded": 0,
+                "source": "Kartverket N50 Kystkontur"
+              },
+              "photoRegion": "leknes",
+              "photoSwitches": 0,
+              "photoLoading": false,
+              "photoNative": [
+                2400,
+                2400
+              ],
+              "photoTier": [
+                800,
+                800
+              ],
+              "photoAnisotropy": 1,
+              "photoGPUEstimatedBytes": 3413334,
+              "netSamplerChange": {
+                "terrain": 0,
+                "sea": -1
+              },
+              "packedDistanceBytes": 6589383,
+              "signedNibbleBytes": 5382000,
+              "gpuMaxFragmentSamplers": 32,
+              "collisionCorrections": 0,
+              "sourceConflicts": 0
+            },
+            "water": {
+              "detail": "low",
+              "altitude": 11.440018761974866
+            },
+            "gpu": {
+              "geometries": 126,
+              "textures": 63,
+              "programs": 31
+            },
+            "calls": 129,
+            "triangles": 185918,
+            "gridCount": 1
+          }
+        },
+        "storage": {
+          "access": [],
+          "sentinels": [
+            "PRODUCTION_SENTINEL_flyhy-island-link-campaign-v2-scale100",
+            "PRODUCTION_SENTINEL_flyhy-island-link-campaign-v2-scale060",
+            "PRODUCTION_SENTINEL_lofoten-pilot-journal-v2-scale100",
+            "PRODUCTION_SENTINEL_lofoten-pilot-journal-v2-scale060",
+            "PRODUCTION_SENTINEL_aster-coast-last-light-dialogue-v1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "actual approved native video and suspended scene",
+      "data": {
+        "a": {
+          "tick": 0,
+          "running": false,
+          "paused": true,
+          "frozen": true,
+          "frames": 0,
+          "callbacks": 0,
+          "phase": "parked",
+          "fdm": "ac07-jsbsim",
+          "mode": "full",
+          "throttle": 0,
+          "controlPitch": 0,
+          "roll": -1.766595126197601e-17,
+          "fdmRoll": 1.766595126197601e-17,
+          "groundSpeed": 0,
+          "warning": "",
+          "time": 0,
+          "mission": "letters-1",
+          "campaign": {
+            "version": 1,
+            "day": 1,
+            "leg": 0,
+            "status": "ready",
+            "attempts": 0,
+            "attemptsThisLeg": 0,
+            "retries": 0,
+            "completed": [],
+            "attempt": null,
+            "reason": "",
+            "resumeNotice": ""
+          },
+          "story": {
+            "phase": "idle",
+            "mission": null,
+            "index": 0,
+            "choice": null,
+            "still": null,
+            "film": {
+              "active": false,
+              "failed": false,
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "time": 0,
+              "duration": null,
+              "readyState": 0,
+              "source": null,
+              "captions": true
+            },
+            "filmPending": null,
+            "history": {
+              "version": 1,
+              "choices": {},
+              "films": {},
+              "epilogue": "unseen"
+            }
+          },
+          "film": {
+            "active": true,
+            "failed": false,
+            "paused": false,
+            "muted": false,
+            "volume": 1,
+            "time": 0.120541,
+            "duration": 20,
+            "readyState": 4,
+            "source": "http://127.0.0.1:4189/cinematics/day1-aa44d865.mp4",
+            "captions": false
+          },
+          "testPilot": {
+            "enabled": false,
+            "phase": "takeoff",
+            "used": false
+          },
+          "renderer": {
+            "mode": "WebGL2",
+            "detail": "low",
+            "software": true,
+            "camera": {
+              "mode": "cockpit",
+              "cockpitView": "wide",
+              "interior": true,
+              "verticalFov": 73,
+              "position": [
+                -0.2800000103176057,
+                11.440018761974866,
+                462.6506804651942
+              ]
+            },
+            "coastal": {
+              "model": "guarded N50 shared signed coastline",
+              "enabled": true,
+              "texture": [
+                4096,
+                3295
+              ],
+              "atlasBytes": 13496320,
+              "localReineDistance": {
+                "step": 10,
+                "atlasBytesAdded": 0,
+                "source": "Kartverket N50 Kystkontur"
+              },
+              "photoRegion": "leknes",
+              "photoSwitches": 0,
+              "photoLoading": false,
+              "photoNative": [
+                2400,
+                2400
+              ],
+              "photoTier": [
+                800,
+                800
+              ],
+              "photoAnisotropy": 1,
+              "photoGPUEstimatedBytes": 3413334,
+              "netSamplerChange": {
+                "terrain": 0,
+                "sea": -1
+              },
+              "packedDistanceBytes": 6589383,
+              "signedNibbleBytes": 5382000,
+              "gpuMaxFragmentSamplers": 32,
+              "collisionCorrections": 0,
+              "sourceConflicts": 0
+            },
+            "water": {
+              "detail": "low",
+              "altitude": 11.440018761974866
+            },
+            "gpu": {
+              "geometries": 126,
+              "textures": 63,
+              "programs": 31
+            },
+            "calls": 129,
+            "triangles": 185918,
+            "gridCount": 1
+          }
+        },
+        "video": {
+          "muted": false,
+          "currentTime": 0.391697,
+          "readyState": 4,
+          "paused": false,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "name": "actual letters-1 native flight",
+      "data": {
+        "tick": 0,
+        "running": true,
+        "paused": true,
+        "frozen": false,
+        "frames": 2,
+        "callbacks": 2,
+        "phase": "parked",
+        "fdm": "ac07-jsbsim",
+        "mode": "full",
+        "throttle": 0,
+        "controlPitch": 0,
+        "roll": -1.766595126197601e-17,
+        "fdmRoll": 1.766595126197601e-17,
+        "groundSpeed": 0,
+        "warning": "",
+        "time": 0,
+        "mission": "letters-1",
+        "campaign": {
+          "version": 1,
+          "day": 1,
+          "leg": 0,
+          "status": "active",
+          "attempts": 1,
+          "attemptsThisLeg": 1,
+          "retries": 0,
+          "completed": [],
+          "attempt": {
+            "missionId": "letters-1",
+            "aircraft": "prop",
+            "initialized": true,
+            "departed": false,
+            "visited": [],
+            "last": {
+              "x": -8.79509798323852e-11,
+              "y": 10.02294593678713,
+              "z": 462.50000000068127,
+              "speed": 0,
+              "time": 0,
+              "dist": 0,
+              "phase": "parked",
+              "landings": 0,
+              "crashes": 0
+            },
+            "startTime": 0,
+            "distance": 0,
+            "airborneTime": 0,
+            "touchdown": null,
+            "brakingSeen": false,
+            "baselineLandings": 0,
+            "baselineCrashes": 0
+          },
+          "reason": "",
+          "resumeNotice": ""
+        },
+        "story": {
+          "phase": "idle",
+          "mission": null,
+          "index": 0,
+          "choice": null,
+          "still": null,
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": true
+          },
+          "filmPending": null,
+          "history": {
+            "version": 1,
+            "choices": {
+              "d1-father": "ask"
+            },
+            "films": {},
+            "epilogue": "unseen"
+          }
+        },
+        "film": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "testPilot": {
+          "enabled": false,
+          "phase": "takeoff",
+          "used": false
+        },
+        "renderer": {
+          "mode": "WebGL2",
+          "detail": "low",
+          "software": true,
+          "camera": {
+            "mode": "cockpit",
+            "cockpitView": "wide",
+            "interior": true,
+            "verticalFov": 73,
+            "position": [
+              -0.2800000103176057,
+              11.440018761974866,
+              462.6506804651942
+            ]
+          },
+          "coastal": {
+            "model": "guarded N50 shared signed coastline",
+            "enabled": true,
+            "texture": [
+              4096,
+              3295
+            ],
+            "atlasBytes": 13496320,
+            "localReineDistance": {
+              "step": 10,
+              "atlasBytesAdded": 0,
+              "source": "Kartverket N50 Kystkontur"
+            },
+            "photoRegion": "leknes",
+            "photoSwitches": 0,
+            "photoLoading": false,
+            "photoNative": [
+              2400,
+              2400
+            ],
+            "photoTier": [
+              800,
+              800
+            ],
+            "photoAnisotropy": 1,
+            "photoGPUEstimatedBytes": 3413334,
+            "netSamplerChange": {
+              "terrain": 0,
+              "sea": -1
+            },
+            "packedDistanceBytes": 6589383,
+            "signedNibbleBytes": 5382000,
+            "gpuMaxFragmentSamplers": 32,
+            "collisionCorrections": 0,
+            "sourceConflicts": 0
+          },
+          "water": {
+            "detail": "low",
+            "altitude": 11.440018761974866
+          },
+          "gpu": {
+            "geometries": 128,
+            "textures": 65,
+            "programs": 31
+          },
+          "calls": 131,
+          "triangles": 186814,
+          "gridCount": 3
+        }
+      }
+    },
+    {
+      "name": "actual TEST AUTO engages",
+      "data": {
+        "tick": 0,
+        "running": true,
+        "paused": false,
+        "frozen": false,
+        "frames": 2,
+        "callbacks": 171,
+        "phase": "parked",
+        "fdm": "ac07-jsbsim",
+        "mode": "full",
+        "throttle": 0,
+        "controlPitch": 0,
+        "roll": -1.766595126197601e-17,
+        "fdmRoll": 1.766595126197601e-17,
+        "groundSpeed": 0,
+        "warning": "",
+        "time": 0,
+        "mission": "letters-1",
+        "campaign": {
+          "version": 1,
+          "day": 1,
+          "leg": 0,
+          "status": "active",
+          "attempts": 1,
+          "attemptsThisLeg": 1,
+          "retries": 0,
+          "completed": [],
+          "attempt": {
+            "missionId": "letters-1",
+            "aircraft": "prop",
+            "initialized": true,
+            "departed": false,
+            "visited": [],
+            "last": {
+              "x": -8.79509798323852e-11,
+              "y": 10.02294593678713,
+              "z": 462.50000000068127,
+              "speed": 0,
+              "time": 0,
+              "dist": 0,
+              "phase": "parked",
+              "landings": 0,
+              "crashes": 0
+            },
+            "startTime": 0,
+            "distance": 0,
+            "airborneTime": 0,
+            "touchdown": null,
+            "brakingSeen": false,
+            "baselineLandings": 0,
+            "baselineCrashes": 0
+          },
+          "reason": "",
+          "resumeNotice": ""
+        },
+        "story": {
+          "phase": "idle",
+          "mission": null,
+          "index": 0,
+          "choice": null,
+          "still": null,
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": true
+          },
+          "filmPending": null,
+          "history": {
+            "version": 1,
+            "choices": {
+              "d1-father": "ask"
+            },
+            "films": {},
+            "epilogue": "unseen"
+          }
+        },
+        "film": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "testPilot": {
+          "enabled": true,
+          "phase": "takeoff",
+          "used": true
+        },
+        "renderer": {
+          "mode": "WebGL2",
+          "detail": "low",
+          "software": true,
+          "camera": {
+            "mode": "cockpit",
+            "cockpitView": "wide",
+            "interior": true,
+            "verticalFov": 73,
+            "position": [
+              -0.2800000103176057,
+              11.440018761974866,
+              462.6506804651942
+            ]
+          },
+          "coastal": {
+            "model": "guarded N50 shared signed coastline",
+            "enabled": true,
+            "texture": [
+              4096,
+              3295
+            ],
+            "atlasBytes": 13496320,
+            "localReineDistance": {
+              "step": 10,
+              "atlasBytesAdded": 0,
+              "source": "Kartverket N50 Kystkontur"
+            },
+            "photoRegion": "leknes",
+            "photoSwitches": 0,
+            "photoLoading": false,
+            "photoNative": [
+              2400,
+              2400
+            ],
+            "photoTier": [
+              800,
+              800
+            ],
+            "photoAnisotropy": 1,
+            "photoGPUEstimatedBytes": 3413334,
+            "netSamplerChange": {
+              "terrain": 0,
+              "sea": -1
+            },
+            "packedDistanceBytes": 6589383,
+            "signedNibbleBytes": 5382000,
+            "gpuMaxFragmentSamplers": 32,
+            "collisionCorrections": 0,
+            "sourceConflicts": 0
+          },
+          "water": {
+            "detail": "low",
+            "altitude": 11.440018761974866
+          },
+          "gpu": {
+            "geometries": 128,
+            "textures": 65,
+            "programs": 31
+          },
+          "calls": 131,
+          "triangles": 186814,
+          "gridCount": 3
+        }
+      }
+    },
+    {
+      "name": "manual takeover cancels and cannot reengage",
+      "data": {
+        "v": {
+          "tick": 30,
+          "running": true,
+          "paused": false,
+          "frozen": false,
+          "frames": 11,
+          "callbacks": 188,
+          "phase": "parked",
+          "fdm": "ac07-jsbsim",
+          "mode": "full",
+          "throttle": 0,
+          "controlPitch": 0,
+          "roll": 0.010472809248500674,
+          "fdmRoll": -0.010472809248500674,
+          "groundSpeed": 0.03307536212771148,
+          "warning": "",
+          "time": 0.49999999999999994,
+          "mission": "letters-1",
+          "campaign": {
+            "version": 1,
+            "day": 1,
+            "leg": 0,
+            "status": "active",
+            "attempts": 1,
+            "attemptsThisLeg": 1,
+            "retries": 0,
+            "completed": [],
+            "attempt": {
+              "missionId": "letters-1",
+              "aircraft": "prop",
+              "initialized": true,
+              "departed": false,
+              "visited": [],
+              "last": {
+                "x": -0.010219625675560451,
+                "y": 9.847080070334673,
+                "z": 462.4698155249149,
+                "speed": 0.03307536212771148,
+                "time": 0.49999999999999994,
+                "dist": 0.03614450069838336,
+                "phase": "parked",
+                "landings": 0,
+                "crashes": 0
+              },
+              "startTime": 0,
+              "distance": 0,
+              "airborneTime": 0,
+              "touchdown": null,
+              "brakingSeen": false,
+              "baselineLandings": 0,
+              "baselineCrashes": 0
+            },
+            "reason": "",
+            "resumeNotice": ""
+          },
+          "story": {
+            "phase": "idle",
+            "mission": null,
+            "index": 0,
+            "choice": null,
+            "still": null,
+            "film": {
+              "active": false,
+              "failed": false,
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "time": 0,
+              "duration": null,
+              "readyState": 0,
+              "source": null,
+              "captions": true
+            },
+            "filmPending": null,
+            "history": {
+              "version": 1,
+              "choices": {
+                "d1-father": "ask"
+              },
+              "films": {},
+              "epilogue": "unseen"
+            }
+          },
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": false
+          },
+          "testPilot": {
+            "enabled": false,
+            "phase": "takeoff",
+            "used": true
+          },
+          "renderer": {
+            "mode": "WebGL2",
+            "detail": "low",
+            "software": true,
+            "camera": {
+              "mode": "cockpit",
+              "cockpitView": "wide",
+              "interior": true,
+              "verticalFov": 73,
+              "position": [
+                -0.3038798959789344,
+                11.264839164820998,
+                462.58591709254586
+              ]
+            },
+            "coastal": {
+              "model": "guarded N50 shared signed coastline",
+              "enabled": true,
+              "texture": [
+                4096,
+                3295
+              ],
+              "atlasBytes": 13496320,
+              "localReineDistance": {
+                "step": 10,
+                "atlasBytesAdded": 0,
+                "source": "Kartverket N50 Kystkontur"
+              },
+              "photoRegion": "leknes",
+              "photoSwitches": 0,
+              "photoLoading": false,
+              "photoNative": [
+                2400,
+                2400
+              ],
+              "photoTier": [
+                800,
+                800
+              ],
+              "photoAnisotropy": 1,
+              "photoGPUEstimatedBytes": 3413334,
+              "netSamplerChange": {
+                "terrain": 0,
+                "sea": -1
+              },
+              "packedDistanceBytes": 6589383,
+              "signedNibbleBytes": 5382000,
+              "gpuMaxFragmentSamplers": 32,
+              "collisionCorrections": 0,
+              "sourceConflicts": 0
+            },
+            "water": {
+              "detail": "low",
+              "altitude": 11.264839164820998
+            },
+            "gpu": {
+              "geometries": 128,
+              "textures": 66,
+              "programs": 44
+            },
+            "calls": 131,
+            "triangles": 186622,
+            "gridCount": 13
+          }
+        },
+        "storage": {
+          "access": [],
+          "sentinels": [
+            "PRODUCTION_SENTINEL_flyhy-island-link-campaign-v2-scale100",
+            "PRODUCTION_SENTINEL_flyhy-island-link-campaign-v2-scale060",
+            "PRODUCTION_SENTINEL_lofoten-pilot-journal-v2-scale100",
+            "PRODUCTION_SENTINEL_lofoten-pilot-journal-v2-scale060",
+            "PRODUCTION_SENTINEL_aster-coast-last-light-dialogue-v1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "QA fixture: completed one mission exposes RESTART TEST, not Day2",
+      "data": {
+        "complete": {
+          "tick": 0,
+          "running": false,
+          "paused": true,
+          "frozen": true,
+          "frames": 0,
+          "callbacks": 0,
+          "phase": "parked",
+          "fdm": "ac07-jsbsim",
+          "mode": "full",
+          "throttle": 0,
+          "controlPitch": 0,
+          "roll": -1.766595126197601e-17,
+          "fdmRoll": 1.766595126197601e-17,
+          "groundSpeed": 0,
+          "warning": "",
+          "time": 0,
+          "mission": "letters-1",
+          "campaign": {
+            "version": 1,
+            "day": 1,
+            "leg": 0,
+            "status": "day-complete",
+            "attempts": 1,
+            "attemptsThisLeg": 1,
+            "retries": 0,
+            "completed": [
+              {
+                "id": "letters-1",
+                "day": 1,
+                "leg": 0,
+                "from": "airport",
+                "to": "leknes",
+                "aircraft": "prop",
+                "time": 1413.15,
+                "distance": 64426.6,
+                "airborneTime": 1367.67,
+                "sinkRate": 1.81,
+                "mapScale": 1,
+                "optionalWaypoints": []
+              }
+            ],
+            "attempt": null,
+            "reason": "",
+            "resumeNotice": ""
+          },
+          "story": {
+            "phase": "idle",
+            "mission": null,
+            "index": 0,
+            "choice": null,
+            "still": null,
+            "film": {
+              "active": false,
+              "failed": false,
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "time": 0,
+              "duration": null,
+              "readyState": 0,
+              "source": null,
+              "captions": true
+            },
+            "filmPending": null,
+            "history": {
+              "version": 1,
+              "choices": {},
+              "films": {},
+              "epilogue": "unseen"
+            }
+          },
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": false
+          },
+          "testPilot": {
+            "enabled": false,
+            "phase": "takeoff",
+            "used": false
+          },
+          "renderer": {
+            "mode": "WebGL2",
+            "detail": "low",
+            "software": true,
+            "camera": {
+              "mode": "cockpit",
+              "cockpitView": "wide",
+              "interior": true,
+              "verticalFov": 73,
+              "position": [
+                -0.2800000103176057,
+                11.440018761974866,
+                462.6506804651942
+              ]
+            },
+            "coastal": {
+              "model": "guarded N50 shared signed coastline",
+              "enabled": true,
+              "texture": [
+                4096,
+                3295
+              ],
+              "atlasBytes": 13496320,
+              "localReineDistance": {
+                "step": 10,
+                "atlasBytesAdded": 0,
+                "source": "Kartverket N50 Kystkontur"
+              },
+              "photoRegion": "leknes",
+              "photoSwitches": 0,
+              "photoLoading": false,
+              "photoNative": [
+                2400,
+                2400
+              ],
+              "photoTier": [
+                800,
+                800
+              ],
+              "photoAnisotropy": 1,
+              "photoGPUEstimatedBytes": 3413334,
+              "netSamplerChange": {
+                "terrain": 0,
+                "sea": -1
+              },
+              "packedDistanceBytes": 6589383,
+              "signedNibbleBytes": 5382000,
+              "gpuMaxFragmentSamplers": 32,
+              "collisionCorrections": 0,
+              "sourceConflicts": 0
+            },
+            "water": {
+              "detail": "low",
+              "altitude": 11.440018761974866
+            },
+            "gpu": {
+              "geometries": 125,
+              "textures": 63,
+              "programs": 31
+            },
+            "calls": 128,
+            "triangles": 185470,
+            "gridCount": 1
+          }
+        },
+        "storage": {
+          "access": [],
+          "sentinels": [
+            "PRODUCTION_SENTINEL_flyhy-island-link-campaign-v2-scale100",
+            "PRODUCTION_SENTINEL_flyhy-island-link-campaign-v2-scale060",
+            "PRODUCTION_SENTINEL_lofoten-pilot-journal-v2-scale100",
+            "PRODUCTION_SENTINEL_lofoten-pilot-journal-v2-scale060",
+            "PRODUCTION_SENTINEL_aster-coast-last-light-dialogue-v1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "QA completed receipt restart reloads fresh Day1",
+      "data": {
+        "v": {
+          "tick": 0,
+          "running": false,
+          "paused": true,
+          "frozen": true,
+          "frames": 0,
+          "callbacks": 0,
+          "phase": "parked",
+          "fdm": "ac07-jsbsim",
+          "mode": "full",
+          "throttle": 0,
+          "controlPitch": 0,
+          "roll": -1.766595126197601e-17,
+          "fdmRoll": 1.766595126197601e-17,
+          "groundSpeed": 0,
+          "warning": "",
+          "time": 0,
+          "mission": "letters-1",
+          "campaign": {
+            "version": 1,
+            "day": 1,
+            "leg": 0,
+            "status": "ready",
+            "attempts": 0,
+            "attemptsThisLeg": 0,
+            "retries": 0,
+            "completed": [],
+            "attempt": null,
+            "reason": "",
+            "resumeNotice": ""
+          },
+          "story": {
+            "phase": "idle",
+            "mission": null,
+            "index": 0,
+            "choice": null,
+            "still": null,
+            "film": {
+              "active": false,
+              "failed": false,
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "time": 0,
+              "duration": null,
+              "readyState": 0,
+              "source": null,
+              "captions": true
+            },
+            "filmPending": null,
+            "history": {
+              "version": 1,
+              "choices": {},
+              "films": {},
+              "epilogue": "unseen"
+            }
+          },
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": false
+          },
+          "testPilot": {
+            "enabled": false,
+            "phase": "takeoff",
+            "used": false
+          },
+          "renderer": {
+            "mode": "WebGL2",
+            "detail": "low",
+            "software": true,
+            "camera": {
+              "mode": "cockpit",
+              "cockpitView": "wide",
+              "interior": true,
+              "verticalFov": 73,
+              "position": [
+                -0.2800000103176057,
+                11.440018761974866,
+                462.6506804651942
+              ]
+            },
+            "coastal": {
+              "model": "guarded N50 shared signed coastline",
+              "enabled": true,
+              "texture": [
+                4096,
+                3295
+              ],
+              "atlasBytes": 13496320,
+              "localReineDistance": {
+                "step": 10,
+                "atlasBytesAdded": 0,
+                "source": "Kartverket N50 Kystkontur"
+              },
+              "photoRegion": "leknes",
+              "photoSwitches": 0,
+              "photoLoading": false,
+              "photoNative": [
+                2400,
+                2400
+              ],
+              "photoTier": [
+                800,
+                800
+              ],
+              "photoAnisotropy": 1,
+              "photoGPUEstimatedBytes": 3413334,
+              "netSamplerChange": {
+                "terrain": 0,
+                "sea": -1
+              },
+              "packedDistanceBytes": 6589383,
+              "signedNibbleBytes": 5382000,
+              "gpuMaxFragmentSamplers": 32,
+              "collisionCorrections": 0,
+              "sourceConflicts": 0
+            },
+            "water": {
+              "detail": "low",
+              "altitude": 11.440018761974866
+            },
+            "gpu": {
+              "geometries": 126,
+              "textures": 63,
+              "programs": 31
+            },
+            "calls": 129,
+            "triangles": 185918,
+            "gridCount": 1
+          }
+        },
+        "storage": {
+          "access": [],
+          "sentinels": [
+            "PRODUCTION_SENTINEL_flyhy-island-link-campaign-v2-scale100",
+            "PRODUCTION_SENTINEL_flyhy-island-link-campaign-v2-scale060",
+            "PRODUCTION_SENTINEL_lofoten-pilot-journal-v2-scale100",
+            "PRODUCTION_SENTINEL_lofoten-pilot-journal-v2-scale060",
+            "PRODUCTION_SENTINEL_aster-coast-last-light-dialogue-v1"
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "pass": true
+}
