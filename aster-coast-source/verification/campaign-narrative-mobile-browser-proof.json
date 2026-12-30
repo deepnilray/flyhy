@@ -1,0 +1,42 @@
+{
+  "errors": [],
+  "checks": [
+    "legacy current receipt recovered without rewriting flight data",
+    "actual offline arrival UI uses lease",
+    "real cross-tab storage event closes stale modal without overwriting receipt or choice",
+    "actual Back/reload resumes same receipt and immutable choice; handover completion releases lock",
+    "distinct Next Day progression; no auto flight"
+  ],
+  "pass": true,
+  "final": {
+    "status": "ready",
+    "day": 6,
+    "receipts": 5,
+    "phase": "idle",
+    "mission": null,
+    "history": {
+      "version": 1,
+      "choices": {
+        "d4-home": "struggle",
+        "d5-account": "protected"
+      },
+      "films": {},
+      "epilogue": "unseen"
+    },
+    "lock": false,
+    "pending": null,
+    "frozen": true,
+    "running": false,
+    "tick": 0,
+    "frames": 0
+  },
+  "sourceHead": "0e9e1b6005928fe99ad74b0aa5167797ea188786",
+  "indexSha256": "1c73b3bf2817f4b68fe378de82d034cccbf3b52859589f3ccce9efd132a5185e",
+  "testEnvironment": {
+    "viewport": "924×366, mobile touchscreen emulation, DPR1",
+    "quality": "low",
+    "gpu": "Chromium headless SwiftShader",
+    "localTestStorageOnly": true,
+    "priorReceiptSeed": "first five actual solver accepted receipts; not new physical flight"
+  }
+}
