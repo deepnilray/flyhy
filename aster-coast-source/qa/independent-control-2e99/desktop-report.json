@@ -1,0 +1,109 @@
+{
+  "width": "desktop",
+  "engine": "jsbsim",
+  "initial": {
+    "tick": 16,
+    "phase": "parked",
+    "power": 0,
+    "model": "ac07-jsbsim",
+    "pitch": 0,
+    "roll": -0.0,
+    "rudder": 0,
+    "paused": true,
+    "failed": false,
+    "position": [
+      -0.003992361232448616,
+      9.88879236574173,
+      462.42956773798767
+    ]
+  },
+  "samePausedPose": true,
+  "settingsRect": {
+    "width": 458,
+    "height": 276,
+    "scrollHeight": 276,
+    "rect": {
+      "x": 410,
+      "y": 228.8125,
+      "width": 460,
+      "height": 278.375,
+      "top": 228.8125,
+      "right": 870,
+      "bottom": 507.1875,
+      "left": 410
+    }
+  },
+  "hudBounds": {
+    "primary": {
+      "x": 452,
+      "y": 7,
+      "width": 376,
+      "height": 46.796875,
+      "top": 7,
+      "right": 828,
+      "bottom": 53.796875,
+      "left": 452
+    },
+    "chart": {
+      "x": 1133.640625,
+      "y": 7,
+      "width": 137.359375,
+      "height": 44,
+      "top": 7,
+      "right": 1271,
+      "bottom": 51,
+      "left": 1133.640625
+    },
+    "overlap": false
+  },
+  "held": {
+    "tick": 35,
+    "phase": "taxi",
+    "power": 0,
+    "model": "ac07-jsbsim",
+    "pitch": 0.4275000000000001,
+    "roll": -0.0,
+    "rudder": 0,
+    "paused": false,
+    "failed": false,
+    "position": [
+      -0.011993158884067157,
+      9.848415193918347,
+      462.1694657181574
+    ]
+  },
+  "released": {
+    "tick": 55,
+    "phase": "taxi",
+    "power": 0,
+    "model": "ac07-jsbsim",
+    "pitch": 0,
+    "roll": -0.0,
+    "rudder": 0,
+    "paused": false,
+    "failed": false,
+    "position": [
+      -0.012874893373449936,
+      9.846494803324342,
+      461.7212753229993
+    ]
+  },
+  "powered": {
+    "tick": 71,
+    "phase": "taxi",
+    "power": 0.21250000000000002,
+    "model": "ac07-jsbsim",
+    "pitch": 0,
+    "roll": -0.0,
+    "rudder": 0,
+    "paused": false,
+    "failed": false,
+    "position": [
+      -0.012365101555246838,
+      9.845108640432358,
+      461.2617244369015
+    ]
+  },
+  "touch": null,
+  "errors": []
+}
