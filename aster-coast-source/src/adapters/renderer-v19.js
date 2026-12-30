@@ -42,6 +42,8 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
    },
    setRenderTier(tier){view.applySettings({...view.settings,quality:tier});},
    setPhotoTier(tier){coast.updatePhoto(qaPose,tier);},
+   photoInfo(){return coast.info();},
+   timedDraw(){const before=performance.now();view.frame(qaPose,0,true);view.renderer.getContext().finish();return performance.now()-before;},
    draw(){const before=performance.now();view.frame(qaPose,0,true);return {ms:performance.now()-before,frame:canvas.toDataURL('image/png')};},
    warm(count=8){for(let i=0;i<count;i++){view.frame(qaPose,.016,true,false);view.warmTerrainIdle(.05);}return {pending:view.terrain.pending.length,job:!!view.terrain.job,morphs:view.terrain.morphs.size};},
    info(){return {photo:coast.info(),renderTier:view.detail,view:view.info().cameraView,camera:{matrix:view.camera.matrixWorld.toArray(),projection:view.camera.projectionMatrix.toArray()},memory:{textures:view.renderer.info.memory.textures,geometries:view.renderer.info.memory.geometries,heap:performance.memory?.usedJSHeapSize??null},render:{calls:view.renderer.info.render.calls,triangles:view.renderer.info.render.triangles},terrain:{built:view.terrain.built,morphed:view.terrain.morphed,tiles:view.terrain.map.size,pending:view.terrain.pending.length,morphs:view.terrain.morphs.size}};}
