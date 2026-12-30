@@ -43,11 +43,17 @@ export function chooseLocalPhoto(position,current='leknes'){
  const {east,north}=toProjected(position.x,position.z),r=LOCAL_PHOTOS.reine,m=current==='reine'?4100:2300;
  return east>=r.minE-m&&east<=r.minE+r.span+m&&north<=r.maxN+m&&north>=r.maxN-r.span-m?'reine':'leknes';
 }
-async function loadLocalPhoto(key,quality){
- const spec=LOCAL_PHOTOS[key],jpg=await checked(URLS[spec.asset],SHA[spec.asset]);
- const cap=quality==='high'||quality==='ultra'?2400:quality==='medium'?1200:800,size=Math.min(spec.native,cap);
- const bitmap=await createImageBitmap(new Blob([jpg],{type:spec.mime||'image/jpeg'}),{resizeWidth:size,resizeHeight:size,resizeQuality:'high',imageOrientation:'none',...(spec.kind?{premultiplyAlpha:'none',colorSpaceConversion:'none'}:{})});
- return {bitmap,size,photoKey:key};
+export function localPhotoSize(key,quality){
+ const cap=quality==='high'||quality==='ultra'?2400:quality==='medium'?1200:800;
+ return Math.min(LOCAL_PHOTOS[key].native,cap);
+}
+async function loadLocalPhoto(key,quality,source=null){
+ const spec=LOCAL_PHOTOS[key],size=localPhotoSize(key,quality);
+ // Reuse the one active, verified compressed file for same-region tier changes.
+ // No repeated fetch, no persistent decoded bitmap cache, no extra GPU sampler.
+ const blob=source||new Blob([await checked(URLS[spec.asset],SHA[spec.asset])],{type:spec.mime||'image/jpeg'});
+ const bitmap=await createImageBitmap(blob,{resizeWidth:size,resizeHeight:size,resizeQuality:'high',imageOrientation:'none',...(spec.kind?{premultiplyAlpha:'none',colorSpaceConversion:'none'}:{})});
+ return {bitmap,size,photoKey:key,photoBlob:blob};
 }
 export async function prepareCoastalRenderContract({quality='low',position=null}={}){
  const key=chooseLocalPhoto(position),[g,l,photo,reineDistance]=await Promise.all([maskData('global',G.size),maskData('local',L.size),loadLocalPhoto(key,quality).catch(error=>{if(key==='leknes')throw error;return loadLocalPhoto('leknes',quality)}),maskData('reineDistance',1000000).catch(()=>null)]);
@@ -139,7 +145,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
   // Keep conservative audited coastal classification in a compact CPU mask;
   // render the original visible terrain and original two distance textures.
   const cpu=new Uint8Array(MASK_BYTES);for(const [data,offset] of [[prepared.g,0],[prepared.l,G.size/2]])for(let i=0;i<data.byteLength;i+=2)cpu[offset+i/2]=nibble(data[i])*16+nibble(data[i+1]);
-  prepared.g=prepared.l=prepared.reineDistance=null;prepared.bitmap?.close();
+  prepared.g=prepared.l=prepared.reineDistance=prepared.photoBlob=null;prepared.bitmap?.close();
   let collisionCorrections=0,sourceConflicts=0;
   const sampleCode=(x,z)=>{const {east,north}=toProjected(x,z);let i=index(east,north,L);if(i>=0)i+=G.size;else i=index(east,north,G);if(i<0)return CODES.UNKNOWN;const byte=cpu[Math.floor(i/2)];return COAST_CODES[i%2?byte%16:Math.floor(byte/16)];};
   return Object.freeze({sampleCode,surfaceHeight(x,z){const old=view.surfaceHeight(x,z);if(!enabled||sampleCode(x,z)!==CODES.SEA)return old;if(terrain.rawHeight(x,z)>0.001){sourceConflicts++;return old;}if(old>0.001)collisionCorrections++;return Math.max(0,view.coastalRoofHeight?.(x,z)??-Infinity);},
@@ -158,7 +164,8 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
  mask.colorSpace=T.NoColorSpace;mask.minFilter=mask.magFilter=T.LinearFilter;mask.generateMipmaps=false;mask.unpackAlignment=1;mask.needsUpdate=true;
  const photoAnisotropy=(key,size)=>key==='reine'&&size>=1600?Math.min(4,view.renderer.capabilities.getMaxAnisotropy?.()||1):1;
  const makePhotoTexture=(bitmap,key,size)=>{const t=new T.Texture(bitmap);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=photoAnisotropy(key,size);t.needsUpdate=true;return t;};
- let photoKey=prepared.photoKey||'leknes',photoBitmap=prepared.bitmap,photoSize=prepared.size,photo=makePhotoTexture(photoBitmap,photoKey,photoSize),photoPending=null,photoRetryAt=0,photoDisposed=false,photoSwitches=0;
+ let photoKey=prepared.photoKey||'leknes',photoBitmap=prepared.bitmap,photoSize=prepared.size,photoBlob=prepared.photoBlob||null,photo=makePhotoTexture(photoBitmap,photoKey,photoSize),photoPending=null,photoRetryBlob=null,photoRetryAt=0,photoDisposed=false,photoSwitches=0,photoTierSwitches=0;
+ prepared.photoBlob=null;
 
  const uniform={
   uCoastPacked:{value:mask},uCoastPackedSize:{value:new T.Vector2(width,height)},
@@ -170,16 +177,33 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
  const currentSpec=()=>LOCAL_PHOTOS[photoKey];
  const photoUniform={uLeknesActualPhoto:{value:photo},uLeknesPhotoOrigin:{value:new T.Vector2(currentSpec().minE-FRAME.east,currentSpec().maxN-FRAME.north)},uActualPhotoSpan:{value:currentSpec().span},uActualPhotoKind:{value:currentSpec().kind}};
  function updatePhoto(position,quality){
-  const key=chooseLocalPhoto(position,photoKey);const an=quality==='high'||quality==='ultra'?photoAnisotropy(photoKey,photoSize):1;if(photo.anisotropy!==an){photo.anisotropy=an;photo.needsUpdate=true;}if(photoDisposed||key===photoKey||photoPending||performance.now()<photoRetryAt)return;
-  photoPending=loadLocalPhoto(key,quality).then(next=>{
+  if(photoDisposed)return;
+  const key=chooseLocalPhoto(position,photoKey),size=localPhotoSize(key,quality);
+  const an=quality==='high'||quality==='ultra'?photoAnisotropy(photoKey,photoSize):1;
+  if(photo.anisotropy!==an){photo.anisotropy=an;photo.needsUpdate=true;}
+  if(photoRetryBlob&&photoRetryBlob.key!==key)photoRetryBlob=null;
+  if((key===photoKey&&size===photoSize)||photoPending||performance.now()<photoRetryAt)return;
+  const source=key===photoKey?photoBlob:photoRetryBlob?.blob||null;
+  photoPending=loadLocalPhoto(key,quality,source).then(next=>{
    if(photoDisposed){next.bitmap.close();return;}
-   const desired=chooseLocalPhoto(lastPhotoPosition,photoKey);if(desired!==key){next.bitmap.close();return;}
-   const old=photo,oldBitmap=photoBitmap;photoBitmap=next.bitmap;photoSize=next.size;photoKey=key;photo=makePhotoTexture(photoBitmap,photoKey,photoSize);
+   // A rapid quality/region change can invalidate a decode before it completes.
+   // Keep the previously valid texture in use and discard the stale bitmap.
+   const desired=chooseLocalPhoto(lastPhotoPosition,photoKey),desiredSize=localPhotoSize(desired,lastPhotoQuality);
+   if(desired!==key||desiredSize!==next.size){
+    // A changed tier for the same incoming region can reuse the verified
+    // compressed bytes even though its decoded dimensions are obsolete.
+    photoRetryBlob=desired===key&&key!==photoKey?{key,blob:next.photoBlob}:null;
+    next.bitmap.close();return;
+   }
+   const old=photo,oldBitmap=photoBitmap,oldKey=photoKey,oldSize=photoSize;
+   let nextTexture;
+   try{nextTexture=makePhotoTexture(next.bitmap,key,next.size);}catch(error){next.bitmap.close();throw error;}
+   photoBitmap=next.bitmap;photoSize=next.size;photoKey=key;photoBlob=next.photoBlob;photoRetryBlob=null;photo=nextTexture;
    photoUniform.uLeknesActualPhoto.value=photo;photoUniform.uLeknesPhotoOrigin.value.set(currentSpec().minE-FRAME.east,currentSpec().maxN-FRAME.north);photoUniform.uActualPhotoSpan.value=currentSpec().span;photoUniform.uActualPhotoKind.value=currentSpec().kind;
-   old.dispose();oldBitmap.close();photoSwitches++;
+   old.dispose();oldBitmap.close();if(oldKey!==key)photoSwitches++;else if(oldSize!==photoSize)photoTierSwitches++;
   }).catch(()=>{photoRetryAt=performance.now()+20000;}).finally(()=>{photoPending=null;});
  }
- let lastPhotoPosition=null;
+ let lastPhotoPosition=null,lastPhotoQuality='low';
 
  const land=view.terrain.mat,sea=view.atmo.water.material;
  const originalHook=land.onBeforeCompile,originalKey=land.customProgramCacheKey,originalSea=sea.fragmentShader;
@@ -288,7 +312,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
  };
  return Object.freeze({
   sampleCode,
-  updatePhoto(position,quality){lastPhotoPosition=position&&{x:position.x,z:position.z};updatePhoto(lastPhotoPosition,quality);},
+  updatePhoto(position,quality){lastPhotoPosition=position&&{x:position.x,z:position.z};lastPhotoQuality=quality;updatePhoto(lastPhotoPosition,quality);},
   surfaceHeight(x,z){
    const old=view.surfaceHeight(x,z);
    if(!enabled||sampleCode(x,z)!==CODES.SEA)return old;
@@ -299,7 +323,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
    if(old>0.001)collisionCorrections++;
    return Math.max(0,view.coastalRoofHeight?.(x,z)??-Infinity);
   },
-  info:()=>({model:'guarded N50 shared signed coastline',enabled,texture:[width,height],atlasBytes:packed.byteLength,localReineDistance:reineDistanceReady?{step:10,atlasBytesAdded:0,source:'Kartverket N50 Kystkontur'}:null,photoRegion:photoKey,photoSwitches,photoLoading:!!photoPending,photoNative:[currentSpec().native,currentSpec().native],photoTier:[photoSize,photoSize],photoAnisotropy:photo.anisotropy,photoGPUEstimatedBytes:Math.ceil(photoSize*photoSize*4*4/3),netSamplerChange:{terrain:0,sea:-1},packedDistanceBytes:east.data.length+west.data.length,signedNibbleBytes:MASK_BYTES,gpuMaxFragmentSamplers:view.renderer.capabilities.maxTextures,collisionCorrections,sourceConflicts}),
-  dispose(){land.onBeforeCompile=originalHook;land.customProgramCacheKey=originalKey;land.needsUpdate=true;sea.fragmentShader=originalSea;for(const key of Object.keys(uniform))delete sea.uniforms[key];sea.needsUpdate=true;mask.dispose();photoDisposed=true;photo.dispose();photoBitmap.close();}
+  info:()=>({model:'guarded N50 shared signed coastline',enabled,texture:[width,height],atlasBytes:packed.byteLength,localReineDistance:reineDistanceReady?{step:10,atlasBytesAdded:0,source:'Kartverket N50 Kystkontur'}:null,photoRegion:photoKey,photoSwitches,photoTierSwitches,photoLoading:!!photoPending,photoNative:[currentSpec().native,currentSpec().native],photoTier:[photoSize,photoSize],photoAnisotropy:photo.anisotropy,photoGPUEstimatedBytes:Math.ceil(photoSize*photoSize*4*4/3),netSamplerChange:{terrain:0,sea:-1},packedDistanceBytes:east.data.length+west.data.length,signedNibbleBytes:MASK_BYTES,gpuMaxFragmentSamplers:view.renderer.capabilities.maxTextures,collisionCorrections,sourceConflicts}),
+  dispose(){land.onBeforeCompile=originalHook;land.customProgramCacheKey=originalKey;land.needsUpdate=true;sea.fragmentShader=originalSea;for(const key of Object.keys(uniform))delete sea.uniforms[key];sea.needsUpdate=true;mask.dispose();photoDisposed=true;photo.dispose();photoBitmap.close();photoBlob=photoRetryBlob=null;}
  });
 }
