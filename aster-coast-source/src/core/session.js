@@ -4,7 +4,7 @@ import {createAccessibleController} from './accessible-command.js';
 import {departureAdvisory} from './departure-advisory.js';
 // A session owns authoritative motion; view renders a sampled read-only pose.
 export function createSession({flight,view,input,hud,initialState,onError=()=>{},onStep=()=>{},audio=null,chart=null}){
- let focusLost=!!document.hidden;
+ let focusLost=!!document.hidden||document.hasFocus?.()===false;
  let groundScene=null,groundUpdate=null,groundChanged=false,presentationSuspended=false,presentationFrames=0,frameCallbacks=0;
  const reduceGroundMotion=view.groundAnimated===false||(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
  let state=initialState,running=false,paused=true,raf=0,lastFrame=0,lastDraw=-Infinity,nextDraw=-Infinity,lastCadence=30,dirty=true,failed=false,hudDirty=true;
