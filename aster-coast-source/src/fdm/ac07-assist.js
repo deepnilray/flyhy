@@ -22,7 +22,11 @@ export function createAc07Assist(world){
    // Hold the tailwheel attitude on the ground, but only a deliberate pull
    // commands rotation; no automatic takeoff, power, or state reposition.
    const base=s.iasKnots>35?.10:.18;
-   const wanted=clamp(base+(s.iasKnots>55?.15:.05)*stick,.02,.25);
+   // Deliberate moderate rotation has too little elevator authority on the
+   // native tailwheel at 55+ knots. Calibrated monotonic response preserves
+   // neutral/downward intent and every pull >= .85; no automatic rotation.
+   const pull=stick>0&&s.iasKnots>55?(stick<=.35?stick*(.75/.35):stick<.85?.75+(stick-.35)*.2:stick):stick;
+   const wanted=clamp(base+(s.iasKnots>55?.15:.05)*pull,.02,.25);
    const pitchCmd=clamp(.09+4.5*(wanted-s.pitch)-num(s.fdmPitchRate)*.55,-.7,.9);
    return {...c,rudder:steering,roll:rollCmd,pitch:pitchCmd};
   }
