@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1675,
-    "sha256": "a19edf98fd18e6b86a0a2fab8f56c0880a88c99e007d9218a1767d8799bb2358"
+    "bytes": 1711,
+    "sha256": "cc39ad47d820391cb0fadbf163f6ff132bf3f7f399636f7340cbac6152055eff"
   },
   {
     "path": "public/assets/README.md",
@@ -371,8 +371,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 5801,
-    "sha256": "d5835d8cd3f27763922d3cf13467ffb885cb849b8703a3ce52d61906856857cd"
+    "bytes": 5843,
+    "sha256": "05575eec457322a4242ca47c2ef28b40759c6fbfef4b5bb19f307838f25bd215"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1341,13 +1341,13 @@
   },
   {
     "path": "src/ui/flight-chart.css",
-    "bytes": 1503,
-    "sha256": "e018e8b3a8a921d28a11e7701841691ed53df7f819e669315dbcc56ed6b08c05"
+    "bytes": 1708,
+    "sha256": "f7f35f5f75a1d5273bdca4b79e6c9d6d07cbf8fc49e9ea0867aefe87ab532142"
   },
   {
     "path": "src/ui/flight-chart.js",
-    "bytes": 4405,
-    "sha256": "5f87cebc0aed7d5e05d5e2c96835be0f4c4e3e978ad98a81268d6ed36b1ad5e6"
+    "bytes": 6187,
+    "sha256": "90b2caa0975c1f80051ac72a155f62215faf17a717434ea69cfbd182df8fd868"
   },
   {
     "path": "src/ui/hud.js",
@@ -1423,6 +1423,11 @@
     "path": "tests/camera-visibility.mjs",
     "bytes": 1219,
     "sha256": "39b37200a522f4de0487b13f70c3df752e2e44d6483c0e1276bc7c4d726ce884"
+  },
+  {
+    "path": "tests/chart-orientation.mjs",
+    "bytes": 3009,
+    "sha256": "cceea03b65b7f3d59d6a2cb80f27b5dc646f4f2328ac2dda6c934ad4f7d8481b"
   },
   {
     "path": "tests/core-contracts.mjs",
