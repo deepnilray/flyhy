@@ -330,13 +330,13 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
     const materials=new Set();view.lakes.traverse(o=>{if(o.isMesh){for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);}});
     const plans=[...materials].map(m=>{if(m?.uniforms?.uLakeSurface?.value!==1||typeof m.fragmentShader!=='string')throw Error('Inland lake surface not immutable');return{m,original:m.fragmentShader,shader:specializeInlandLakeDistance(m.fragmentShader)};});
     if(plans.length){
+     lakeRestores=plans;
+     for(const plan of plans){plan.m.fragmentShader=plan.shader;plan.m.needsUpdate=true;}
      releasedDistanceBytes=releaseCoastalDistanceSources(eastTexture,westTexture);
-     if(releasedDistanceBytes===distanceBytes){
-      for(const plan of plans){plan.m.fragmentShader=plan.shader;plan.m.needsUpdate=true;}
-      lakeRestores=plans;east=west=eastTexture=westTexture=null;
-     }
+     if(releasedDistanceBytes===distanceBytes)east=west=eastTexture=westTexture=null;
+     else {for(const plan of lakeRestores){plan.m.fragmentShader=plan.original;plan.m.needsUpdate=true;}lakeRestores=[];}
     }
-   }catch(error){console.warn('Legacy coast distance retirement skipped: '+String(error?.message||error));}
+   }catch(error){if(!releasedDistanceBytes){for(const plan of lakeRestores){plan.m.fragmentShader=plan.original;plan.m.needsUpdate=true;}lakeRestores=[];}console.warn('Legacy coast distance retirement skipped: '+String(error?.message||error));}
   }
  }
  let collisionCorrections=0,sourceConflicts=0;
@@ -364,7 +364,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
    // A terminal renderer teardown does not need dead source textures.
    // For the optional nonterminal restoration, rehydrate exact source
    // bytes first, then restore original shaders; await the returned promise.
-   if(releasedDistanceBytes&&!terminal)return restoreCoastalDistanceSources().then(finish);
+   if(releasedDistanceBytes&&!terminal)return restoreCoastalDistanceSources().then(finish,error=>{disposed=false;photoDisposed=false;throw error;});
    finish();
   }
  });
