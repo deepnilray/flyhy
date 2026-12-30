@@ -313,17 +313,16 @@ for(let side of [-1,1]){
  db.mesh(new T.BoxGeometry(.025,.22,.66),padded,[side*.435,.60,-.43]);
  db.tube([side*.432,.721,-.74],[side*.432,.721,-.10],.012,padded);
  db.tube([side*.425,.828,-1.08],[side*.405,1.375,-.49],.009,dark);
- db.tube([side*.406,1.378,-.49],[side*.48,1.37,.22],.016,trim);
  // Low side seat bolster and seam stay below the window and the pilot eye.
  db.mesh(new T.CapsuleGeometry(.042,.37,3,8),padded,[side*.36,.31,-.15]).rotation.x=Math.PI/2;
  db.tube([side*.357,.354,-.34],[side*.357,.354,.04],.006,trim);
  for(let y of [.55,.90]){const screw=db.mesh(new T.CylinderGeometry(.009,.009,.004,10),trim,[side*.405,y,-.895]);screw.rotation.x=Math.PI/2;}
 }
-// Behind the existing rim: concentric lip, lower bezel recess and four
+// Behind the existing rim: concentric lip, lower bezel recess and two
 // restrained attachment screws. No opaque geometry crosses the glass dial.
 for(let x of [-.30,0,.30]){
- db.mesh(new T.TorusGeometry(.105,.006,5,32),dark,[x,.83,-.907]);
- for(let a of [Math.PI*.25,Math.PI*.75,Math.PI*1.25,Math.PI*1.75]){
+ db.mesh(new T.TorusGeometry(.109,.0035,5,32),dark,[x,.83,-.914]);
+ for(let a of [Math.PI*1.25,Math.PI*1.75]){
   const screw=db.mesh(new T.CylinderGeometry(.005,.005,.003,8),trim,[x+Math.cos(a)*.121,.83+Math.sin(a)*.121,-.897]);screw.rotation.x=Math.PI/2;
  }
 }
