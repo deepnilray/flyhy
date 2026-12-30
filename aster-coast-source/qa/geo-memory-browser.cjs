@@ -33,8 +33,18 @@ const draw=()=>page.evaluate(()=>window.__qaGeoMemory.timedDraw()),capture=async
 for(const f of (process.env.QA_SHORT==='1'?fixtures.slice(0,1):fixtures)){const pose=await page.evaluate(f=>window.__qaGeoMemory.fixedPose(f),f);await warm();await resetGL();const first=await draw(),initialUpload=await gpu();for(let i=0;i<(process.env.QA_SHORT==='1'?8:16);i++)await draw();const a=await capture(f.name),b=await capture(f.name+'-repeat');await resetGL();const steady=[];for(let i=0;i<(process.env.QA_SHORT==='1'?8:12);i++)steady.push(await draw());r.frames.push({fixture:f.name,pose,first,initialUpload,steady:quant(steady.map(x=>x.ms)),backing:steady.at(-1).backing,steadyUploads:await gpu(),selfExact:a.sha===b.sha});save();}
 r.settled=await sample('settled');
 if((mode==='sparse'||mode==='both'||process.env.QA_CONTEXT_ALL==='1')&&process.env.QA_CONTEXT!=='0'){
- const before=r.captures.at(-1),snapshot=await page.evaluate(()=>window.__qaGeoMemory.info());await resetGL();r.context=await page.evaluate(()=>window.__qaGeoMemory.ctxCycle());save();
- if(r.context.supported){assert(r.context.restored&&!r.context.lost);await warm();for(let i=0;i<(process.env.QA_SHORT==='1'?10:20);i++)await draw();r.context.after=await capture('context-restored');r.context.uploads=await gpu();r.context.sameCamera=JSON.stringify(before.camera)===JSON.stringify(r.context.after.camera);r.context.sameRender=JSON.stringify(before.render)===JSON.stringify(r.context.after.render);r.context.samePNG=before.sha===r.context.after.sha;r.context.backingBefore=snapshot.scenery.backing;r.context.backingAfter=r.context.after.scenery.backing;if(sparse==='on'){assert(r.context.backingAfter?.expandedBytes===0);assert(r.context.backingAfter?.failOpen===0);}}
+ const before=r.captures.at(-1),snapshot=await page.evaluate(()=>window.__qaGeoMemory.info()),terrainBefore=process.env.QA_CONTEXT_SETTLED==='1'?await page.evaluate(()=>window.__qaGeoMemory.terrainDigest()):null;await resetGL();r.context=await page.evaluate(()=>window.__qaGeoMemory.ctxCycle());save();
+ if(r.context.supported){assert(r.context.restored&&!r.context.lost);
+ if(process.env.QA_CONTEXT_SETTLED==='1'){
+  r.context.terrainBefore=terrainBefore;r.context.settled=[];
+  let warmCount=0;for(const target of [128,192,256]){
+   while(warmCount<target){await page.evaluate(()=>window.__qaGeoMemory.warm(8));warmCount+=8;}
+   const state=await page.evaluate(()=>window.__qaGeoMemory.info());assert(!state.terrain.pending&&!state.terrain.job&&!state.terrain.morphs,'post-context terrain must be settled');
+   for(let i=0;i<8;i++)await draw();const first=await capture('context-restored-'+target),repeat=await capture('context-restored-'+target+'-repeat'),terrain=await page.evaluate(()=>window.__qaGeoMemory.terrainDigest());
+   r.context.settled.push({warmCount:target,first,repeat,terrain,selfExact:first.sha===repeat.sha});r.context.after=repeat;save();
+  }
+ }else{await warm();for(let i=0;i<(process.env.QA_SHORT==='1'?10:20);i++)await draw();r.context.after=await capture('context-restored');}
+ r.context.uploads=await gpu();r.context.sameCamera=JSON.stringify(before.camera)===JSON.stringify(r.context.after.camera);r.context.sameRender=JSON.stringify(before.render)===JSON.stringify(r.context.after.render);r.context.samePNG=before.sha===r.context.after.sha;r.context.backingBefore=snapshot.scenery.backing;r.context.backingAfter=r.context.after.scenery.backing;if(sparse==='on'){assert(r.context.backingAfter?.expandedBytes===0);assert(r.context.backingAfter?.failOpen===0);}}
 }
 r.pass=r.errors.length===0;assert(r.pass,JSON.stringify(r.errors));save();console.log(mode,tier,rep,JSON.stringify({PSS:r.settled.pss.totalPssKiB,frames:r.frames.map(x=>({fixture:x.fixture,steady:x.steady,GL:x.initialUpload,exact:x.selfExact,backing:x.backing?.savedBytes})),context:r.context?.samePNG}));
 }catch(e){r.error=e.stack;save();throw e;}finally{await b?.close()}}
