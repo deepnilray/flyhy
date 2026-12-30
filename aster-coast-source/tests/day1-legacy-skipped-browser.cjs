@@ -1,0 +1,21 @@
+const {chromium}=require('playwright'),fs=require('fs');
+const assert=(v,m)=>{if(!v)throw Error(m)};
+const report={errors:[],requests:[],checks:[]};
+(async()=>{let browser;try{
+ const {openingFilm:expected}=await import('../src/story/offline-media.js');
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY||'/usr/bin/chromium',headless:true,...(process.env.QA_BROWSER_PROXY?{proxy:{server:process.env.QA_BROWSER_PROXY}}:{}),args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+ const ctx=await browser.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true,reducedMotion:'reduce',deviceScaleFactor:1,ignoreHTTPSErrors:process.env.QA_IGNORE_TLS==='1'});
+ await ctx.addInitScript(()=>{Object.defineProperty(navigator,'deviceMemory',{get:()=>4});Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>4});const p=WebGL2RenderingContext.prototype,g=p.getParameter;p.getParameter=function(q){const v=g.call(this,q);return q===this.MAX_TEXTURE_IMAGE_UNITS?Math.min(16,v):v}});
+ const p=await ctx.newPage();p.on('pageerror',e=>report.errors.push(e.message));p.on('request',r=>{if(r.url().includes('/cinematics/'))report.requests.push(r.url())});
+ const snap=()=>p.evaluate(()=>{const s=engineRebuildStatus();return {tick:s.clock.tick,frames:s.presentationFrames,callbacks:s.frameCallbacks,frozen:s.presentationSuspended,story:s.storyScene,film:s.openingFilm,running:s.running,campaign:s.campaign,mission:s.mission,history:s.storyHistory}});
+ const wait=(f,timeout=90000)=>p.waitForFunction(f,null,{timeout});
+ const film=()=>p.locator('.aster-film:not([hidden])');const story=()=>p.locator('.offline-story:not([hidden])');
+ const shot=async name=>{if(process.env.QA_SCREENSHOTS){fs.mkdirSync(process.env.QA_SCREENSHOTS,{recursive:true});await p.screenshot({path:process.env.QA_SCREENSHOTS+'/'+name+'.png'})}};
+ const readyMovie=async()=>{await wait(()=>engineRebuildStatus().openingFilm.active);if(await film().locator('.aster-film-start').isVisible())await film().locator('.aster-film-start').tap();await wait(()=>engineRebuildStatus().openingFilm.time>0.1)};
+ const compactChoice=async()=>{await wait(()=>engineRebuildStatus().storyScene.phase==='opening');const s=await snap();assert(!s.film.active&&!s.film.source&&s.story.choice==='d1-father','briefing choice missing or transcript displayed');await shot('compact-choice');};
+ const finishChoice=async()=>{if((await snap()).story.choice)await story().locator('.offline-choice:first-child').tap();for(let i=0;i<15&&(await snap()).story.phase!=='idle';i++)await story().locator('.offline-next').tap();await wait(()=>engineRebuildStatus().running&&engineRebuildStatus().clock.tick>0,120000);};
+ const tap=async(sel)=>p.locator(sel).tap({timeout:60000});
+ const boot=async()=>{await p.goto(process.argv[2]+'?quality=low',{waitUntil:'domcontentloaded',timeout:120000});await wait(()=>typeof engineRebuildStatus==='function',240000);assert((await snap()).frozen,'menu not suspended')};
+ await ctx.addInitScript(hash=>localStorage.setItem('aster-coast-opening-film-'+hash,'skipped'),expected.sha256);
+ await boot();await tap('#start');await readyMovie();await shot('legacy-skipped-reload');report.checks.push('legacy skipped mark ignored on reload; actual video playback');report.play=await snap();assert(!report.errors.length,'page errors: '+report.errors.join(';'));report.pass=true;console.log('PASS',report.checks.join('; '));
+}catch(e){report.errors.push(e.stack||e.message);console.error(e);process.exitCode=1}finally{fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2));await browser?.close()}})();
