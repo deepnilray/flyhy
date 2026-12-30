@@ -45,7 +45,7 @@ function transformMatrix(v){
 export class AssetRegistry{
  constructor({manifest={},baseURL,fetcher=globalThis.fetch?.bind(globalThis)}={}){
   // Inline standalone bundles may replace import.meta.url with undefined; browser location is retained.
-  this.baseURL=new URL('.',baseURL||import.meta.url||globalThis.location?.href);this.fetcher=fetcher;this.manifest=new Map();this.sources=new Map();this.entries=new Map();
+  this.baseURL=new URL('.',baseURL||import.meta.url||globalThis.location?.href);this.fetcher=fetcher;this.manifest=new Map();this.sources=new Map();this.entries=new Map();this.releasedSources=new Set();
   const records=Array.isArray(manifest)?manifest.map(x=>[x.id,x]):Object.entries(manifest);
   for(const [id,asset] of records){
    if(typeof id!=='string'||!id||this.manifest.has(id))throw Error('Missing or duplicate asset ID');
@@ -59,7 +59,7 @@ export class AssetRegistry{
  }
  async load(id){
   const rec=this.manifest.get(id);if(!rec)throw Error('Unknown asset '+id);
-  const existing=this.entries.get(id);if(existing)return existing.promise;
+  const existing=this.entries.get(id);if(existing)return existing.promise;this.releasedSources.delete(id);
   const entry={state:'loading',result:null,error:null,promise:null};this.entries.set(id,entry);
   let key=rec.url??rec.embedded;
   let source=this.sources.get(key);
@@ -96,6 +96,19 @@ export class AssetRegistry{
   }).catch(error=>{entry.state='failed';entry.error=String(error?.message||error);throw error});
   return entry.promise;
  }
+ // After a complete scene owns its clones, the registry's original parsed
+ // GLTF scene graph is redundant for this aircraft. Never dispose shared
+ // geometry/materials/textures/bitmaps here; clones remain authoritative.
+ // Unrelated aliases and environment sources remain retained; explicit load
+ // reparses from the same verified manifest when needed.
+ isReady(id){return this.entries.get(id)?.state==='ready';}
+ releaseReadySource(id){
+  const rec=this.manifest.get(id),entry=this.entries.get(id);if(!rec||entry?.state!=='ready')return false;
+  const key=rec.url??rec.embedded;this.entries.delete(id);this.releasedSources.add(id);
+  const retained=[...this.entries.keys()].some(other=>{const a=this.manifest.get(other);return (a.url??a.embedded)===key;});
+  if(!retained)this.sources.delete(key);
+  return true;
+ }
  // Only a boot registry that was never attached to a scene may be discarded.
  async discardUnpublished(){
   const results=await Promise.allSettled([...this.sources.values()].map(s=>s.promise)),geometry=new Set(),materials=new Set(),textures=new Set(),images=new Set();
@@ -103,7 +116,7 @@ export class AssetRegistry{
   for(const m of materials)for(const v of Object.values(m))if(v?.isTexture)textures.add(v);
   for(const t of textures){if(t.image?.close)images.add(t.image);t.dispose()}
   for(const m of materials)m.dispose();for(const g of geometry)g.dispose();for(const image of images)image.close();
-  this.entries.clear();this.sources.clear();
+  this.entries.clear();this.sources.clear();this.releasedSources.clear();
  }
  retryFailed(id){const rec=this.manifest.get(id),entry=this.entries.get(id);if(rec&&entry?.state==='failed'){this.entries.delete(id);const key=rec.url??rec.embedded,source=this.sources.get(key);const trusted=[...this.entries].some(([other,e])=>{const a=this.manifest.get(other);return e.state==='ready'&&(a.url??a.embedded)===key;});if(source?.state==='failed'||(!trusted&&entry.error?.includes('GLB SHA-256 mismatch')))this.sources.delete(key);}return this.load(id)}
  async preload(ids=[...this.manifest.keys()]){await Promise.all(ids.map(id=>this.load(id)));return this.info();}
@@ -137,7 +150,7 @@ export class AssetRegistry{
   out.userData.placements=placements.length;return out;
  }
  info(){
-  const assets={};for(const [id] of this.manifest){const e=this.entries.get(id);assets[id]={status:e?.state||'pending',...this.provenance(id),...(e?.error?{error:e.error}:{})};}
+  const assets={};for(const [id] of this.manifest){const e=this.entries.get(id);assets[id]={status:e?.state||(this.releasedSources.has(id)?'released-source':'pending'),...this.provenance(id),...(e?.error?{error:e.error}:{})};}
   return {assets,uniqueSources:this.sources.size,sourceBytes:[...this.sources.values()].reduce((n,s)=>n+s.bytes,0),parses:[...this.sources.values()].reduce((n,s)=>n+s.parses,0)};
  }
 }

@@ -21,3 +21,12 @@ assert(clone.getObjectByName('LightNode').isLight);assert(clone.getObjectByName(
 const mixer=new T.AnimationMixer(clone);mixer.clipAction(r.animations('a')[0]).play();mixer.setTime(.5);assert(Math.abs(clone.getObjectByName('TipBone').position.y-.5)<1e-7);assert.equal(root.getObjectByName('TipBone').position.y,0);assert.equal(clone2.getObjectByName('TipBone').position.y,0);
 assert.throws(()=>r.instances('a',[new T.Matrix4()]),/Animated asset/);
 console.log('PASS: parser absent; public scene/cameras/animations/asset/userData preserved; shared parse, skin clones, independent mixer, material clone, lights/camera/metadata intact');
+
+// Drop parsed sources only after clones are authoritative. Shared alias
+// keeps one source alive until its own release; no GPU/bitmap disposal.
+let disposal=0;src.geometry.addEventListener('dispose',()=>disposal++);
+const before=src.geometry.attributes.position.array.slice();assert(r.releaseReadySource('a'));assert(!r.isReady('a'));assert(r.isReady('alias'));assert.equal(r.info().uniqueSources,1);
+assert(r.releaseReadySource('alias'));assert.equal(r.info().uniqueSources,0);assert.equal(r.info().assets.a.status,'released-source');assert.equal(disposal,0);
+assert.deepEqual(m1.geometry.attributes.position.array,before);mixer.setTime(.75);assert(Math.abs(m1.skeleton.bones[1].position.y-.75)<1e-7);assert.equal(disposal,0);
+const fresh=await r.load('a');assert(r.isReady('a'));assert.notStrictEqual(fresh,a);assert.deepEqual(fresh.scene.getObjectByName('SkinnedTriangle').geometry.attributes.position.array,before);assert.equal(r.info().assets.a.status,'ready');assert(!r.releaseReadySource('unknown'));
+console.log('PASS installed source forget, alias ownership, live animation/geometry retained without disposal, exact explicit reload');

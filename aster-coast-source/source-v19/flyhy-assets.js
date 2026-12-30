@@ -11,7 +11,7 @@ export async function loadFlyhyAssets(initialAircraft='jet'){
  const registry=new AssetRegistry({manifest:assetManifest,baseURL:globalThis.location?.href||import.meta.url}),ready=new Set(['prop']),pending=new Map();
  async function loadAircraft(name){
   if(!Object.hasOwn(AIRCRAFT_ASSETS,name))throw Error('Unknown aircraft assets: '+name);
-  if(ready.has(name))return;
+  if(ready.has(name)&&AIRCRAFT_ASSETS[name].every(id=>registry.isReady(id)))return;
   if(pending.has(name))return pending.get(name);
   const task=Promise.allSettled(AIRCRAFT_ASSETS[name].map(id=>registry.retryFailed(id))).then(results=>{
    const failed=results.find(x=>x.status==='rejected');if(failed)throw failed.reason;ready.add(name);
@@ -19,5 +19,5 @@ export async function loadFlyhyAssets(initialAircraft='jet'){
  }
  const results=await Promise.allSettled([registry.load('red-cottage'),Promise.allSettled(Object.keys(environmentAssetManifest).map(id=>registry.load(id))),loadAircraft(initialAircraft)]);
  const failed=results.find(x=>x.status==='rejected');if(failed){await registry.discardUnpublished();throw failed.reason;}
- return {registry,jet:jetManifest,concorde:concordeManifest,ready,loadAircraft};
+ return {registry,jet:jetManifest,concorde:concordeManifest,ready,loadAircraft,releaseAircraftSources:name=>{for(const id of AIRCRAFT_ASSETS[name]||[])registry.releaseReadySource(id)}};
 }

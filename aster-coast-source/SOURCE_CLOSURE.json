@@ -456,8 +456,8 @@
   },
   {
     "path": "source-v19/asset-registry.js",
-    "bytes": 11112,
-    "sha256": "86ca18bd0b9226391712701470dad8d8827178dd9a6ce931ec620308e0439809"
+    "bytes": 12076,
+    "sha256": "8ef3418aae28d84200f98f0fc95d6502d7a0ab4bd9bb45d93400d6026ce3a15f"
   },
   {
     "path": "source-v19/assets/materials/PROVENANCE.json",
@@ -666,8 +666,8 @@
   },
   {
     "path": "source-v19/flyhy-assets.js",
-    "bytes": 16169,
-    "sha256": "7fb231313f97e3771ea9bac26d82baec971c8868f59a58cfe13a4b836cad2aa8"
+    "bytes": 16329,
+    "sha256": "e28bf361241719bade7a3c67dc33d07c77cb0f9fc583565bd6042b92b8c55224"
   },
   {
     "path": "source-v19/forest-foliage-atlas.js",
@@ -1066,8 +1066,8 @@
   },
   {
     "path": "source-v19/visual.js",
-    "bytes": 40884,
-    "sha256": "6cb5a02a2d4edd11f92997a43ef42421f30d113c2a3a5e31ea5861845915ee40"
+    "bytes": 41060,
+    "sha256": "b820886e27f445efcf2cbe47ab6bb66bac3e0f06b930f744477984aaf2bcdbde"
   },
   {
     "path": "source-v19/west-coast-distance-data.js",
@@ -1131,8 +1131,8 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 5444,
-    "sha256": "298c8b4849070dd0656b6c2d4b53f6b3012cf30d9b2081ec967a663f7f0e68dc"
+    "bytes": 5483,
+    "sha256": "4623083241c68c52e29c35e5896b0a3f53ab10849e6371f7c42002be7ff21f08"
   },
   {
     "path": "src/core/accessible-command.js",
@@ -1446,8 +1446,8 @@
   },
   {
     "path": "tests/asset-registry-parser-retention.mjs",
-    "bytes": 4750,
-    "sha256": "eb25ad222854efd2eba6b36ad5e654d944c58f0dcdd1426b86dc377bb53e98de"
+    "bytes": 5897,
+    "sha256": "75ff9f66eec186b20653977105cfd2ffb3a26b339837712769bd515c6f8239fa"
   },
   {
     "path": "tests/attitude-production.py",
