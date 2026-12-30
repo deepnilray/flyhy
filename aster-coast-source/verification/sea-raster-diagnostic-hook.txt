@@ -1,0 +1,32 @@
+
+// QA-only diagnostic, separate from production. Distinguish clipped huge-plane
+// varying error from actual terrain depth competition using identical camera.
+window.__qaSeaDiagnostic=async fixture=>{
+ const T=await import('../../source-v19/vendor/three.module.min.js');
+ const pose={...structuredClone(state),...fixture,phase:'airborne',departed:true,cam:'cockpit',cockpitView:fixture.cockpitView||'clear',speed:90,tas:90,throttle:.5,time:123,near:Math.max(0,fixture.y)};
+ view.applySettings({...view.settings,quality:fixture.quality||'low',light:fixture.light||'day',weather:fixture.weather||'clear'});
+ coast.updatePhoto?.(pose,view.detail);view.frame(pose,0,true);
+ const water=view.atmo.water,cam=view.camera,renderer=view.renderer,gl=renderer.getContext(),scale=water.scale.x,w=renderer.domElement.width,h=renderer.domElement.height;
+ const orig=water.material,prevTarget=renderer.getRenderTarget(),prevVisible=water.visible,prevClear=renderer.getClearColor(new T.Color()),prevAlpha=renderer.getClearAlpha(),prevAutoClear=renderer.autoClear;
+ const idMat=orig.clone();idMat.uniforms=orig.uniforms;idMat.toneMapped=false;idMat.fragmentShader=idMat.fragmentShader.replace('gl_FragColor=vec4(col,1.);','gl_FragColor=vec4(1.,0.,1.,1.);');if(!idMat.fragmentShader.includes('vec4(1.,0.,1.,1.)'))throw Error('water diagnostic color hook absent');
+ const worldMat=new T.ShaderMaterial({vertexShader:orig.vertexShader,fragmentShader:'varying vec3 vWorld;void main(){gl_FragColor=vec4(vWorld.x,vWorld.z,gl_FragCoord.z,1.);}',side:T.DoubleSide,toneMapped:false});
+ const iso=new T.Scene(),mesh=new T.Mesh(water.geometry,idMat);mesh.position.copy(water.position);mesh.rotation.copy(water.rotation);iso.add(mesh);
+ const rt8=new T.WebGLRenderTarget(w,h,{type:T.UnsignedByteType,depthBuffer:true,stencilBuffer:false});
+ const rtFloat=new T.WebGLRenderTarget(w,h,{type:T.FloatType,depthBuffer:true,stencilBuffer:false});
+ const depthRT=new T.WebGLRenderTarget(w,h,{type:T.UnsignedByteType,depthBuffer:true,stencilBuffer:false});
+ depthRT.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType);depthRT.depthTexture.format=T.DepthFormat;depthRT.depthTexture.minFilter=depthRT.depthTexture.magFilter=T.NearestFilter;
+ const depthScene=new T.Scene(),depthCam=new T.Camera(),quadGeo=new T.PlaneGeometry(2,2),depthMat=new T.ShaderMaterial({uniforms:{depth:{value:depthRT.depthTexture}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 vUv;uniform sampler2D depth;void main(){gl_FragColor=vec4(texture2D(depth,vUv).r,0.,0.,1.);}',depthTest:false,depthWrite:false,toneMapped:false});depthScene.add(new T.Mesh(quadGeo,depthMat));
+ const toB64=a=>{const bytes=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(s)};
+ const results={camera:{position:cam.position.toArray(),quaternion:cam.quaternion.toArray(),projectionMatrixInverse:cam.projectionMatrixInverse.elements.slice(),far:cam.far,near:cam.near},seaPosition:water.position.toArray(),size:[w,h],scale,floatSupport:!!gl.getExtension('EXT_color_buffer_float'),defaultDepthBits:gl.getParameter(gl.DEPTH_BITS)};
+ function read(scene,camera,target,float){renderer.setRenderTarget(target);renderer.render(scene,camera);gl.finish();const a=float?new Float32Array(w*h*4):new Uint8Array(w*h*4);renderer.readRenderTargetPixels(target,0,0,w,h,a);return toB64(a)}
+ try{
+  renderer.autoClear=true;renderer.setClearColor(0x000000,0);
+  for(const [name,k] of [['base',1],['candidate',scale]]){
+   water.material=idMat;water.scale.set(k,k,1);results[name+'FullId']=read(view.scene,cam,rt8,false);
+   mesh.material=idMat;mesh.scale.set(k,k,1);results[name+'IsolatedId']=read(iso,cam,rt8,false);
+   if(results.floatSupport){mesh.material=worldMat;results[name+'World']=read(iso,cam,rtFloat,true)}
+  }
+  if(results.floatSupport){water.visible=false;water.material=orig;renderer.setRenderTarget(depthRT);renderer.render(view.scene,cam);gl.finish();results.terrainDepth=read(depthScene,depthCam,rtFloat,true)}
+ }finally{water.visible=prevVisible;water.material=orig;water.scale.set(scale,scale,1);renderer.setRenderTarget(prevTarget);renderer.setClearColor(prevClear,prevAlpha);renderer.autoClear=prevAutoClear;idMat.dispose();worldMat.dispose();rt8.dispose();rtFloat.dispose();depthRT.dispose();depthMat.dispose();quadGeo.dispose();}
+ return results;
+};
