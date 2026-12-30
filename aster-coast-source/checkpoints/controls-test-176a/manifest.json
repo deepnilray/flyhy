@@ -1,0 +1,11 @@
+{
+  "baseLive": "176a34ed05c00fd04a289fa774785d1c45aebff6",
+  "reviewedControlSource": "2e99b2b9cb3b9cee14a81e5c75bafdf283b969f4",
+  "previewPath": "/aster-coast-controls-test/",
+  "sourceOnlyPatch": "trial.patch",
+  "entry": "assets/index-Cy5I4_OC.js",
+  "entrySHA256": "4a8f12d3f4c8a5c7403a989b822f5fb51576cffb2cb539b27ba3951ea2769b98",
+  "diff": "92/94 files byte-exact vs reviewed control dist; only HTML and entry changed",
+  "isolation": "forced free-flight and opt-in Traditional settings; no production campaign/journal/history reads or writes, no production Web Lock, no storage event listener, isolated preferences prefix",
+  "tests": "source isolation and traditional native tests PASS; actual combined independent UI gate pending"
+}

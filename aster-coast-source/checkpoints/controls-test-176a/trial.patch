@@ -1,0 +1,179 @@
+diff --git a/aster-coast-source/index.html b/aster-coast-source/index.html
+index eda0aba..1f2e630 100644
+--- a/aster-coast-source/index.html
++++ b/aster-coast-source/index.html
+@@ -3,7 +3,7 @@
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+-<title>Aster Coast</title>
++<title>Aster Coast · Controls Test</title>
+ <link rel="stylesheet" href="./loading-v38.css">
+ <script defer src="./loading-cinema-bridge.js"></script>
+ </head>
+@@ -47,7 +47,7 @@
+  </div>
+ </section>
+ <section class="launch" aria-label="Flight setup">
+- <div class="eyebrow">ASTER COAST</div>
++ <div class="eyebrow">ASTER COAST · CONTROLS TEST</div>
+  <div class="setup">
+   <label><span>DEPARTURE</span><select id="departure"><option value="coast">Coast • airborne</option><option value="airport">Svolvær Helle</option><option value="leknes">Leknes</option><option data-ac07-approach value="approach-helle" hidden disabled>Helle · final approach</option><option data-ac07-approach value="approach-leknes" hidden disabled>Leknes · final approach</option></select></label>
+   <label><span>AIRCRAFT</span><select id="aircraft"><option value="jet">J-12</option><option value="prop">Touring prop</option><option value="concorde">Concorde</option></select></label>
+diff --git a/aster-coast-source/src/core/input.js b/aster-coast-source/src/core/input.js
+index cef7c9c..09c610c 100644
+--- a/aster-coast-source/src/core/input.js
++++ b/aster-coast-source/src/core/input.js
+@@ -16,7 +16,7 @@ const activator=code=>code==='Space'||code==='Enter'||code==='NumpadEnter';
+ // The default response exactly matches the original 10% radial touch stick.
+ const curves={precise:1.7,linear:1,quick:.75};
+ const defaults={response:'linear',dead:.10};
+-const PREF='aster-coast-stick-v1';
++const PREF='aster-coast-controls-test:aster-coast-stick-v1';
+ function valid(p){
+  const dead=Number(p?.dead);
+  return {response:Object.hasOwn(curves,p?.response)?p.response:defaults.response,
+diff --git a/aster-coast-source/src/core/session.js b/aster-coast-source/src/core/session.js
+index 6c560f4..43a5373 100644
+--- a/aster-coast-source/src/core/session.js
++++ b/aster-coast-source/src/core/session.js
+@@ -8,7 +8,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
+  const reduceGroundMotion=view.groundAnimated===false||(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
+  let state=initialState,running=false,paused=true,raf=0,lastFrame=0,lastDraw=-Infinity,nextDraw=-Infinity,lastCadence=30,dirty=true,failed=false,hudDirty=true;
+  const views=['wide','clear','panel'];let cockpitView='wide';
+- try{const saved=globalThis.localStorage?.getItem('aster-coast-cockpit-view');if(views.includes(saved))cockpitView=saved}catch{}
++ try{const saved=globalThis.localStorage?.getItem('aster-coast-controls-test:aster-coast-cockpit-view');if(views.includes(saved))cockpitView=saved}catch{}
+  let environment={weather:'clear',light:'day'},preparedSortie=null;state.cockpitView=cockpitView;
+  const profiles=flight.campaignWorld?.()?.aircraftProfiles??{};
+  const accessibleCommand=createAccessibleController(name=>profiles[name]);
+@@ -109,7 +109,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
+   togglePause(){if(running)setPaused(!paused)},
+   stop(){if(failed)return;running=false;setPaused(true);if(state.fdmModel==='ac07-jsbsim')flight.disposeState?.(state);hud.setRunning(false);dirty=true;input.releaseAll()},
+   setEnvironment(next){if(failed||presentationSuspended)return;environment={...next};view.setEnvironment?.(environment);dirty=true},
+-  cycleCockpitView(){if(failed||!running)return cockpitView;cockpitView=views[(views.indexOf(cockpitView)+1)%views.length];state.cockpitView=cockpitView;try{globalThis.localStorage?.setItem('aster-coast-cockpit-view',cockpitView)}catch{}state.cam='cockpit';dirty=true;try{presentationFrames++;view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}return cockpitView},
++  cycleCockpitView(){if(failed||!running)return cockpitView;cockpitView=views[(views.indexOf(cockpitView)+1)%views.length];state.cockpitView=cockpitView;try{globalThis.localStorage?.setItem('aster-coast-controls-test:aster-coast-cockpit-view',cockpitView)}catch{}state.cam='cockpit';dirty=true;try{presentationFrames++;view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}return cockpitView},
+   toggleCamera(){if(failed||!running)return;try{state.cam=state.cam==="cockpit"?"chase":"cockpit";hudDirty=true;presentationFrames++;view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}},
+   reset(next,{prepared=false}={}){if(failed||presentationSuspended)return false;if(!next)throw Error('Reset requires a new aircraft state');if(prepared&&(!preparedSortie?.ready||preparedSortie.state!==next))throw Error('Flight preparation is incomplete');let adopted=false;try{if(state!==next)flight.disposeState?.(state);state=next;adopted=true;chart?.reset?.();hudDirty=true;priorPhase=state.phase;departedAt=null;state.cam='cockpit';state.cockpitView=cockpitView;clock.reset(performance.now(),state);clock.setPaused(paused,performance.now());input.releaseAll();if(prepared){environment=preparedSortie.environment;preparedSortie=null;dirty=false;groundChanged=false;lastDraw=performance.now();nextDraw=lastDraw+1000/30;}else{view.prepareSafety?.(state,0,true);presentationFrames++;view.draw(state,0,true,flight.instruments(state))}return true}catch(e){fail(e);return adopted}},
+   abort:fail,
+diff --git a/aster-coast-source/src/main.js b/aster-coast-source/src/main.js
+index 4add6cd..05e9bff 100644
+--- a/aster-coast-source/src/main.js
++++ b/aster-coast-source/src/main.js
+@@ -11,6 +11,9 @@ import {createAFIS} from './ui/afis.js';
+ const hud=createHUD();
+ const flight=makeFlightRelease();
+ const query=new URLSearchParams(location.search);
++// Disposable control trial: always isolated free-flight; default to the civilian AC-07.
++query.set('play','free');query.set('flightInput','traditional');query.set('controlSettings','1');
++for(const [key,value] of [['aircraft','prop'],['departure','airport'],['mode','full'],['fdm','jsbsim']])if(!query.has(key))query.set(key,value);
+ const allowed=(value,items,defaultValue)=>items.includes(value)?value:defaultValue;
+ function selected(){
+  const departure=document.querySelector('#departure').value,aircraft=document.querySelector('#aircraft').value;
+@@ -65,7 +68,7 @@ async function boot(){
+   const axisDevice=axes.querySelector('#axis-device'),axisMode=axes.querySelector('#axis-mode'),padRudder=axes.querySelector('#axis-rudder-pad'),monitor=axes.querySelector('#axis-monitor'),calStatus=axes.querySelector('#axis-cal-status');
+   const readAxisUI=()=>({independent:axisMode.value==='independent',gamepadRudder:padRudder.value,...Object.fromEntries(Object.entries(axisRows).map(([key,row])=>[key,{response:row.response.value,dead:Number(row.dead.value)}]))});
+   const refreshAxisUI=()=>{const t=input.getAxisTuning();axisMode.value=t.independent?'independent':'linked';padRudder.value=t.gamepadRudder;for(const [k,row] of Object.entries(axisRows)){row.response.value=t[k].response;row.dead.value=String(t[k].dead);row.response.disabled=row.dead.disabled=!t.independent}};
+-  const pref='aster-coast-traditional-trial-v1';let saved={};
++  const pref='aster-coast-controls-test:traditional-trial-v1';let saved={};
+   try{saved=JSON.parse(localStorage.getItem(pref))||{};if(saved.axes)input.setAxisTuning(saved.axes)}catch{}
+   const saveTrial=()=>{try{localStorage.setItem(pref,JSON.stringify({axes:input.getAxisTuning(),background:background.value,keyboard:response.value}))}catch{}};
+   refreshAxisUI();
+diff --git a/aster-coast-source/src/story/play-controller.js b/aster-coast-source/src/story/play-controller.js
+index 1276933..474cdcc 100644
+--- a/aster-coast-source/src/story/play-controller.js
++++ b/aster-coast-source/src/story/play-controller.js
+@@ -12,14 +12,14 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
+  let scenePlayed=null;
+  let ui,session,current=null,active=false,restartArmed=false,busy=false,pendingNotice='';
+  const notice=m=>{pendingNotice=m;ui?.notice(m)};
+- const local=(()=>{try{return globalThis.localStorage}catch{return null}})();
++ const memory=new Map(),local={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,String(v)),removeItem:k=>memory.delete(k)};
+  const history=createLastLightHistory(local),scenes=createOfflineStory(root,history);
+  // Film completion is scoped to this sortie-entry flow, never a saved global preference.
+  const film=openingFilm?createOpeningFilm(root,{...openingFilm,recoverable:true}):null;
+  let filmPlayed=false;
+  const resetDay1Briefing=()=>{if(engine.currentMission(store.state)?.id==='letters-1'){filmPlayed=false;scenePlayed=null}};
+  const freeze=()=>session?.suspendPresentation(true),release=()=>session?.suspendPresentation(false);
+- const store=createCampaignStore({engine,storage:local,onNotice:notice});
++ const store=createCampaignStore({engine,storage:local,locks:null,onNotice:notice});
+  const recoverFinale=()=>recoverLegacyEpilogue(history,store.state,engine.legs.length);recoverFinale();
+  const journal=createJournal({placeCount:flight.points().length,storage:local,onNotice:notice});
+  const $=id=>root.getElementById(id);
+@@ -180,11 +180,11 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
+   if(ui.story){campaignReturn();void start()}
+   else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);if(!wasPaused)session.togglePause()}catch(e){notice('Reset failed: '+e.message)}finally{busy=false}}
+  }
+- const defaultStory=query.get('play')==='story'||(!query.has('play')&&!query.has('departure')&&!query.has('aircraft')&&!query.has('mode'));
++ const defaultStory=false;
+  ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{scenePlayed=null;resetDay1Briefing();restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
+  if(pendingNotice)ui.notice(pendingNotice);else ui.notice('');
+  const changed=()=>{if(!active){store.reload();ui.updateMenu();preview()}else if(ui.story&&!store.check()){stop();store.relinquish();ui.updateMenu()}};
+- globalThis.addEventListener('storage',e=>{if(e.key===null||e.key==='flyhy-island-link-campaign-v2-scale100'||e.key==='flyhy-island-link-campaign-v2-scale060')changed()});
++ // This disposable memory-only campaign never listens to production storage events.
+  globalThis.addEventListener('pagehide',()=>{
+   if(active&&current)journal.finalize(current);
+   // A cached/restored page must never keep a film open after releasing
+diff --git a/aster-coast-source/src/ui/flight-chart.js b/aster-coast-source/src/ui/flight-chart.js
+index 93e0e59..0bf9a6e 100644
+--- a/aster-coast-source/src/ui/flight-chart.js
++++ b/aster-coast-source/src/ui/flight-chart.js
+@@ -30,7 +30,7 @@ export function createFlightChart({view,flight,route=()=>null}){
+  const panel=create('aside',{class:'flight-chart','aria-label':'Flight chart'}),toggle=create('button',{type:'button','aria-expanded':'false','aria-label':'Open flight chart'}),body=create('div',{class:'chart-body'}),scaleButton=create('button',{type:'button','aria-label':'Change map range'}),orientationButton=create('button',{type:'button','aria-label':'Toggle heading-up chart','aria-pressed':'false'}),canvas=create('canvas',{width:192,height:192,role:'img','aria-label':'North-up chart showing aircraft, actual terrain and airports'}),caption=create('output',{class:'chart-scale'}),nav=create('output',{class:'chart-scale chart-navigation','aria-label':'Airport bearing and distance'});
+  toggle.textContent='MAP';scaleButton.textContent='REGION';body.hidden=true;body.append(scaleButton,orientationButton,canvas,caption,nav);panel.append(toggle,body);document.body.append(panel);
+  const ctx=canvas.getContext('2d',{alpha:false}),base=document.createElement('canvas');base.width=base.height=96;const bc=base.getContext('2d',{alpha:false}),W=192;let opened=false,local=true,dirty=true,last=-Infinity,frame=null,state=null,headingUp=false;
+- try{headingUp=localStorage.getItem('aster-coast-chart-heading-up')==='true'}catch{}
++ try{headingUp=localStorage.getItem('aster-coast-controls-test:aster-coast-chart-heading-up')==='true'}catch{}
+  const updateOrientation=()=>{orientationButton.textContent=headingUp?'N UP':'HDG UP';orientationButton.setAttribute('aria-pressed',String(headingUp));orientationButton.setAttribute('aria-label',headingUp?'Switch map to north-up':'Switch map to heading-up');canvas.setAttribute('aria-label',(headingUp?'Heading-up':'North-up')+' chart showing aircraft, actual terrain and airports')};updateOrientation();
+  const regional={east:455000,north:7560000,range:85000};const key=(p)=>[p.east,p.north,p.range].join('/');
+  const sampleCount=()=>local?192:160;
+@@ -77,6 +77,6 @@ export function createFlightChart({view,flight,route=()=>null}){
+  }
+  toggle.addEventListener('click',()=>{opened=!opened;body.hidden=!opened;toggle.setAttribute('aria-expanded',String(opened));toggle.textContent=opened?'HIDE':'MAP';if(opened){dirty=true;draw()}});
+  scaleButton.addEventListener('click',()=>{local=!local;scaleButton.textContent=local?'REGION':'LOCAL';dirty=true;draw()});
+- orientationButton.addEventListener('click',()=>{headingUp=!headingUp;try{localStorage.setItem('aster-coast-chart-heading-up',String(headingUp))}catch{}updateOrientation();dirty=true;draw()});
++ orientationButton.addEventListener('click',()=>{headingUp=!headingUp;try{localStorage.setItem('aster-coast-controls-test:aster-coast-chart-heading-up',String(headingUp))}catch{}updateOrientation();dirty=true;draw()});
+  return{update(next,ms){state=next;if(!opened)return;if(dirty||ms-last>500){dirty=false;last=ms;draw()}},dispose(){panel.remove()}};
+ }
+diff --git a/aster-coast-source/src/ui/story-ui.js b/aster-coast-source/src/ui/story-ui.js
+index 6d88516..d34dca0 100644
+--- a/aster-coast-source/src/ui/story-ui.js
++++ b/aster-coast-source/src/ui/story-ui.js
+@@ -11,7 +11,7 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
+  const view=root.querySelector('#camera');
+  const mode=el('fieldset',{class:'story-mode-selector'});mode.append(el('legend',{class:'visually-hidden'},'Play mode'));
+  const storyButton=el('button',{type:'button',id:'story-mode',class:'story-mode-btn'},'STORY'),freeButton=el('button',{type:'button',id:'free-mode',class:'story-mode-btn'},'FREE FLIGHT');
+- mode.append(storyButton,freeButton);
++ mode.append(storyButton,freeButton);storyButton.hidden=true;storyButton.disabled=true;
+  const briefing=el('section',{class:'story-briefing',id:'story-briefing','aria-label':'Current story mission'});
+  const day=el('div',{class:'story-day',id:'story-day'}),title=el('h1',{id:'story-title'}),route=el('p',{class:'story-route',id:'story-route'}),cargo=el('p',{class:'story-cargo',id:'story-cargo'});
+  const teaser=el('p',{class:'story-teaser',id:'story-teaser'}),detail=el('details',{class:'story-detail'}),detailSummary=el('summary',{},'Full briefing'),scene=el('p',{id:'story-scene'}),dispatch=el('p',{id:'story-dispatch'}),decision=el('p',{id:'story-decision'}),memory=el('p',{class:'story-memory',id:'story-memory'});
+@@ -49,7 +49,7 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
+ 
+  function notice(message){put(saveStatus,message);saveStatus.hidden=!message}
+  function setMode(next,notify=true){
+-  if(running)return;
++  if(running||next)return;
+   if(next&&!story)preferredFree={departure:departure.value,aircraft:aircraft.value};
+   if(!next&&story){departure.value=preferredFree.departure;aircraft.value=preferredFree.aircraft}
+   story=next;
+diff --git a/tests/controls-test-isolation.mjs b/tests/controls-test-isolation.mjs
+new file mode 100644
+index 0000000..b770787
+--- /dev/null
++++ b/tests/controls-test-isolation.mjs
+@@ -0,0 +1,15 @@
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
++const main=read('src/main.js'),controller=read('src/story/play-controller.js'),ui=read('src/ui/story-ui.js');
++assert.match(main,/query\.set\('play','free'\);query\.set\('flightInput','traditional'\);query\.set\('controlSettings','1'\)/);
++assert.match(controller,/const defaultStory=false/);
++assert.match(controller,/const memory=new Map\(\)/);
++assert.match(controller,/createCampaignStore\(\{engine,storage:local,locks:null,onNotice:notice\}\)/);
++assert.doesNotMatch(controller,/globalThis\.localStorage|addEventListener\('storage'/);
++assert.match(ui,/if\(running\|\|next\)return/);
++assert.match(ui,/storyButton\.hidden=true;storyButton\.disabled=true/);
++for(const [file,key] of [['src/core/input.js','aster-coast-stick-v1'],['src/core/session.js','aster-coast-cockpit-view'],['src/ui/flight-chart.js','aster-coast-chart-heading-up'],['src/main.js','traditional-trial-v1']]){
++ const src=read(file);assert(src.includes('aster-coast-controls-test:'+key));assert(!src.includes("'"+key+"'")); }
++assert.match(read('index.html'),/ASTER COAST · CONTROLS TEST/);
++console.log('PASS mandatory free-flight, opt-in controls, isolated preferences, memory-only campaign/history/journal, no production lock or listener.');

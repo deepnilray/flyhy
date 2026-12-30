@@ -1,0 +1,4 @@
+Original fictional civilian AC-07. JSBSim engine LGPL-2.1, wrapper MIT (upstream release v1.2.4-beta.4), proj4js 2.23.1 MIT. Original game derived curves retain Apache-2.0 notices; see licenses and original-ac07/licenses. The actual binary is replaceable under sdk/wasm/; no FlightGear aircraft assets or C172 model used.
+https://github.com/JSBSim-Team/jsbsim/tree/1a2e114d79af2430db02a4f7a4a85328cdc5d403
+https://github.com/0x62/jsbsim-wasm/tree/v1.2.4-beta.4
+Corresponding-Source.zip includes engine source code, wrapper, bindings and upstream build scripts. Original WASM SHA256 2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92. No real aircraft certification.
