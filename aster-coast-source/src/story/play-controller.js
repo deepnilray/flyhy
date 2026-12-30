@@ -4,6 +4,7 @@ import {createOpeningFilm} from './opening-film.js';
 import {openingFilm} from './offline-media.js';
 import {createCampaignEngine} from './campaign-engine.js';
 import {createCampaignStore} from './campaign-storage.js';
+import {createFlightInk} from './flight-ink.js';
 import {createJournal} from './journal.js';
 import {createStoryUI} from '../ui/story-ui.js';
 
@@ -19,6 +20,8 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const freeze=()=>session?.suspendPresentation(true),release=()=>session?.suspendPresentation(false);
  const store=createCampaignStore({engine,storage:local,onNotice:notice});
  const recoverFinale=()=>recoverLegacyEpilogue(history,store.state,engine.legs.length);recoverFinale();
+ const ink=createFlightInk({storage:local,onNotice:notice});
+ const startInk=(state,mission=null)=>ink.start(state,{mode:mission?'story':'free',mission:mission?.id??'',aircraft:state.aircraft,plan:mission?[mission.from,...mission.waypoints.filter(w=>w.required),mission.to]:[]});
  const journal=createJournal({placeCount:flight.points().length,storage:local,onNotice:notice});
  const $=id=>root.getElementById(id);
  const mode=()=>$('flight-mode').value;
@@ -36,7 +39,8 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   // The renderer already drew a static initial preview; no continuous world on menus.
   ++previewSeq;freeze();recoverFinale();ui.updateMenu();if(ui.story&&store.state.status==='finished'&&history.epilogueStatus()==='pending')$('start').textContent='RESUME EPILOGUE';$('start').disabled=false;ui.notice(pendingNotice);
  }
- function stop(outcome='ended'){
+ function stop(outcome='ended',logOutcome='interrupted',accepted=null,reason=''){
+  if(current&&active)ink.finalize(current,logOutcome,{accepted,reason});
   if(current&&active)journal.finalize(current,outcome);
   active=false;session?.stop();freeze();ui.setRunning(false);
  }
@@ -57,7 +61,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   if(startsFlight)try{onStart()}catch{}
   busy=true;++previewSeq;$('start').disabled=true;let retryPreview=false;const initialKey=choiceKey();
   try{
-   if(!ui.story){const opts=freeChoice(),key=choiceKey(),next=await makeState(opts);if(choiceKey()!==key){flight.disposeState(next);retryPreview=true;return}current=next;release();session.setEnvironment(env(opts));session.reset(current);journal.start();active=true;ui.setRunning(true);session.start();return}
+   if(!ui.story){const opts=freeChoice(),key=choiceKey(),next=await makeState(opts);if(choiceKey()!==key){flight.disposeState(next);retryPreview=true;return}current=next;release();session.setEnvironment(env(opts));session.reset(current);journal.start();startInk(current);active=true;ui.setRunning(true);session.start();return}
    recoverFinale();
    if(store.state.status==='finished'&&history.epilogueStatus()==='pending'){
     // Use the existing exclusive campaign lease throughout the final
@@ -104,20 +108,20 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    const observed=engine.updateSortie(s,current);
    if(observed.failed){store.save();store.relinquish();ui.updateMenu();notice(observed.reason);return}
    if(!store.save()){store.relinquish();ui.updateMenu();return}
-   release();session.setEnvironment(env(launch));session.reset(current);journal.start();active=true;ui.setRunning(true);ui.observe(current);session.start();
+   release();session.setEnvironment(env(launch));session.reset(current);journal.start();startInk(current,engine.currentMission(store.state));active=true;ui.setRunning(true);ui.observe(current);session.start();
   }catch(err){ui.notice('Sortie could not start: '+String(err?.message||err));if(active)stop();if(store.owned)store.relinquish()}
   finally{busy=false;$('start').disabled=false;if(!active&&(retryPreview||choiceKey()!==initialKey))void preview()}
  }
  function observe(state){
   current=state;if(!active)return;
-  journal.observe(state);
+  journal.observe(state);ink.observe(state);
   if(ui.story){
    const result=engine.updateSortie(store.state,state);
    if(result.legCompleted||result.failed){
     const saved=store.save(),finale=!!(result.finished&&saved);
     if(finale)history.beginEpilogue();
     if(!saved)notice('This sortie could not be saved because the stored story changed.');
-    stop(result.legCompleted?'landed':state.phase==='crashed'?'crashed':'ended');
+    stop(result.legCompleted?'landed':state.phase==='crashed'?'crashed':'ended',result.legCompleted&&saved?'delivered':'failed',result.legCompleted&&saved?result.record:null,result.reason||(!saved?'Story could not be saved.':''));
     if(!finale)store.relinquish();ui.updateMenu();
     if(result.legCompleted&&saved){
      const mission=result.mission||engine.currentMission(store.state),done=()=>{if(finale&&store.owned)store.relinquish();void preview()};
@@ -126,13 +130,14 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
     void preview();return
    }
    ui.observe(state);
-  }else if(state.phase==='crashed'){journal.finalize(state,'crashed')}
-  else if(state.phase==='landed'&&state.speed<.1)journal.finalize(state,'landed');
+  }else if(state.phase==='crashed'){journal.finalize(state,'crashed');ink.finalize(state,'crashed')}
+  else if(state.phase==='landed'&&state.speed<.1){journal.finalize(state,'landed');ink.finalize(state,'landed')}
+  else if(!ink.current()&&(state.phase==='airborne'||state.phase==='takeoff'))startInk(state);
  }
  async function reset(){
   if(!active||busy)return;
   if(ui.story){campaignReturn();void start()}
-  else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);if(!wasPaused)session.togglePause()}catch(e){notice('Reset failed: '+e.message)}finally{busy=false}}
+  else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);ink.finalize(old,'interrupted');current=next;journal.start();startInk(current);session.reset(current);if(!wasPaused)session.togglePause()}catch(e){notice('Reset failed: '+e.message)}finally{busy=false}}
  }
  const defaultStory=query.get('play')==='story'||(!query.has('play')&&!query.has('departure')&&!query.has('aircraft')&&!query.has('mode'));
  ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{scenePlayed=null;restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
@@ -140,7 +145,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const changed=()=>{if(!active){store.reload();ui.updateMenu();preview()}else if(ui.story&&!store.check()){stop();store.relinquish();ui.updateMenu()}};
  globalThis.addEventListener('storage',e=>{if(e.key===null||e.key==='flyhy-island-link-campaign-v2-scale100'||e.key==='flyhy-island-link-campaign-v2-scale060')changed()});
  globalThis.addEventListener('pagehide',()=>{
-  if(active&&current)journal.finalize(current);
+  if(active&&current){journal.finalize(current);ink.finalize(current,'interrupted')}
   // A cached/restored page must never keep a film open after releasing
   // the exclusive campaign lease. Closing is a resumable menu exit.
   try{if(scenes.active)scenes.close();if(film?.active)film.close()}finally{if(store.owned)store.relinquish()}
@@ -163,7 +168,9 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    ui.updateMenu();if(ui.story&&store.state.status==='finished'&&history.epilogueStatus()==='pending')$('start').textContent='RESUME EPILOGUE';
   },
   observe,
+  fail:()=>{if(active&&current)ink.finalize(current,'failed',{reason:'Simulation stopped unexpectedly.'})},
+  flightLogs:()=>{ink.load();return ink.snapshot()},
   navigation:()=>ui.story&&current?engine.navigationTarget(store.state,current):null,
-  snapshot:()=>({playMode:ui.story?'story':'free',active,mission:engine.currentMission(store.state),campaign:structuredClone(store.state),journal:journal.snapshot(),storyLock:store.owned,storyScene:scenes.snapshot(),storyHistory:history.snapshot(),openingFilm:film?.snapshot()??null,storyPresentation:'offline'})
+  snapshot:()=>({playMode:ui.story?'story':'free',active,mission:engine.currentMission(store.state),campaign:structuredClone(store.state),journal:journal.snapshot(),flightLog:ink.snapshot(),flightLogActive:ink.current(),storyLock:store.owned,storyScene:scenes.snapshot(),storyHistory:history.snapshot(),openingFilm:film?.snapshot()??null,storyPresentation:'offline'})
  });
 }
