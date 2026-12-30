@@ -107,7 +107,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
    else{lastFrame=performance.now();clock.setPaused(true,lastFrame);dirty=true;hudDirty=true;raf=requestAnimationFrame(frame);}
    return true;
   },
-  start(){if(running||failed||presentationSuspended)return;running=true;hud.setRunning(true);setPaused(false)},
+  start(){if(running||failed||presentationSuspended)return;running=true;hud.setRunning(true);if(setPaused(false)===false){dirty=hudDirty=true;input.releaseAll()}},
   togglePause(){if(running)setPaused(!paused)},
   stop(){if(failed)return;running=false;setPaused(true);if(state.fdmModel==='ac07-jsbsim')flight.disposeState?.(state);hud.setRunning(false);dirty=true;input.releaseAll()},
   setEnvironment(next){if(failed||presentationSuspended)return;environment={...next};view.setEnvironment?.(environment);dirty=true},
