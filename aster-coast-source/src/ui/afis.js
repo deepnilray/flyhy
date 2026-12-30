@@ -3,10 +3,10 @@ import './afis.css';
 const GROUND=new Set(['parked','taxi','takeoff','landed']);
 const WEATHER={clear:'Clear',overcast:'Overcast',rain:'Rain',snow:'Snow',maritime:'Maritime conditions',storm:'Storm conditions'};
 const angular=(v)=>((v%360)+360)%360;
-export function selectInformationAirport(state,airfields,route){
+export function selectInformationAirport(state,airfields,missionRoute){
  if(!state||!Array.isArray(airfields))return null;
  const nearest=()=>airfields.reduce((best,a)=>!best||Math.hypot(a.x-state.x,a.z-state.z)<Math.hypot(best.x-state.x,best.z-state.z)?a:best,null);
- return !GROUND.has(state.phase)&&route?.destination?airfields.find(a=>a.id===route.destination)??nearest():nearest();
+ return !GROUND.has(state.phase)&&missionRoute?.destination?airfields.find(a=>a.id===missionRoute.destination)??nearest():nearest();
 }
 // For the native and Full simulations only, these are the same published
 // game presets and oscillation frequencies used by the current flight solver.
@@ -25,8 +25,8 @@ export function informationWind(state,airport,weather,maritimeWeather){
  const from=angular(Math.atan2(-w.x,w.z)*180/Math.PI+offset);
  return {speedKnots:Math.round(speed),fromDeg:angular(Math.round(from/10)*10)};
 }
-export function informationReport(state,airfields,route,environment,maritimeWeather){
- const a=selectInformationAirport(state,airfields,route);
+export function informationReport(state,airfields,missionRoute,environment,maritimeWeather){
+ const a=selectInformationAirport(state,airfields,missionRoute);
  if(!a)return null;
  const service=a.id==='airport'?'Helle Information':a.id==='leknes'?'Leknes Information':a.name+' Information';
  const weather=environment?.weather??'clear',wind=informationWind(state,a,weather,maritimeWeather);
@@ -38,7 +38,7 @@ export function informationReport(state,airfields,route,environment,maritimeWeat
  const response=['Aster Coast, '+service+'.',WEATHER[weather]?WEATHER[weather]+'.':null,windText,Number.isFinite(a.runwayLength)?'Runway length '+Math.round(a.runwayLength)+' metres.':null].filter(Boolean).join(' ');
  return {airport:a.id,service,pilot,response,weather,wind};
 }
-export function createAFIS({flight,route,chartPanel=document.querySelector('.flight-chart')}){
+export function createAFIS({flight,missionRoute,chartPanel=document.querySelector('.flight-chart')}){
  const mapToggle=chartPanel?.querySelector('button[aria-label="Open flight chart"]');
  if(!chartPanel||!mapToggle)throw Error('AFIS needs the existing chart controls');
  const toggle=document.createElement('button');toggle.type='button';toggle.textContent='INFO';toggle.setAttribute('aria-label','Contact simulated aerodrome Information');toggle.setAttribute('aria-expanded','false');
@@ -50,7 +50,7 @@ export function createAFIS({flight,route,chartPanel=document.querySelector('.fli
  function close(){opened=false;panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='INFO'}
  function transmit(){
   if(!state||performance.now()-last<5000)return;
-  const r=informationReport(state,flight.airfields,route?.(),environment,flight.maritimeWeather?.bind(flight));
+  const r=informationReport(state,flight.airfields,missionRoute?.(),environment,flight.maritimeWeather?.bind(flight));
   if(!r)return;last=performance.now();title.textContent=r.service;pilot.textContent='PILOT: '+r.pilot;info.textContent=r.response;
  }
  function clicked(){if(opened){close();return}if(mapToggle.getAttribute('aria-expanded')==='true')mapToggle.click();opened=true;panel.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.textContent='CLOSE';transmit()}
