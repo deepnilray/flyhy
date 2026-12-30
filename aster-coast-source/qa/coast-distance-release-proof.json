@@ -1,0 +1,69 @@
+{
+  "base": "b11aabf4cacbc412eb64446fdf41596446a1219c",
+  "sourceHead": "2b13edc3f2a804bb25895202e0a8f40257638655",
+  "sourceBlobs": {
+    "water": "5463fbd766303c569ca627d6c8573932859e39f3",
+    "contract": "4a7932ed2c7b3f4644ce1fed8c846030c4cc1d58",
+    "renderer": "fc4682d9a3855866a1de3afa7aa19cabd8265273"
+  },
+  "actualRaster": [
+    {
+      "w": 2048,
+      "h": 1280,
+      "length": 2621440,
+      "sha256": "75d10cfcaba4097b740806bb29fd537fc9ad22aa974c1c765e6e3e096f171c79"
+    },
+    {
+      "w": 2003,
+      "h": 1981,
+      "length": 3967943,
+      "sha256": "0ff31b796f0fb6a13a2df957ab8d20d4d06526960650bfe55828f94f70615b0d"
+    }
+  ],
+  "actualShader": {
+    "originalLength": 12910,
+    "specializedLength": 12075,
+    "immutableLakeUniform": 1,
+    "soleLookupInsideUnreachableLakeLessThanHalfBranch": true,
+    "liveTailIdentical": true,
+    "remainingLegacySamplerReferences": 0
+  },
+  "gates": {
+    "exactRestoreBytes": true,
+    "invalidLakeUniformHoldsOriginal": true,
+    "smallAtlasFallbackHoldsOriginal": true,
+    "originalShaderRestoration": true
+  },
+  "initialHeldMemory": {
+    "retainedBytes": 2621440,
+    "expected": 6589383,
+    "cause": "last top-level await retained decoded west raster backing",
+    "fix": "move same source decompression into short-lived async function"
+  },
+  "actualForcedGC": [
+    {
+      "before": 7328297,
+      "after": 738914,
+      "restored": 7328297,
+      "pssBefore": 71941120,
+      "pssAfter": 65391616
+    },
+    {
+      "before": 7328297,
+      "after": 738914,
+      "restored": 7328297,
+      "pssBefore": 72764416,
+      "pssAfter": 66198528
+    },
+    {
+      "before": 7328297,
+      "after": 738914,
+      "restored": 7328297,
+      "pssBefore": 72621056,
+      "pssAfter": 66017280
+    }
+  ],
+  "retainedCpuSavings": 6589383,
+  "optionalFlag": "coastDistanceRelease=on",
+  "limitations": "Source and CPU actual data tests PASS; actual GPU texture savings and lake pixels pending. Node process PSS not total browser. No deployment."
+}
