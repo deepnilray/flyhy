@@ -2,6 +2,7 @@ import {createTerrainSafety} from '../src/data/terrain-safety.js';
 import {shareCoarseAttribute,detachSharedCoarseAttributes} from './coarse-terrain-attribute-views.js';
 import {compactCoarseSectorRanges} from './coarse-sector-index-updates.js';
 import {freezeStaticWorldMeshes} from './static-world-transforms.js';
+import {terrainGridTopology} from './terrain-grid-topology.js';
 // Region-covering streamed terrain, with stable coarse coverage and nested render detail.
 import * as T from './vendor/three.module.min.js';
 import {terrainHeight, terrainColor} from './world.js';
@@ -78,7 +79,7 @@ gl_FragColor=vec4(col,edge*fade*dashes*(.20+.54*crest)*mix(1.,.37,lake));
 
 export class Terrain{constructor(scene,atmo,cloudShadows){this.scene=scene;this.shadowEnabled=cloudShadows;this.shadowQuality={value:0};this.shadowPower={value:cloudShadows?1:0};this.map=new Map();this.pending=[];this.cx=NaN;this.cz=NaN;this.detail='high';this.mat=makeTerrainMaterial(atmo,this.shadowQuality,this.shadowPower);this.foam=makeShoreFoam(atmo);this.baseTiles=new Map();this.baseSectors=[];this.baseReady=false;this.morphs=new Map();this.cache=new Map();this.suspended=new Map();this.preemptions=0;this.want=new Map();this.built=0;this.reused=0;this.morphed=0;this.coverageStats={};}
 *make(cx,cz,n){
- const step=CHUNK/n,p=[],uv=[],c=[],nn=[],aux=[],ix=[],hs=new Float32Array((n+1)*(n+1));let max=-Infinity,min=Infinity;
+ const step=CHUNK/n,p=[],uv=[],c=[],nn=[],aux=[],hs=new Float32Array((n+1)*(n+1));let max=-Infinity,min=Infinity;
  // Cheap height-only pass discards the open ocean before doing material work.
  for(let j=0;j<=n;j++){for(let i=0;i<=n;i++){const h=terrainHeight(cx*CHUNK+i*step,cz*CHUNK+j*step);hs[j*(n+1)+i]=h;max=Math.max(h,max);min=Math.min(h,min);}yield;}
  if(max<0.01)return null;
@@ -91,18 +92,18 @@ export class Terrain{constructor(scene,atmo,cloudShadows){this.scene=scene;this.
   yield;
  }
  if(max<0.01)return null;
- for(let j=0;j<n;j++)for(let i=0;i<n;i++){let a=j*(n+1)+i,b=a+n+1;ix.push(a,b,a+1,a+1,b,b+1)}
- const edges=[Array.from({length:n+1},(_,i)=>i),Array.from({length:n+1},(_,i)=>i*(n+1)+n),Array.from({length:n+1},(_,i)=>n*(n+1)+n-i),Array.from({length:n+1},(_,i)=>(n-i)*(n+1))],dir=[[0,-1],[1,0],[0,1],[-1,0]];
+ const topology=terrainGridTopology(n,this.terrainTopologyCacheEnabled===false?null:(this.terrainTopologyCache??=new Map()));
+ const edges=topology.edges,dir=[[0,-1],[1,0],[0,1],[-1,0]];
  const borders=edges.map((indices,d)=>{
   const base=p.length/3,heights=new Float32Array(n+1),normals=new Float32Array((n+1)*3),colors=new Float32Array((n+1)*3),auxes=new Float32Array((n+1)*3);
   for(let i=0;i<=n;i++){
    const id=indices[i];heights[i]=p[id*3+1];normals.set(nn.slice(id*3,id*3+3),i*3);colors.set(c.slice(id*3,id*3+3),i*3);auxes.set(aux.slice(id*3,id*3+3),i*3);
    p.push(p[id*3],p[id*3+1]-340,p[id*3+2]);uv.push(uv[id*2],uv[id*2+1]);nn.push(...nn.slice(id*3,id*3+3));c.push(...c.slice(id*3,id*3+3).map(v=>v*.86));aux.push(...aux.slice(id*3,id*3+3));
-   if(i<n)ix.push(id,base+i,indices[i+1],indices[i+1],base+i,base+i+1);
+   // The exact regular-grid/skirt index sequence is precomputed by topology.
   }
   return{indices,base,heights,normals,colors,auxes,level:n,dx:dir[d][0],dz:dir[d][1]};
  });
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));const packed=packTerrainAttributes(T,nn,c);g.setAttribute('normal',packed.normal);g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('color',packed.color);g.setAttribute('terrainAuxData',new T.Float32BufferAttribute(aux,3));g.setIndex(ix);g.computeBoundingSphere();
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));const packed=packTerrainAttributes(T,nn,c);g.setAttribute('normal',packed.normal);g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('color',packed.color);g.setAttribute('terrainAuxData',new T.Float32BufferAttribute(aux,3));g.setIndex(new T.BufferAttribute(topology.index,1));g.computeBoundingSphere();
  const m=new T.Mesh(g,this.mat);m.frustumCulled=true;m.userData.terrain={cx,cz,n,borders,min,max,foam:null,foamReady:false};return m;
 }
 refreshFoam(m){
@@ -139,6 +140,7 @@ reconcile(cx,cz){for(const[x,z]of[[cx,cz],[cx+1,cz],[cx-1,cz],[cx,cz+1],[cx,cz-1
 // camera turn therefore has zero dependency on new terrain work.
 buildCoverage(){
  if(this.baseReady)return;const t0=performance.now();
+ this.terrainTopologyCacheEnabled=new URLSearchParams(globalThis.location?.search||'').get('terrainTopologyCache')!=='off';this.terrainTopologyCache=new Map();
  const corners=[];for(const e of[REGION_BOUNDS.minE,REGION_BOUNDS.maxE])for(const n of[REGION_BOUNDS.minN,REGION_BOUNDS.maxN])corners.push(toWorld(e,n));
  const xmin=Math.floor(Math.min(...corners.map(v=>v.x))/CHUNK),xmax=Math.floor(Math.max(...corners.map(v=>v.x))/CHUNK);
  const zmin=Math.floor(Math.min(...corners.map(v=>v.z))/CHUNK),zmax=Math.floor(Math.max(...corners.map(v=>v.z))/CHUNK);
@@ -398,6 +400,6 @@ coverageInfo(camera){
  let baseVisible=0,baseTriangles=0,masked=0,activeTri=0,activeVisible=0;const fr=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
  for(const s of this.baseSectors){for(const e of s.entries)if(e.masked)masked++;if(s.mesh.visible&&fr.intersectsObject(s.mesh)){baseVisible++;baseTriangles+=s.count/3}}
  for(const e of this.map.values())if(e.mesh&&fr.intersectsObject(e.mesh)){activeVisible++;activeTri+=e.mesh.geometry.index.count/3}
- return {...this.coverageStats,coarseIndex:this.coarseIndexRanges?{...this.coarseIndexStats}:null,baseVisible,baseTriangles,masked,activeVisible,activeTriangles:activeTri,liveDetail:this.map.size,pending:this.pending.length,cache:this.cache.size,cacheBytes:this.cacheBytes||0,cacheBudgetBytes:this.cacheBudget(),cacheEvictions:this.cacheEvictions||0,lod:this.lodStats||null,built:this.built,reused:this.reused,morphs:this.morphs.size,morphCount:this.morphed,preemptions:this.preemptions,safety:this.safety?.stats||null};
+ return {...this.coverageStats,topologyCache:this.terrainTopologyCacheEnabled?{levels:this.terrainTopologyCache.size,indexBackingBytes:[...this.terrainTopologyCache.values()].reduce((n,v)=>n+v.index.byteLength,0)}:null,coarseIndex:this.coarseIndexRanges?{...this.coarseIndexStats}:null,baseVisible,baseTriangles,masked,activeVisible,activeTriangles:activeTri,liveDetail:this.map.size,pending:this.pending.length,cache:this.cache.size,cacheBytes:this.cacheBytes||0,cacheBudgetBytes:this.cacheBudget(),cacheEvictions:this.cacheEvictions||0,lod:this.lodStats||null,built:this.built,reused:this.reused,morphs:this.morphs.size,morphCount:this.morphed,preemptions:this.preemptions,safety:this.safety?.stats||null};
 }
 }

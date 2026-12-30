@@ -915,6 +915,11 @@
     "sha256": "487953ea5f7973b67af72373ffb4936e9cff04554382e439250c2d9f4704f8dc"
   },
   {
+    "path": "source-v19/terrain-grid-topology.js",
+    "bytes": 1570,
+    "sha256": "214f52f8940d60280899e22084270e26cc6156f7de984209fdbe0c8e08f44461"
+  },
+  {
     "path": "source-v19/terrain-parallax.js",
     "bytes": 4276,
     "sha256": "2e3600a63839fcdf9ad164cc1f7f55a656610325e32d0cc4c56d246c2d2eab7f"
@@ -931,8 +936,8 @@
   },
   {
     "path": "source-v19/terrain-stream.js",
-    "bytes": 32534,
-    "sha256": "868c78b4291fb515b052354e9d3b940411b30b9542bca63491e7ba92d5e3251f"
+    "bytes": 32864,
+    "sha256": "24c3b3144efaaef1198ef0639022c96013319e5de6847aba9d12ea9c29dba5cb"
   },
   {
     "path": "source-v19/test-flight-audio.mjs",
