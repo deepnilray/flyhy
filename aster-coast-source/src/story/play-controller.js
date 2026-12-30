@@ -100,11 +100,17 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    ui.updateMenu();
    const opts=missionChoice(),key=choiceKey();await session.prepareAircraft(opts.aircraft);if(choiceKey()!==key){store.relinquish();retryPreview=true;return}const launch=engine.startSortie(s,{aircraft:opts.aircraft});
    if(!launch){store.relinquish();return}
-   current=await makeState({...opts,...launch,mode:opts.mode});
-   const observed=engine.updateSortie(s,current);
-   if(observed.failed){store.save();store.relinquish();ui.updateMenu();notice(observed.reason);return}
-   if(!store.save()){store.relinquish();ui.updateMenu();return}
-   release();session.setEnvironment(env(launch));session.reset(current);journal.start();active=true;ui.setRunning(true);ui.observe(current);session.start();
+   // A newly spawned FDM is not session-owned until the launch is committed.
+   // Keep it local so a rejected sortie or failed save cannot orphan the native instance.
+   let next=await makeState({...opts,...launch,mode:opts.mode});
+   try{
+    const observed=engine.updateSortie(s,next);
+    if(observed.failed){store.save();store.relinquish();ui.updateMenu();notice(observed.reason);return}
+    if(!store.save()){store.relinquish();ui.updateMenu();return}
+    if(release()===false)throw Error('Unable to resume flight presentation');
+    session.setEnvironment(env(launch));session.reset(next);current=next;next=null;
+    journal.start();active=true;ui.setRunning(true);ui.observe(current);session.start();
+   }finally{if(next)flight.disposeState?.(next)}
   }catch(err){ui.notice('Sortie could not start: '+String(err?.message||err));if(active)stop();if(store.owned)store.relinquish()}
   finally{busy=false;$('start').disabled=false;if(!active&&(retryPreview||choiceKey()!==initialKey))void preview()}
  }
