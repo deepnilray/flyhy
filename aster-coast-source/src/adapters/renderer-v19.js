@@ -47,6 +47,21 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
    timedDraw(){const before=performance.now();view.frame(qaPose,0,true);gl().finish();return {ms:performance.now()-before,backing:view.coastalScenery.userData.geoBacking?{...view.coastalScenery.userData.geoBacking}:null};},
    capture(){view.frame(qaPose,0,true);gl().finish();return {...info(),png:canvas.toDataURL('image/png')};},
    info,
+   async terrainDigest(){
+    // QA-only exact final-state geometry witness. Active detail tiles and
+    // permanent sector draw indices, including values hidden by masking.
+    // No geographic packed attributes are accessed or materialized.
+    const t=view.terrain,parts=[],layout=[],add=(key,geometry)=>{
+     if(!geometry)return;const attrs=['position','normal','uv','color','terrainAuxData'];
+     const row={key,draw:[geometry.drawRange.start,geometry.drawRange.count],attrs:[]};
+     for(const name of attrs){const a=geometry.attributes[name];if(!a)continue;row.attrs.push([name,a.array.constructor.name,a.itemSize,a.normalized,a.array.byteLength]);parts.push(new Uint8Array(a.array.buffer,a.array.byteOffset,a.array.byteLength));}
+     if(geometry.index){const a=geometry.index;row.attrs.push(['index',a.array.constructor.name,1,a.normalized,a.array.byteLength]);parts.push(new Uint8Array(a.array.buffer,a.array.byteOffset,a.array.byteLength));}layout.push(row);
+    };
+    for(const [key,e] of [...t.map.entries()].sort((a,b)=>a[0].localeCompare(b[0])))if(e.mesh)add('detail:'+key,e.mesh.geometry);
+    for(let i=0;i<t.baseSectors.length;i++)add('base:'+i,t.baseSectors[i].mesh.geometry);
+    const bytes=await new Blob(parts).arrayBuffer(),sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    return {sha,bytes:bytes.byteLength,layout,atmoTime:view.atmo.u.uTime.value};
+   },
    async ctxCycle(){
     const ext=gl().getExtension('WEBGL_lose_context');if(!ext)return {supported:false};
     const wait=name=>new Promise((resolve,reject)=>{const handler=()=>{clearTimeout(timer);resolve();};const timer=setTimeout(()=>{canvas.removeEventListener(name,handler);reject(Error(name+' timeout'));},20000);canvas.addEventListener(name,handler,{once:true});});
