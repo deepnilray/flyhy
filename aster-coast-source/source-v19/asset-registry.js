@@ -81,6 +81,11 @@ export class AssetRegistry{
     const gltf=await loader.parseAsync(b,'');
     if(!gltf.scene)throw Error('GLB contains no default scene');
     gltf.scene.updateMatrixWorld(true);
+    // parseAsync resolves after all dependency/image/extension afterRoot work.
+    // Runtime consumers use the finalized public scenes, cameras, animations,
+    // asset and userData. Do not hold the parser's private binary/cache graph.
+    // Do not dispose any shared scene-owned geometry, textures or ImageBitmaps.
+    delete gltf.parser;
     return {gltf,sha256};
    })().then(result=>{source.state='ready';return result},error=>{source.state='failed';throw error});
    this.sources.set(key,source);

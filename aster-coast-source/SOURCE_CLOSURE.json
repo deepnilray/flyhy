@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1515,
-    "sha256": "26e5fd2facb1f96d4e6b79f2482966f834e755f11f95a10e492a272bac4cfb4d"
+    "bytes": 1593,
+    "sha256": "9e1dde61ceb83f706a4dbd5fcaf761bcaadd08e487a3704d28b6bdb44357a193"
   },
   {
     "path": "public/assets/README.md",
@@ -305,16 +305,6 @@
     "sha256": "6bf91e2e43a2e718470fae93980a980fc0261df1057d761ecb0ae5a74227f74d"
   },
   {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
-    "bytes": 122471,
-    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
-  },
-  {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
-    "bytes": 1588236,
-    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
-  },
-  {
     "path": "public/fdm/sdk/wasm.d.ts",
     "bytes": 487,
     "sha256": "b7bbbab6f5e6b0b297dfeff117351e53d4d8598fecde7e805ea9aee7b2923353"
@@ -328,6 +318,16 @@
     "path": "public/fdm/sdk/wasm.js.map",
     "bytes": 751,
     "sha256": "d75a89efd5b3cf07ebfbe70d321f55c01bd8cdde1be50a15d1dcfad21a7ca763"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
+    "bytes": 122471,
+    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
+    "bytes": 1588236,
+    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
   },
   {
     "path": "public/loading-cinema-bridge.js",
@@ -376,8 +376,8 @@
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
-    "bytes": 4125,
-    "sha256": "d3dd017b00bef0d9b1c5e33f385e00b0b5869b762a57c8b087884260717fbc8c"
+    "bytes": 4237,
+    "sha256": "2ba108d228adbcc436a8389efb68b2b81c94928e7fe8d50a2454f44c943d5d14"
   },
   {
     "path": "source-v19/CAST_PROVENANCE.md",
@@ -456,8 +456,8 @@
   },
   {
     "path": "source-v19/asset-registry.js",
-    "bytes": 9895,
-    "sha256": "ac5ddc69c1cf021853d06168565190b9dd274e4726c6a17ade6f0912cb6c8daf"
+    "bytes": 10239,
+    "sha256": "f84020cecef932f8a4a2b76cdd792e5e43eb9ca958a33ee0d8d75d82ba4cd5aa"
   },
   {
     "path": "source-v19/assets/materials/PROVENANCE.json",
@@ -1400,6 +1400,11 @@
     "sha256": "621defad55eadeedc4497628d2d435e1cfcbb95ae24e4eed4fb213b7d15cd7e1"
   },
   {
+    "path": "tests/asset-registry-parser-retention.mjs",
+    "bytes": 4750,
+    "sha256": "eb25ad222854efd2eba6b36ad5e654d944c58f0dcdd1426b86dc377bb53e98de"
+  },
+  {
     "path": "tests/attitude-production.py",
     "bytes": 5652,
     "sha256": "41fe7dfc68bae4446fa96c8fcb90e425e060c1643a184777babb53cd3ce68720"
@@ -1458,6 +1463,11 @@
     "path": "tests/geojson-decode-exact.mjs",
     "bytes": 1419,
     "sha256": "68df7e0bbe282f114307f2b172ad51a4ac321756a0c215a1b1440e28ccb9e66d"
+  },
+  {
+    "path": "tests/gltf-parser-retention-browser.cjs",
+    "bytes": 10328,
+    "sha256": "46ff82916948a5c9cf6f3363694dc45189362f1f75fa67695e54ac410b4df4ad"
   },
   {
     "path": "tests/ground-story-contract.mjs",
@@ -1633,6 +1643,11 @@
     "path": "tests/warm-shade-contracts.mjs",
     "bytes": 935,
     "sha256": "23c5ebda84e7f499bcacc0f69840b36b37efc1c12680155e99a5248df6cdff62"
+  },
+  {
+    "path": "verification/gltf-parser-retention-browser.md",
+    "bytes": 3380,
+    "sha256": "fc8efe16119ca8120c2eda02da58adb1f8f5c5940599a02b7ae630e356808d26"
   },
   {
     "path": "vite.config.js",
