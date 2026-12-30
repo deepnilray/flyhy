@@ -4,6 +4,7 @@ import {createAccessibleController} from './accessible-command.js';
 import {departureAdvisory} from './departure-advisory.js';
 // A session owns authoritative motion; view renders a sampled read-only pose.
 export function createSession({flight,view,input,hud,initialState,onError=()=>{},onStep=()=>{},audio=null,chart=null}){
+ let focusLost=!!document.hidden;
  let groundScene=null,groundUpdate=null,groundChanged=false,presentationSuspended=false,presentationFrames=0,frameCallbacks=0;
  const reduceGroundMotion=view.groundAnimated===false||(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
  let state=initialState,running=false,paused=true,raf=0,lastFrame=0,lastDraw=-Infinity,nextDraw=-Infinity,lastCadence=30,dirty=true,failed=false,hudDirty=true;
@@ -82,12 +83,13 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
   }catch(e){try{cancelPreparedSortie()}catch{}throw e;}
  }
  function setPaused(value,now=performance.now()){
-  value=Boolean(value);if(value===paused)return;paused=value;dirty=true;clock.setPaused(value,now);input.releaseAll();if(value)audio?.pause();
+  value=Boolean(value);if(!value&&(document.hidden||focusLost))return false;if(value===paused)return true;paused=value;dirty=true;clock.setPaused(value,now);input.releaseAll();if(value)audio?.pause();
  }
  // Visibility pauses simulation without catching up elapsed hidden wall time.
- const blur=()=>{input.releaseAll();if(running)setPaused(true)};
- const hidden=()=>{if(document.hidden)blur()};
- document.addEventListener('visibilitychange',hidden);window.addEventListener('blur',blur);
+ const blur=()=>{focusLost=true;input.releaseAll();if(running)setPaused(true)};
+ const focus=()=>{if(!document.hidden)focusLost=false};
+ const hidden=()=>{if(document.hidden)blur();else if(document.hasFocus?.()!==false)focus()};
+ document.addEventListener('visibilitychange',hidden);window.addEventListener('blur',blur);window.addEventListener('focus',focus);
  const resize=()=>{dirty=true};window.addEventListener('resize',resize);
  clock.setPaused(true,performance.now());raf=requestAnimationFrame(frame);
  return Object.freeze({
@@ -113,7 +115,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
   toggleCamera(){if(failed||!running)return;try{state.cam=state.cam==="cockpit"?"chase":"cockpit";hudDirty=true;presentationFrames++;view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}},
   reset(next,{prepared=false}={}){if(failed||presentationSuspended)return false;if(!next)throw Error('Reset requires a new aircraft state');if(prepared&&(!preparedSortie?.ready||preparedSortie.state!==next))throw Error('Flight preparation is incomplete');let adopted=false;try{if(state!==next)flight.disposeState?.(state);state=next;adopted=true;chart?.reset?.();hudDirty=true;priorPhase=state.phase;departedAt=null;state.cam='cockpit';state.cockpitView=cockpitView;clock.reset(performance.now(),state);clock.setPaused(paused,performance.now());input.releaseAll();if(prepared){environment=preparedSortie.environment;preparedSortie=null;dirty=false;groundChanged=false;lastDraw=performance.now();nextDraw=lastDraw+1000/30;}else{view.prepareSafety?.(state,0,true);presentationFrames++;view.draw(state,0,true,flight.instruments(state))}return true}catch(e){fail(e);return adopted}},
   abort:fail,
-  dispose(){cancelAnimationFrame(raf);document.removeEventListener('visibilitychange',hidden);window.removeEventListener('blur',blur);window.removeEventListener('resize',resize);input.dispose();flight.disposeState?.(state);audio?.dispose();chart?.dispose();view.dispose()},
+  dispose(){cancelAnimationFrame(raf);document.removeEventListener('visibilitychange',hidden);window.removeEventListener('blur',blur);window.removeEventListener('focus',focus);window.removeEventListener('resize',resize);input.dispose();flight.disposeState?.(state);audio?.dispose();chart?.dispose();view.dispose()},
   snapshot:()=>({state:structuredClone(state),clock:clock.telemetry(),running,paused,failed,presentationSuspended,presentationFrames,frameCallbacks,renderer:view.info(),terrain:flight.terrainInfo(),flightRuntime:flight.runtimeInfo?.(),audio:audio?.info()})
  });
 }
