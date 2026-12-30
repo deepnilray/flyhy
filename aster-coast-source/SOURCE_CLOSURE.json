@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1129,
-    "sha256": "c71a071800362dbaf41cfe059a74157c7d2ad28fcb7a6091562f2df90e5db1a4"
+    "bytes": 1304,
+    "sha256": "7fe844c16d0f53f6304f1d962e5cbf2ea421e890c4395996eceff0278253954e"
   },
   {
     "path": "public/assets/README.md",
@@ -300,16 +300,6 @@
     "sha256": "6bf91e2e43a2e718470fae93980a980fc0261df1057d761ecb0ae5a74227f74d"
   },
   {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
-    "bytes": 122471,
-    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
-  },
-  {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
-    "bytes": 1588236,
-    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
-  },
-  {
     "path": "public/fdm/sdk/wasm.d.ts",
     "bytes": 487,
     "sha256": "b7bbbab6f5e6b0b297dfeff117351e53d4d8598fecde7e805ea9aee7b2923353"
@@ -323,6 +313,16 @@
     "path": "public/fdm/sdk/wasm.js.map",
     "bytes": 751,
     "sha256": "d75a89efd5b3cf07ebfbe70d321f55c01bd8cdde1be50a15d1dcfad21a7ca763"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
+    "bytes": 122471,
+    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
+    "bytes": 1588236,
+    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
   },
   {
     "path": "public/loading-cinema-bridge.js",
@@ -591,8 +591,8 @@
   },
   {
     "path": "source-v19/decode-geodata.js",
-    "bytes": 211,
-    "sha256": "fc2669aff30c533443a11804a83ce88f81c5e782855405fa43d3748fd877e92a"
+    "bytes": 447,
+    "sha256": "4e5cc996cb50116bc99900cf9dde7d8a5b317a66003de8fc81c7b9714841e559"
   },
   {
     "path": "source-v19/dtm-detail-data.js",
@@ -1398,6 +1398,11 @@
     "path": "tests/forward-terrain-cull.mjs",
     "bytes": 3653,
     "sha256": "68e3f41ed73c286d50923e8c4cf671cbe01f54dcdbd95040884dc36294ef0536"
+  },
+  {
+    "path": "tests/geojson-decode-exact.mjs",
+    "bytes": 1419,
+    "sha256": "68df7e0bbe282f114307f2b172ad51a4ac321756a0c215a1b1440e28ccb9e66d"
   },
   {
     "path": "tests/ground-story-contract.mjs",
