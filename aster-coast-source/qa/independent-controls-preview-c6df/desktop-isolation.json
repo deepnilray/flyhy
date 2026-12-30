@@ -1,0 +1,202 @@
+{
+  "desktop-default": {
+    "initial": {
+      "tick": 0,
+      "mode": "free",
+      "running": false,
+      "paused": true,
+      "film": false,
+      "model": "ac07-jsbsim",
+      "pitch": 0,
+      "roll": -0.0,
+      "power": 0,
+      "runtime": {
+        "nativeCreated": 1,
+        "nativeDisposed": 1,
+        "nativeLive": 0
+      },
+      "campaignStatus": "ready",
+      "completed": 0,
+      "history": {
+        "version": 1,
+        "choices": {},
+        "films": {},
+        "epilogue": "unseen"
+      },
+      "lock": false
+    },
+    "before": {
+      "tick": 12,
+      "mode": "free",
+      "running": true,
+      "paused": true,
+      "film": false,
+      "model": "ac07-jsbsim",
+      "pitch": 0,
+      "roll": -0.0,
+      "power": 0,
+      "runtime": {
+        "nativeCreated": 2,
+        "nativeDisposed": 1,
+        "nativeLive": 1
+      },
+      "campaignStatus": "ready",
+      "completed": 0,
+      "history": {
+        "version": 1,
+        "choices": {},
+        "films": {},
+        "epilogue": "unseen"
+      },
+      "lock": false
+    },
+    "held": {
+      "tick": 35,
+      "mode": "free",
+      "running": true,
+      "paused": false,
+      "film": false,
+      "model": "ac07-jsbsim",
+      "pitch": 0.5175000000000002,
+      "roll": -0.0,
+      "power": 0,
+      "runtime": {
+        "nativeCreated": 2,
+        "nativeDisposed": 1,
+        "nativeLive": 1
+      },
+      "campaignStatus": "ready",
+      "completed": 0,
+      "history": {
+        "version": 1,
+        "choices": {},
+        "films": {},
+        "epilogue": "unseen"
+      },
+      "lock": false
+    },
+    "released": {
+      "tick": 57,
+      "mode": "free",
+      "running": true,
+      "paused": false,
+      "film": false,
+      "model": "ac07-jsbsim",
+      "pitch": 0,
+      "roll": -0.0,
+      "power": 0,
+      "runtime": {
+        "nativeCreated": 2,
+        "nativeDisposed": 1,
+        "nativeLive": 1
+      },
+      "campaignStatus": "ready",
+      "completed": 0,
+      "history": {
+        "version": 1,
+        "choices": {},
+        "films": {},
+        "epilogue": "unseen"
+      },
+      "lock": false
+    },
+    "returned": {
+      "tick": 60,
+      "mode": "free",
+      "running": false,
+      "paused": true,
+      "film": false,
+      "model": "ac07-jsbsim",
+      "pitch": 0,
+      "roll": -0.0,
+      "power": 0,
+      "runtime": {
+        "nativeCreated": 2,
+        "nativeDisposed": 2,
+        "nativeLive": 0
+      },
+      "campaignStatus": "ready",
+      "completed": 0,
+      "history": {
+        "version": 1,
+        "choices": {},
+        "films": {},
+        "epilogue": "unseen"
+      },
+      "lock": false
+    },
+    "storage": {
+      "ops": [
+        [
+          "getItem",
+          "local",
+          "aster-coast-controls-test:aster-coast-chart-heading-up"
+        ],
+        [
+          "getItem",
+          "local",
+          "aster-coast-controls-test:aster-coast-stick-v1"
+        ],
+        [
+          "getItem",
+          "local",
+          "aster-coast-controls-test:aster-coast-cockpit-view"
+        ],
+        [
+          "getItem",
+          "local",
+          "aster-coast-controls-test:traditional-trial-v1"
+        ],
+        [
+          "setItem",
+          "local",
+          "aster-coast-controls-test:aster-coast-stick-v1"
+        ],
+        [
+          "setItem",
+          "local",
+          "aster-coast-controls-test:traditional-trial-v1"
+        ],
+        [
+          "setItem",
+          "local",
+          "aster-coast-controls-test:traditional-trial-v1"
+        ],
+        [
+          "setItem",
+          "local",
+          "aster-coast-controls-test:traditional-trial-v1"
+        ],
+        [
+          "setItem",
+          "local",
+          "aster-coast-controls-test:aster-coast-cockpit-view"
+        ],
+        [
+          "setItem",
+          "local",
+          "aster-coast-controls-test:aster-coast-chart-heading-up"
+        ]
+      ],
+      "locks": [],
+      "store": {
+        "aster-coast-stick-v1": "QA production sentinel aster-coast-stick-v1",
+        "__qa_seeded": "true",
+        "flyhy-island-link-campaign-v2-scale100": "QA production sentinel flyhy-island-link-campaign-v2-scale100",
+        "flyhy-island-link-campaign-v2-scale060": "QA production sentinel flyhy-island-link-campaign-v2-scale060",
+        "aster-coast-last-light-dialogue-v1": "QA production sentinel aster-coast-last-light-dialogue-v1",
+        "aster-coast-autopilot-test": "QA production sentinel aster-coast-autopilot-test",
+        "lofoten-pilot-journal-v2-scale060": "QA production sentinel lofoten-pilot-journal-v2-scale060",
+        "aster-coast-controls-test:aster-coast-stick-v1": "{\"response\":\"quick\",\"dead\":0.1}",
+        "aster-coast-controls-test:traditional-trial-v1": "{\"axes\":{\"independent\":false,\"gamepadRudder\":\"bumpers\",\"pitch\":{\"response\":\"linear\",\"dead\":0.1},\"roll\":{\"response\":\"linear\",\"dead\":0.1},\"rudder\":{\"response\":\"linear\",\"dead\":0.06}},\"background\":\"quiet\",\"keyboard\":\"traditional\"}",
+        "aster-coast-controls-test:aster-coast-cockpit-view": "clear",
+        "aster-coast-controls-test:aster-coast-chart-heading-up": "true",
+        "lofoten-pilot-journal-v2-scale100": "QA production sentinel lofoten-pilot-journal-v2-scale100",
+        "aster-coast-cockpit-view": "QA production sentinel aster-coast-cockpit-view",
+        "aster-coast-traditional-trial-v1": "QA production sentinel aster-coast-traditional-trial-v1",
+        "aster-coast-chart-heading-up": "QA production sentinel aster-coast-chart-heading-up"
+      }
+    },
+    "errors": []
+  }
+}
