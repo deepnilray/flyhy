@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "18ec15b92dbd6842a92c00afe2c5554c1576bab3",
+  "parentCompiled": "b8c082e42f0c7e766eeaeb9e8d60d3b70bff7eaa",
+  "build": "Vite 7.2.2, 5.79s, default no maps",
+  "regression": "31 other default contracts passed before updating only stale chart mock; updated chart mock passed; source closure regenerated identical; independent actual 2D review passed",
+  "distComparison": "94 files each; 91 byte-identical, only index HTML plus previous entry JS/CSS replaced in fresh dist. Old cache variants retained in repository.",
+  "worldAndNativeByteIdentical": true,
+  "changed": [
+    {
+      "path": "aster-coast/index.html",
+      "bytes": 10420,
+      "gitBlob": "63f94a349e58ded6d255b955f7c63cacad121b06",
+      "sha256": "701966bf7269662bd710591c825c96e4c27c6e20f16cfd714c861dd0b781b680"
+    },
+    {
+      "path": "aster-coast/assets/index-CNstEcXC.js",
+      "bytes": 1213175,
+      "gitBlob": "540b5c5e609a6d2769fccd7882ab8ed497411f68",
+      "sha256": "2c5c55f3ab51181ca8b6d5ef7d2b073afd9ec5ee3841c2c3c090b7c3338a4845"
+    },
+    {
+      "path": "aster-coast/assets/index-XkCB4JgR.css",
+      "bytes": 33121,
+      "gitBlob": "c83a83a16003780223dcf7a0d783e0a64f282f66",
+      "sha256": "d6e66bcc5b9d04efa294e9bf3bf88a941acef1ea078390f8654ffd6204bd7a43"
+    }
+  ]
+}
