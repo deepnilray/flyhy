@@ -1,22 +1,39 @@
 // The Last Light: seven days, eight legs. Character choices record words/actions, not morality scores.
 export const HISTORY_KEY='aster-coast-last-light-dialogue-v1';
 export const options=Object.freeze({'d1-father':['ask','carry'],'d2-seats':['ask','alternatives'],'d4-delay':['honest','call'],'d4-home':['work','struggle'],'d5-account':['signed','protected'],'d6-hall':['come','silence'],'d7-crew':['help','alternatives'],'epilogue-seat':['sit','speak']});
-export function createLastLightHistory(storage=null){
- const fresh=()=>({version:1,choices:{},films:{},epilogue:'unseen'});
+export function normalizeLastLightHistory(old){
+ const next={version:1,choices:{},films:{},epilogue:'unseen'};
+ if(old?.version!==1)return next;
+ for(const [id,v]of Object.entries(old.choices||{}))if(options[id]?.includes(v))next.choices[id]=v;
+ for(const [id,v]of Object.entries(old.films||{}))if(id==='epilogue'&&['finished','skip','error'].includes(v))next.films[id]=v;
+ if(['pending','complete'].includes(old.epilogue))next.epilogue=old.epilogue;
+ return next;
+}
+export function createLastLightHistory(storage=null,transaction=null){
+ const fresh=()=>normalizeLastLightHistory(null);
  let state=fresh(),localOnly=!storage;
- function refresh(){if(localOnly)return;try{const old=JSON.parse(storage?.getItem(HISTORY_KEY)||'null');if(old?.version!==1)return;const next=fresh();for(const [id,v]of Object.entries(old.choices||{}))if(options[id]?.includes(v))next.choices[id]=v;for(const [id,v]of Object.entries(old.films||{}))if(id==='epilogue'&&['finished','skip','error'].includes(v))next.films[id]=v;if(['pending','complete'].includes(old.epilogue))next.epilogue=old.epilogue;state=next}catch{localOnly=true}}
- const save=()=>{if(localOnly)return;try{storage.setItem(HISTORY_KEY,JSON.stringify(state))}catch{localOnly=true}};
+ function refresh(){
+  if(transaction){state=normalizeLastLightHistory(transaction.read());return}
+  if(localOnly)return;
+  try{const old=JSON.parse(storage?.getItem(HISTORY_KEY)||'null');if(old?.version!==1)return;state=normalizeLastLightHistory(old)}catch{localOnly=true}
+ }
+ function save(){
+  if(transaction){if(transaction.write(state))return true;refresh();return false}
+  if(!localOnly)try{storage.setItem(HISTORY_KEY,JSON.stringify(state))}catch{localOnly=true}
+  return true;
+ }
  refresh();
  return Object.freeze({
   get:id=>{refresh();return state.choices[id]},
-  choose(id,v){refresh();if(!options[id]?.includes(v))return false;if(state.choices[id])return state.choices[id]===v;state.choices[id]=v;save();return true},
+  choose(id,v){refresh();if(!options[id]?.includes(v))return false;if(state.choices[id])return state.choices[id]===v;state.choices[id]=v;return save()},
   film:id=>{refresh();return state.films[id]},
-  recordFilm(id,result){refresh();if(id!=='epilogue'||!['finished','skip','error'].includes(result))return false;if(state.films[id])return state.films[id]===result;state.films[id]=result;save();return true},
+  recordFilm(id,result){refresh();if(id!=='epilogue'||!['finished','skip','error'].includes(result))return false;if(state.films[id])return state.films[id]===result;state.films[id]=result;return save()},
   epilogueStatus(){refresh();return state.epilogue},
-  beginEpilogue(){refresh();if(state.epilogue==='unseen'){state.epilogue='pending';save()}return state.epilogue==='pending'},
-  completeEpilogue(){refresh();state.epilogue='complete';save()},
+  beginEpilogue(){refresh();if(state.epilogue==='unseen'){state.epilogue='pending';if(!save())return false}return state.epilogue==='pending'},
+  enterEpilogue(){refresh();if(transaction){if(state.epilogue==='complete')return false;return transaction.enterEpilogue()}if(state.epilogue==='unseen'){state.epilogue='pending';save()}return state.epilogue==='pending'},
+  completeEpilogue(){refresh();if(state.epilogue==='complete')return true;state.epilogue='complete';return save()},
   snapshot:()=>{refresh();return structuredClone(state)},
-  reset(){state=fresh();save()}
+  reset(){state=fresh();return save()}
  })
 }
 // A validated old completed campaign predates film history; recover the new
