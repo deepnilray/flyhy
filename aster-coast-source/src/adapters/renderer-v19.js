@@ -40,6 +40,15 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
     qaPose={...state,x,z,y:terrain.rawHeight(x,z)+altitude,heading,pitch,roll:0,cam:'chase',zoom:1,phase:'airborne',groundScene:null,photoMode:false};
     return {x,z,y:qaPose.y,east,north,heading,pitch};
    },
+   coarseIndexTrial(limit=8){
+    // QA-only deterministic update sequence on active detail-covered base
+    // entries. Temporarily unmask then restore the same original coverage,
+    // submitting each update to the real renderer; no intermediate frame
+    // is provided as gameplay evidence. Final scene remains unchanged.
+    const t=view.terrain,c=view.camera,rows=[...t.baseTiles.entries()].filter(([k,e])=>e.masked&&e.sector&&t.map.get(k)?.mesh).sort((a,b)=>Math.hypot((a[1].cx+.5)*1450-c.position.x,(a[1].cz+.5)*1450-c.position.z)-Math.hypot((b[1].cx+.5)*1450-c.position.x,(b[1].cz+.5)*1450-c.position.z)||a[0].localeCompare(b[0])).slice(0,limit);
+    const gl=view.renderer.getContext();for(const[k]of rows){t.maskBase(k,false);t.flushCoverage();view.renderer.render(view.scene,c);gl.finish();t.maskBase(k,true);t.flushCoverage();view.renderer.render(view.scene,c);gl.finish();}
+    return {keys:rows.map(([k])=>k),submissions:rows.length*2};
+   },
    setRenderTier(tier){view.applySettings({...view.settings,quality:tier});},
    setPhotoTier(tier){coast.updatePhoto(qaPose,tier);},
    coarseInfo(){const names=['position','normal','uv','color','terrainAuxData'],bufs=new Set();let attrs=0;for(const s of view.terrain.baseSectors){for(const m of [s.mesh,...s.entries.map(e=>e.mesh)])for(const n of names){bufs.add(m.geometry.attributes[n].array.buffer);attrs++;}}return {attributes:attrs,backingBytes:[...bufs].reduce((n,b)=>n+b.byteLength,0),landTiles:view.terrain.coverageStats.landTiles,sectors:view.terrain.baseSectors.length,indexRanges:view.terrain.coarseIndexRanges,indexStats:view.terrain.coarseIndexRanges?{...view.terrain.coarseIndexStats}:null,coverage:view.terrain.coverageInfo(view.camera)};},
