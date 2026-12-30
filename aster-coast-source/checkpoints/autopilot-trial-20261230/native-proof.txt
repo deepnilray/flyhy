@@ -1,0 +1,2 @@
+{"status":"day-complete","time":1413.1499999990435,"sink":1.8103375826605226,"gs":0.6125442042160902,"receipt":{"id":"letters-1","day":1,"leg":0,"from":"airport","to":"leknes","aircraft":"prop","time":1413.15,"distance":64426.6,"airborneTime":1367.67,"sinkRate":1.81,"mapScale":1,"optionalWaypoints":[]}}
+MANUAL OVERRIDE PASS
