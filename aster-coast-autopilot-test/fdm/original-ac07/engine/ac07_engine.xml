@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<piston_engine name="AC07 fictional 220kW engine">
+  <minmp unit="INHG">9</minmp>
+  <maxmp unit="INHG">30</maxmp>
+  <displacement unit="IN3">540</displacement>
+  <maxhp>295.0248595456377</maxhp>
+  <bsfc>0.42</bsfc>
+  <cycles>4</cycles>
+  <idlerpm>650</idlerpm>
+  <maxrpm>2800</maxrpm>
+  <maxthrottle>1</maxthrottle>
+  <minthrottle>0.04</minthrottle>
+  <sparkfaildrop>0.06</sparkfaildrop>
+</piston_engine>

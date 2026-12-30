@@ -1,0 +1,6 @@
+Citation X PAF Team aircraft asset — modified for Flyhy, 2026-12-27.
+Original source: https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54
+Authors: Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40 (original aircraft XML).
+Licensed GPL version 2. See included license.
+Changes: imported AC3D original into Blender, converted coordinate axes and UV/materials, normalized to existing 12.15 m game-airframe length (not actual Citation X physical size), applied upstream blank livery, removed unsupported visual billboards, exported GLB 2.0; source XML pivots converted to game coordinates. Flight simulator controls are approximate arcade controls, not certified flight dynamics. Modified model and corresponding source provided under GPLv2; no claim of copyright ownership over original model.
+Original texture names may remain in materials despite blank texture substitution. Visual quality checks use exact rendered GLB.

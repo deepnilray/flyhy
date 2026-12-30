@@ -1,0 +1,1013 @@
+{
+  "title": "Flyhy V16 reusable Lofoten asset candidates",
+  "status": "Eight decoded, visually inspected reusable asset files; red-cottage is placed in compatible mapped footprints. Other assets are library-ready but not yet placed. Photos and map features are not survey evidence.",
+  "source": {
+    "repo": "https://github.com/iruizsalinas/tevy",
+    "catalog": "https://tevy.dev/models.json",
+    "documentation": "https://tevy.dev/docs",
+    "license": "CC0-1.0 assets; website MIT. Pin versions; locally hosted permitted. Asset provenance is author/project declaration, not independent creation audit.",
+    "catalogGenerated": "2026-11-10T00:00:00.000Z"
+  },
+  "assets": [
+    {
+      "name": "Falu Red Cottage",
+      "slug": "red-cottage",
+      "category": "buildings",
+      "version": 2,
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 9.65,
+        "y": 7.412,
+        "z": 8.815
+      },
+      "units": "meters",
+      "up": "+Y",
+      "forward": "+Z",
+      "description": "One-and-a-half storey Nordic country cottage, 9 x 6 m, on a fieldstone plinth. Red ochre board-and-batten cladding, white trims and six-pane windows, a cross gable over a small white porch with a green door, a dark tin roof and a white chimney. Exterior only.",
+      "parts": [],
+      "animations": [],
+      "wind": false,
+      "page": "https://tevy.dev/models/red-cottage",
+      "metadata": "https://tevy.dev/models/red-cottage.json",
+      "preview": "https://tevy.dev/models/red-cottage/v2/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/red-cottage/v2/lod0.glb",
+          "bytes": 1099092,
+          "sha256": "d497aab37944c6aa103beade4cae9371af5c6ecf327c264c3029fc9b9fb61fc5",
+          "triangles": 6012,
+          "url": "https://tevy.dev/models/red-cottage/v2/lod0.glb"
+        },
+        {
+          "lod": 1,
+          "path": "/models/red-cottage/v2/lod1.glb",
+          "bytes": 349080,
+          "sha256": "dac0e43774d04006eee740d2f6b59d6080cfd57800c78241389f34e73e9774f2",
+          "triangles": 2930,
+          "url": "https://tevy.dev/models/red-cottage/v2/lod1.glb"
+        },
+        {
+          "lod": 2,
+          "path": "/models/red-cottage/v2/lod2.glb",
+          "bytes": 110648,
+          "sha256": "e90ff39ebd2f2ea775964ef8c6a31c2d7cf43de3f4ec6161a5dc2747f3dd5480",
+          "triangles": 932,
+          "url": "https://tevy.dev/models/red-cottage/v2/lod2.glb"
+        }
+      ],
+      "flyhyRole": "Nordic timber house; mapped footprint fit only, no exact individual rorbu claim",
+      "verifiedStatus": "downloaded; actual glTF2 header, SHA256, length and primitive triangle count validated; visual approval still required",
+      "inspection": {
+        "file": "candidates/red-cottage_lod2.glb",
+        "triangles": 932,
+        "uniqueGeometryTriangles": 932,
+        "bytes": 110648,
+        "sha256": "e90ff39ebd2f2ea775964ef8c6a31c2d7cf43de3f4ec6161a5dc2747f3dd5480",
+        "nodes": 1,
+        "meshes": 1,
+        "primitives": 1,
+        "materials": 1,
+        "textures": 3,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "primitiveDetails": [
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "COLOR_0"
+            ],
+            "count": 2796
+          }
+        ]
+      }
+    },
+    {
+      "name": "Silver Birch",
+      "slug": "silver-birch",
+      "category": "trees",
+      "version": 1,
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 10.995,
+        "y": 18.204,
+        "z": 10.474
+      },
+      "units": "meters",
+      "up": "+Y",
+      "forward": "+Z",
+      "description": "Mature silver birch, about 16 m tall, with white papery bark that turns black and fissured at the base, weeping outer twigs and an airy crown of small triangular leaves.",
+      "parts": [],
+      "animations": [],
+      "wind": true,
+      "page": "https://tevy.dev/models/silver-birch",
+      "metadata": "https://tevy.dev/models/silver-birch.json",
+      "preview": "https://tevy.dev/models/silver-birch/v1/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/silver-birch/v1/lod0.glb",
+          "bytes": 4651496,
+          "sha256": "e12466d3c07083acdbb248b252b8129fb72808d4d2bf9d08580ff646ab34e44b",
+          "triangles": 34726,
+          "url": "https://tevy.dev/models/silver-birch/v1/lod0.glb"
+        },
+        {
+          "lod": 1,
+          "path": "/models/silver-birch/v1/lod1.glb",
+          "bytes": 1303800,
+          "sha256": "ba9ccd03ba2d0ad21f82eb6fd9934712822946b6c869069a17f3d5580b7ddedc",
+          "triangles": 11108,
+          "url": "https://tevy.dev/models/silver-birch/v1/lod1.glb"
+        },
+        {
+          "lod": 2,
+          "path": "/models/silver-birch/v1/lod2.glb",
+          "bytes": 567360,
+          "sha256": "a6ae6b4384feeb955fdd5e23d21fa5d1feb821ddda1dd1d95892b82a1728bb92",
+          "triangles": 5446,
+          "url": "https://tevy.dev/models/silver-birch/v1/lod2.glb"
+        }
+      ],
+      "flyhyRole": "Realistic close woodland type; choose low LOD and bake distant cards",
+      "verifiedStatus": "downloaded; actual glTF2 header, SHA256, length and primitive triangle count validated; visual approval still required",
+      "inspection": {
+        "file": "candidates/silver-birch_lod2.glb",
+        "triangles": 5446,
+        "uniqueGeometryTriangles": 5446,
+        "bytes": 567360,
+        "sha256": "a6ae6b4384feeb955fdd5e23d21fa5d1feb821ddda1dd1d95892b82a1728bb92",
+        "nodes": 3,
+        "meshes": 3,
+        "primitives": 4,
+        "materials": 3,
+        "textures": 4,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "primitiveDetails": [
+          {
+            "mode": 4,
+            "attributes": [
+              "_WIND",
+              "NORMAL",
+              "TEXCOORD_0",
+              "POSITION",
+              "COLOR_0"
+            ],
+            "count": 2340
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "_WIND",
+              "NORMAL",
+              "TEXCOORD_0",
+              "POSITION",
+              "COLOR_0"
+            ],
+            "count": 1080
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "_WIND",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "COLOR_0"
+            ],
+            "count": 12090
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "_WIND",
+              "NORMAL",
+              "TEXCOORD_0",
+              "POSITION",
+              "COLOR_0"
+            ],
+            "count": 828
+          }
+        ]
+      }
+    },
+    {
+      "name": "Young Norway Spruce",
+      "slug": "young-spruce",
+      "category": "trees",
+      "version": 1,
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 2.4,
+        "y": 3.622,
+        "z": 2.255
+      },
+      "units": "meters",
+      "up": "+Y",
+      "forward": "+Z",
+      "description": "Norway spruce sapling, about 3.3 m tall, with dense regular whorls of branches down to the ground and a fresh green leader.",
+      "parts": [],
+      "animations": [],
+      "wind": true,
+      "page": "https://tevy.dev/models/young-spruce",
+      "metadata": "https://tevy.dev/models/young-spruce.json",
+      "preview": "https://tevy.dev/models/young-spruce/v1/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/young-spruce/v1/lod0.glb",
+          "bytes": 1088660,
+          "sha256": "13b6e8804fca9fc62bac48634dc8978c49855c692ecefdf03f7d69ebc6739fe3",
+          "triangles": 7259,
+          "url": "https://tevy.dev/models/young-spruce/v1/lod0.glb"
+        },
+        {
+          "lod": 1,
+          "path": "/models/young-spruce/v1/lod1.glb",
+          "bytes": 328396,
+          "sha256": "7e8b0f8f9af441d9fae9ac155e4a8c94bb69162c8586704f72a55a063abfc402",
+          "triangles": 1650,
+          "url": "https://tevy.dev/models/young-spruce/v1/lod1.glb"
+        },
+        {
+          "lod": 2,
+          "path": "/models/young-spruce/v1/lod2.glb",
+          "bytes": 100776,
+          "sha256": "e5cff7768bc0debd6173bb5363723d64165e5befee041d5eea79127c862ec164",
+          "triangles": 532,
+          "url": "https://tevy.dev/models/young-spruce/v1/lod2.glb"
+        }
+      ],
+      "flyhyRole": "Small Nordic conifer; select according to maritime landscape scale",
+      "verifiedStatus": "downloaded; actual glTF2 header, SHA256, length and primitive triangle count validated; visual approval still required",
+      "inspection": {
+        "file": "candidates/young-spruce_lod2.glb",
+        "triangles": 532,
+        "uniqueGeometryTriangles": 532,
+        "bytes": 100776,
+        "sha256": "e5cff7768bc0debd6173bb5363723d64165e5befee041d5eea79127c862ec164",
+        "nodes": 2,
+        "meshes": 2,
+        "primitives": 2,
+        "materials": 2,
+        "textures": 4,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "primitiveDetails": [
+          {
+            "mode": 4,
+            "attributes": [
+              "_WIND",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "COLOR_0"
+            ],
+            "count": 1356
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "_WIND",
+              "NORMAL",
+              "TEXCOORD_0",
+              "POSITION",
+              "COLOR_0"
+            ],
+            "count": 240
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fishing Trawler",
+      "slug": "fishing-trawler",
+      "category": "vehicles",
+      "version": 1,
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 9.94,
+        "y": 16.992,
+        "z": 30.436
+      },
+      "units": "meters",
+      "up": "+Y",
+      "forward": "+Z",
+      "description": "Steel stern trawler 28 m long and 8.4 m wide, with the wheelhouse forward on a shelter deck. Dark green hull over red antifouling, an orange stern gantry with trawl doors, a net drum, folding outrigger booms and a rust streaked, hard worked deck. Floats with the waterline at the origin.",
+      "parts": [
+        "propeller",
+        "rudder",
+        "radar_scanner",
+        "boom_L",
+        "boom_R",
+        "net_drum",
+        "gantry",
+        "gantry_ram_L_barrel",
+        "gantry_ram_L_rod",
+        "gantry_ram_R_barrel",
+        "gantry_ram_R_rod"
+      ],
+      "animations": [],
+      "wind": false,
+      "page": "https://tevy.dev/models/fishing-trawler",
+      "metadata": "https://tevy.dev/models/fishing-trawler.json",
+      "preview": "https://tevy.dev/models/fishing-trawler/v1/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/fishing-trawler/v1/lod0.glb",
+          "bytes": 2968228,
+          "sha256": "2faa0962fc7fb6d9c9b8f4b8dd9cb691f3a9531c08475b090a406a0b87ded457",
+          "triangles": 48514,
+          "url": "https://tevy.dev/models/fishing-trawler/v1/lod0.glb"
+        },
+        {
+          "lod": 1,
+          "path": "/models/fishing-trawler/v1/lod1.glb",
+          "bytes": 1209932,
+          "sha256": "a9c91f6624ff2eb9432e63ab52520c3c13eec32b46720dd848e1abc9a4d65e82",
+          "triangles": 24973,
+          "url": "https://tevy.dev/models/fishing-trawler/v1/lod1.glb"
+        },
+        {
+          "lod": 2,
+          "path": "/models/fishing-trawler/v1/lod2.glb",
+          "bytes": 246492,
+          "sha256": "9545fc565a582a84db0b00069239ef12b6ee8c4dbd74765b0321974dc312d87a",
+          "triangles": 7354,
+          "url": "https://tevy.dev/models/fishing-trawler/v1/lod2.glb"
+        }
+      ],
+      "flyhyRole": "Generic moored fishing vessel where plausible; not surveyed vessel",
+      "verifiedStatus": "downloaded; actual glTF2 header, SHA256, length and primitive triangle count validated; visual approval still required",
+      "inspection": {
+        "file": "candidates/fishing-trawler_lod2.glb",
+        "triangles": 7354,
+        "uniqueGeometryTriangles": 7330,
+        "bytes": 246492,
+        "sha256": "9545fc565a582a84db0b00069239ef12b6ee8c4dbd74765b0321974dc312d87a",
+        "nodes": 27,
+        "meshes": 14,
+        "primitives": 17,
+        "materials": 7,
+        "textures": 2,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "primitiveDetails": [
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "count": 15930
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "count": 384
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "count": 384
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 468
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 684
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 60
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "POSITION",
+              "NORMAL"
+            ],
+            "count": 60
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "count": 972
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 72
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "count": 108
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "TEXCOORD_0",
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 108
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "count": 360
+          }
+        ]
+      }
+    },
+    {
+      "name": "Harbour Tug",
+      "slug": "tugboat",
+      "category": "vehicles",
+      "version": 1,
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 12.04,
+        "y": 19.72,
+        "z": 32.198
+      },
+      "units": "meters",
+      "up": "+Y",
+      "forward": "+Z",
+      "description": "Harbour tug about 30 m long and 11 m wide with twin steerable stern thrusters. Dark navy hull with heavy black rubber fenders, a cream deckhouse and tall glazed wheelhouse, mustard funnels and mast, and the rust streaks and scuffs of daily ship handling. It floats with the origin at the waterline.",
+      "parts": [
+        "thruster_L",
+        "thruster_R",
+        "propeller_L",
+        "propeller_R",
+        "winch_drum",
+        "radar_scanner",
+        "door_L",
+        "door_R"
+      ],
+      "animations": [],
+      "wind": false,
+      "page": "https://tevy.dev/models/tugboat",
+      "metadata": "https://tevy.dev/models/tugboat.json",
+      "preview": "https://tevy.dev/models/tugboat/v1/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/tugboat/v1/lod0.glb",
+          "bytes": 2539904,
+          "sha256": "84167a8e349a5d48c8ec52256989e9a59a6e62206a24f2f98a12cdfe8a72b8b9",
+          "triangles": 39342,
+          "url": "https://tevy.dev/models/tugboat/v1/lod0.glb"
+        },
+        {
+          "lod": 1,
+          "path": "/models/tugboat/v1/lod1.glb",
+          "bytes": 1080384,
+          "sha256": "8272fac55ade86a7a3a3f8dd1fd48a2bb8e5579f0ffebb634de9b4cb6ac40c8d",
+          "triangles": 20306,
+          "url": "https://tevy.dev/models/tugboat/v1/lod1.glb"
+        },
+        {
+          "lod": 2,
+          "path": "/models/tugboat/v1/lod2.glb",
+          "bytes": 215712,
+          "sha256": "d12e9dda3931a22e5a4397e892be276bd89013d47fc27ac76d6bc0bb8964be1b",
+          "triangles": 5570,
+          "url": "https://tevy.dev/models/tugboat/v1/lod2.glb"
+        }
+      ],
+      "flyhyRole": "Generic harbour tug, avoid clutter in narrow strait",
+      "verifiedStatus": "downloaded; actual glTF2 header, SHA256, length and primitive triangle count validated; visual approval still required",
+      "inspection": {
+        "file": "candidates/tugboat_lod2.glb",
+        "triangles": 5570,
+        "uniqueGeometryTriangles": 5570,
+        "bytes": 215712,
+        "sha256": "d12e9dda3931a22e5a4397e892be276bd89013d47fc27ac76d6bc0bb8964be1b",
+        "nodes": 21,
+        "meshes": 12,
+        "primitives": 16,
+        "materials": 7,
+        "textures": 2,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "primitiveDetails": [
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "count": 12534
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 84
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "count": 108
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 84
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "POSITION",
+              "TEXCOORD_0",
+              "NORMAL"
+            ],
+            "count": 108
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 492
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 60
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 540
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "POSITION",
+              "NORMAL"
+            ],
+            "count": 60
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "POSITION",
+              "NORMAL"
+            ],
+            "count": 60
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "count": 96
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 228
+          }
+        ]
+      }
+    },
+    {
+      "name": "Wooden Lake Jetty",
+      "slug": "wooden-jetty",
+      "category": "props",
+      "version": 1,
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 1.905,
+        "y": 2.163,
+        "z": 9.883
+      },
+      "units": "meters",
+      "up": "+Y",
+      "forward": "+Z",
+      "description": "Weathered wooden jetty, 9.7 m long and 1.6 m wide, running out over the water from the bank. Grey, checked deck planks with gaps on round piles with a slimy band below the water line, a swim ladder, a mooring post and a coiled rope. The water level is at the origin height.",
+      "parts": [],
+      "animations": [],
+      "wind": false,
+      "page": "https://tevy.dev/models/wooden-jetty",
+      "metadata": "https://tevy.dev/models/wooden-jetty.json",
+      "preview": "https://tevy.dev/models/wooden-jetty/v1/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/wooden-jetty/v1/lod0.glb",
+          "bytes": 1206932,
+          "sha256": "c29f8df1ad7739fdcfb25a380e8f3e935766560d4a19f234ff9889e51e47e5d8",
+          "triangles": 8294,
+          "url": "https://tevy.dev/models/wooden-jetty/v1/lod0.glb"
+        },
+        {
+          "lod": 1,
+          "path": "/models/wooden-jetty/v1/lod1.glb",
+          "bytes": 365808,
+          "sha256": "5d790379ae28fe21ece7f060a4cbad18d30f7c7106053c16fbd88bd7a7a4731c",
+          "triangles": 1495,
+          "url": "https://tevy.dev/models/wooden-jetty/v1/lod1.glb"
+        },
+        {
+          "lod": 2,
+          "path": "/models/wooden-jetty/v1/lod2.glb",
+          "bytes": 112168,
+          "sha256": "e4c4afecfcf8974cd997b529bca079810802ab1b42470f80b1acc2f2b3e497d7",
+          "triangles": 413,
+          "url": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb"
+        }
+      ],
+      "flyhyRole": "Dock close prop where existing mapped shoreline agrees; no fabricated terrain",
+      "verifiedStatus": "downloaded; actual glTF2 header, SHA256, length and primitive triangle count validated; visual approval still required",
+      "inspection": {
+        "file": "candidates/wooden-jetty_lod2.glb",
+        "triangles": 413,
+        "uniqueGeometryTriangles": 413,
+        "bytes": 112168,
+        "sha256": "e4c4afecfcf8974cd997b529bca079810802ab1b42470f80b1acc2f2b3e497d7",
+        "nodes": 1,
+        "meshes": 1,
+        "primitives": 1,
+        "materials": 1,
+        "textures": 3,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "primitiveDetails": [
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "TEXCOORD_0",
+              "POSITION",
+              "COLOR_0"
+            ],
+            "count": 1239
+          }
+        ]
+      }
+    },
+    {
+      "name": "Aircraft Hangar",
+      "slug": "aircraft-hangar",
+      "category": "buildings",
+      "version": 2,
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 61.8,
+        "y": 18.741,
+        "z": 53
+      },
+      "units": "meters",
+      "up": "+Y",
+      "forward": "+Z",
+      "description": "Steel aircraft hangar, 60 x 45 m and 18 m tall, with a 43 m wide door opening. Grey profiled cladding under a shallow arched roof, six blue grey door leaves stacked open at the corners (they slide sideways to close), lattice trusses, high bay lamps, floor markings and an office block inside.",
+      "parts": [
+        "door_1",
+        "door_2",
+        "door_3",
+        "door_4",
+        "door_5",
+        "door_6"
+      ],
+      "animations": [],
+      "wind": false,
+      "page": "https://tevy.dev/models/aircraft-hangar",
+      "metadata": "https://tevy.dev/models/aircraft-hangar.json",
+      "preview": "https://tevy.dev/models/aircraft-hangar/v2/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/aircraft-hangar/v2/lod0.glb",
+          "bytes": 2957104,
+          "sha256": "6d3f1e75ddaf448ff35dc1031f47016e2f878d0cb87a8ec0e5699970b370297d",
+          "triangles": 43770,
+          "url": "https://tevy.dev/models/aircraft-hangar/v2/lod0.glb"
+        },
+        {
+          "lod": 1,
+          "path": "/models/aircraft-hangar/v2/lod1.glb",
+          "bytes": 1080512,
+          "sha256": "edae926d6fa6c7b11f18d285f54eb4f55064ef2f706016dbeeac366cfaab7c65",
+          "triangles": 19548,
+          "url": "https://tevy.dev/models/aircraft-hangar/v2/lod1.glb"
+        },
+        {
+          "lod": 2,
+          "path": "/models/aircraft-hangar/v2/lod2.glb",
+          "bytes": 311580,
+          "sha256": "bbb3e8bb5cebd6b7d99460a345880dc45070670de1cfb63b7b8abf78774b1cc7",
+          "triangles": 2084,
+          "url": "https://tevy.dev/models/aircraft-hangar/v2/lod2.glb"
+        }
+      ],
+      "flyhyRole": "Generic hangar asset fitted to actual mapped apron dimensions; preserve runway",
+      "verifiedStatus": "downloaded; actual glTF2 header, SHA256, length and primitive triangle count validated; visual approval still required",
+      "inspection": {
+        "file": "candidates/aircraft-hangar_lod2.glb",
+        "triangles": 2084,
+        "uniqueGeometryTriangles": 2084,
+        "bytes": 311580,
+        "sha256": "bbb3e8bb5cebd6b7d99460a345880dc45070670de1cfb63b7b8abf78774b1cc7",
+        "nodes": 16,
+        "meshes": 9,
+        "primitives": 28,
+        "materials": 8,
+        "textures": 18,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "primitiveDetails": [
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "TEXCOORD_0",
+              "POSITION",
+              "COLOR_0"
+            ],
+            "count": 6
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "TEXCOORD_0",
+              "POSITION",
+              "COLOR_0"
+            ],
+            "count": 54
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "TEXCOORD_0",
+              "POSITION",
+              "COLOR_0"
+            ],
+            "count": 6
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "COLOR_0",
+              "NORMAL",
+              "TEXCOORD_0",
+              "POSITION"
+            ],
+            "count": 6
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "TEXCOORD_0",
+              "COLOR_0",
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 54
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "NORMAL",
+              "TEXCOORD_0",
+              "POSITION",
+              "COLOR_0"
+            ],
+            "count": 6
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "COLOR_0",
+              "NORMAL",
+              "TEXCOORD_0",
+              "POSITION"
+            ],
+            "count": 6
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "TEXCOORD_0",
+              "COLOR_0",
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 54
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "COLOR_0",
+              "NORMAL",
+              "TEXCOORD_0",
+              "POSITION"
+            ],
+            "count": 6
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "TEXCOORD_0",
+              "COLOR_0",
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 6
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "TEXCOORD_0",
+              "COLOR_0",
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 54
+          },
+          {
+            "mode": 4,
+            "attributes": [
+              "TEXCOORD_0",
+              "COLOR_0",
+              "NORMAL",
+              "POSITION"
+            ],
+            "count": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lawn Grass Tufts",
+      "slug": "lawn-tufts",
+      "category": "plants",
+      "version": 1,
+      "license": "CC0-1.0",
+      "dimensions": {
+        "x": 1.031,
+        "y": 0.119,
+        "z": 1.018
+      },
+      "units": "meters",
+      "up": "+Y",
+      "forward": "+Z",
+      "description": "Short, bright mown-lawn grass tufts 5 to 12 cm tall, spread over a 1 x 1 m square. Blades are cut straight across with pale tips. Place on top of a lawn ground material; copies on a 1 m grid join edge to edge.",
+      "parts": [],
+      "animations": [],
+      "wind": true,
+      "page": "https://tevy.dev/models/lawn-tufts",
+      "metadata": "https://tevy.dev/models/lawn-tufts.json",
+      "preview": "https://tevy.dev/models/lawn-tufts/v1/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/lawn-tufts/v1/lod0.glb",
+          "bytes": 295444,
+          "sha256": "97cc610a0fe6795757199b22f9793304dd62b04a4db3b3a14578ad70da38e465",
+          "triangles": 4096,
+          "url": "https://tevy.dev/models/lawn-tufts/v1/lod0.glb"
+        },
+        {
+          "lod": 1,
+          "path": "/models/lawn-tufts/v1/lod1.glb",
+          "bytes": 81908,
+          "sha256": "7c367895d924cb4efa2653e46b1215342d969772094d1d3e988b319556492283",
+          "triangles": 1024,
+          "url": "https://tevy.dev/models/lawn-tufts/v1/lod1.glb"
+        },
+        {
+          "lod": 2,
+          "path": "/models/lawn-tufts/v1/lod2.glb",
+          "bytes": 25664,
+          "sha256": "c9045d310a448b8c6c8b288e3e4cea26f6e13c86bd20f1ea36e5be172787acb1",
+          "triangles": 256,
+          "url": "https://tevy.dev/models/lawn-tufts/v1/lod2.glb"
+        }
+      ],
+      "flyhyRole": "Near-ground hero tuft asset only, current grass cards more efficient",
+      "verifiedStatus": "downloaded; actual glTF2 header, SHA256, length and primitive triangle count validated; visual approval still required",
+      "inspection": {
+        "file": "candidates/lawn-tufts_lod2.glb",
+        "triangles": 256,
+        "uniqueGeometryTriangles": 256,
+        "bytes": 25664,
+        "sha256": "c9045d310a448b8c6c8b288e3e4cea26f6e13c86bd20f1ea36e5be172787acb1",
+        "nodes": 1,
+        "meshes": 1,
+        "primitives": 1,
+        "materials": 1,
+        "textures": 2,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization",
+          "KHR_texture_basisu"
+        ],
+        "primitiveDetails": [
+          {
+            "mode": 4,
+            "attributes": [
+              "_WIND",
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0",
+              "COLOR_0"
+            ],
+            "count": 768
+          }
+        ]
+      }
+    }
+  ]
+}
