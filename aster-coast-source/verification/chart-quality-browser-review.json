@@ -1,0 +1,92 @@
+{
+  "candidate": "c4e9a89008ca7c7df98676e0c29e6ad181e8dcf1",
+  "sourceBlobs": [
+    "93e0e59bec9e212e6167b2fa4925cf098a0456bc",
+    "585a403c1701b75b47e1669f058fa40c0a38c3b8"
+  ],
+  "baseline": "68e27647241318ba7efeca79b8fd54a8e9c5789f",
+  "test": "Actual CPU-only Chromium 2D browser A/B with verified exact game masks and same modeled runway/position. DPR1 desktop, DPR2 emulated mobile. Eight forced 1km grid and eight same-cell updates in heading-up local mode. JS CPU timing only, not entire game FPS.",
+  "layouts": [
+    [
+      "desktop",
+      1280,
+      720,
+      1,
+      192,
+      192,
+      178
+    ],
+    [
+      "mobile",
+      844,
+      390,
+      2,
+      192,
+      262,
+      131
+    ],
+    [
+      "narrow",
+      667,
+      375,
+      2,
+      192,
+      192,
+      96
+    ],
+    [
+      "portrait",
+      390,
+      844,
+      2,
+      192,
+      272,
+      136
+    ]
+  ],
+  "samples": {
+    "north": [
+      9216,
+      36864
+    ],
+    "headingOverscan": [
+      18496,
+      73984
+    ],
+    "eightNewGrid": [
+      147968,
+      591872
+    ],
+    "hidden": 0
+  },
+  "baselineMs": {
+    "cold": [
+      1.6,
+      4.3
+    ],
+    "cached": [
+      0,
+      0.2
+    ]
+  },
+  "candidateMs": {
+    "cold": [
+      2.7,
+      6.9
+    ],
+    "cached": [
+      0.2,
+      0.8
+    ]
+  },
+  "maximumRawTwoCanvasBackingBytes": 885760,
+  "layoutPasses": 4,
+  "overlapCount": 0,
+  "pageErrors": 0,
+  "minimumButtonSize": 44,
+  "orientationPersistence": true,
+  "navCaption": "ENLK · 036° · 1.6 NM",
+  "visual": "Actual mobile coastline more clearly delineated and text less pixelated; no change to route, geometry or range.",
+  "image": "libfile_d42bde56b6fc819186190c64e120be4b",
+  "limitations": "Local chart A/B only; regional capped160 and not independently timed. Physical device performance unmeasured."
+}
