@@ -1,0 +1,11 @@
+# 176a cumulative actual exact settled visual gate PASS
+Real Chromium156 SwiftShader WebGL2, b11 source vs cumulative176a source; identical QA-only frozen native preview renderer hook appended to isolated copies, both Vite builds. Immutable actual compiled UI and PSS tests separately in n50-ab/REPORT.md. Equal exact warm counts, no flight state injection beyond fixed preview camera, no production change. Mobile Low rainy daytime native canvas607×280 (169,960 pixels); desktop High clear dusk921×518 (477,078 pixels). Same actual native preview pose, exact camera matrix and projection, terrain and render counters, active photo settings. At warm64 skyline still fading and small pixel differences, no lossless claim there. Both final at 128/192/256 terrain pending0, jobfalse, morphs0, skyline alpha1, panoramas3 stored7505 pixels, eligible81, ray samples24164. Same native PNG bytes independently pixel-compared RGB arrays. All four browser runs PASS, zero console/page errors, process exited0.
+| quality | equal warm count | changed RGB px | MAE | max | same draw/triangles |
+| Low |64|7/169960|0.00012356|7|220/522504|
+| Low |128,192,256|0 each|0|0|158/313480|
+| High |64|758/477078|0.00066446|2|240/544888|
+| High |128,192,256|0 each|0|0|189/366072|
+Exact matching PNG SHA256 at128/192/256:
+Low 5be191907a0aace487e660337c1398bd831edce06794878650e72ab32740b2db, 46ed17cb7feae965f75e68d350ffcadfae299d784d8097de675a50eeb06e674d, 095580a63c851d5f7680148643719c441b0356a7d96fcf6d8a956ed367bc746f.
+High 2cad004310650cb88549e12c639c5d71a6fb6d5013672938c40f0ed581aa270c, ec6c17e2d27888b98bf1e8e76530388b7b4836d9dddb533a11e7f6d9172b9bce, a7f714874b2ce289916377e3c56be68bc2d75f6e5c0fc3338bd5a51219d778fc.
+Representative actual final PNGs retained (same bytes both). Low at64 alpha .713 baseline/.686 candidate, confirming transient phase differences; High both .713 but minor pixel differences during fade. We do not claim all transient frame pixels exact; both settled output exact across three corresponding temporal samples. Actual UI title screenshot in one pair was mismatched only due in-progress terrain; other title exact. Entire 176a actual gate bounded PASS, no main deployment, no physical FPS/500MiB claim.
