@@ -303,6 +303,35 @@ export function makeCockpit(){let group=new T.Group(),{mesh,tube,sphere}=builder
  // Original transparent windscreen with physical sky reflection, no refraction pass.
  const windshield=new T.BufferGeometry(),wp=[],wi=[];for(let j=0;j<=12;j++){let u=j/12;for(let i=0;i<=16;i++){let t=i/16,x=(t-.5)*(.86-.04*u),y=.81+u*(.60+.13*Math.sin(t*Math.PI)),z=-1.1+.61*u;wp.push(x,y,z);}}for(let j=0;j<12;j++)for(let i=0;i<16;i++){let a=j*17+i,b=a+17;wi.push(a,a+1,b,a+1,b+1,b);}windshield.setAttribute('position',new T.Float32BufferAttribute(wp,3));windshield.setIndex(wi);let wu=[];for(let j=0;j<=12;j++)for(let i=0;i<=16;i++)wu.push(i/16,j/12);windshield.setAttribute('uv',new T.Float32BufferAttribute(wu,2));windshield.computeVertexNormals();const wind=mesh(windshield,new T.MeshPhysicalMaterial({color:0xa6c0cc,roughness:.07,metalness:0,clearcoat:.05,clearcoatRoughness:.16,transparent:true,opacity:.065,depthWrite:false,side:T.DoubleSide,envMapIntensity:.7,...componentMaps('glass',.025)}));wind.renderOrder=5;
  
+// Original cockpit construction detail. Layered recessed gauge hardware,
+// seat/sidewall padding and trim follow the existing AC-07 geometry; keep the
+// sightline and all original instrument faces/needle pivots untouched.
+const detail=new T.Group();detail.name='AC07 interior detailing';const db=builder(detail);
+const padded=std(0x343532,.90,0,componentMaps('leather',.20));
+for(let side of [-1,1]){
+ // Sidewall leather panel and rounded sill terminate at the actual A pillar.
+ db.mesh(new T.BoxGeometry(.025,.22,.66),padded,[side*.435,.60,-.43]);
+ db.tube([side*.432,.721,-.74],[side*.432,.721,-.10],.012,padded);
+ db.tube([side*.425,.828,-1.08],[side*.405,1.375,-.49],.009,dark);
+ db.tube([side*.406,1.378,-.49],[side*.48,1.37,.22],.016,trim);
+ // Low side seat bolster and seam stay below the window and the pilot eye.
+ db.mesh(new T.CapsuleGeometry(.042,.37,3,8),padded,[side*.36,.31,-.15]).rotation.x=Math.PI/2;
+ db.tube([side*.357,.354,-.34],[side*.357,.354,.04],.006,trim);
+ for(let y of [.55,.90]){const screw=db.mesh(new T.CylinderGeometry(.009,.009,.004,10),trim,[side*.405,y,-.895]);screw.rotation.x=Math.PI/2;}
+}
+// Behind the existing rim: concentric lip, lower bezel recess and four
+// restrained attachment screws. No opaque geometry crosses the glass dial.
+for(let x of [-.30,0,.30]){
+ db.mesh(new T.TorusGeometry(.105,.006,5,32),dark,[x,.83,-.907]);
+ for(let a of [Math.PI*.25,Math.PI*.75,Math.PI*1.25,Math.PI*1.75]){
+  const screw=db.mesh(new T.CylinderGeometry(.005,.005,.003,8),trim,[x+Math.cos(a)*.121,.83+Math.sin(a)*.121,-.897]);screw.rotation.x=Math.PI/2;
+ }
+}
+// Upper trim follows the existing canopy arch; it does not create a new
+// projection into the windscreen. Main arch and windshield stay unchanged.
+const innerArch=new T.CatmullRomCurve3([new T.Vector3(-.405,1.378,-.482),new T.Vector3(-.21,1.494,-.492),new T.Vector3(0,1.534,-.492),new T.Vector3(.21,1.494,-.492),new T.Vector3(.405,1.378,-.482)]);
+db.mesh(new T.TubeGeometry(innerArch,24,.006,5,false),dark);
+merge(detail);group.add(detail);
 let rotor=makeRotor();rotor.position.set(0,.20,-4.06);group.add(rotor);
 let control=new T.Group(),cb=builder(control),sleeve=std(0x39413d,.94,0,componentMaps('cloth',.24)),cuff=std(0x282e2c,.94,0,componentMaps('cloth',.23)),hand=std(0x454843,.56,0,componentMaps('leather',.25)),grip=std(0x232b30,.76,0,componentMaps('rubber',.20));
 cb.tube([0,.37,-.43],[0,.64,-.50],.035,grip);cb.tube([-.20,.64,-.50],[.20,.64,-.50],.027,grip);
