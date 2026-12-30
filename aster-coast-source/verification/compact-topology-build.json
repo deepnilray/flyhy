@@ -1,0 +1,53 @@
+{
+  "base": "1f357da1346a8e824a9ddadf4e01b6000fd53822",
+  "source": "2d859cfb433393802b0542728307e0fe2355eccf",
+  "priorSources": [
+    "e057e652",
+    "6d44dbd",
+    "8cdadd4f"
+  ],
+  "defaultTestsPassed": 35,
+  "targetedTests": [
+    "compact residual full dataset",
+    "compact memory forced GC",
+    "indexed sampler",
+    "topology",
+    "coarse attr",
+    "coarse index"
+  ],
+  "compact": {
+    "entries": 21334499,
+    "queries": 802126,
+    "failures": 0,
+    "arrayBufferSavings": 29484786,
+    "baseNodePss": 175697920,
+    "candidateNodePss": 159800320
+  },
+  "buildSeconds": 4.5,
+  "distFiles": 94,
+  "byteIdentical": 90,
+  "changed": [
+    {
+      "path": "assets/index-U2Fm5zrn.js",
+      "sha256": "21900b07a4e2fe0af7ca6bd3ac4d9ab713ab207ec74e3be2c549c8fa4b43cc2b",
+      "size": 1222632
+    },
+    {
+      "path": "assets/terrain-stream-ttaLyIc1.js",
+      "sha256": "086bb89480d325d88f9b8d1030eb4174bc3df7b9a0482c1cdc5254a4c1c61e4e",
+      "size": 3489234
+    },
+    {
+      "path": "assets/visual-DS-6lSsL.js",
+      "sha256": "5c547883f120f3c88f2c9148057005190e3726dea62cee0e158ca6845aae8462",
+      "size": 4739652
+    },
+    {
+      "path": "index.html",
+      "sha256": "a3247232f95cef36c391172ec6ce78cdebe32a93a1c8cbc21a6f2c4ab70ad470",
+      "size": 10565
+    }
+  ],
+  "preservedOldHashedFiles": true,
+  "scope": "Cumulative exact compact FDT and immutable topology; preserved active coarse views and partial index updates. Actual combined browser gate pending, no FPS claim."
+}
