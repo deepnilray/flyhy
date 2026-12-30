@@ -1,0 +1,140 @@
+{
+  "actual": "Current ffe994 source, 607x280 software WebGL2, two fixed camera fixtures. RGBA32F target renders actual water vertex vWorld x/z and gl_FragCoord.z from baseline and extent variant; isolated mask and full scene magenta water ID compare with same camera, actual terrain-only depth. No WebGL errors, float render target supported, actual depth 24 bits.",
+  "result": [
+    {
+      "pose": "helle-bank75",
+      "size": [
+        607,
+        280
+      ],
+      "fullChanged": 1827,
+      "fullChangedExisting": 1827,
+      "fullChangedNear": 1827,
+      "isolatedChanged": 3173,
+      "isolatedChangedExisting": 3098,
+      "isolatedChangedNear": 2964,
+      "fullExistingChangesAlsoIsolated": 20,
+      "floatSupport": true,
+      "depthBits": 24,
+      "worldExpectedErrorMBaseNear": {
+        "50": 10.804326164791549,
+        "95": 78.12411391469365,
+        "99": 175.99022636745352,
+        "100": 317.021797709369
+      },
+      "worldExpectedErrorMCandidateNear": {
+        "50": 9.439023988020994,
+        "95": 51.797233496408666,
+        "99": 128.49939166779396,
+        "100": 226.2721715251288
+      },
+      "worldDifferenceMNear": {
+        "50": 17.941530227661133,
+        "95": 129.55978393554688,
+        "99": 304.6670227050781,
+        "100": 543.2457275390625
+      },
+      "worldDifferenceMChangedFullNear": {
+        "50": 30.194421768188477,
+        "95": 39.77304458618164,
+        "99": 41.52415466308594,
+        "100": 43.411895751953125
+      },
+      "depthDifferenceLsbsNear": {
+        "50": 486.9999694824219,
+        "95": 969.9999389648438,
+        "99": 1080.2420654296875,
+        "100": 1168.9998779296875
+      },
+      "depthDifferenceLsbsChangedFullNear": {
+        "50": 284.9999694824219,
+        "95": 355.9999694824219,
+        "99": 379.9999694824219,
+        "100": 394.9999694824219
+      },
+      "terrainSeaTieLsbsBaseChanged": {
+        "50": 220.99998474121094,
+        "95": 291.9999694824219,
+        "99": 298.7399597167969,
+        "100": 302.9999694824219
+      },
+      "terrainSeaTieLsbsCandidateChanged": {
+        "50": 25.999998092651367,
+        "95": 297.9999694824219,
+        "99": 329.4799499511719,
+        "100": 392.9999694824219
+      },
+      "changedFullNearTerrainDepthTieEither": 7,
+      "changedFullNearWorldDiffMoreThan1M": 1827,
+      "changedFullNear": 1827
+    },
+    {
+      "pose": "coast-medium",
+      "size": [
+        607,
+        280
+      ],
+      "fullChanged": 4184,
+      "fullChangedExisting": 4138,
+      "fullChangedNear": 3888,
+      "isolatedChanged": 1567,
+      "isolatedChangedExisting": 778,
+      "isolatedChangedNear": 233,
+      "fullExistingChangesAlsoIsolated": 37,
+      "floatSupport": true,
+      "depthBits": 24,
+      "worldExpectedErrorMBaseNear": {
+        "50": 18.11615268782041,
+        "95": 44.72847965169728,
+        "99": 52.83640780543841,
+        "100": 61.7441715872295
+      },
+      "worldExpectedErrorMCandidateNear": {
+        "50": 17.606055452735234,
+        "95": 38.76539827554929,
+        "99": 46.64576508440264,
+        "100": 56.78016465122052
+      },
+      "worldDifferenceMNear": {
+        "50": 35.49810028076172,
+        "95": 83.34237670898438,
+        "99": 98.98894500732422,
+        "100": 118.47465515136719
+      },
+      "worldDifferenceMChangedFullNear": {
+        "50": 28.441455841064453,
+        "95": 74.80719757080078,
+        "99": 81.11132049560547,
+        "100": 95.19957733154297
+      },
+      "depthDifferenceLsbsNear": {
+        "50": 8.999999046325684,
+        "95": 16.999998092651367,
+        "99": 18.999998092651367,
+        "100": 20.999998092651367
+      },
+      "depthDifferenceLsbsChangedFullNear": {
+        "50": 10.999999046325684,
+        "95": 14.999999046325684,
+        "99": 15.999999046325684,
+        "100": 16.999998092651367
+      },
+      "terrainSeaTieLsbsBaseChanged": {
+        "50": 0.9999999403953552,
+        "95": 3.999999761581421,
+        "99": 3.999999761581421,
+        "100": 4.999999523162842
+      },
+      "terrainSeaTieLsbsCandidateChanged": {
+        "50": 8.999999046325684,
+        "95": 12.999999046325684,
+        "99": 13.999999046325684,
+        "100": 15.999999046325684
+      },
+      "changedFullNearTerrainDepthTieEither": 2857,
+      "changedFullNearWorldDiffMoreThan1M": 3888,
+      "changedFullNear": 3888
+    }
+  ],
+  "conclusion": "Huge two-triangle clipped plane produces tens-to-hundreds of meters of actual world-coordinate interpolation error. Hard-bank75 1,827 actual changed near coverage pixels all >1m world-coordinate difference; only 7 near terrain depth ties. Medium coast 3,888 changed near, all >1m, with 2,857 also near ties. This conclusively identifies large-plane interpolation instability as a major source of shoreline water glitch; stable indexed grid is smallest next candidate, no production patch yet."
+}
