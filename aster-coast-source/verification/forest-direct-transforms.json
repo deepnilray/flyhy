@@ -1,0 +1,633 @@
+{
+  "actualBoundDEM": true,
+  "actualRoadAndBuildingObstacleClearance": true,
+  "trees": 94930,
+  "clusters": 1463,
+  "legacyExactTransformRows": 94930,
+  "actualForestCameraComparisons": 84,
+  "locations": 12,
+  "legacyMatrixColorBytes": 7214680,
+  "minimumSavedBytes": 6834960,
+  "maximumSavedBytes": 6834960,
+  "final": {
+    "lazy": true,
+    "trees": 94930,
+    "heightBytes": 379720,
+    "residentClusters": 0,
+    "residentMatrixColorBytes": 0,
+    "legacyMatrixColorBytes": 7214680,
+    "retainedBytes": 379720,
+    "savedVsLegacyBytes": 6834960,
+    "materializations": 0,
+    "directRows": 57856,
+    "directUpdates": 1309
+  },
+  "buildMs": {
+    "eager": 565.5587669999986,
+    "lazy": 782.1287339999999
+  },
+  "updateMedianMs": {
+    "eager": 1.0743289999991248,
+    "lazy": 1.0512650000000576
+  },
+  "updateP95Ms": {
+    "eager": 2.6775459999989835,
+    "lazy": 3.071905999999217
+  },
+  "updateMaxMs": {
+    "eager": 9.086058000000776,
+    "lazy": 13.17216599999847
+  },
+  "steps": [
+    {
+      "quality": "low",
+      "visible": 142,
+      "hash": "3b8b94df9567e4f296e5f9f3dafbd418b80e10ddd1e72329f45bad6f76a140aa",
+      "eagerMs": 5.166434999999183,
+      "lazyMs": 3.1579529999999068
+    },
+    {
+      "quality": "low",
+      "visible": 144,
+      "hash": "1d40367e350f01706bcbbbfff934c834fc67512d4ddb2a522c48d68d891f96a5",
+      "eagerMs": 1.058365999999296,
+      "lazyMs": 1.0575649999991583
+    },
+    {
+      "quality": "medium",
+      "visible": 1311,
+      "hash": "51f5bec9a2cc005d2bb03830705272463c04ab8ea59877b803d62f0a9968373b",
+      "eagerMs": 3.071776000000682,
+      "lazyMs": 2.9928500000005442
+    },
+    {
+      "quality": "medium",
+      "visible": 1440,
+      "hash": "d7a4badc319cebc966063895864ac7203b885b131c624ce4c243e48dfa9c6d55",
+      "eagerMs": 2.200915999999779,
+      "lazyMs": 2.2007359999988694
+    },
+    {
+      "quality": "high",
+      "visible": 231,
+      "hash": "1dd16932c48a69a683420ad366deb46981c17f2716893d7477f6aba41897d0d8",
+      "eagerMs": 1.6656380000003992,
+      "lazyMs": 1.6065820000003441
+    },
+    {
+      "quality": "high",
+      "visible": 280,
+      "hash": "0d307d1f18e1609b60bcecad79679b97e6208615cdeae98dea1ed09a7d69fd27",
+      "eagerMs": 1.545351999999184,
+      "lazyMs": 1.6687529999999242
+    },
+    {
+      "quality": "low",
+      "visible": 143,
+      "hash": "532e5e716cb6888dc6843bcfa784ddf378826ff52f89b8d701b0937a468308d0",
+      "eagerMs": 0.8263850000003004,
+      "lazyMs": 0.9492759999993723
+    },
+    {
+      "quality": "low",
+      "visible": 135,
+      "hash": "8f95e5d1a3e52cbce1eb5a394a9260dbdcbb73d79a2a3c3f860bbbf58de939f4",
+      "eagerMs": 0.6491449999994074,
+      "lazyMs": 0.6021049999999377
+    },
+    {
+      "quality": "medium",
+      "visible": 1226,
+      "hash": "f0fe15924a3dbbaadf8a4bd3d7e0f0f4926b7afdada689e407599d6c19facc11",
+      "eagerMs": 2.1809769999999844,
+      "lazyMs": 6.134067999999388
+    },
+    {
+      "quality": "medium",
+      "visible": 1565,
+      "hash": "3fb8c9b8e5b4a1156a9ad10a1701f40dee15889b53811d63343a0f37acbf05f6",
+      "eagerMs": 1.9228469999998197,
+      "lazyMs": 2.033900000000358
+    },
+    {
+      "quality": "high",
+      "visible": 248,
+      "hash": "8bfe9f85e937a0aa3a87e10b11b165a2365830cf5aa3d14457f5eb4830a45731",
+      "eagerMs": 1.1334860000006302,
+      "lazyMs": 1.2346849999994447
+    },
+    {
+      "quality": "high",
+      "visible": 280,
+      "hash": "1004bff7d542e86e8c544558f1decdd7e7f10579944ac8e204da32239a20421e",
+      "eagerMs": 1.2021269999986544,
+      "lazyMs": 1.2264930000001186
+    },
+    {
+      "quality": "low",
+      "visible": 403,
+      "hash": "855c27ecc9db9545314ba7cede708f8f94cb10dd4cc115cc2a6f4e57d973e08c",
+      "eagerMs": 1.05741400000079,
+      "lazyMs": 1.1495400000003428
+    },
+    {
+      "quality": "low",
+      "visible": 788,
+      "hash": "2ccbd52fdfea79f7b45c518775a94b1411a665dc8ed3799d61a3bc724f356a3b",
+      "eagerMs": 1.145182999998724,
+      "lazyMs": 1.0094039999985398
+    },
+    {
+      "quality": "medium",
+      "visible": 1388,
+      "hash": "e2607f2be73ab14d815863753ad368de8e4599c99341b7a199001fda1468f461",
+      "eagerMs": 2.408100000000559,
+      "lazyMs": 1.7852339999990363
+    },
+    {
+      "quality": "medium",
+      "visible": 1499,
+      "hash": "5a7f0521526f4f1c337830c4b6678e41542b16ce9f966f9ed59ef2f20341e604",
+      "eagerMs": 1.2814430000016728,
+      "lazyMs": 3.071905999999217
+    },
+    {
+      "quality": "high",
+      "visible": 234,
+      "hash": "5f87263825f286432c7ee4e3b35966fcbdea74537182c154789c68115c5d7eef",
+      "eagerMs": 1.072426999999152,
+      "lazyMs": 1.2150560000009136
+    },
+    {
+      "quality": "high",
+      "visible": 288,
+      "hash": "1f01535de90081657dc96efa71e19f248d47e669e696ead31c9d4589d32089b5",
+      "eagerMs": 0.8581109999995533,
+      "lazyMs": 0.9478340000005119
+    },
+    {
+      "quality": "low",
+      "visible": 437,
+      "hash": "56440721e96ce4cda5a6ffb9603bd7d92bf95725f84cbf7b5166b93c00658520",
+      "eagerMs": 0.7525070000010601,
+      "lazyMs": 0.8083589999987453
+    },
+    {
+      "quality": "low",
+      "visible": 787,
+      "hash": "dc9e13498317c7b6c7e9cae632cbe58bb097376de9df94aa9ed0ede624294dda",
+      "eagerMs": 1.0036650000001828,
+      "lazyMs": 0.9261609999994107
+    },
+    {
+      "quality": "medium",
+      "visible": 903,
+      "hash": "c7f73f1e84e13a230513dd2f9d25fe767758e506f0b3b8fb82e0c0ee412ef8b7",
+      "eagerMs": 1.2170189999997092,
+      "lazyMs": 1.2935020000004442
+    },
+    {
+      "quality": "medium",
+      "visible": 1214,
+      "hash": "e80af647d0dad16f7ede16d646f6a4ccb2d7cc99cdf9a2a43abfbcbf0d1068e6",
+      "eagerMs": 1.6539020000000164,
+      "lazyMs": 1.3690729999998439
+    },
+    {
+      "quality": "high",
+      "visible": 274,
+      "hash": "cfdd9375f37c6e0e07dd378019411bbec0831ece8c93ce20db1ef6d70540f411",
+      "eagerMs": 1.3381369999988237,
+      "lazyMs": 1.1255750000000262
+    },
+    {
+      "quality": "high",
+      "visible": 938,
+      "hash": "53aabb0951a9b303c46e561a7744eaf83c82fc039cee7a50d96d4949a34a6afc",
+      "eagerMs": 1.2314900000001217,
+      "lazyMs": 1.772955999998885
+    },
+    {
+      "quality": "low",
+      "visible": 819,
+      "hash": "84aba8b8ba1f369446aba1feaf7779abc6174b8748e137baa05088ec6fc7708f",
+      "eagerMs": 1.1602949999996781,
+      "lazyMs": 1.0625619999991613
+    },
+    {
+      "quality": "low",
+      "visible": 655,
+      "hash": "663f499d511c1039fc16308f0ea2e52e6dc53b3f54897c780741956e047d3918",
+      "eagerMs": 0.6123010000010254,
+      "lazyMs": 3.061401000000842
+    },
+    {
+      "quality": "medium",
+      "visible": 1591,
+      "hash": "b4870930f17b095ec7aff5af41d541813187e486e60249e8821deb2ddc541129",
+      "eagerMs": 6.028262000001632,
+      "lazyMs": 1.7652049999996962
+    },
+    {
+      "quality": "medium",
+      "visible": 936,
+      "hash": "5e5825ab72a812020c7700a8f0cfd8a96eb7713599338985c3ea55ec107c60bd",
+      "eagerMs": 0.80395099999987,
+      "lazyMs": 0.7826909999985219
+    },
+    {
+      "quality": "high",
+      "visible": 259,
+      "hash": "bf6d4ca20f94c6e5d4db705f9fc52882a8d1e2c3c37ad8afe39e50333cc01d50",
+      "eagerMs": 0.9155860000009852,
+      "lazyMs": 0.8590929999991204
+    },
+    {
+      "quality": "high",
+      "visible": 1195,
+      "hash": "9b1e068f4d606ae029f65b71e7a319c0a8df717a74fe4b037108b05aeb0304e1",
+      "eagerMs": 1.1381629999996221,
+      "lazyMs": 1.0677699999996548
+    },
+    {
+      "quality": "low",
+      "visible": 523,
+      "hash": "1589d6c13602a65c875fe9fb9219a28673aa4da27d6a7df103d01a3dd11773cc",
+      "eagerMs": 0.7321460000002844,
+      "lazyMs": 0.7010909999989963
+    },
+    {
+      "quality": "low",
+      "visible": 479,
+      "hash": "d6b066945a1d57b5b657df40a8a254779c43ce31637c1c96d2ea0c677afa00cf",
+      "eagerMs": 0.4593860000004497,
+      "lazyMs": 0.4807570000011765
+    },
+    {
+      "quality": "medium",
+      "visible": 836,
+      "hash": "0c90fd4d664eaa45348413c5c0471fdc242a4f9580833f24268f3c1d9717a569",
+      "eagerMs": 1.356153999999151,
+      "lazyMs": 3.826945999999225
+    },
+    {
+      "quality": "medium",
+      "visible": 1189,
+      "hash": "44ed061cf798696734ff993da4e17fc6e22334e13a0cb56a3b2c5063535c9a01",
+      "eagerMs": 1.4041340000003402,
+      "lazyMs": 8.176650999999765
+    },
+    {
+      "quality": "high",
+      "visible": 225,
+      "hash": "5939be1adebe93d91b3bc915592a4c5bfc1b726464d3132086a3ad97cc84d76a",
+      "eagerMs": 0.9450489999999263,
+      "lazyMs": 0.8705399999998917
+    },
+    {
+      "quality": "high",
+      "visible": 248,
+      "hash": "f3c069368db87ea04444b5f19f7afbf77e02549737de1d58a1a7a93a880e4a8c",
+      "eagerMs": 0.7545399999999063,
+      "lazyMs": 0.7420409999995172
+    },
+    {
+      "quality": "low",
+      "visible": 356,
+      "hash": "8392539c0f696c1bf5d9af098e7a90636568f2adc135b849d4c98a0e18a3f9c3",
+      "eagerMs": 0.5707999999995081,
+      "lazyMs": 0.5503390000012587
+    },
+    {
+      "quality": "low",
+      "visible": 552,
+      "hash": "68faf06d7f3e5758bdf03f9aa58c813b8fab2deb2d9ec57f2ce8b35d2f4e4f16",
+      "eagerMs": 0.5926120000003721,
+      "lazyMs": 0.5494479999997566
+    },
+    {
+      "quality": "medium",
+      "visible": 606,
+      "hash": "6a4c5f5b842f3b2095e9582514d69e2a338a7a388274de9c593d0270aeab926a",
+      "eagerMs": 9.086058000000776,
+      "lazyMs": 1.2418850000012753
+    },
+    {
+      "quality": "medium",
+      "visible": 958,
+      "hash": "d6b27ee9138e949cd2ab3d7cc184cfeea8f9ab62a6437edb263d48512b9ede0e",
+      "eagerMs": 1.4972410000009404,
+      "lazyMs": 1.4401769999985845
+    },
+    {
+      "quality": "high",
+      "visible": 803,
+      "hash": "47adaa1968f4269a1916efc7e9e7c0232e64782d69aefc11bb13877478997643",
+      "eagerMs": 1.5431189999999333,
+      "lazyMs": 1.8364890000011656
+    },
+    {
+      "quality": "high",
+      "visible": 1280,
+      "hash": "88ae69e657ec8cf65550e47ada4d39a2ca53de962589623c9dd0f39285787bac",
+      "eagerMs": 1.890568999999232,
+      "lazyMs": 1.866833999998562
+    },
+    {
+      "quality": "low",
+      "visible": 237,
+      "hash": "0a83bff43ba0ebb1e50d6c86eb7338e80076b70720a249c6b96788ad377ad991",
+      "eagerMs": 0.6662390000001324,
+      "lazyMs": 0.6787370000001829
+    },
+    {
+      "quality": "low",
+      "visible": 385,
+      "hash": "e0d134c435f97a2da27a94eb8fbcb62761b2ae85a8cfed4e0b479c47cc25df90",
+      "eagerMs": 0.7704130000001896,
+      "lazyMs": 0.7060180000007676
+    },
+    {
+      "quality": "medium",
+      "visible": 339,
+      "hash": "f6ecf06d8908d7311b376067d9db93f541b2bd1e53cde8039d163862df2e7a60",
+      "eagerMs": 0.852112999999008,
+      "lazyMs": 0.8250929999994696
+    },
+    {
+      "quality": "medium",
+      "visible": 575,
+      "hash": "8a93ab9330b3252053694c8287cc28fe6a4754bb27cf5193817e2920cf305611",
+      "eagerMs": 1.09001200000057,
+      "lazyMs": 0.9474030000001221
+    },
+    {
+      "quality": "high",
+      "visible": 450,
+      "hash": "5d7ddc110e60ceeee5c26ff399aecffb775c04d844714edaa9e308ab8ccc8b9d",
+      "eagerMs": 2.6775459999989835,
+      "lazyMs": 1.3748409999989235
+    },
+    {
+      "quality": "high",
+      "visible": 767,
+      "hash": "66485dc1ba0276ff0d284c83b36f437eaa87098421bf793a4c41dcb8e94cc971",
+      "eagerMs": 1.3954020000001037,
+      "lazyMs": 1.3621320000002015
+    },
+    {
+      "quality": "low",
+      "visible": 591,
+      "hash": "5a919f8aaa81e86291611ce50eb7fdec7331f8643e7952a99c8b642d55b9875c",
+      "eagerMs": 1.0480509999997594,
+      "lazyMs": 1.0051480000001902
+    },
+    {
+      "quality": "low",
+      "visible": 492,
+      "hash": "ed44aa55cb5cc092f81d1fd446fdc1195c0bb92d0cefe0a1aab52ef9b00242af",
+      "eagerMs": 0.7190780000000814,
+      "lazyMs": 0.65450200000123
+    },
+    {
+      "quality": "medium",
+      "visible": 1087,
+      "hash": "166900a73a9c80c509ffc50dd9eb3a9d531f700d92e8bf4f934bdb67e1c27919",
+      "eagerMs": 1.5918099999998958,
+      "lazyMs": 1.572942000000694
+    },
+    {
+      "quality": "medium",
+      "visible": 956,
+      "hash": "2e82826a415375362949cc06747fca2ed0a98ce1331a6d951e4df149053b2227",
+      "eagerMs": 1.2371490000004997,
+      "lazyMs": 1.3093449999996665
+    },
+    {
+      "quality": "high",
+      "visible": 1447,
+      "hash": "cb03e18751c7c02f4fa32d44747dd3f5d807d4e12a3387cb62386ba6d6113601",
+      "eagerMs": 1.8563990000002377,
+      "lazyMs": 1.797802999999476
+    },
+    {
+      "quality": "high",
+      "visible": 1273,
+      "hash": "89c98c6f1393abcc9c93c2c3e7a4f0e04b0f13fb51f002ad45b313c8c99ae868",
+      "eagerMs": 1.7282410000007076,
+      "lazyMs": 1.721150999999736
+    },
+    {
+      "quality": "low",
+      "visible": 647,
+      "hash": "ecbb766fb02bed3d2124c261d5677dddf9f2a6c3427bf90c9b0b5e82ea6a68fd",
+      "eagerMs": 1.2699069999998756,
+      "lazyMs": 1.2825549999997747
+    },
+    {
+      "quality": "low",
+      "visible": 722,
+      "hash": "1135e043f84d18a0f34e1914039c9f3c36b48c552b4c6607fb95fb4966c4bc41",
+      "eagerMs": 0.9490349999996397,
+      "lazyMs": 0.9534110000004148
+    },
+    {
+      "quality": "medium",
+      "visible": 943,
+      "hash": "c3ab95c339ae48fd3a07dd4dd7b0766d4cc281a181e4707253aaeef7ef30aed0",
+      "eagerMs": 1.5410260000007838,
+      "lazyMs": 1.4895699999997305
+    },
+    {
+      "quality": "medium",
+      "visible": 1139,
+      "hash": "32669369955a0151c63eefe3e7bf5811556f03a88729a33afb0612438fdb694a",
+      "eagerMs": 1.4142489999994723,
+      "lazyMs": 1.3578460000007908
+    },
+    {
+      "quality": "high",
+      "visible": 932,
+      "hash": "7f1ea6664ef62510e202b992ca8571b914e0ed219401ed07fe148d5ebb651c9e",
+      "eagerMs": 1.8381620000000112,
+      "lazyMs": 1.4263559999999416
+    },
+    {
+      "quality": "high",
+      "visible": 1519,
+      "hash": "9eb5be9ab9b3c9e0b01822423498e8ea44b70bf5314168a85b0aeb2bfa3a79db",
+      "eagerMs": 1.131543999999849,
+      "lazyMs": 1.1435309999997116
+    },
+    {
+      "quality": "low",
+      "visible": 385,
+      "hash": "6b1feffbc88dea38a70b5db047bc17e7237da226bd379e3237469f657941e9de",
+      "eagerMs": 0.653560999999172,
+      "lazyMs": 0.6043280000012601
+    },
+    {
+      "quality": "low",
+      "visible": 419,
+      "hash": "227f26efd65e6cf216df1b9eb9fddabe07dcba0d66b34c7c038822fd4e3f4172",
+      "eagerMs": 0.6060809999999037,
+      "lazyMs": 0.42168000000128814
+    },
+    {
+      "quality": "medium",
+      "visible": 633,
+      "hash": "e6219915895ad53452bea61cc1eeeb6d00abc500ce47aaf75b90d35a1751cf51",
+      "eagerMs": 0.9322900000006484,
+      "lazyMs": 0.8609949999990931
+    },
+    {
+      "quality": "medium",
+      "visible": 654,
+      "hash": "9aa5d14e60ab26dbe4a6fbe795623d2f26d6acc893ac517b2411b3109685ca53",
+      "eagerMs": 0.8211069999997562,
+      "lazyMs": 0.6498150000006717
+    },
+    {
+      "quality": "high",
+      "visible": 847,
+      "hash": "514abc59eac82ac349f5e45a9504cbabaa1ac1b3ed5e632a292d14a2b498eeed",
+      "eagerMs": 1.1144179999992048,
+      "lazyMs": 1.0167849999997998
+    },
+    {
+      "quality": "high",
+      "visible": 867,
+      "hash": "5f6142fea6d62f071e926f245424f090dd69201175c5befc070a9c04d3808c53",
+      "eagerMs": 0.914665000000241,
+      "lazyMs": 0.8368909999990137
+    },
+    {
+      "quality": "low",
+      "visible": 539,
+      "hash": "f75dde3ffa55c35083b91e84d515bb5eef6ec08a075479e51ed6845e2bae3003",
+      "eagerMs": 0.6890430000003107,
+      "lazyMs": 0.666479999999865
+    },
+    {
+      "quality": "low",
+      "visible": 560,
+      "hash": "f4c20c1d2c38f55ae7c44b3e3257034f5ebe2539dcb4f22f89d1d0b73655b64d",
+      "eagerMs": 0.458864000000176,
+      "lazyMs": 0.4770509999998467
+    },
+    {
+      "quality": "medium",
+      "visible": 844,
+      "hash": "1a2de2d17f0335e0eee1fd192725e91190fc06ad643c45712b654c87d1c2c64f",
+      "eagerMs": 0.7824499999987893,
+      "lazyMs": 0.8162300000003597
+    },
+    {
+      "quality": "medium",
+      "visible": 794,
+      "hash": "fa2c2345e3193acaab8a40fa46f5f4586b4f7904cda00c5ab02af06c01704b56",
+      "eagerMs": 0.5917200000003504,
+      "lazyMs": 0.594543999999587
+    },
+    {
+      "quality": "high",
+      "visible": 574,
+      "hash": "d15d1549eb99fd1c1363f08e3f31a5b7b6adb1b4298638877c9c1cd563ee8a00",
+      "eagerMs": 0.9028069999985746,
+      "lazyMs": 0.8784410000007483
+    },
+    {
+      "quality": "high",
+      "visible": 1062,
+      "hash": "9e7b26e5b8597ca82b64917dcd831060335d091b8a84c169e6ec93e2cfcd436a",
+      "eagerMs": 0.8827579999997397,
+      "lazyMs": 0.8805649999994785
+    },
+    {
+      "quality": "low",
+      "visible": 142,
+      "hash": "3b8b94df9567e4f296e5f9f3dafbd418b80e10ddd1e72329f45bad6f76a140aa",
+      "eagerMs": 0.5220179999996617,
+      "lazyMs": 0.5314610000004905
+    },
+    {
+      "quality": "low",
+      "visible": 144,
+      "hash": "1d40367e350f01706bcbbbfff934c834fc67512d4ddb2a522c48d68d891f96a5",
+      "eagerMs": 0.36045000000012806,
+      "lazyMs": 0.33050600000024133
+    },
+    {
+      "quality": "medium",
+      "visible": 1311,
+      "hash": "51f5bec9a2cc005d2bb03830705272463c04ab8ea59877b803d62f0a9968373b",
+      "eagerMs": 1.149489999999787,
+      "lazyMs": 13.17216599999847
+    },
+    {
+      "quality": "medium",
+      "visible": 1440,
+      "hash": "d7a4badc319cebc966063895864ac7203b885b131c624ce4c243e48dfa9c6d55",
+      "eagerMs": 0.9584689999992406,
+      "lazyMs": 0.933231999999407
+    },
+    {
+      "quality": "high",
+      "visible": 231,
+      "hash": "1dd16932c48a69a683420ad366deb46981c17f2716893d7477f6aba41897d0d8",
+      "eagerMs": 1.1915119999994204,
+      "lazyMs": 1.0512650000000576
+    },
+    {
+      "quality": "high",
+      "visible": 280,
+      "hash": "0d307d1f18e1609b60bcecad79679b97e6208615cdeae98dea1ed09a7d69fd27",
+      "eagerMs": 0.811533000000054,
+      "lazyMs": 0.7451049999999668
+    },
+    {
+      "quality": "low",
+      "visible": 143,
+      "hash": "532e5e716cb6888dc6843bcfa784ddf378826ff52f89b8d701b0937a468308d0",
+      "eagerMs": 0.5307900000007066,
+      "lazyMs": 0.5468639999999141
+    },
+    {
+      "quality": "low",
+      "visible": 135,
+      "hash": "8f95e5d1a3e52cbce1eb5a394a9260dbdcbb73d79a2a3c3f860bbbf58de939f4",
+      "eagerMs": 0.37295799999992596,
+      "lazyMs": 0.34359500000027765
+    },
+    {
+      "quality": "medium",
+      "visible": 1226,
+      "hash": "f0fe15924a3dbbaadf8a4bd3d7e0f0f4926b7afdada689e407599d6c19facc11",
+      "eagerMs": 4.249626999999236,
+      "lazyMs": 1.2774980000012874
+    },
+    {
+      "quality": "medium",
+      "visible": 1565,
+      "hash": "3fb8c9b8e5b4a1156a9ad10a1701f40dee15889b53811d63343a0f37acbf05f6",
+      "eagerMs": 1.0743289999991248,
+      "lazyMs": 1.0019530000008672
+    },
+    {
+      "quality": "high",
+      "visible": 248,
+      "hash": "8bfe9f85e937a0aa3a87e10b11b165a2365830cf5aa3d14457f5eb4830a45731",
+      "eagerMs": 0.7871169999998529,
+      "lazyMs": 0.7511739999990823
+    },
+    {
+      "quality": "high",
+      "visible": 280,
+      "hash": "1004bff7d542e86e8c544558f1decdd7e7f10579944ac8e204da32239a20421e",
+      "eagerMs": 0.7847339999989345,
+      "lazyMs": 0.8533740000002581
+    }
+  ],
+  "scope": "Actual mapped forest candidates with measured terrain, road clearance and geographic building obstacle index. Procedural holder matrix/color and root geometry byte-exact; authored models not loaded in this CPU fixture. Actual browser/GL and physical phone memory pending. No geometry/density changes.",
+  "status": "HOLD strict p95: exact placement and memory, but paired CPU p95 2.678→3.072ms and max9.086→13.172ms. No actual FPS claim. Compact static yaw basis candidate under evaluation."
+}
