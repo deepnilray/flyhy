@@ -1200,6 +1200,11 @@
     "sha256": "0662bef57bac5e8499a8c91800a0cac09191b6f9e521c6c1de2aedc1bc2c9617"
   },
   {
+    "path": "src/data/coast-assets/NORTH_RIDGE_VISUAL_PROVENANCE.md",
+    "bytes": 2350,
+    "sha256": "368c7425b6b140717369d639d7d90d26bd98c55ee643158b8a1081dea43eab03"
+  },
+  {
     "path": "src/data/coast-assets/PROVENANCE.md",
     "bytes": 5684,
     "sha256": "46f23ba0c26abb474ce5c053a1f90510a24dde065094c6beda979ec6bf5f346d"
@@ -1240,6 +1245,11 @@
     "sha256": "ea886d9d5a31af321303da0cdca8a33f343cb08cec8d7cf6dd9b4184018e4005"
   },
   {
+    "path": "src/data/coast-assets/derive_north_ridge_relief.py",
+    "bytes": 4156,
+    "sha256": "3655fddd4133343c41188231d5456b412600775946ee04cad92c17d9d9a44bcb"
+  },
+  {
     "path": "src/data/coast-assets/derive_reine_relief.py",
     "bytes": 2551,
     "sha256": "79d77106aedd4a18413dcc175d744ebdfc1ab8c22dd08d7ecf37bd897e961be4"
@@ -1258,6 +1268,16 @@
     "path": "src/data/coast-assets/leknes-sentinel2-10m.jpg",
     "bytes": 1182734,
     "sha256": "e5d3e0c0e6c6f003c689eb573f9b282bb194cec29b710ddde26f41187fac3a58"
+  },
+  {
+    "path": "src/data/coast-assets/north-ridge-proof.json",
+    "bytes": 2030,
+    "sha256": "b6a7783d4eec8ede34186219c25acb2dfb58079239981dedc15f049ecf30dbd4"
+  },
+  {
+    "path": "src/data/coast-assets/north-ridge-sentinel2-relief.webp",
+    "bytes": 1162242,
+    "sha256": "87b158bdfbaf70b27f63032f9e6f57abe1289707bc92509150e5e793bbd1c1c9"
   },
   {
     "path": "src/data/coast-assets/reine-coast-distance-10m.gz",
@@ -1286,8 +1306,8 @@
   },
   {
     "path": "src/data/coastal-render-contract.js",
-    "bytes": 27551,
-    "sha256": "5a18f1b482dd72f7577f8cc1fbbaf7e47d7b447924ecfd5689ac8744058d1fff"
+    "bytes": 28106,
+    "sha256": "f00477aba3cc33cfe8254d175bbedcc7885b9cb4400b755e01bed6b249d6deb4"
   },
   {
     "path": "src/data/fdt2.js",

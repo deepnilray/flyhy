@@ -15,6 +15,7 @@ const URLS={
  photo:new URL('./coast-assets/leknes-sentinel2-10m.jpg',import.meta.url),
  reine:new URL('./coast-assets/reine-sentinel2-relief.webp',import.meta.url),
  helle:new URL('./coast-assets/helle-sentinel2-relief.webp',import.meta.url),
+ ridge:new URL('./coast-assets/north-ridge-sentinel2-relief.webp',import.meta.url),
  reineDistance:new URL('./coast-assets/reine-coast-distance-10m.gz',import.meta.url)
 };
 const SHA={
@@ -23,6 +24,7 @@ const SHA={
  photo:'e5d3e0c0e6c6f003c689eb573f9b282bb194cec29b710ddde26f41187fac3a58',
  reine:'051c0bfc9075c6236ed0fdc62d73e5566200179ee1f5e059c4755e6a1c08b6d0',
  helle:'682771a006ad078a68f6a070b6c58ba5dd204ed6ba7f1125d6ca6bb94169eabe',
+ ridge:'87b158bdfbaf70b27f63032f9e6f57abe1289707bc92509150e5e793bbd1c1c9',
  reineDistance:'a43d67ca3e56847d3e66a0d5a7d8177eae84150565496511d9298d5226bed19b'
 };
 const RAW_SHA={global:'76a22889d9d5f4bc0cadcc5cd885917bbc14fa7ac50ccf4e0ef229278dcbebfc',local:'ecacf7223ce74e31594d6fc8518b360b7ea77a5e6703380b4a054cf4548a7ef5',reineDistance:'4bd6d7dbb78d5470ce888182e5b58644507f5fdc9d9644477def8936be7b8806'};
@@ -41,13 +43,19 @@ export const LOCAL_PHOTOS=Object.freeze({
  reine:Object.freeze({asset:'reine',minE:415200,maxN:7546000,span:16000,native:1600,kind:1,mime:'image/webp'}),
  // Native 10m eastern Sentinel reflectance with verified FDT2 highpass;
  // intentionally High-only, preserving Low/Medium requests and shaders.
- helle:Object.freeze({asset:'helle',minE:478000,maxN:7578000,span:16000,native:1600,kind:2,mime:'image/webp'})
+ helle:Object.freeze({asset:'helle',minE:478000,maxN:7578000,span:16000,native:1600,kind:2,mime:'image/webp'}),
+ ridge:Object.freeze({asset:'ridge',minE:482000,maxN:7588200,span:16000,native:1600,kind:2,mime:'image/webp'})
 });
 export function chooseLocalPhoto(position,current='leknes',quality='low'){
  if(!position||!Number.isFinite(position.x)||!Number.isFinite(position.z))return 'leknes';
  const {east,north}=toProjected(position.x,position.z);
  const inCrop=key=>{const r=LOCAL_PHOTOS[key],m=current===key?4100:2300;return east>=r.minE-m&&east<=r.minE+r.span+m&&north<=r.maxN+m&&north>=r.maxN-r.span-m;};
- if((quality==='high'||quality==='ultra')&&inCrop('helle'))return 'helle';
+ if(quality==='high'||quality==='ultra'){
+  // The two actual 10m tiles overlap by 5.8km; switch while both contain the camera.
+  // 1.6km hysteresis prevents churn on a north/south boundary.
+  if(inCrop('ridge')&&north>=(current==='ridge'?7574500:7576100)&&(east>=482000||north>7578000))return 'ridge';
+  if(inCrop('helle'))return 'helle';
+ }
  return inCrop('reine')?'reine':'leknes';
 }
 export function localPhotoSize(key,quality){
@@ -171,7 +179,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
  prepared.g=prepared.l=prepared.reineDistance=null;
  const mask=new T.DataTexture(packed,width,height,T.RedFormat,T.UnsignedByteType);
  mask.colorSpace=T.NoColorSpace;mask.minFilter=mask.magFilter=T.LinearFilter;mask.generateMipmaps=false;mask.unpackAlignment=1;mask.needsUpdate=true;
- const photoAnisotropy=(key,size)=>(key==='reine'||key==='helle')&&size>=1600?Math.min(4,view.renderer.capabilities.getMaxAnisotropy?.()||1):1;
+ const photoAnisotropy=(key,size)=>(key==='reine'||key==='helle'||key==='ridge')&&size>=1600?Math.min(4,view.renderer.capabilities.getMaxAnisotropy?.()||1):1;
  const makePhotoTexture=(bitmap,key,size)=>{const t=new T.Texture(bitmap);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=photoAnisotropy(key,size);t.needsUpdate=true;return t;};
  let photoKey=prepared.photoKey||'leknes',photoBitmap=prepared.bitmap,photoSize=prepared.size,photoBlob=prepared.photoBlob||null,photo=makePhotoTexture(photoBitmap,photoKey,photoSize),photoPending=null,photoRetryBlob=null,photoRetryAt=0,photoDisposed=false,photoSwitches=0,photoTierSwitches=0;
  prepared.photoBlob=null;
