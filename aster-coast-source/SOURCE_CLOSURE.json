@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1675,
-    "sha256": "a19edf98fd18e6b86a0a2fab8f56c0880a88c99e007d9218a1767d8799bb2358"
+    "bytes": 1753,
+    "sha256": "94cc63fc5e6fb7a05f29d5df67e03207dea71e3f3e2f683cfbd76310034fbfd9"
   },
   {
     "path": "public/assets/README.md",
@@ -371,8 +371,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 5801,
-    "sha256": "d5835d8cd3f27763922d3cf13467ffb885cb849b8703a3ce52d61906856857cd"
+    "bytes": 5856,
+    "sha256": "4e8a5fd76a3a72b0febd3b0dbb6da10dd969386e2f833853e4e38848edfcb537"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -553,6 +553,11 @@
     "path": "source-v19/cmu_conversation_18_08.js",
     "bytes": 204773,
     "sha256": "98ab5b0c152aabf49d45de20d57e7126bb6b724dd525366112ae2458832144af"
+  },
+  {
+    "path": "source-v19/coarse-terrain-attribute-views.js",
+    "bytes": 1448,
+    "sha256": "f1ee04b888c23be5f2b79f541a4a12f03273231dd0daf03df11310185a6f56a2"
   },
   {
     "path": "source-v19/coast-distance-data.js",
@@ -906,8 +911,8 @@
   },
   {
     "path": "source-v19/terrain-stream.js",
-    "bytes": 31158,
-    "sha256": "566f3ef1e4cafe0762ef8ac60b530775b09006fc69f40623ca173f417964ca87"
+    "bytes": 31667,
+    "sha256": "00187ba45e891503ed6b7543f739f46a7c547c6ba4ca4b16aeebbafdc8efc9a6"
   },
   {
     "path": "source-v19/test-flight-audio.mjs",
@@ -1423,6 +1428,11 @@
     "path": "tests/camera-visibility.mjs",
     "bytes": 1219,
     "sha256": "39b37200a522f4de0487b13f70c3df752e2e44d6483c0e1276bc7c4d726ce884"
+  },
+  {
+    "path": "tests/coarse-terrain-attribute-views.mjs",
+    "bytes": 4859,
+    "sha256": "b489231f3a0d9ca7ed4575577bf172982bb8bd4cf5ee59c8db03b511fd3a119e"
   },
   {
     "path": "tests/core-contracts.mjs",
