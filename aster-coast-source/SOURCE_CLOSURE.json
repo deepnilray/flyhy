@@ -436,8 +436,8 @@
   },
   {
     "path": "source-v19/airport.js",
-    "bytes": 15570,
-    "sha256": "a92bf976a3caf6520638b6a6dbfe0f292e70fadcc183c9d611bf4b71e3bdcb93"
+    "bytes": 16679,
+    "sha256": "92b1057250001d8607e4b10dd075e36a6df83930e80899baeb51620b20ac7b3f"
   },
   {
     "path": "source-v19/airport_cast.js",
@@ -1036,8 +1036,8 @@
   },
   {
     "path": "source-v19/visual.js",
-    "bytes": 40447,
-    "sha256": "723f75d381fa3bfa2443b9eeb63160421e9abc7ca4d543b2e3cc724ca22b82b7"
+    "bytes": 40575,
+    "sha256": "6f25a683854e855bc3a26b57988a712aa1fa3b0d1d50326d60de5b88aaface39"
   },
   {
     "path": "source-v19/west-coast-distance-data.js",
