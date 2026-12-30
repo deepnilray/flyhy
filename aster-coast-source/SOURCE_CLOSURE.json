@@ -555,6 +555,16 @@
     "sha256": "98ab5b0c152aabf49d45de20d57e7126bb6b724dd525366112ae2458832144af"
   },
   {
+    "path": "source-v19/coarse-sector-index-updates.js",
+    "bytes": 1400,
+    "sha256": "bb056285e74a098095bbe7e0cd847142ec2cab0381c41b267f6133fce021c401"
+  },
+  {
+    "path": "source-v19/coarse-terrain-attribute-views.js",
+    "bytes": 1448,
+    "sha256": "f1ee04b888c23be5f2b79f541a4a12f03273231dd0daf03df11310185a6f56a2"
+  },
+  {
     "path": "source-v19/coast-distance-data.js",
     "bytes": 209196,
     "sha256": "87a410b89f7fe2b1785df355596222734796d53e74c69a345e0f111143092de0"
@@ -921,8 +931,8 @@
   },
   {
     "path": "source-v19/terrain-stream.js",
-    "bytes": 31158,
-    "sha256": "566f3ef1e4cafe0762ef8ac60b530775b09006fc69f40623ca173f417964ca87"
+    "bytes": 32534,
+    "sha256": "868c78b4291fb515b052354e9d3b940411b30b9542bca63491e7ba92d5e3251f"
   },
   {
     "path": "source-v19/test-flight-audio.mjs",
@@ -1081,8 +1091,8 @@
   },
   {
     "path": "src/adapters/release-physics/chunk-Z7LI7W3I.js",
-    "bytes": 330073,
-    "sha256": "3aa934478db940a6e67cad7137b0d8c634cf55cd15ca75064c9b7d90ae5e448d"
+    "bytes": 330236,
+    "sha256": "3c1ad84ab35c4defcc20cecadbab9e6f9b2b4daf8629f0a96a12481cc8761ac9"
   },
   {
     "path": "src/adapters/release-physics/licenses/FlightCraft-LICENSE.txt",
