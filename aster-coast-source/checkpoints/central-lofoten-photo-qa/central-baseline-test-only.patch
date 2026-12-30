@@ -1,0 +1,27 @@
+--- a/src/adapters/renderer-v19.js
++++ b/src/adapters/renderer-v19.js
+@@ -29,6 +29,24 @@
+  const quality=auto?createAdaptiveQuality(deviceQualityPolicy({...signals,software:view.software})):null;
+  let lastDrawTime=null;
+  const coast=installCoastalRenderContract(view,coastData,terrain);
++ // QA ONLY: exact matched actual renderer cameras, same game clock and geometry.
++ if(new URLSearchParams(location.search).get('qaCentralPhoto')==='1'){
++  let qaPose={...state};globalThis.__qaNoCentral=true;
++  globalThis.__qaCentral={
++   fixedPose({east,north,altitude=350,heading=0,pitch=-.12}){
++    const c=Math.cos(.22313345317671715),s=Math.sin(.22313345317671715),e=east-486288.521882,n=north-7569949.741299;const x=c*e-s*n,z=-s*e-c*n;
++    qaPose={...state,x,z,y:terrain.rawHeight(x,z)+altitude,heading,pitch,roll:0,cam:'chase',zoom:1,phase:'airborne',groundScene:null,photoMode:false};return {x,z,y:qaPose.y};
++   },
++   tier(q){view.applySettings({...view.settings,quality:q});coast.updatePhoto(qaPose,q);},
++   photo(on){globalThis.__qaNoCentral=!on;coast.updatePhoto(qaPose,view.detail);},
++   photoAt(east,north){const c=Math.cos(.22313345317671715),s=Math.sin(.22313345317671715),e=east-486288.521882,n=north-7569949.741299;coast.updatePhoto({x:c*e-s*n,z:-s*e-c*n},view.detail);},
++   warm(count=8){for(let i=0;i<count;i++){view.frame(qaPose,.016,true,false);view.warmTerrainIdle(.05);}return {pending:view.terrain.pending.length,job:!!view.terrain.job,morphs:view.terrain.morphs.size};},
++   timedDraw(){const before=performance.now();view.frame(qaPose,0,true);view.renderer.getContext().finish();return performance.now()-before;},
++   draw(){view.frame(qaPose,0,true);const gl=view.renderer.getContext();gl.finish();return {frame:canvas.toDataURL('image/png'),glError:gl.getError(),context:gl.getParameter(gl.VERSION)};},
++   info(){return {photo:coast.info(),renderTier:view.detail,camera:{matrix:view.camera.matrixWorld.toArray(),projection:view.camera.projectionMatrix.toArray()},memory:{textures:view.renderer.info.memory.textures,geometries:view.renderer.info.memory.geometries},render:{calls:view.renderer.info.render.calls,triangles:view.renderer.info.render.triangles},terrain:{built:view.terrain.built,morphed:view.terrain.morphed,tiles:view.terrain.map.size,pending:view.terrain.pending.length,morphs:view.terrain.morphs.size}};}
++  };
++ }
++
+  view.frame(state,0,true);
+  if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
+  const lost=e=>{e.preventDefault();onLost(Error('WebGL context was lost. Retry the engine startup.'));};
