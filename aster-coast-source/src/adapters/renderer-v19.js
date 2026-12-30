@@ -29,6 +29,26 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  const quality=auto?createAdaptiveQuality(deviceQualityPolicy({...signals,software:view.software})):null;
  let lastDrawTime=null;
  const coast=installCoastalRenderContract(view,coastData,terrain);
+ // QA branch ONLY: fixed renderer pose for photo-tier isolation. Never merge this hook.
+ const photoQA=new URLSearchParams(location.search).get('qaGridTopology')==='1';
+ if(photoQA){
+  let qaPose={...state};
+  globalThis.__qaGridTopology={
+   fixedPose({east,north,altitude=700,heading=0,pitch=-.10}){
+    const c=Math.cos(.22313345317671715),s=Math.sin(.22313345317671715),e=east-486288.521882,n=north-7569949.741299;
+    const x=c*e-s*n,z=-s*e-c*n;
+    qaPose={...state,x,z,y:terrain.rawHeight(x,z)+altitude,heading,pitch,roll:0,cam:'chase',zoom:1,phase:'airborne',groundScene:null,photoMode:false};
+    return {x,z,y:qaPose.y,east,north,heading,pitch};
+   },
+   setRenderTier(tier){view.applySettings({...view.settings,quality:tier});},
+   setPhotoTier(tier){coast.updatePhoto(qaPose,tier);},
+   topologyInfo(){const t=view.terrain,entries=t.baseSectors.flatMap(s=>s.entries),attrs=new Set(),buffers=new Set(),borderArrays=new Set();for(const e of entries){const i=e.mesh.geometry.index;attrs.add(i);buffers.add(i.array.buffer);for(const b of e.mesh.userData.terrain.borders)borderArrays.add(b.indices);}return {enabled:t.terrainTopologyCacheEnabled,landTiles:entries.length,sectors:t.baseSectors.length,indexAttributes:attrs.size,indexBackings:buffers.size,indexBackingBytes:[...buffers].reduce((n,b)=>n+b.byteLength,0),borderIndexArrays:borderArrays.size,cacheLevels:t.terrainTopologyCache.size,coverage:t.coverageInfo(view.camera)};},
+   timedDraw(){const before=performance.now();view.frame(qaPose,0,true);view.renderer.getContext().finish();return performance.now()-before;},
+   draw(){const before=performance.now();view.frame(qaPose,0,true);return {ms:performance.now()-before,frame:canvas.toDataURL('image/png')};},
+   warm(count=8){for(let i=0;i<count;i++){view.frame(qaPose,.016,true,false);view.warmTerrainIdle(.05);}return {pending:view.terrain.pending.length,job:!!view.terrain.job,morphs:view.terrain.morphs.size};},
+   info(){return {photo:coast.info(),renderTier:view.detail,view:view.info().cameraView,camera:{matrix:view.camera.matrixWorld.toArray(),projection:view.camera.projectionMatrix.toArray()},memory:{textures:view.renderer.info.memory.textures,geometries:view.renderer.info.memory.geometries,heap:performance.memory?.usedJSHeapSize??null},render:{calls:view.renderer.info.render.calls,triangles:view.renderer.info.render.triangles},terrain:{built:view.terrain.built,morphed:view.terrain.morphed,tiles:view.terrain.map.size,pending:view.terrain.pending.length,morphs:view.terrain.morphs.size}};}
+  };
+ }
  view.frame(state,0,true);
  if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
  const lost=e=>{e.preventDefault();onLost(Error('WebGL context was lost. Retry the engine startup.'));};
@@ -37,7 +57,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  return Object.freeze({
   name:'V19 editable Three.js renderer + V48 authoritative terrain binding',
   prepareAircraft:name=>view.ensureAircraft(name),
-  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
+  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();if(!photoQA)coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
    if(quality){if(dt<=0||document.hidden){quality.reset();lastDrawTime=null;}else{if(lastDrawTime!==null){const next=quality.observe(before-lastDrawTime,performance.now()-before);if(next)view.setQuality(next);}lastDrawTime=before;}}},
   warmDeparture:options=>warmDepartureTerrain({terrain:view.terrain,step:()=>view.warmTerrainIdle(.016),...options}),
   groundAnimated:!view.software,
