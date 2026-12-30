@@ -23,6 +23,23 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const recoverFinale=()=>recoverLegacyEpilogue(history,store.state,engine.legs.length);recoverFinale();
  const journal=createJournal({placeCount:flight.points().length,storage:local,onNotice:notice});
  const $=id=>root.getElementById(id);
+ // Lazily create a small independent loading status. The movie and offline
+ // dialogue have already closed before it is ever shown.
+ let launchPanel=null,launchStatus=null,launchMenu=null,launchMenuInert=false;
+ function launchProgress(message){
+  if(!root.createElement||!root.body)return;
+  if(!launchPanel){
+   launchPanel=root.createElement('section');launchPanel.className='sortie-readiness';launchPanel.hidden=true;launchPanel.setAttribute('role','status');launchPanel.setAttribute('aria-live','polite');
+   const mark=root.createElement('span');mark.className='sortie-readiness-mark';mark.textContent='ASTER COAST · DEPARTURE';
+   const title=root.createElement('h2');title.textContent='Preparing your flight';
+   launchStatus=root.createElement('p');launchPanel.append(mark,title,launchStatus);root.body.append(launchPanel);
+  }
+  if(launchPanel.hidden){launchMenu=root.querySelector?.('.launch');if(launchMenu){launchMenuInert=!!launchMenu.inert;launchMenu.inert=true}launchPanel.hidden=false}
+  launchStatus.textContent=message;
+ }
+ function closeLaunchProgress(){if(launchPanel)launchPanel.hidden=true;if(launchMenu){launchMenu.inert=launchMenuInert;launchMenu=null}}
+ const paintProgress=()=>!launchPanel?Promise.resolve():new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);resolve()};const timer=setTimeout(finish,40);globalThis.requestAnimationFrame?.(()=>setTimeout(finish,0))});
+
  const mode=()=>$('flight-mode').value;
  const isJsb=()=>!ui.story&&$('aircraft').value==='prop'&&$('fdm-engine').value==='jsbsim';
  function limitFdm(){const ok=!ui.story&&$('aircraft').value==='prop';$('fdm-choice').hidden=!ok;$('fdm-engine').disabled=!ok;const aok=isJsb();for(const o of $('departure').querySelectorAll('[data-ac07-approach]')){o.hidden=!aok;o.disabled=!aok}if(!aok&&$('departure').value.startsWith('approach-'))$('departure').value='airport'}
@@ -59,7 +76,21 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   if(startsFlight)try{onStart()}catch{}
   busy=true;++previewSeq;$('start').disabled=true;let retryPreview=false;const initialKey=choiceKey();
   try{
-   if(!ui.story){const opts=freeChoice(),key=choiceKey(),next=await makeState(opts);if(choiceKey()!==key){flight.disposeState(next);retryPreview=true;return}current=next;release();session.setEnvironment(env(opts));session.reset(current);journal.start();active=true;ui.setRunning(true);session.start();return}
+   if(!ui.story){
+    const opts=freeChoice(),key=choiceKey();let next=null,prepared=false;
+    launchProgress('Preparing selected aircraft');await paintProgress();
+    try{
+     next=await makeState(opts);
+     if(choiceKey()!==key){retryPreview=true;return}
+     if(session.prepareSortie){await session.prepareSortie(next,env(opts),launchProgress);prepared=true}
+     if(choiceKey()!==key){retryPreview=true;return}
+     if(release()===false)throw Error('Unable to resume flight presentation');
+     if(!prepared)session.setEnvironment(env(opts));
+     if(session.reset(next,{prepared})===false)throw Error('Flight state could not be adopted');current=next;next=null;
+     if(session.snapshot?.().failed)throw Error('Flight presentation failed');
+     journal.start();active=true;ui.setRunning(true);session.start();return
+    }finally{if(next){try{if(prepared)session.cancelPreparedSortie?.()}finally{flight.disposeState(next)}}}
+   }
    recoverFinale();
    if(store.state.status==='finished'&&history.epilogueStatus()==='pending'){
     // Use the existing exclusive campaign lease throughout the final
@@ -100,21 +131,26 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    if(s.status==='active')engine.resetSortie(s);
    // The recommendation changes only with mission identity, not a retry.
    ui.updateMenu();
-   const opts=missionChoice(),key=choiceKey();await session.prepareAircraft(opts.aircraft);if(choiceKey()!==key){store.relinquish();retryPreview=true;return}const launch=engine.startSortie(s,{aircraft:opts.aircraft});
+   const opts=missionChoice(),key=choiceKey();launchProgress('Preparing selected aircraft');await paintProgress();await session.prepareAircraft(opts.aircraft);if(choiceKey()!==key){store.relinquish();retryPreview=true;return}const launch=engine.startSortie(s,{aircraft:opts.aircraft});
    if(!launch){store.relinquish();return}
    // A newly spawned FDM is not session-owned until the launch is committed.
    // Keep it local so a rejected sortie or failed save cannot orphan the native instance.
-   let next=await makeState({...opts,...launch,mode:opts.mode});
+   launchProgress(opts.fdm==='jsbsim'?'Initializing native flight dynamics':'Initializing flight dynamics');
+   let next=await makeState({...opts,...launch,mode:opts.mode}),prepared=false;
    try{
     const observed=engine.updateSortie(s,next);
     if(observed.failed){store.save();store.relinquish();ui.updateMenu();notice(observed.reason);return}
+    if(session.prepareSortie){await session.prepareSortie(next,env(launch),launchProgress);prepared=true}
+    if(choiceKey()!==key||!store.check()){store.relinquish();retryPreview=true;return}
     if(!store.save()){store.relinquish();ui.updateMenu();return}
     if(release()===false)throw Error('Unable to resume flight presentation');
-    session.setEnvironment(env(launch));session.reset(next);current=next;next=null;
+    if(!prepared)session.setEnvironment(env(launch));
+    if(session.reset(next,{prepared})===false)throw Error('Flight state could not be adopted');current=next;next=null;
+    if(session.snapshot?.().failed)throw Error('Flight presentation failed');
     journal.start();active=true;ui.setRunning(true);ui.observe(current);session.start();
-   }finally{if(next)flight.disposeState?.(next)}
+   }finally{if(next){try{if(prepared)session.cancelPreparedSortie?.()}finally{flight.disposeState?.(next)}}}
   }catch(err){ui.notice('Sortie could not start: '+String(err?.message||err));if(active)stop();if(store.owned)store.relinquish()}
-  finally{busy=false;$('start').disabled=false;if(!active&&(retryPreview||choiceKey()!==initialKey))void preview()}
+  finally{closeLaunchProgress();busy=false;$('start').disabled=false;if(!active&&(retryPreview||choiceKey()!==initialKey))void preview()}
  }
  function observe(state){
   current=state;if(!active)return;

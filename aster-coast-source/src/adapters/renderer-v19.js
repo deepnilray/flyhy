@@ -1,3 +1,4 @@
+import {warmDepartureTerrain} from '../core/launch-readiness.js';
 import {deviceQualityPolicy,createAdaptiveQuality,readLocalQualitySignals} from '../core/adaptive-render-quality.js';
 import {bindRenderTerrain} from '../data/render-terrain-binding.js';
 import {prepareCoastalRenderContract,installCoastalRenderContract} from '../data/coastal-render-contract.js';
@@ -35,6 +36,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
   prepareAircraft:name=>view.ensureAircraft(name),
   draw:(pose,dt,force=false,metrics)=>{const before=performance.now();coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
    if(quality){if(dt<=0||document.hidden){quality.reset();lastDrawTime=null;}else{if(lastDrawTime!==null){const next=quality.observe(before-lastDrawTime,performance.now()-before);if(next)view.setQuality(next);}lastDrawTime=before;}}},
+  warmDeparture:options=>warmDepartureTerrain({terrain:view.terrain,step:()=>view.warmTerrainIdle(.016),...options}),
   groundAnimated:!view.software,
   groundAvailable:()=>view.campaignApron.available,
   groundValid:(x,z)=>view.campaignApron.valid(x,z),
