@@ -63,6 +63,7 @@ const output=`
 #include <colorspace_fragment>
 `;
 const skyVert=`varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const nightLook=new URLSearchParams(globalThis.location?.search||'').get('nightLook')!=='off';
 const skyFrag=`
 uniform vec3 uSun,uZenith,uHorizon,uCloud,uShadow;uniform float uTime,uScatter,uWeatherCloud,uStormFlash,uAurora,uSkyDetail,uRainRate,uSnowCover,uHazeDensity,uCloudCoverBias,uShaftEnable;uniform vec2 uGeoCS;uniform highp sampler3D uCloudNoise;varying vec3 vDir;
 ${AIR_COLOR}
@@ -115,6 +116,24 @@ void main(){
    if(uAurora>.001 && geographic.y<-.03 && d.y>.015){
      float az=atan(geographic.x,-geographic.y),el=asin(clamp(d.y,-1.,1.)),t=uTime*.033;
      float gate=smoothstep(.03,.32,-geographic.y)*smoothstep(.015,.11,d.y);
+     ${nightLook?`
+     // Folded arcs and localized strands; retain two existing noise samples.
+     float bend=az*5.7+.88*sin(az*2.5+t*.32)+t*.68;
+     float base=.23+.088*sin(bend)+.027*sin(az*13.7-t*.51);
+     float h=el-base,entry=smoothstep(-.013,.019,h);
+     float stripe=texture(uCloudNoise,vec3(az*5.8+.25+sin(h*3.5+az*2.)*.19,t*.19+h*.76,.61)).r;
+     float folds=smoothstep(.15,.76,stripe),billow=smoothstep(.06,.88,.5+.5*sin(az*3.4+sin(az*8.7+t)*.60+t*.31));
+     float top=exp(-max(h,0.)*(5.8+5.5*(1.-folds)))*(1.-smoothstep(.33,.62,h));
+     float curtain=entry*top*(.08+.92*folds)*(.19+.81*billow)*gate;
+     float secondBase=.36+.067*sin(az*3.1-t*.34)+.028*sin(az*9.4+t*.18),h2=el-secondBase;
+     float secondNoise=texture(uCloudNoise,vec3(az*4.2-.31+h2*.48,t*.13+h2*.39,.15)).r;
+     float second=smoothstep(-.014,.019,h2)*exp(-max(h2,0.)*9.)*smoothstep(.28,.79,secondNoise)*gate*billow;
+     // Oxygen green dominates; nitrogen violet is confined to a thin lower edge,
+     // and diffuse oxygen red stays faint and high. Not an observed forecast.
+     vec3 green=vec3(.019,.16,.080),violet=vec3(.055,.020,.082),red=vec3(.061,.010,.016);
+     float edge=(1.-smoothstep(.00,.034,abs(h-.008)))*folds*billow*gate;
+     vec3 aurora=green*curtain+green*.25*second+violet*edge*.15+red*smoothstep(.18,.45,h)*curtain*.26;
+`:`
      float base=.24+.055*sin(az*3.8+t)+.027*sin(az*10.5-t*.64)+.018*sin(az*16.1+t*.24);
      float h=el-base,entry=smoothstep(-.010,.027,h),top=exp(-max(h,.0)*5.0)*(1.-smoothstep(.55,.95,h));
      float stripe=texture(uCloudNoise,vec3(az*6.1+.25+sin(h*2.5)*.12,t*.19,.61)).r;
@@ -124,6 +143,7 @@ void main(){
      float second=smoothstep(-.018,.025,h2)*exp(-max(h2,0.)*8.)*(.35+.65*texture(uCloudNoise,vec3(az*4.2-.31,t*.13,.15)).r)*gate;
      vec3 green=vec3(.014,.13,.071),violet=vec3(.052,.018,.065);
      vec3 aurora=mix(green,violet,smoothstep(.12,.44,h))*curtain+green*.30*second;
+`}
      col+=aurora*uAurora;
    }
  }else{float discTrans=1.;if(uShaftEnable>.5&&s>.98&&uSun.y>.014&&cameraPosition.y<2300.)discTrans=shaftTransmission(cameraPosition,uSun,uTime,uCloudCoverBias,uSkyDetail);col+=solar*(7.*solarDisc*discTrans+.36*pow(s,900.)*sqrt(discTrans)+.11*pow(s,50.));}

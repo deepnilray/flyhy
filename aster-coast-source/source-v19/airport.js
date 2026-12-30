@@ -98,19 +98,25 @@ export function makeAirport(A=AIRFIELD){
  });
  // One batched halo and one wet-only elongated reflection card set.
  // Both are actual runway light colours; no general full-screen fog/bloom pass.
- const lightFX=new T.Group(),haloScale={value:1},haloMat=new T.MeshBasicMaterial({color:0xffffff,map:glowTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.5});
- haloMat.onBeforeCompile=shader=>{shader.uniforms.uHaloScale=haloScale;shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nuniform float uHaloScale;').replace('#include <project_vertex>',`vec4 mvPosition=modelViewMatrix*instanceMatrix*vec4(0.,0.,0.,1.);mvPosition.xy+=position.xy*uHaloScale;gl_Position=projectionMatrix*mvPosition;`);};haloMat.customProgramCacheKey=()=> 'runway-camera-halo-v1';
+ const nightLook=new URLSearchParams(globalThis.location?.search||'').get('nightLook')!=='off';const lightFX=new T.Group(),haloScale={value:1},haloAngularFloor={value:0},haloMat=new T.MeshBasicMaterial({color:0xffffff,map:glowTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.5});
+ haloMat.onBeforeCompile=shader=>{shader.uniforms.uHaloScale=haloScale;shader.uniforms.uHaloAngularFloor=haloAngularFloor;shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nuniform float uHaloScale,uHaloAngularFloor;').replace('#include <project_vertex>',`vec4 mvPosition=modelViewMatrix*instanceMatrix*vec4(0.,0.,0.,1.);mvPosition.xy+=position.xy*max(uHaloScale,max(0.,-mvPosition.z)*uHaloAngularFloor);gl_Position=projectionMatrix*mvPosition;`);};haloMat.customProgramCacheKey=()=> 'runway-camera-halo-v2';
  const halo=new T.InstancedMesh(new T.PlaneGeometry(2.8,2.8),haloMat,all.length),streakGeo=new T.PlaneGeometry(1.25,6.7);streakGeo.rotateX(-Math.PI/2);
  const streakMat=new T.MeshBasicMaterial({color:0xffffff,map:glowTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.0,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-9});
  const streak=new T.InstancedMesh(streakGeo,streakMat,all.length);let nn=0;
  lamps.forEach((points,i)=>points.forEach(p=>{let color=new T.Color(colors[i]);halo.setMatrixAt(nn,mx.makeTranslation(p[0],p[1]+.16,p[2]));halo.setColorAt(nn,color);streak.setMatrixAt(nn,mx.makeTranslation(p[0],.109,p[2]));streak.setColorAt(nn,color);nn++;}));
- halo.computeBoundingSphere();streak.computeBoundingSphere();halo.renderOrder=3;streak.renderOrder=2;halo.visible=false;streak.visible=false;lightFX.add(halo,streak);root.add(lightFX);
+ halo.computeBoundingSphere();const haloBound=halo.boundingSphere.radius;streak.computeBoundingSphere();halo.renderOrder=3;streak.renderOrder=2;halo.visible=false;streak.visible=false;lightFX.add(halo,streak);root.add(lightFX);
  root.userData.effectInfo={runwayWeather:true,wetAsphaltRoughness:[.28,.435],wetPaintRoughness:.43,dryPaintRoughness:.64,dryAsphaltRoughness:.88,wetNormalFlattening:true,reflectivePaint:true,wetPatchGrunge:true,polishedTyreTracks:true,fogHalo:true,wetLampStreak:true,actualLights:all.length};
- root.userData.update=(camera,detail='low',wet=0,light='day',fogDensity=.000045)=>{
+ root.userData.update=(camera,detail='low',wet=0,light='day',fogDensity=.000045,pixelHeight=300)=>{
   wetU.value=Math.max(0,Math.min(1,Number(wet)||0));let dark=['night','dusk','polar'].includes(light),pos=camera.position||camera,dist=Math.max(0,pos.distanceTo(root.position)-A.runwayLength*.50),range=detail==='high'?2200:1350,mist=Math.max(0,Math.min(1.2,(fogDensity-.000043)*3700));
   for(const m of lampMats)m.emissiveIntensity=dark?1.32:.065;
   for(const glow of groundGlows){glow.visible=dark&&dist<range;glow.material.opacity=(.28+.18*wetU.value+.14*mist)*Math.max(.15,1-dist/range);}
-  halo.visible=dark&&dist<(detail==='high'?1550:780);haloScale.value=1+.68*mist;haloMat.opacity=(.45+.23*mist)*Math.max(.10,1-dist/(detail==='high'?1550:780));
+  const haloRange=nightLook?(detail==='high'?3200:2200):(detail==='high'?1550:780);halo.visible=dark&&dist<haloRange;haloScale.value=1+.68*mist;
+  // A tiny emitter can have a finite retinal/sensor point-spread even when its
+  // actual mesh projects below one pixel. Keep existing light locations and
+  // no new draw/texture; avoid turning runway lights into large bloom blobs.
+  haloAngularFloor.value=nightLook&&dark?3.6/(2.8*Math.max(1,pixelHeight)*Math.max(.25,camera.projectionMatrix?.elements?.[5]||1)):0;
+  halo.boundingSphere.radius=haloBound+Math.max(0,Math.max(haloScale.value,haloAngularFloor.value*(haloRange+A.runwayLength))-1)*1.98;
+  haloMat.opacity=((nightLook?.58:.45)+.23*mist)*Math.max(.10,1-dist/haloRange);
   streak.visible=dark&&wetU.value>.12&&dist<(detail==='high'?1200:650);streakMat.opacity=.36*wetU.value*Math.max(.12,1-dist/(detail==='high'?1200:650));
   root.userData.effectInfo.wetness=wetU.value;root.userData.effectInfo.haloVisible=halo.visible;root.userData.effectInfo.streakVisible=streak.visible;
  };
