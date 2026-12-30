@@ -1,0 +1,59 @@
+{
+  "bounds": [
+    478000,
+    7562000,
+    494000,
+    7578000
+  ],
+  "size": [
+    1600,
+    1600
+  ],
+  "nativeSpacingM": 10,
+  "primaryValid": 2559904,
+  "secondaryFill": 40,
+  "valid": 2559944,
+  "masked": 56,
+  "surveyActive": 872621,
+  "surveyTiles": 13,
+  "reliefPercentilesM": [
+    -7.01,
+    -3.1399999999999997,
+    -0.01999999999999999,
+    3.18,
+    7.6
+  ],
+  "alphaRange": [
+    64,
+    160
+  ],
+  "alphaExactDecoded": true,
+  "terrainPackSHA256": "fd249ba4eceb7ee0d9f5e9e1f73a819bc1c79b8bcc9b13db01aaa214a1148ce0",
+  "surveyTileSHA256": [
+    "0998fa2332942f716420cf871d4c78c927acd0335923175409b5b82be2a59ffa",
+    "c346dc8c90b454d51fa98598b80a9d2eabc41134d506a9d7d7268b1fa928cca8",
+    "dfeaa4bb801b6e40d1a04d747be4a3a00e2d2993b9337cdbd7243fd3fa3398fe",
+    "0287b1f95570addc4d2351dec3c4d261382841040907d5188f19b9be248d07e4",
+    "63cff292ed6143fd8ae0e6ae66265667e12bbfc12d049a95f431011afad1692b",
+    "c828876cf4c7cde0948d3444ce0a675b5373526bbc76d158f152a22f19744230",
+    "d30cc2034ff2c17c2bfe7e8cb9a5e28b52d7ca3c287ca1d81c32338691a2934d",
+    "7530abaa2ad9e58db01ba8904679e307242dfcb144bfde4fb45aaeb8d1e8bc9d",
+    "c301300412427ecac9a7b80bd4482734ddbba4edbc794adbbe78d55b955aeec3",
+    "a6bceddd14f2b9fd152ae84fdbcb2dec058d1443393393199d4059605b3138cb",
+    "d5d9d426a9926e0ea1d5cee494d5b115a6bcdd632c6353dbb19c8df89f8fdfa8",
+    "424471cc5a58aa5d6bbe887e515cc9206b335f5de059ef7321dfbdd318320948",
+    "c3ebeac52d4c31bcd0da68d8f4ac5500af4290ccbf11388aee84e749645498dd"
+  ],
+  "inputSHA256": {
+    "0-B02.tif": "c70836cb8100ff0e89969dedc6d884dd62c12039640a62ee2714fb46c95effa7",
+    "0-B03.tif": "c5e6674706f6f59491f3c0b6b10c76f5f4f51789490d4b93edd1b0a4c5637c31",
+    "0-B04.tif": "55f1c68dbdb29587aac38819577a257cd8e59b7d4e0707964ca33facd304c48d",
+    "0-SCL.tif": "9b725fb611e07347b02d101cc1cafe2690724eda0cc26fffc983e73d1b9ae644",
+    "B02.tif": "ff957c1192ba35afdf3964bf45d58e48e424f22bae1d46b8bc4664375caa6444",
+    "B03.tif": "20d63ef766a044b65198e548b6d7bd49cd14268954a1a8382e1b5e29a16c4464",
+    "B04.tif": "d78f1ca31f8c91c38fb4505b822a7d41472ff780f98787b1dd5f194fbc6f6dad",
+    "SCL.tif": "d8c29832b822c95b630fb9dfcb5b02d9b100674d4502fab035c99f652cfee3b0"
+  },
+  "outputSHA256": "682771a006ad078a68f6a070b6c58ba5dd204ed6ba7f1125d6ca6bb94169eabe",
+  "outputBytes": 856402
+}
