@@ -28,7 +28,11 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  try{view=new WebGLView(canvas,state,{...DEFAULTS,...settings,initialDetail:startingTier},assets,{deferFirstPresentation:true});}finally{releaseOsmSource();}
  const quality=auto?createAdaptiveQuality(deviceQualityPolicy({...signals,software:view.software})):null;
  let lastDrawTime=null;
- const coast=installCoastalRenderContract(view,coastData,terrain);
+ // Coastal source module is already loaded by the lazy visual renderer.
+ // Keep its ownership hooks out of the initial geography/physics import.
+ const legacyDistanceRelease=new URLSearchParams(globalThis.location?.search||'').get('coastDistanceRelease')==='on';
+ const distanceOwner=legacyDistanceRelease?await import('../../source-v19/coastal-water.js'):null;
+ const coast=installCoastalRenderContract(view,coastData,terrain,{releaseLegacyDistance:legacyDistanceRelease,legacyDistanceOwnership:distanceOwner?{release:distanceOwner.releaseCoastalDistanceSources,restore:distanceOwner.restoreCoastalDistanceSources}:null});
  view.frame(state,0,true);
  if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
  const lost=e=>{e.preventDefault();onLost(Error('WebGL context was lost. Retry the engine startup.'));};
