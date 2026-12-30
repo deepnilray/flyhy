@@ -6,8 +6,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 9980,
-    "sha256": "dd86534eacc108e777eb3a228bb6afddf2280b794385ba0fc9115aa35282a217"
+    "bytes": 10125,
+    "sha256": "9bed05a61dee3291bdad94f2f09380dbb9ad06f52bfd8dac862b450e4bedf6ac"
   },
   {
     "path": "package-lock.json",
@@ -1336,8 +1336,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 28350,
-    "sha256": "5611b8d7827ddb17b48a55b51ccd4e2314d13f9f673964db2f078f783b1ebd87"
+    "bytes": 29063,
+    "sha256": "f4ccc9b8d824a59c35a29a9f64e493b91cd20e40fa0e667250d47234daffaf41"
   },
   {
     "path": "src/ui/flight-chart.css",
@@ -1351,8 +1351,8 @@
   },
   {
     "path": "src/ui/hud.js",
-    "bytes": 5302,
-    "sha256": "cce1aaaef6b713c635744e660c26907c1d40cf345a72f4bc9507f18bcd9cd230"
+    "bytes": 5388,
+    "sha256": "3285dbe9b2cc650b60c777ad0ce875945c65accb24e8a6b35031551aa20079b6"
   },
   {
     "path": "src/ui/offline-story.css",
