@@ -1,0 +1,323 @@
+{
+  "errors": [],
+  "requests": [
+    "http://127.0.0.1:4176/cinematics/day1-aa44d865.mp4",
+    "http://127.0.0.1:4176/cinematics/day1-aa44d865.mp4",
+    "http://127.0.0.1:4176/cinematics/day1-aa44d865.mp4",
+    "http://127.0.0.1:4176/cinematics/day1-aa44d865.mp4",
+    "http://127.0.0.1:4176/cinematics/day1-aa44d865.mp4",
+    "http://127.0.0.1:4176/cinematics/day1-aa44d865.mp4",
+    "http://127.0.0.1:4176/cinematics/day1-aa44d865.mp4",
+    "http://127.0.0.1:4176/cinematics/day1-aa44d865.mp4"
+  ],
+  "checks": [
+    "no movie on menu",
+    "actual unmuted native playback; no background frames/ticks",
+    "back/resume",
+    "native end → choice persists → flight starts",
+    "new launch after flight return replays Day1 film",
+    "legacy watched mark ignored on reload",
+    "skip → compact choice → flight",
+    "media failure → explicit Retry → real movie playback",
+    "media failure → explicit Continue → compact choice → flight"
+  ],
+  "play": {
+    "tick": 0,
+    "frames": 0,
+    "callbacks": 0,
+    "frozen": true,
+    "story": {
+      "phase": "idle",
+      "mission": null,
+      "index": 0,
+      "choice": null,
+      "still": null,
+      "film": {
+        "active": false,
+        "failed": false,
+        "paused": true,
+        "muted": false,
+        "volume": 1,
+        "time": 0,
+        "duration": null,
+        "readyState": 0,
+        "source": null,
+        "captions": true
+      },
+      "filmPending": null,
+      "history": {
+        "version": 1,
+        "choices": {},
+        "films": {},
+        "epilogue": "unseen"
+      }
+    },
+    "film": {
+      "active": true,
+      "failed": false,
+      "paused": false,
+      "muted": false,
+      "volume": 1,
+      "time": 0.820779,
+      "duration": 20,
+      "readyState": 4,
+      "source": "http://127.0.0.1:4176/cinematics/day1-aa44d865.mp4",
+      "captions": false
+    },
+    "running": false,
+    "campaign": {
+      "version": 1,
+      "day": 1,
+      "leg": 0,
+      "status": "ready",
+      "attempts": 0,
+      "attemptsThisLeg": 0,
+      "retries": 0,
+      "completed": [],
+      "attempt": null,
+      "reason": "",
+      "resumeNotice": ""
+    },
+    "mission": {
+      "id": "letters-1",
+      "day": 1,
+      "totalDays": 7,
+      "leg": 0,
+      "legNumber": 1,
+      "legCount": 1,
+      "title": "A letter with no stamp",
+      "note": "Ingrid · operations manager",
+      "story": "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid offers Trygve temporary work carrying spare parts and island post. She checks the manifest and leaves tomorrow’s line blank.",
+      "briefing": "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid offers Trygve temporary work carrying spare parts and island post. She checks the manifest and leaves tomorrow’s line blank.",
+      "arrival": "Marta calls from the quay. Anders got his letter. Ingrid puts your name in pencil on tomorrow’s roster.",
+      "handoverWho": "Ingrid",
+      "handoverLine": "Post signed for. I’ve put you down for tomorrow. In pencil.",
+      "dispatcher": "Ingrid",
+      "dispatch": "“Eight parcels. One letter. One aircraft. I expect all three back in the records.”",
+      "decision": "Direct to Leknes, or log the optional Kabelvåg checkpoint if visibility allows. Both count.",
+      "routeOutcome": "",
+      "memory": "",
+      "cargo": "Island post and small parcels",
+      "departure": "airport",
+      "destination": "leknes",
+      "fromId": "airport",
+      "toId": "leknes",
+      "fromName": "Svolvær Airport (ENSH)",
+      "toName": "Leknes Airport (ENLK)",
+      "from": {
+        "id": "airport",
+        "icao": "ENSH",
+        "name": "Svolvær Airport (ENSH)",
+        "x": 0,
+        "z": 0
+      },
+      "to": {
+        "id": "leknes",
+        "icao": "ENLK",
+        "name": "Leknes Airport (ENLK)",
+        "x": -40834.08626009946,
+        "z": 18858.484896538335
+      },
+      "aircraft": "prop",
+      "recommendedAircraft": "prop",
+      "allowedAircraft": [
+        "prop",
+        "jet"
+      ],
+      "weather": "maritime",
+      "light": "golden",
+      "waypoints": [
+        {
+          "id": "beacon-2",
+          "index": 2,
+          "name": "Kabelvåg",
+          "x": -6951.993529177928,
+          "z": 5235.097549336223,
+          "y": 240,
+          "radius": 1500,
+          "vertical": 650,
+          "minClearance": 125,
+          "required": false
+        }
+      ],
+      "distance": 44978.49545383002,
+      "physicalDistanceMeters": 44978.49545383002,
+      "sourceDistanceMeters": 44978.49545383002,
+      "mapScale": 1,
+      "coordinateUnits": "source metres",
+      "status": "ready",
+      "attemptsThisLeg": 0,
+      "reason": ""
+    },
+    "history": {
+      "version": 1,
+      "choices": {},
+      "films": {},
+      "epilogue": "unseen"
+    }
+  },
+  "flight": {
+    "tick": 1,
+    "frames": 2,
+    "callbacks": 2,
+    "frozen": false,
+    "story": {
+      "phase": "idle",
+      "mission": null,
+      "index": 0,
+      "choice": null,
+      "still": null,
+      "film": {
+        "active": false,
+        "failed": false,
+        "paused": true,
+        "muted": false,
+        "volume": 1,
+        "time": 0,
+        "duration": null,
+        "readyState": 0,
+        "source": null,
+        "captions": true
+      },
+      "filmPending": null,
+      "history": {
+        "version": 1,
+        "choices": {
+          "d1-father": "ask"
+        },
+        "films": {},
+        "epilogue": "unseen"
+      }
+    },
+    "film": {
+      "active": false,
+      "failed": false,
+      "paused": true,
+      "muted": false,
+      "volume": 1,
+      "time": 0,
+      "duration": null,
+      "readyState": 0,
+      "source": null,
+      "captions": false
+    },
+    "running": true,
+    "campaign": {
+      "version": 1,
+      "day": 1,
+      "leg": 0,
+      "status": "active",
+      "attempts": 1,
+      "attemptsThisLeg": 1,
+      "retries": 0,
+      "completed": [],
+      "attempt": {
+        "missionId": "letters-1",
+        "aircraft": "prop",
+        "initialized": true,
+        "departed": false,
+        "visited": [],
+        "last": {
+          "x": 3.515843189916268e-7,
+          "y": 10.02294658741057,
+          "z": 462.5000015902193,
+          "speed": 0.0000010333941547438915,
+          "time": 0.016666666666666666,
+          "dist": 0.0000016279756078465824,
+          "phase": "parked",
+          "landings": 0,
+          "crashes": 0
+        },
+        "startTime": 0,
+        "distance": 0,
+        "airborneTime": 0,
+        "touchdown": null,
+        "brakingSeen": false,
+        "baselineLandings": 0,
+        "baselineCrashes": 0
+      },
+      "reason": "",
+      "resumeNotice": ""
+    },
+    "mission": {
+      "id": "letters-1",
+      "day": 1,
+      "totalDays": 7,
+      "leg": 0,
+      "legNumber": 1,
+      "legCount": 1,
+      "title": "A letter with no stamp",
+      "note": "Ingrid · operations manager",
+      "story": "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid offers Trygve temporary work carrying spare parts and island post. She checks the manifest and leaves tomorrow’s line blank.",
+      "briefing": "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid offers Trygve temporary work carrying spare parts and island post. She checks the manifest and leaves tomorrow’s line blank.",
+      "arrival": "Marta calls from the quay. Anders got his letter. Ingrid puts your name in pencil on tomorrow’s roster.",
+      "handoverWho": "Ingrid",
+      "handoverLine": "Post signed for. I’ve put you down for tomorrow. In pencil.",
+      "dispatcher": "Ingrid",
+      "dispatch": "“Eight parcels. One letter. One aircraft. I expect all three back in the records.”",
+      "decision": "Direct to Leknes, or log the optional Kabelvåg checkpoint if visibility allows. Both count.",
+      "routeOutcome": "",
+      "memory": "",
+      "cargo": "Island post and small parcels",
+      "departure": "airport",
+      "destination": "leknes",
+      "fromId": "airport",
+      "toId": "leknes",
+      "fromName": "Svolvær Airport (ENSH)",
+      "toName": "Leknes Airport (ENLK)",
+      "from": {
+        "id": "airport",
+        "icao": "ENSH",
+        "name": "Svolvær Airport (ENSH)",
+        "x": 0,
+        "z": 0
+      },
+      "to": {
+        "id": "leknes",
+        "icao": "ENLK",
+        "name": "Leknes Airport (ENLK)",
+        "x": -40834.08626009946,
+        "z": 18858.484896538335
+      },
+      "aircraft": "prop",
+      "recommendedAircraft": "prop",
+      "allowedAircraft": [
+        "prop",
+        "jet"
+      ],
+      "weather": "maritime",
+      "light": "golden",
+      "waypoints": [
+        {
+          "id": "beacon-2",
+          "index": 2,
+          "name": "Kabelvåg",
+          "x": -6951.993529177928,
+          "z": 5235.097549336223,
+          "y": 240,
+          "radius": 1500,
+          "vertical": 650,
+          "minClearance": 125,
+          "required": false
+        }
+      ],
+      "distance": 44978.49545383002,
+      "physicalDistanceMeters": 44978.49545383002,
+      "sourceDistanceMeters": 44978.49545383002,
+      "mapScale": 1,
+      "coordinateUnits": "source metres",
+      "status": "active",
+      "attemptsThisLeg": 1,
+      "reason": ""
+    },
+    "history": {
+      "version": 1,
+      "choices": {
+        "d1-father": "ask"
+      },
+      "films": {},
+      "epilogue": "unseen"
+    }
+  },
+  "pass": true
+}
