@@ -20,18 +20,20 @@ const obstacleTop=scenery.userData.obstacleTop,surfaceHeight=(x,z)=>terrain.heig
 const {forestCandidates,makeLofotenForest}=await import('../source-v19/lofoten-forest.js');
 const {buckets,totals}=forestCandidates({obstacleTop});assert(totals.trees>50000);
 const records=[...buckets.values()].flatMap(b=>[b.birch,b.spruce]).filter(x=>x.length);let exact=0;
-const store=createForestTransformStore(T,{lazy:false}),p=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3(),m=new T.Matrix4(),axis=new T.Vector3(0,1,0);
+const compact=createForestTransformStore(T,{lazy:true}),store=createForestTransformStore(T,{lazy:false}),p=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3(),m=new T.Matrix4(),axis=new T.Vector3(0,1,0);
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength);
 for(const trees of records){
  const c={trees,heights:store.heightsFor(trees),matrices:null,colors:null,plans:[]};store.ensure(c);
- const oldM=new Float32Array(trees.length*16),oldC=new Float32Array(trees.length*3);
+ const oldM=new Float32Array(trees.length*16),oldC=new Float32Array(trees.length*3),cm=new Float32Array(oldM.length),cc=new Float32Array(oldC.length),ids=Array.from({length:trees.length},(_,i)=>i),packed={trees,heights:compact.heightsFor(trees),basis:compact.basisFor(trees)};
  for(let i=0;i<trees.length;i++){const t=trees[i];p.set(t.x,t.y-.10,t.z);q.setFromAxisAngle(axis,t.a);s.set(t.w,t.h,t.w);m.compose(p,q,s);oldM.set(m.elements,i*16);oldC.set([t.shade,t.shade,t.shade*.95],i*3);}
- assert.equal(Buffer.compare(bytes(oldM),bytes(c.matrices)),0);assert.equal(Buffer.compare(bytes(oldC),bytes(c.colors)),0);
+ assert.equal(Buffer.compare(bytes(oldM),bytes(c.matrices)),0);assert.equal(Buffer.compare(bytes(oldC),bytes(c.colors)),0);compact.writeSelection(packed,ids,cm,cc);assert.equal(Buffer.compare(bytes(oldM),bytes(cm)),0);assert.equal(Buffer.compare(bytes(oldC),bytes(cc)),0);
  // Compare actual aligned-height Float32 translation and re-materialization.
- for(let i=0;i<trees.length;i++){const t=trees[i],y=surfaceHeight(t.x,t.z)-.10;oldM[i*16+13]=y;c.heights[i]=y;}
- store.dispose();store.ensure(c);assert.equal(Buffer.compare(bytes(oldM),bytes(c.matrices)),0);assert.equal(Buffer.compare(bytes(oldC),bytes(c.colors)),0);exact+=trees.length;store.dispose();
+ for(let i=0;i<trees.length;i++){const t=trees[i],y=surfaceHeight(t.x,t.z)-.10;oldM[i*16+13]=y;c.heights[i]=y;packed.heights[i]=y;}
+ store.dispose();store.ensure(c);assert.equal(Buffer.compare(bytes(oldM),bytes(c.matrices)),0);assert.equal(Buffer.compare(bytes(oldC),bytes(c.colors)),0);compact.writeSelection(packed,ids,cm,cc);assert.equal(Buffer.compare(bytes(oldM),bytes(cm)),0);assert.equal(Buffer.compare(bytes(oldC),bytes(cc)),0);exact+=trees.length;store.dispose();
 }
 assert.equal(exact,totals.trees);
+// Exact signed-zero/axis corner proof for pure yaw matrices.
+const angles=[0,Math.PI/2,Math.PI,Math.PI*1.5,Math.PI*2],cornerTrees=angles.map(a=>({x:-0,y:1,z:0,h:4.4,w:3.2,a,shade:.91}));const corner={trees:cornerTrees,heights:compact.heightsFor(cornerTrees),basis:compact.basisFor(cornerTrees)},cornerM=new Float32Array(angles.length*16),cornerC=new Float32Array(angles.length*3);compact.writeSelection(corner,[0,1,2,3,4],cornerM,cornerC);for(let i=0;i<angles.length;i++){const t=cornerTrees[i];p.set(t.x,t.y-.1,t.z);q.setFromAxisAngle(axis,t.a);s.set(t.w,t.h,t.w);m.compose(p,q,s);assert.equal(Buffer.compare(bytes(cornerM.subarray(i*16,i*16+16)),bytes(Float32Array.from(m.elements))),0);}
 function build(mode){globalThis.location={search:'?forestTransforms='+mode};const started=performance.now(),g=makeLofotenForest({obstacleTop,surfaceHeight});return {g,ms:performance.now()-started};}
 const eager=build('off'),lazy=build('on');assert.equal(eager.g.userData.totals.trees,totals.trees);assert.equal(lazy.g.userData.totals.trees,totals.trees);
 const cleanStats=s=>{const {transforms,rootBuildMs,alignmentMs,...r}=s;return r;};
