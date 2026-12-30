@@ -1,6 +1,6 @@
 {
-  "candidate": "8a24e4723d80943d7e4a29fe0c3e0cfb73825c4f",
-  "sourceBlob": "5292867caea6a3ebec091d20d1bf3ab55ad01202",
+  "candidate": "68e27647241318ba7efeca79b8fd54a8e9c5789f",
+  "sourceBlob": "06fd18e586de4416d9934aa7ad5cf3c534ae1b08",
   "scope": "Chart only, no world overlays, no physics or GPU passes.",
   "desktopAndMobile": "Actual Chromium 2D browser fixture using exact coastline asset verified SHA256, production chart code and previous chart CSS, actual modeled Leknes geometry, approach scenario ownship x=-42000,z=21500, heading=.6828744976507919. This is a fixed fixture, not a flown mission.",
   "layouts": [
@@ -75,17 +75,34 @@
     "orientationPersistence": true
   },
   "cpu": {
-    "cases": 24,
+    "cases": 72,
     "thresholdWorldCoordinateParity": true,
     "actualAirfieldGeometry": true,
     "angleWrap": true,
     "rotationInvariant": true,
-    "nauticalMileDistance": true
+    "nauticalMileDistance": true,
+    "exactPhysicalRunwayEndpoints": true,
+    "exactProjectedPhysicalRunwayLength": true,
+    "canvasCssWidths": [
+      192,
+      180,
+      133,
+      98,
+      138
+    ],
+    "rotations": [
+      0,
+      90,
+      180,
+      -90,
+      179.994,
+      -179.994
+    ]
   },
   "limitations": [
     "Daylight runway rendering remains difficult at far range; chart gives correct navigation data, not a visibility guarantee.",
     "No physical phone tested; emulated browser layouts.",
     "Bearing uses relative world direction and true heading if native supplied (non-native inherited heading correction); suitable for game, not official real-world flight nav."
   ],
-  "libraryImage": "libfile_0627c8da0b4481918aaf5b59631f4e45"
+  "correction": "Independent review rejected previous doubled runway line. This candidate draws exact modeled endpoints directly; no proportional threshold-derived axis scaling. Re-ran all four layouts on final candidate with nav duplicate-text guard. Old image superseded; corrected screenshots captured, Library collage pending reconnect."
 }
