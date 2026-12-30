@@ -1,0 +1,331 @@
+{
+  "kind": "candidate",
+  "run": 0,
+  "errors": [],
+  "pass": true,
+  "defaultTrialHidden": true,
+  "exactCandidate": "2e99b2b9cb3b9cee14a81e5c75bafdf283b969f4",
+  "stage": {
+    "menu": {
+      "time": 12860.599999999627,
+      "sha": "276632cb804d920c1402bcefcdd2b7ca8edd08c368590a7f8d60ffa2eb0d97e9",
+      "snapshot": {
+        "tick": 0,
+        "paused": true,
+        "running": false,
+        "frozen": true,
+        "frames": 0,
+        "callbacks": 0,
+        "fdm": "ac07-jsbsim",
+        "mission": "letters-1",
+        "runtime": {
+          "nativeCreated": 1,
+          "nativeDisposed": 1,
+          "nativeLive": 0
+        },
+        "phase": "parked",
+        "pose": [
+          -8.79509798323852e-11,
+          10.02294593678713,
+          462.50000000068127,
+          6.788971699742617e-08,
+          0.19024088846738182,
+          -1.766595126197601e-17,
+          0
+        ],
+        "camera": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.2800000103176057,
+            11.440018761974866,
+            462.6506804651942
+          ]
+        },
+        "openingFilm": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "story": {
+          "phase": "idle",
+          "mission": null,
+          "index": 0,
+          "choice": null,
+          "still": null,
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": true
+          },
+          "filmPending": null,
+          "history": {
+            "version": 1,
+            "choices": {},
+            "films": {},
+            "epilogue": "unseen"
+          }
+        }
+      }
+    },
+    "film": {
+      "actualVideo": {
+        "ready": 4,
+        "muted": false,
+        "volume": 1,
+        "paused": false,
+        "currentTime": 0.323306
+      },
+      "time": 14812.899999999907,
+      "durationFromClick": 290.70000000018626,
+      "snapshot": {
+        "tick": 0,
+        "paused": true,
+        "running": false,
+        "frozen": true,
+        "frames": 0,
+        "callbacks": 0,
+        "fdm": "ac07-jsbsim",
+        "mission": "letters-1",
+        "runtime": {
+          "nativeCreated": 1,
+          "nativeDisposed": 1,
+          "nativeLive": 0
+        },
+        "phase": "parked",
+        "pose": [
+          -8.79509798323852e-11,
+          10.02294593678713,
+          462.50000000068127,
+          6.788971699742617e-08,
+          0.19024088846738182,
+          -1.766595126197601e-17,
+          0
+        ],
+        "camera": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.2800000103176057,
+            11.440018761974866,
+            462.6506804651942
+          ]
+        },
+        "openingFilm": {
+          "active": true,
+          "failed": false,
+          "paused": false,
+          "muted": false,
+          "volume": 1,
+          "time": 0.107755,
+          "duration": 20,
+          "readyState": 4,
+          "source": "http://127.0.0.1:18763/cinematics/day1-aa44d865.mp4",
+          "captions": false
+        },
+        "story": {
+          "phase": "idle",
+          "mission": null,
+          "index": 0,
+          "choice": null,
+          "still": null,
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": true
+          },
+          "filmPending": null,
+          "history": {
+            "version": 1,
+            "choices": {},
+            "films": {},
+            "epilogue": "unseen"
+          }
+        }
+      }
+    },
+    "flight": {
+      "time": 15735.599999999627,
+      "durationFromLastBriefingTap": 452.6999999997206,
+      "snapshot": {
+        "tick": 13,
+        "paused": false,
+        "running": true,
+        "frozen": false,
+        "frames": 4,
+        "callbacks": 4,
+        "fdm": "ac07-jsbsim",
+        "mission": "letters-1",
+        "runtime": {
+          "nativeCreated": 2,
+          "nativeDisposed": 1,
+          "nativeLive": 1
+        },
+        "phase": "parked",
+        "pose": [
+          0.00578975161516837,
+          9.912213023516536,
+          462.451283192449,
+          -4.697809307500297e-05,
+          0.1892394770586899,
+          -0.0026117197395372953,
+          0.21666666666666665
+        ],
+        "camera": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.27198261147916725,
+            11.338286893770508,
+            462.60877061664024
+          ]
+        },
+        "openingFilm": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "story": {
+          "phase": "idle",
+          "mission": null,
+          "index": 0,
+          "choice": null,
+          "still": null,
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": true
+          },
+          "filmPending": null,
+          "history": {
+            "version": 1,
+            "choices": {
+              "d1-father": "ask"
+            },
+            "films": {},
+            "epilogue": "unseen"
+          }
+        }
+      }
+    },
+    "return": {
+      "snapshot": {
+        "tick": 18,
+        "paused": true,
+        "running": false,
+        "frozen": true,
+        "frames": 8,
+        "callbacks": 16,
+        "fdm": "ac07-jsbsim",
+        "mission": "letters-1",
+        "runtime": {
+          "nativeCreated": 2,
+          "nativeDisposed": 2,
+          "nativeLive": 0
+        },
+        "phase": "parked",
+        "pose": [
+          0.008813729938893289,
+          9.879465073513986,
+          462.406308085139,
+          0.00037426433554746733,
+          0.18798610524975573,
+          -0.005497644200087058,
+          0.3
+        ],
+        "camera": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.26343070870167606,
+            11.298365180570904,
+            462.55397477678997
+          ]
+        },
+        "openingFilm": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "story": {
+          "phase": "idle",
+          "mission": null,
+          "index": 0,
+          "choice": null,
+          "still": null,
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": true
+          },
+          "filmPending": null,
+          "history": {
+            "version": 1,
+            "choices": {
+              "d1-father": "ask"
+            },
+            "films": {},
+            "epilogue": "unseen"
+          }
+        }
+      }
+    }
+  }
+}
