@@ -322,7 +322,70 @@ for(let side of[-1,1]){
 }
 merge(control);
 group.add(control);
-let needles=[];function gauge(x,y,r,label){let z=-.915;mesh(new T.TorusGeometry(r,.011,8,40),trim,[x,y,z]);mesh(new T.CircleGeometry(r-.008,40),black,[x,y,z+.002]);let c=document.createElement('canvas');c.width=c.height=192;let d=c.getContext('2d');d.scale(1.5,1.5);d.fillStyle='#e8e2cf';d.strokeStyle='#ddddc9';d.lineWidth=1.5;d.textAlign='center';d.font='bold 11px Arial';d.fillText(label==='ALT'?'ALT kft':label,64,89);for(let j=0;j<=12;j++){let a=-Math.PI*.75+j/12*Math.PI*1.5,sx=64+Math.sin(a)*49,sy=64-Math.cos(a)*49,rr=j%2===0?40:44;d.beginPath();d.moveTo(sx,sy);d.lineTo(64+Math.sin(a)*rr,64-Math.cos(a)*rr);d.stroke();if(j%3===0){d.font='bold 9px Arial';let value=label==='KTS'?Math.round(j/12*220):label==='ALT'?Math.round(j/12*20):[-5,-2.5,0,2.5,5][j/3];d.fillText(String(value),64+Math.sin(a)*32,67-Math.cos(a)*32)}}if(label==='KTS'){d.strokeStyle='#638874';d.lineWidth=3;d.beginPath();d.arc(64,64,49,-Math.PI*.56,Math.PI*.16);d.stroke()}let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;mesh(new T.PlaneGeometry(r*1.91,r*1.91),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}),[x,y,z+.006]);let needle=new T.Group();needle.position.set(x,y,z+.010);group.add(needle);let tip=new T.Mesh(new T.BoxGeometry(.009,r*.72,.006),cream);tip.position.y=r*.30;needle.add(tip);needles.push(needle)}
-gauge(-.30,.83,.102,'KTS');gauge(0,.83,.102,'ALT');gauge(.30,.83,.102,'V/S');
- // Thin instrument captions sharing one generated canvas, with placard and status labels.
- const cap=document.createElement('canvas');cap.width=512;cap.height=64;const tx=cap.getContext('2d');tx.textAlign='center';tx.fillStyle='#d9d9c9';tx.font='bold 22px monospace';tx.fillText('AC-07  •  FLIGHT SYSTEMS',256,23);tx.font='15px monospace';tx.fillStyle='#92a1a4';tx.fillText('AIR SPEED         ALTITUDE        VERTICAL SPEED',256,52);const ct=new T.CanvasTexture(cap);ct.colorSpace=T.SRGBColorSpace;mesh(new T.PlaneGeometry(.78,.087),new T.MeshBasicMaterial({map:ct,transparent:true,depthWrite:false}),[0,.961,-.903]);let c=document.createElement('canvas');c.width=512;c.height=108;let d=c.getContext('2d'),tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;mesh(new T.PlaneGeometry(.74,.145),new T.MeshBasicMaterial({map:tex}),[0,.59,-.895]);let last='';function update(f,dt){updateRotor(rotor,f,dt);control.rotation.z=(f.controlRoll||0)*.19;control.rotation.x=(f.controlPitch||0)*.12;control.position.y=Math.sin((f.propPhase||0)*2)*.00085*clamp((f.rpm||0)/1000,0,1);const m=f.instrumentReadout||{speedKind:'TAS',speedKnots:f.speed*1.943844,altitudeFeet:f.y*3.28084,verticalFpm:f.vertical*196.8504,headingDeg:(f.heading*180/Math.PI+12.47+360)%360};needles[0].rotation.z=analogNeedle(m.speedKnots,0,220);needles[1].rotation.z=analogNeedle(m.altitudeFeet,0,20000);needles[2].rotation.z=analogNeedle(m.verticalFpm,-5000,5000);let a=[Math.round(m.speedKnots),Math.round(m.altitudeFeet),Math.round(m.headingDeg)%360],str=m.speedKind+'|'+a.join('|');if(str===last)return;last=str;d.fillStyle='#122a2b';d.fillRect(0,0,512,108);d.font='600 20px monospace';d.fillStyle='#a8c7b8';[m.speedKind+' KT','ALT FT','HDG'].forEach((x,i)=>d.fillText(x,[23,177,377][i],29));d.font='bold 39px monospace';d.fillStyle='#f0e1a1';a.forEach((x,i)=>d.fillText(String(x),[23,177,377][i],78));tex.needsUpdate=true}merge(group);return{group,update}}
+// Recessed instrument wells. The airspeed needle remains on IAS even
+// during a takeoff roll when the digital speed window reports ground speed.
+const needles=[];
+function gauge(x,name,marks){
+ const r=.104,y=.814,z=-.903;
+ mesh(new T.TorusGeometry(r,.012,8,48),bez,[x,y,z-.009]);
+ mesh(new T.TorusGeometry(r-.003,.003,6,48),trim,[x,y,z]);
+ const c=document.createElement('canvas');c.width=c.height=256;
+ const d=c.getContext('2d');d.scale(2,2);d.translate(64,64);
+ const grad=d.createLinearGradient(0,-62,0,62);grad.addColorStop(0,'#1e313c');grad.addColorStop(1,'#060e14');
+ d.fillStyle=grad;d.fillRect(-64,-64,128,128);
+ d.textAlign='center';d.textBaseline='middle';d.font='bold 12px Arial';
+ for(let j=0;j<=20;j++){
+  const a=analogNeedle(j,0,20),sx=-Math.sin(a),sy=-Math.cos(a);
+  d.strokeStyle=j%5?'#a0b9c6':'#fff6da';d.lineWidth=j%5?1.6:3;
+  d.beginPath();d.moveTo(57*sx,57*sy);d.lineTo((j%5?52:46)*sx,(j%5?52:46)*sy);d.stroke();
+  if(j%5===0){d.fillStyle='#f4f6ed';d.fillText(marks[j/5],34*sx,34*sy);}
+ }
+ d.fillStyle='#91e3ed';d.font='bold 12px monospace';d.fillText(name,0,42);
+ const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;
+ mesh(new T.CircleGeometry(.099,48),new T.MeshBasicMaterial({map}),[x,y,z+.001]);
+ const needle=new T.Group();needle.position.set(x,y,z+.006);group.add(needle);
+ const tip=new T.Mesh(new T.BoxGeometry(.0068,.095,.003),cream);
+ tip.position.y=.035;needle.add(tip);needles.push(needle);
+ mesh(new T.CircleGeometry(.012,18),trim,[x,y,z+.011]);
+ mesh(new T.CircleGeometry(.007,18),black,[x,y,z+.012]);
+}
+gauge(-.295,'IAS',[0,55,110,165,220]);gauge(0,'KFT',[0,5,10,15,20]);gauge(.295,'VSI',[-5,-2.5,0,2.5,5]);
+// Three-position flap selector and continuous throttle follower, driven by
+// the same commanded detent and throttle values as the touch/keyboard controls.
+const switches=[];
+for(const x of [-.1475,.1475]){
+ mesh(new T.BoxGeometry(.044,.114,.012),bez,[x,.812,-.904]);
+ mesh(new T.BoxGeometry(.014,.093,.004),black,[x,.812,-.895]);
+ for(const y of [.775,.812,.849])mesh(new T.BoxGeometry(.009,.003,.002),cream,[x-.015,y,-.894]);
+ const lever=new T.Group();group.add(lever);lever.position.set(x,.812,-.884);
+ const grip=new T.Mesh(new T.BoxGeometry(.036,.015,.022),x<0?trim:cream);
+ lever.add(grip);switches.push(lever);
+}
+const c=document.createElement('canvas');c.width=768;c.height=160;
+const d=c.getContext('2d'),tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;
+mesh(new T.PlaneGeometry(.74,.145),new T.MeshBasicMaterial({map:tex}),[0,.59,-.895]);
+const cap=document.createElement('canvas');cap.width=1024;cap.height=64;
+const tx=cap.getContext('2d');tx.textAlign='center';tx.fillStyle='#c5d8d8';tx.font='bold 26px monospace';
+['KT','PWR','ALT ×1000','FLAP','FPM ×1000'].forEach((t,i)=>tx.fillText(t,176+i*168,40));
+const ct=new T.CanvasTexture(cap);ct.colorSpace=T.SRGBColorSpace;
+mesh(new T.PlaneGeometry(.901,.058),new T.MeshBasicMaterial({map:ct,transparent:true,depthWrite:false}),[0,.956,-.903]);
+let last='';
+function update(f,dt){
+ updateRotor(rotor,f,dt);control.rotation.z=(f.controlRoll||0)*.19;control.rotation.x=(f.controlPitch||0)*.12;
+ control.position.y=Math.sin((f.propPhase||0)*2)*.00085*clamp((f.rpm||0)/1000,0,1);
+ const m=f.instrumentReadout||{speedKind:'TAS',speedKnots:f.speed*1.943844,altitudeFeet:f.y*3.28084,verticalFpm:f.vertical*196.8504,headingDeg:(f.heading*180/Math.PI+12.47+360)%360};
+ needles[0].rotation.z=analogNeedle(m.iasKnots??m.speedKnots,0,220);
+ needles[1].rotation.z=analogNeedle(m.altitudeFeet,0,20000);
+ needles[2].rotation.z=analogNeedle(m.verticalFpm,-5000,5000);
+ switches[0].position.y=.775+.074*clamp(f.throttle??0,0,1);
+ switches[1].position.y=.849-.074*clamp(f.flapTarget??f.flaps??0,0,1);
+ const values=[Math.round(m.speedKnots),Math.round(m.altitudeFeet),String(Math.round(m.headingDeg)%360).padStart(3,'0'),Math.round(m.verticalFpm/10)*10];
+ const str=m.speedKind+'|'+values.join('|');if(str===last)return;last=str;
+ d.fillStyle='#081920';d.fillRect(0,0,768,160);d.textAlign='center';
+ [m.speedKind+' KT','ALT FT','HDG','V/S FPM'].forEach((label,i)=>{
+  const x=[82,276,467,655][i];d.font='bold 29px monospace';d.fillStyle='#8dd4e0';d.fillText(label,x,46);
+  d.font='bold 63px monospace';d.fillStyle=i===2?'#ffdc93':'#f2f6e8';d.fillText(String(values[i]),x,123,i===0?148:186);
+ });
+ tex.needsUpdate=true;
+}
+merge(group);return{group,update}}
