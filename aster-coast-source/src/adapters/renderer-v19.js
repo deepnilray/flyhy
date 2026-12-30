@@ -33,13 +33,13 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  let lastDrawTime=null;
  const coast=installCoastalRenderContract(view,coastData,terrain);
  // QA-only actual renderer fixture; never merge this hook to production.
- const geoQA=new URLSearchParams(location.search).get('qaGeoMemory')==='1';
+ const geoQA=new URLSearchParams(location.search).get('qaGeoMemory')==='1';let geoActive=false;
  if(geoQA){
   let qaPose={...state};
   const gl=()=>view.renderer.getContext(),info=()=>({camera:{matrix:view.camera.matrixWorld.toArray(),projection:view.camera.projectionMatrix.toArray()},pose:[qaPose.x,qaPose.y,qaPose.z,qaPose.heading,qaPose.pitch],detail:view.detail,light:view.settings.light,scenery:{visible:view.coastalScenery.userData.visibleSectors,triangles:view.coastalScenery.userData.candidateTriangles,backing:view.coastalScenery.userData.geoBacking?{...view.coastalScenery.userData.geoBacking}:null},render:{calls:view.renderer.info.render.calls,triangles:view.renderer.info.render.triangles},memory:{...view.renderer.info.memory},terrain:{built:view.terrain.built,morphed:view.terrain.morphed,tiles:view.terrain.map.size,pending:view.terrain.pending.length,job:!!view.terrain.job,morphs:view.terrain.morphs.size},size:[canvas.width,canvas.height]});
   globalThis.__qaGeoMemory={
    fixedPose({east,north,altitude=120,heading=0,pitch=-.12,light='day'}){
-    const {x,z}=toWorld(east,north);view.applySettings({...view.settings,light});
+    geoActive=true;const {x,z}=toWorld(east,north);view.applySettings({...view.settings,light});
     qaPose={...state,x,z,y:terrain.rawHeight(x,z)+altitude,heading,pitch,roll:0,cam:'chase',zoom:1,phase:'airborne',groundScene:null,photoMode:false};
     return {x,z,y:qaPose.y,east,north,heading,pitch,light};
    },
@@ -64,7 +64,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  return Object.freeze({
   name:'V19 editable Three.js renderer + V48 authoritative terrain binding',
   prepareAircraft:name=>view.ensureAircraft(name),
-  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();if(geoQA)return;coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
+  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();if(geoActive)return;coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
    if(quality){if(dt<=0||document.hidden){quality.reset();lastDrawTime=null;}else{if(lastDrawTime!==null){const next=quality.observe(before-lastDrawTime,performance.now()-before);if(next)view.setQuality(next);}lastDrawTime=before;}}},
   warmDeparture:options=>warmDepartureTerrain({terrain:view.terrain,step:()=>view.warmTerrainIdle(.016),...options}),
   groundAnimated:!view.software,
