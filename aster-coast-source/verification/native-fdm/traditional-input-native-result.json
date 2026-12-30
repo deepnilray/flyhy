@@ -1,0 +1,536 @@
+{
+  "directAnalogExact": [
+    {
+      "model": "native",
+      "weather": "clear",
+      "ticks": 600
+    },
+    {
+      "model": "native",
+      "weather": "maritime",
+      "ticks": 600
+    },
+    {
+      "model": "custom",
+      "weather": "clear",
+      "ticks": 600
+    },
+    {
+      "model": "custom",
+      "weather": "maritime",
+      "ticks": 600
+    }
+  ],
+  "keyboardTapResponse": [
+    {
+      "model": "native",
+      "field": "pitch",
+      "sign": -1,
+      "instant": {
+        "commands": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "deltaPitch": -0.031665268465943044,
+        "deltaRoll": -0.000006233190789736042,
+        "deltaHeading": 0.00008639968989658899
+      },
+      "traditional": {
+        "commands": [
+          -0.022500000000000003,
+          -0.045000000000000005,
+          -0.0675,
+          -0.09000000000000001,
+          -0.11250000000000002,
+          -0.135
+        ],
+        "deltaPitch": -0.014225624293221174,
+        "deltaRoll": -0.0000027944414929040468,
+        "deltaHeading": 0.00003842085246881413
+      }
+    },
+    {
+      "model": "native",
+      "field": "pitch",
+      "sign": 1,
+      "instant": {
+        "commands": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "deltaPitch": 0.03175161714108951,
+        "deltaRoll": 0.0000063460599165870675,
+        "deltaHeading": -0.00008808219371780804
+      },
+      "traditional": {
+        "commands": [
+          0.022500000000000003,
+          0.045000000000000005,
+          0.0675,
+          0.09000000000000001,
+          0.11250000000000002,
+          0.135
+        ],
+        "deltaPitch": 0.014311974318783446,
+        "deltaRoll": 0.0000028662188380995028,
+        "deltaHeading": -0.000040095546374401765
+      }
+    },
+    {
+      "model": "native",
+      "field": "roll",
+      "sign": -1,
+      "instant": {
+        "commands": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "deltaPitch": 0.00004311124438442876,
+        "deltaRoll": 0.06284092242653659,
+        "deltaHeading": -0.000003255832380442082
+      },
+      "traditional": {
+        "commands": [
+          -0.022500000000000003,
+          -0.045000000000000005,
+          -0.0675,
+          -0.09000000000000001,
+          -0.11250000000000002,
+          -0.135
+        ],
+        "deltaPitch": 0.0000431467259829484,
+        "deltaRoll": 0.02827843229670467,
+        "deltaHeading": -0.0000019339157276806492
+      }
+    },
+    {
+      "model": "native",
+      "field": "roll",
+      "sign": 1,
+      "instant": {
+        "commands": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "deltaPitch": 0.000043236595348795305,
+        "deltaRoll": -0.06284086108004901,
+        "deltaHeading": 0.0000014107577635680058
+      },
+      "traditional": {
+        "commands": [
+          0.022500000000000003,
+          0.045000000000000005,
+          0.0675,
+          0.09000000000000001,
+          0.11250000000000002,
+          0.135
+        ],
+        "deltaPitch": 0.000043203134048946124,
+        "deltaRoll": -0.02827837095712745,
+        "deltaHeading": 8.988178829834779e-8
+      }
+    },
+    {
+      "model": "native",
+      "field": "rudder",
+      "sign": -1,
+      "instant": {
+        "commands": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "deltaPitch": -0.00009929898782599622,
+        "deltaRoll": 0.0024066502900528365,
+        "deltaHeading": -0.03346908401056071
+      },
+      "traditional": {
+        "commands": [
+          -0.03,
+          -0.06,
+          -0.09,
+          -0.12,
+          -0.15,
+          -0.18
+        ],
+        "deltaPitch": -0.00004214119669918064,
+        "deltaRoll": 0.0014440097853026467,
+        "deltaHeading": -0.020081769104813494
+      }
+    },
+    {
+      "model": "native",
+      "field": "rudder",
+      "sign": 1,
+      "instant": {
+        "commands": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "deltaPitch": 0.00018424832436549624,
+        "deltaRoll": -0.0024066496701242207,
+        "deltaHeading": 0.033466909907383935
+      },
+      "traditional": {
+        "commands": [
+          0.03,
+          0.06,
+          0.09,
+          0.12,
+          0.15,
+          0.18
+        ],
+        "deltaPitch": 0.00012798719487734005,
+        "deltaRoll": -0.0014439703041477876,
+        "deltaHeading": 0.0200800143518938
+      }
+    },
+    {
+      "model": "custom",
+      "field": "pitch",
+      "sign": -1,
+      "instant": {
+        "commands": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "deltaPitch": -0.25627796370083605,
+        "deltaRoll": -3.975693351829396e-16,
+        "deltaHeading": 1.2722218725854067e-14
+      },
+      "traditional": {
+        "commands": [
+          -0.022500000000000003,
+          -0.045000000000000005,
+          -0.0675,
+          -0.09000000000000001,
+          -0.11250000000000002,
+          -0.135
+        ],
+        "deltaPitch": -0.011803992046464441,
+        "deltaRoll": 0,
+        "deltaHeading": 0
+      }
+    },
+    {
+      "model": "custom",
+      "field": "pitch",
+      "sign": 1,
+      "instant": {
+        "commands": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "deltaPitch": 0.256275984880733,
+        "deltaRoll": 5.963540027744094e-16,
+        "deltaHeading": -1.2722218725854067e-14
+      },
+      "traditional": {
+        "commands": [
+          0.022500000000000003,
+          0.045000000000000005,
+          0.0675,
+          0.09000000000000001,
+          0.11250000000000002,
+          0.135
+        ],
+        "deltaPitch": 0.011803987782877416,
+        "deltaRoll": 2.981770013872047e-16,
+        "deltaHeading": 0
+      }
+    },
+    {
+      "model": "custom",
+      "field": "roll",
+      "sign": -1,
+      "instant": {
+        "commands": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "deltaPitch": -5.12545449051784e-7,
+        "deltaRoll": 0.4849822892791865,
+        "deltaHeading": -0.00013351389282176374
+      },
+      "traditional": {
+        "commands": [
+          -0.022500000000000003,
+          -0.045000000000000005,
+          -0.0675,
+          -0.09000000000000001,
+          -0.11250000000000002,
+          -0.135
+        ],
+        "deltaPitch": -8.232144204624956e-10,
+        "deltaRoll": 0.022622093025786022,
+        "deltaHeading": -0.0000047151868949323235
+      }
+    },
+    {
+      "model": "custom",
+      "field": "roll",
+      "sign": 1,
+      "instant": {
+        "commands": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "deltaPitch": -5.125454494493534e-7,
+        "deltaRoll": -0.4849822892791877,
+        "deltaHeading": 0.00013351389284720818
+      },
+      "traditional": {
+        "commands": [
+          0.022500000000000003,
+          0.045000000000000005,
+          0.0675,
+          0.09000000000000001,
+          0.11250000000000002,
+          0.135
+        ],
+        "deltaPitch": -8.232150168164983e-10,
+        "deltaRoll": -0.022622093025786914,
+        "deltaHeading": 0.0000047151869203767604
+      }
+    },
+    {
+      "model": "custom",
+      "field": "rudder",
+      "sign": -1,
+      "instant": {
+        "commands": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "deltaPitch": -0.000014579965846004987,
+        "deltaRoll": 0.006327276161159924,
+        "deltaHeading": -0.2687865798049454
+      },
+      "traditional": {
+        "commands": [
+          -0.03,
+          -0.06,
+          -0.09,
+          -0.12,
+          -0.15,
+          -0.18
+        ],
+        "deltaPitch": -5.450465350693657e-8,
+        "deltaRoll": 0.00038204471413949694,
+        "deltaHeading": -0.01653133119051974
+      }
+    },
+    {
+      "model": "custom",
+      "field": "rudder",
+      "sign": 1,
+      "instant": {
+        "commands": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "deltaPitch": -0.00001457996584660134,
+        "deltaRoll": -0.0063272761611602715,
+        "deltaHeading": 0.2687865798049454
+      },
+      "traditional": {
+        "commands": [
+          0.03,
+          0.06,
+          0.09,
+          0.12,
+          0.15,
+          0.18
+        ],
+        "deltaPitch": -5.4504653308151906e-8,
+        "deltaRoll": -0.00038204471413969573,
+        "deltaHeading": 0.01653133119051974
+      }
+    }
+  ],
+  "manualQAKeyboard": [
+    {
+      "model": "native",
+      "departure": "airport",
+      "weather": "clear",
+      "air": {
+        "time": 29.199999999999623,
+        "cross": -1.3778199955417065,
+        "ias": 82.44141327748193
+      },
+      "maxGround": 1.3778199955417065,
+      "final": {
+        "phase": "airborne",
+        "crashes": 0,
+        "agl": 26.863510796874763,
+        "cross": -2.7471565703077374
+      }
+    },
+    {
+      "model": "native",
+      "departure": "airport",
+      "weather": "maritime",
+      "air": {
+        "time": 27.8499999999997,
+        "cross": 11.84616661096149,
+        "ias": 82.52840208472514
+      },
+      "maxGround": 11.84616661096149,
+      "final": {
+        "phase": "airborne",
+        "crashes": 0,
+        "agl": 26.686341151446104,
+        "cross": 20.51809126934728
+      }
+    },
+    {
+      "model": "native",
+      "departure": "leknes",
+      "weather": "clear",
+      "air": {
+        "time": 30.38333333333289,
+        "cross": -1.9705465548261856,
+        "ias": 83.00588557141602
+      },
+      "maxGround": 1.9705465548261856,
+      "final": {
+        "phase": "airborne",
+        "crashes": 0,
+        "agl": 41.09729930579929,
+        "cross": -2.8062849618885366
+      }
+    },
+    {
+      "model": "native",
+      "departure": "leknes",
+      "weather": "maritime",
+      "air": {
+        "time": 32.49999999999944,
+        "cross": 5.6279562988830065,
+        "ias": 82.98300670049218
+      },
+      "maxGround": 5.6279562988830065,
+      "final": {
+        "phase": "airborne",
+        "crashes": 0,
+        "agl": 22.946200063041985,
+        "cross": 8.122083930690849
+      }
+    },
+    {
+      "model": "custom",
+      "departure": "airport",
+      "weather": "clear",
+      "air": {
+        "time": 12.983333333333237,
+        "cross": 0,
+        "ias": 71.56244143673126
+      },
+      "maxGround": 0,
+      "final": {
+        "phase": "airborne",
+        "crashes": 0,
+        "agl": 107.20545639677077,
+        "cross": 3.8154215367962316
+      }
+    },
+    {
+      "model": "custom",
+      "departure": "airport",
+      "weather": "maritime",
+      "air": {
+        "time": 13.51666666666654,
+        "cross": 3.0018650716944673,
+        "ias": 71.54999599884223
+      },
+      "maxGround": 3.0018650716944673,
+      "final": {
+        "phase": "airborne",
+        "crashes": 0,
+        "agl": 107.137342010752,
+        "cross": 82.2772531914495
+      }
+    },
+    {
+      "model": "custom",
+      "departure": "leknes",
+      "weather": "clear",
+      "air": {
+        "time": 13.299999999999885,
+        "cross": 1.6713386230549077e-10,
+        "ias": 71.45568247205371
+      },
+      "maxGround": 1.8052048744721105e-10,
+      "final": {
+        "phase": "airborne",
+        "crashes": 0,
+        "agl": 101.45708134286505,
+        "cross": 3.7153946049480453
+      }
+    },
+    {
+      "model": "custom",
+      "departure": "leknes",
+      "weather": "maritime",
+      "air": {
+        "time": 15.199999999999777,
+        "cross": 1.226836291135399,
+        "ias": 71.50490485039904
+      },
+      "maxGround": 1.226836291135399,
+      "final": {
+        "phase": "airborne",
+        "crashes": 0,
+        "agl": 105.82186874499932,
+        "cross": 46.64739777641296
+      }
+    }
+  ]
+}

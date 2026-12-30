@@ -36,7 +36,7 @@ async function boot(){
  const map=createFlightChart({view,flight,route:()=>play.navigation()});
  const afis=createAFIS({flight,missionRoute:()=>play.informationRoute()});
  const chart={update(state,ms,environment){map.update(state,ms);afis.update(state,ms,environment)},reset(){afis.reset()},dispose(){afis.dispose();map.dispose()}};
- const input=createInput(document,{onAction:action=>audio.cue(action)});
+ const input=createInput(document,{profile:query.get('flightInput')==='traditional'?'traditional':'instant',onAction:action=>audio.cue(action)});
  session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:play.observe,audio,chart});
  window.engineRebuildStatus=()=>({...session.snapshot(),...play.snapshot()});
  play.attachSession(session);
