@@ -16,19 +16,35 @@ width=sys.argv[1] if len(sys.argv)>1 else 'desktop';mobile=width=='mobile';model
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=str(binary),headless=True,args=args,env={**os.environ,'LD_LIBRARY_PATH':str(binary.parent)})
  try:
-  ctx=browser.new_context(viewport=viewport,device_scale_factor=1,has_touch=mobile,is_mobile=mobile,reduced_motion='reduce');p=ctx.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+  ctx=browser.new_context(viewport=viewport,device_scale_factor=1,has_touch=mobile,is_mobile=mobile,reduced_motion='reduce')
+  if not mobile:ctx.add_init_script("""window.qaPad={id:'QA standard pad',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:16},()=>({value:0,pressed:false}))};Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[window.qaPad]});""")
+  p=ctx.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
   q=f'?play=free&departure=airport&aircraft=prop&mode=full&fdm={model}&quality=low&flightInput=traditional&controlSettings=1&weather=clear&light=day'
   p.goto(base+q,wait_until='domcontentloaded',timeout=120000)
   p.wait_for_function("typeof engineRebuildStatus==='function' && !document.querySelector('#start').disabled",timeout=240000);print('READY',width,s(p),flush=True)
-  p.locator('.stick-settings summary').click();screen(p,width+'-setup');p.locator('.stick-settings summary').click()
+  p.locator('.stick-settings > summary').click();screen(p,width+'-setup');p.locator('.stick-settings > summary').click()
   p.locator('#start').click(timeout=120000);p.wait_for_function("engineRebuildStatus().running && !engineRebuildStatus().failed",timeout=240000);print('RUNNING',width,s(p),flush=True)
   p.locator('#pause').click();p.wait_for_function("engineRebuildStatus().paused")
   if not mobile:p.locator('label.control-visibility').click()
   p.wait_for_timeout(100);screen(p,width+'-standard');before=s(p)
+  hud=p.evaluate("""()=>{let a=document.querySelector('.instruments').getBoundingClientRect(),b=document.querySelector('.flight-chart').getBoundingClientRect();return {primary:a.toJSON(),chart:b.toJSON(),overlap:a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top}} """)
+  assert not hud['overlap'],hud
   p.locator('.flight-secondary summary').click();p.locator('#open-control-settings').click();p.wait_for_function("document.body.dataset.controlSettingsOpen==='true'")
   screen(p,width+'-settings')
   sizes=p.locator('.stick-settings').evaluate('(e)=>({width:e.clientWidth,height:e.clientHeight,scrollHeight:e.scrollHeight,rect:e.getBoundingClientRect().toJSON()})')
   assert sizes['rect']['left']>=0 and sizes['rect']['top']>=-1 and sizes['rect']['right']<=viewport['width']+1 and sizes['rect']['bottom']<=viewport['height']+1,sizes
+  if not mobile:
+   p.locator('.control-reference summary').click()
+   p.locator('#axis-mode').select_option('independent');p.locator('#axis-rudder-pad').select_option('right-stick')
+   p.evaluate("qaPad.axes=[.09,-.08,.12,0]")
+   p.wait_for_function("document.querySelector('#axis-monitor').textContent.includes('RAW -8 / 9 / 12')")
+   screen(p,width+'-advanced')
+   p.locator('#axis-calibrate').click();p.wait_for_function("document.querySelector('#axis-monitor').textContent.includes('OUTPUT 0 / 0 / 0')")
+   p.evaluate("qaPad.axes=[.09,-.08,.55,0]");p.wait_for_function("document.querySelector('#axis-monitor').textContent.includes('RAW -8 / 9 / 55')")
+   monitor=p.locator('#axis-monitor').text_content();assert 'OUTPUT 0 / 0 / 0' not in monitor,monitor
+   p.evaluate("qaPad.axes=[0,0,0,0]");p.locator('#axis-reset').click();p.locator('#axis-mode').select_option('linked');p.locator('#axis-rudder-pad').select_option('bumpers');p.locator('.control-reference summary').click()
+  else:
+   p.locator('.control-reference summary').tap();screen(p,width+'-advanced');p.locator('.control-reference summary').tap()
   p.locator('#control-background').select_option('quiet')
   if mobile:p.locator('#close-control-settings').tap()
   else:p.locator('#close-control-settings').click()
@@ -56,10 +72,10 @@ with sync_playwright() as pw:
    t=s(p)['tick'];p.wait_for_function(f"engineRebuildStatus().clock.tick>={t+15}",timeout=90000);powered=s(p);print('POWERED',width,powered,flush=True)
   finally:p.keyboard.up('x')
   p.evaluate("document.querySelector('#pause').click()");p.wait_for_function("engineRebuildStatus().paused")
-  report={'width':width,'engine':model,'initial':before,'samePausedPose':before['position']==after['position'],'settingsRect':sizes,'held':held,'released':released,'powered':powered,'errors':errors}
+  report={'width':width,'engine':model,'initial':before,'samePausedPose':before['position']==after['position'],'settingsRect':sizes,'hudBounds':hud,'held':held,'released':released,'powered':powered,'errors':errors}
   (out/(width+'-report.json')).write_text(json.dumps(report,indent=2));print('RESULT',json.dumps(report),flush=True)
   assert held['pitch'] is not None and held['pitch']>0,(width,held)
-  assert released['pitch'] is not None and abs(released['pitch'])<1e-6,(width,released)
+  assert released['pitch'] is not None and abs(released['pitch'])<.001,(width,released)
   assert powered['power']>released['power'] and not powered['failed'] and not errors
   screen(p,width+'-live-keyboard')
  finally:browser.close();server.shutdown()

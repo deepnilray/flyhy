@@ -22,6 +22,23 @@ function valid(p){
  return {response:Object.hasOwn(curves,p?.response)?p.response:defaults.response,
   dead:[.05,.10,.15,.20].includes(dead)?dead:defaults.dead};
 }
+// Optional MSFS-style, individually configurable analog axis response.
+const axisDefault=Object.freeze({response:'linear',dead:.10});
+const axisDead=[.03,.05,.06,.10,.15,.20,.25];
+function axisSetting(p,base=axisDefault){return {response:Object.hasOwn(curves,p?.response)?p.response:base.response,dead:axisDead.includes(Number(p?.dead))?Number(p.dead):base.dead}}
+export function axisSettings(p={}){return {independent:p.independent===true,gamepadRudder:p.gamepadRudder==='right-stick'?'right-stick':'bumpers',pitch:axisSetting(p.pitch),roll:axisSetting(p.roll),rudder:axisSetting(p.rudder,{response:'linear',dead:.06})}}
+export function centerAxis(raw,center=0){
+ if(!Number.isFinite(raw)||!Number.isFinite(center)||Math.abs(center)>.35)return 0;
+ const v=Math.max(-1,Math.min(1,raw));return Math.max(-1,Math.min(1,(v-center)/(v>=center?1-center:1+center)));
+}
+export function shapeDirectionalAxis(raw,p=axisDefault,center=0){
+ const v=centerAxis(raw,center),t=axisSetting(p),m=Math.max(0,(Math.abs(v)-t.dead)/(1-t.dead));
+ return m?Math.sign(v)*m**curves[t.response]:0;
+}
+export function shapeIndependentStick(dx,dy,p,center=[0,0]){
+ let roll=shapeDirectionalAxis(dx,p.roll,center[0]),pitch=shapeDirectionalAxis(dy,p.pitch,center[1]);
+ const mag=Math.hypot(roll,pitch);if(mag>1){roll/=mag;pitch/=mag}return {roll,pitch};
+}
 export function shapeStick(dx,dy,p=defaults){
  if(!Number.isFinite(dx)||!Number.isFinite(dy))return {roll:0,pitch:0};
  const len=Math.hypot(dx,dy);if(len<=p.dead)return {roll:0,pitch:0};
@@ -68,7 +85,7 @@ export function createInput(root=document,{target=window,onAction=()=>{},profile
  const keys=new Map(),pointers=new Map(),sticks=new Map(),throttlePointers=new Map(),rudderPointers=new Map(),rudderKeys=new Map(),edges=[],disposers=[],unreadTrim=new Map();
  let throttleTarget=null,powerNudge=0,trimTap=0,settings=defaults,padAPI=true;
  let padIdentity=null,padArmed=false,padEdges={gear:false,flaps:false};
- let traditional=profile==='traditional';const flightAxes={pitch:createManualAxis(1.35),roll:createManualAxis(1.35),rudder:createManualAxis(1.8),power:createManualAxis(60,60)};
+ let traditional=profile==='traditional',axisConfig=axisSettings(),padCalibration=null;const flightAxes={pitch:createManualAxis(1.35),roll:createManualAxis(1.35),rudder:createManualAxis(1.8),power:createManualAxis(60,60)};
  const axisActions=new Set(['pitchUp','pitchDown','rollLeft','rollRight','rudderLeft','rudderRight']),unreadAxis=new Map(),axisTaps=new Set();
  const markAxis=(id,action)=>{if(traditional&&axisActions.has(action))unreadAxis.set(id,action)};
  const finishAxis=(id,deliberate)=>{const a=unreadAxis.get(id);unreadAxis.delete(id);if(deliberate&&a)axisTaps.add(a)};
@@ -88,16 +105,29 @@ export function createInput(root=document,{target=window,onAction=()=>{},profile
   }catch{padAPI=false;}return null;
  }
  const button=(pad,i)=>{const b=pad?.buttons?.[i];return Number.isFinite(b?.value)?Math.min(1,Math.max(0,b.value)):b?.pressed?1:0};
+ const identity=pad=>String(pad?.index??0)+'|'+String(pad?.id??'');
+ const offsets=pad=>padCalibration?.id===identity(pad)?padCalibration.center:[0,0,0];
+ const pilotStick=(x,y,pad=null)=>{
+  if(!Number.isFinite(x)||!Number.isFinite(y))return {roll:0,pitch:0};
+  const center=pad?offsets(pad):[0,0,0];
+  if(axisConfig.independent)return shapeIndependentStick(x,y,axisConfig,center);
+  return pad?shapeStick(centerAxis(x,center[0]),centerAxis(y,center[1]),settings):shapeStick(x,y,settings);
+ };
+ const padRudder=pad=>{
+  if(!pad)return 0;
+  if(axisConfig.gamepadRudder==='right-stick')return shapeDirectionalAxis(pad.axes?.[2],axisConfig.rudder,offsets(pad)[2]);
+  const v=button(pad,5)-button(pad,4);return axisConfig.independent?shapeDirectionalAxis(v,axisConfig.rudder):v;
+ };
  // A paused, blurred, replaced or disconnected controller must pass through
  // neutral before it can issue a new flight command. Never replay held inputs.
  function resetPad(){padIdentity=null;padArmed=false;padEdges={gear:false,flaps:false}}
  function armedPad(){
   const pad=readPad();if(!pad){resetPad();return null;}
-  const identity=String(pad.index??0)+'|'+String(pad.id??'');
-  if(identity!==padIdentity){resetPad();padIdentity=identity;}
+  const id=identity(pad);
+  if(id!==padIdentity){resetPad();padIdentity=id;}
   if(!padArmed){
-   const a=shapeStick(pad.axes?.[0],pad.axes?.[1],settings);
-   const neutral=!a.roll&&!a.pitch&&[4,5,6,7].every(i=>button(pad,i)<=.03)&&[0,1,2,12,13].every(i=>button(pad,i)<=.5);
+   const a=pilotStick(pad.axes?.[0],pad.axes?.[1],pad);
+   const neutral=!a.roll&&!a.pitch&&Math.abs(padRudder(pad))<=.03&&[4,5,6,7].every(i=>button(pad,i)<=.03)&&[0,1,2,12,13].every(i=>button(pad,i)<=.5);
    if(!neutral)return null;
    padArmed=true;
   }
@@ -167,7 +197,7 @@ export function createInput(root=document,{target=window,onAction=()=>{},profile
  for(const el of joysticks){
   const axes=e=>{
    const b=el.getBoundingClientRect(),radius=Math.min(b.width,b.height)*.38,dx=(e.clientX-b.left-b.width/2)/radius,dy=(e.clientY-b.top-b.height/2)/radius;
-   const {roll:x,pitch:y}=shapeStick(dx,dy,settings);
+   const {roll:x,pitch:y}=pilotStick(dx,dy);
    el.style.setProperty('--stick-x',x*radius+'px');el.style.setProperty('--stick-y',y*radius+'px');return{roll:x,pitch:y};
   };
   on(el,'pointerdown',e=>{if(e.button!==0||sticks.size||pointers.has(e.pointerId))return;e.preventDefault();sticks.set(e.pointerId,{el,...axes(e)});onAction('stick');try{el.setPointerCapture?.(e.pointerId)}catch{}});
@@ -199,7 +229,7 @@ export function createInput(root=document,{target=window,onAction=()=>{},profile
  }
  // Spring-centred horizontal rudder, independent of throttle and main stick.
  for(const el of rudders){
-  const value=e=>{const b=el.getBoundingClientRect();const x=clampRudder((e.clientX-b.left-b.width/2)/Math.max(1,b.width*.40));return Math.abs(x)<=.06?0:Math.sign(x)*(Math.abs(x)-.06)/.94;};
+  const value=e=>{const b=el.getBoundingClientRect();const x=clampRudder((e.clientX-b.left-b.width/2)/Math.max(1,b.width*.40));return axisConfig.independent?shapeDirectionalAxis(x,axisConfig.rudder):Math.abs(x)<=.06?0:Math.sign(x)*(Math.abs(x)-.06)/.94;};
   on(el,'pointerdown',e=>{if(e.button!==0||rudderPointers.size)return;e.preventDefault();const x=value(e);rudderPointers.set(e.pointerId,{el,value:x});syncRudder();onAction(x<0?'rudderLeft':'rudderRight');try{el.setPointerCapture?.(e.pointerId)}catch{}});
   on(el,'pointermove',e=>{if(!rudderPointers.has(e.pointerId))return;e.preventDefault();rudderPointers.set(e.pointerId,{el,value:value(e)});syncRudder()});
   const finish=e=>{if(rudderPointers.delete(e.pointerId))syncRudder()};
@@ -220,17 +250,17 @@ export function createInput(root=document,{target=window,onAction=()=>{},profile
    const pad=armedPad(),gearPressed=button(pad,1)>.5,flapsPressed=button(pad,2)>.5,padGear=gearPressed&&!padEdges.gear,padFlaps=flapsPressed&&!padEdges.flaps;
    padEdges={gear:gearPressed,flaps:flapsPressed};
    if(padGear)onAction('gear');if(padFlaps)onAction('flaps');
-   const analog=stick??(pad?shapeStick(pad.axes?.[0],pad.axes?.[1],settings):null);
+   const padStick=pad?pilotStick(pad.axes?.[0],pad.axes?.[1],pad):null;
+   const analog=stick??padStick;
    const trigger=i=>{const v=button(pad,i);return v>.03?(v-.03)/.97:0};
    const targetValue=throttleTarget,nudge=Math.max(-.5,Math.min(.5,powerNudge));throttleTarget=null;powerNudge=0;if(!throttlePointers.size)for(const lever of levers)if(lever.style.getPropertyValue('--lever-request'))lever.style.removeProperty('--lever-request');
    const trim=clamp(axis('trimUp','trimDown')+trimTap+Number(button(pad,12)>.5)-Number(button(pad,13)>.5));trimTap=0;unreadTrim.clear();
    let pitch=clamp(axis('pitchUp','pitchDown')+(analog?.pitch||0)),roll=clamp(axis('rollRight','rollLeft')+(analog?.roll||0)),
-       rudder=clamp(axis('rudderRight','rudderLeft')+button(pad,5)-button(pad,4)+rudderValue()),
+       rudder=clamp(axis('rudderRight','rudderLeft')+padRudder(pad)+rudderValue()),
        throttle=clamp(Number(heldKeys.has('powerUp'))-Number(heldKeys.has('powerDown'))+(targetValue===null&&!throttlePointers.size?trigger(7)-trigger(6):0));
    let effectiveNudge=nudge;
    if(traditional){
     const isHeld=a=>active(a)||axisTaps.has(a);
-    const padStick=pad?shapeStick(pad.axes?.[0],pad.axes?.[1],settings):null;
     const channel=(name,up,down,touch,touchActive,padValue,local=0,localActive=false)=>{
      const positive=isHeld(up),negative=isHeld(down);
      const digital=clamp(Number(positive)-Number(negative)+local);
@@ -239,7 +269,7 @@ export function createInput(root=document,{target=window,onAction=()=>{},profile
     pitch=channel('pitch','pitchUp','pitchDown',stick?.pitch,!!stick,padStick?.pitch);
     roll=channel('roll','rollRight','rollLeft',stick?.roll,!!stick,padStick?.roll);
     const pedal=rudderPointers.values().next().value;let local=0;for(const k of rudderKeys.values())local+=k.value;
-    rudder=channel('rudder','rudderRight','rudderLeft',pedal?.value,!!pedal,button(pad,5)-button(pad,4),local,!!rudderKeys.size);
+    rudder=channel('rudder','rudderRight','rudderLeft',pedal?.value,!!pedal,padRudder(pad),local,!!rudderKeys.size);
     // An absolute lever owns power until released. A crossing of the
     // keyboard and trigger directions is never summed into a surprise.
     const keyPower=Number(heldKeys.has('powerUp'))-Number(heldKeys.has('powerDown'));
@@ -250,6 +280,21 @@ export function createInput(root=document,{target=window,onAction=()=>{},profile
    }
    return {...(targetValue!==null?{throttleSet:targetValue}:effectiveNudge?{powerNudge:effectiveNudge}:{}),pitch,roll,rudder,throttle,
     trim,brake:active('brake')||button(pad,0)>.5,gearToggle:gearIndex>=0||padGear,flapsToggle:flapsIndex>=0||padFlaps};
+  },
+  getAxisTuning(){return JSON.parse(JSON.stringify(axisConfig))},
+  setAxisTuning(next){releaseAll();axisConfig=axisSettings(next)},
+  calibrateGamepad(){
+   const pad=readPad();if(!pad)return {ok:false,message:'No standard-mapped gamepad'};
+   const c=[pad.axes?.[0],pad.axes?.[1],axisConfig.gamepadRudder==='right-stick'?pad.axes?.[2]:0];
+   if(c.some(x=>!Number.isFinite(x)||Math.abs(x)>.35))return {ok:false,message:'Release sticks to their resting position first'};
+   if([4,5,6,7].some(i=>button(pad,i)>.03))return {ok:false,message:'Release triggers and bumpers first'};
+   padCalibration={id:identity(pad),center:c};releaseAll();return {ok:true,message:'Neutral recorded'};
+  },
+  clearCalibration(){padCalibration=null;releaseAll()},
+  monitor(){
+   const pad=readPad();if(!pad)return {connected:false};
+   const a=pilotStick(pad.axes?.[0],pad.axes?.[1],pad);
+   return {connected:true,id:pad.id,raw:[pad.axes?.[1]??0,pad.axes?.[0]??0,axisConfig.gamepadRudder==='right-stick'?pad.axes?.[2]??0:button(pad,5)-button(pad,4)],output:[a.pitch,a.roll,padRudder(pad)],calibrated:padCalibration?.id===identity(pad)};
   },
   setProfile(next){if(!['traditional','instant'].includes(next))throw Error('Invalid control response');releaseAll();traditional=next==='traditional'},
   releaseAll,dispose(){releaseAll();disposers.forEach(fn=>fn())}

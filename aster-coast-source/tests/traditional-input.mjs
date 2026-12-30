@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createManualAxis,createInput,shapeStick} from '../src/core/input.js';
+import {createManualAxis,createInput,shapeStick,axisSettings,shapeDirectionalAxis,shapeIndependentStick,centerAxis} from '../src/core/input.js';
 const approx=(a,b,eps=1e-9)=>assert(Math.abs(a-b)<eps,`${a} != ${b}`);
 const snap=dt=>{let c=createManualAxis(3);for(let i=0;i<Math.round(.2/dt);i++)c.read({digital:1,digitalActive:true,dt});return c.read({digital:1,digitalActive:true,dt:0})};
 for(const dt of [1/30,1/60,1/120,1/240])approx(snap(dt),.6);
@@ -29,3 +29,20 @@ a.i.releaseAll();assert.equal(a.i.read().throttle,0);a.pad.buttons[7].value=0;a.
 a.key('keydown','KeyQ');a.key('keydown','KeyE');assert.equal(a.i.read().rudder,0);a.key('keyup','KeyQ');approx(a.i.read().rudder,1.8/60);a.i.releaseAll();assert.equal(a.i.read().rudder,0);
 a.i.setProfile('instant');a.key('keydown','KeyS');assert.equal(a.i.read().pitch,1);a.i.setProfile('traditional');assert.equal(a.i.read().pitch,0);
 console.log(JSON.stringify({pass:true,traces,tests:['fixed-time slew invariance','neutral release','opposing key cancellation','short tap','same-axis override and rearm','three simultaneous analog contacts','independent pointer cancel','throttle priority','X/Z keys','held source clear on profile change']}));
+
+// MSFS-style independent, bounded response curves and deliberate neutral calibration.
+let axisCases=0;
+for(const response of ['precise','linear','quick'])for(const dead of [.03,.05,.06,.10,.15,.20,.25]){
+ const cfg={response,dead};let prior=-1;
+ for(let i=-100;i<=100;i++){const v=i/100,q=shapeDirectionalAxis(v,cfg);assert(q>=prior-1e-12);assert(Math.abs(q)<=1);approx(q,-shapeDirectionalAxis(-v,cfg));prior=q;axisCases++}
+ approx(shapeDirectionalAxis(1,cfg),1);approx(shapeDirectionalAxis(-1,cfg),-1);assert.equal(shapeDirectionalAxis(dead,cfg),0);
+}
+for(const center of [-.35,-.10,.10,.35]){assert.equal(centerAxis(center,center),0);approx(centerAxis(-1,center),-1);approx(centerAxis(1,center),1)}
+const tuned=axisSettings({independent:true,pitch:{response:'precise',dead:.15},roll:{response:'quick',dead:.05},rudder:{response:'linear',dead:.10},gamepadRudder:'right-stick'});
+const xy=shapeIndependentStick(.4,.4,tuned);assert(xy.roll>xy.pitch);assert(Math.hypot(xy.roll,xy.pitch)<=1);assert.equal(shapeIndependentStick(0,0,tuned).pitch,0);
+const tunedTest=test('traditional');tunedTest.i.setAxisTuning(tuned);tunedTest.pad.axes=[.09,-.08,.12];assert(tunedTest.i.calibrateGamepad().ok);assert.deepEqual(tunedTest.i.monitor().output,[0,0,0]);assert.deepEqual(tunedTest.i.monitor().raw,[-.08,.09,.12]);assert.equal(tunedTest.i.read().rudder,0);
+tunedTest.pad.axes=[.09,-.08,.55];assert(tunedTest.i.read().rudder>.3&&tunedTest.i.read().rudder<1);assert.equal(tunedTest.i.read().roll,0);assert.equal(tunedTest.i.read().pitch,0);
+tunedTest.pad.axes=[.09,-.08,.12];assert.equal(tunedTest.i.read().rudder,0);tunedTest.pad.axes=[1,-.08,.12];assert.equal(tunedTest.i.calibrateGamepad().ok,false);tunedTest.pad.axes=[.09,-.08,.12];tunedTest.pad.buttons[7].value=.5;assert.equal(tunedTest.i.calibrateGamepad().ok,false);
+tunedTest.pad.buttons[7].value=0;tunedTest.i.clearCalibration();assert(!tunedTest.i.monitor().calibrated);
+tunedTest.pad.axes=[0,0,.8];assert.equal(tunedTest.i.read().rudder,0);tunedTest.pad.axes=[0,0,0];assert.equal(tunedTest.i.read().rudder,0);tunedTest.pad.axes=[0,0,.5];approx(tunedTest.i.read().rudder,(.5-.1)/.9);
+console.log('PASS '+axisCases+' independent response monotonic/symmetry/endpoints; neutral calibration, held-trigger rejection, proportional right-stick yaw and neutral rearm.');

@@ -1151,8 +1151,8 @@
   },
   {
     "path": "src/core/input.js",
-    "bytes": 19776,
-    "sha256": "48ae5847d4a3b56b43fe6e3286ad8ae65948e76ded57e868f83a5cbf771548eb"
+    "bytes": 23002,
+    "sha256": "f48ec1bd47ca2513bc71acc3d3797a9705c19ff9b9adb69d4d2fe7d2cd8af5a9"
   },
   {
     "path": "src/core/instruments.js",
@@ -1296,8 +1296,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 7856,
-    "sha256": "cd7a0146f206f2d286af79c2abf28c8c44affd0e9b11b1b6ead9c4be58b0fd97"
+    "bytes": 11782,
+    "sha256": "fb42efa57d8b443e4ed702f60071484b9018183c4717132b92f435c4e8c93bf6"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -1351,8 +1351,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 31247,
-    "sha256": "acfcc5e3830f4560ae9bca42fc34e001e45fe6260c9625d2f5ce4cc0601b4c37"
+    "bytes": 32055,
+    "sha256": "5229a0ea6ebf3c698e79cd49e12cbab8208f069bf40a25b9ccf88b2cadafb729"
   },
   {
     "path": "src/ui/afis.css",
@@ -1671,8 +1671,8 @@
   },
   {
     "path": "tests/traditional-input.mjs",
-    "bytes": 5165,
-    "sha256": "89bbec4a9229baad1e5ba0f7b9e0f14fa73fca3363aeb6393500b3f98fb1816d"
+    "bytes": 7547,
+    "sha256": "cf7343f956b86e493da293d6838eee2ee6f35814e65b6e940166af8e10fb4639"
   },
   {
     "path": "tests/two-tone-lighting-contracts.mjs",
