@@ -35,7 +35,7 @@ with sync_playwright() as pw:
   assert sizes['rect']['left']>=0 and sizes['rect']['top']>=-1 and sizes['rect']['right']<=viewport['width']+1 and sizes['rect']['bottom']<=viewport['height']+1,sizes
   if not mobile:
    p.locator('.control-reference summary').click()
-   p.locator('#axis-mode').select_option('independent');p.locator('#axis-rudder-pad').select_option('right-stick')
+   p.wait_for_function("document.querySelector('#axis-device').options.length===2");p.locator('#axis-device').select_option('0|QA standard pad');p.locator('#axis-mode').select_option('independent');p.locator('#axis-rudder-pad').select_option('right-stick')
    p.evaluate("qaPad.axes=[.09,-.08,.12,0]")
    p.wait_for_function("document.querySelector('#axis-monitor').textContent.includes('RAW -8 / 9 / 12')")
    screen(p,width+'-advanced')

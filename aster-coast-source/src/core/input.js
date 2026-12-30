@@ -85,7 +85,7 @@ export function createInput(root=document,{target=window,onAction=()=>{},profile
  const keys=new Map(),pointers=new Map(),sticks=new Map(),throttlePointers=new Map(),rudderPointers=new Map(),rudderKeys=new Map(),edges=[],disposers=[],unreadTrim=new Map();
  let throttleTarget=null,powerNudge=0,trimTap=0,settings=defaults,padAPI=true;
  let padIdentity=null,padArmed=false,padEdges={gear:false,flaps:false};
- let traditional=profile==='traditional',axisConfig=axisSettings(),padCalibration=null;const flightAxes={pitch:createManualAxis(1.35),roll:createManualAxis(1.35),rudder:createManualAxis(1.8),power:createManualAxis(60,60)};
+ let traditional=profile==='traditional',axisConfig=axisSettings(),padCalibration=null,padSelection=null,calibrationEpoch=0;const flightAxes={pitch:createManualAxis(1.35),roll:createManualAxis(1.35),rudder:createManualAxis(1.8),power:createManualAxis(60,60)};
  const axisActions=new Set(['pitchUp','pitchDown','rollLeft','rollRight','rudderLeft','rudderRight']),unreadAxis=new Map(),axisTaps=new Set();
  const markAxis=(id,action)=>{if(traditional&&axisActions.has(action))unreadAxis.set(id,action)};
  const finishAxis=(id,deliberate)=>{const a=unreadAxis.get(id);unreadAxis.delete(id);if(deliberate&&a)axisTaps.add(a)};
@@ -98,12 +98,10 @@ export function createInput(root=document,{target=window,onAction=()=>{},profile
  if(response&&dead){response.value=settings.response;dead.value=String(settings.dead);}
  // Standard mapping only. Device-specific axes are never guessed. Browsers can
  // deny gamepad access in an iframe; such pages keep normal touch/keyboard input.
- function readPad(){
-  if(!padAPI)return null;
-  try{const list=target.navigator?.getGamepads?.();if(!list)return null;
-   for(let j=0;j<list.length;j++){const pad=list[j];if(pad?.connected&&pad.mapping==='standard')return pad;}
-  }catch{padAPI=false;}return null;
- }
+ function rawPads(){if(!padAPI)return null;try{return target.navigator?.getGamepads?.()??null}catch{padAPI=false;return null}}
+ const usablePad=pad=>pad?.connected&&pad.mapping==='standard';
+ function readPads(){const list=rawPads(),pads=[];for(let j=0;list&&j<list.length;j++)if(usablePad(list[j]))pads.push(list[j]);return pads}
+ function readPad(){const list=rawPads();for(let j=0;list&&j<list.length;j++){const pad=list[j];if(usablePad(pad)&&(padSelection===null||identity(pad)===padSelection))return pad}return null}
  const button=(pad,i)=>{const b=pad?.buttons?.[i];return Number.isFinite(b?.value)?Math.min(1,Math.max(0,b.value)):b?.pressed?1:0};
  const identity=pad=>String(pad?.index??0)+'|'+String(pad?.id??'');
  const offsets=pad=>padCalibration?.id===identity(pad)?padCalibration.center:[0,0,0];
@@ -127,7 +125,7 @@ export function createInput(root=document,{target=window,onAction=()=>{},profile
   if(id!==padIdentity){resetPad();padIdentity=id;}
   if(!padArmed){
    const a=pilotStick(pad.axes?.[0],pad.axes?.[1],pad);
-   const neutral=!a.roll&&!a.pitch&&Math.abs(padRudder(pad))<=.03&&[4,5,6,7].every(i=>button(pad,i)<=.03)&&[0,1,2,12,13].every(i=>button(pad,i)<=.5);
+   const neutral=!a.roll&&!a.pitch&&padRudder(pad)===0&&[4,5,6,7].every(i=>button(pad,i)<=.03)&&[0,1,2,12,13].every(i=>button(pad,i)<=.5);
    if(!neutral)return null;
    padArmed=true;
   }
@@ -147,7 +145,7 @@ export function createInput(root=document,{target=window,onAction=()=>{},profile
  const rudderValue=()=>{let sum=0;for(const p of rudderKeys.values())sum+=p.value;return clampRudder((rudderPointers.values().next().value?.value||0)+sum)};
  const syncRudder=()=>{const value=rudderValue();for(const el of rudders){const radius=el.getBoundingClientRect().width*.40;el.style.setProperty('--rudder-x',value*radius+'px');el.setAttribute('aria-valuenow',String(Math.round(value*100)));el.setAttribute('aria-valuetext',Math.abs(value)<.01?'Centered':Math.round(Math.abs(value)*100)+' percent '+(value<0?'left':'right'));if(Math.abs(value)>.01)el.setAttribute('data-held','true');else el.removeAttribute('data-held')}};
  const releaseAll=()=>{
-  resetPad();for(const axis of Object.values(flightAxes))axis.reset();unreadAxis.clear();axisTaps.clear();
+  calibrationEpoch++;resetPad();for(const axis of Object.values(flightAxes))axis.reset();unreadAxis.clear();axisTaps.clear();
   const captures=[...pointers.entries(),...sticks.entries(),...throttlePointers.entries(),...rudderPointers.entries()];keys.clear();rudderKeys.clear();rudderPointers.clear();syncRudder();pointers.clear();sticks.clear();throttlePointers.clear();edges.length=0;unreadTrim.clear();trimTap=0;throttleTarget=null;powerNudge=0;sync();for(const lever of levers){lever.removeAttribute('data-held');lever.style.removeProperty('--lever-request')}for(const el of joysticks){el.style.setProperty("--stick-x","0px");el.style.setProperty("--stick-y","0px")}
   for(const [id,p] of captures)try{if(p.el.hasPointerCapture?.(id))p.el.releasePointerCapture(id)}catch{}
  };
@@ -281,20 +279,33 @@ export function createInput(root=document,{target=window,onAction=()=>{},profile
    return {...(targetValue!==null?{throttleSet:targetValue}:effectiveNudge?{powerNudge:effectiveNudge}:{}),pitch,roll,rudder,throttle,
     trim,brake:active('brake')||button(pad,0)>.5,gearToggle:gearIndex>=0||padGear,flapsToggle:flapsIndex>=0||padFlaps};
   },
+  listGamepads(){return {selected:padSelection,devices:readPads().map(p=>({key:identity(p),name:p.id||'Standard gamepad'}))}},
+  selectGamepad(key){
+   if(key!==null&&!readPads().some(p=>identity(p)===key))return false;
+   releaseAll();padCalibration=null;padSelection=key;return true;
+  },
   getAxisTuning(){return JSON.parse(JSON.stringify(axisConfig))},
   setAxisTuning(next){releaseAll();axisConfig=axisSettings(next)},
-  calibrateGamepad(){
-   const pad=readPad();if(!pad)return {ok:false,message:'No standard-mapped gamepad'};
-   const c=[pad.axes?.[0],pad.axes?.[1],axisConfig.gamepadRudder==='right-stick'?pad.axes?.[2]:0];
-   if(c.some(x=>!Number.isFinite(x)||Math.abs(x)>.35))return {ok:false,message:'Release sticks to their resting position first'};
-   if([4,5,6,7].some(i=>button(pad,i)>.03))return {ok:false,message:'Release triggers and bumpers first'};
-   padCalibration={id:identity(pad),center:c};releaseAll();return {ok:true,message:'Neutral recorded'};
+  async calibrateGamepad(){
+   const first=readPad();if(!first)return {ok:false,message:'No standard-mapped gamepad'};
+   const id=identity(first),epoch=++calibrationEpoch,samples=[];
+   if(axisConfig.gamepadRudder==='right-stick'&&!Number.isFinite(first.axes?.[2]))return {ok:false,message:'Right stick unavailable. Choose bumpers.'};
+   for(let i=0;i<7;i++){
+    if(i)await new Promise(resolve=>setTimeout(resolve,50));
+    const pad=readPad();if(epoch!==calibrationEpoch||!pad||identity(pad)!==id)return {ok:false,message:'Calibration interrupted'};
+    const c=[pad.axes?.[0],pad.axes?.[1],axisConfig.gamepadRudder==='right-stick'?pad.axes?.[2]:0];
+    if(c.some(x=>!Number.isFinite(x)||Math.abs(x)>.35))return {ok:false,message:'Release sticks to their resting position first'};
+    if([4,5,6,7].some(i=>button(pad,i)>.03))return {ok:false,message:'Release triggers and bumpers first'};
+    samples.push(c);
+    if(c.some((_,k)=>Math.max(...samples.map(x=>x[k]))-Math.min(...samples.map(x=>x[k]))>.04))return {ok:false,message:'Keep the sticks still while centering'};
+   }
+   padCalibration={id,center:[0,1,2].map(k=>samples.reduce((a,x)=>a+x[k],0)/samples.length)};releaseAll();return {ok:true,message:'Neutral recorded from seven stable samples'};
   },
   clearCalibration(){padCalibration=null;releaseAll()},
   monitor(){
    const pad=readPad();if(!pad)return {connected:false};
    const a=pilotStick(pad.axes?.[0],pad.axes?.[1],pad);
-   return {connected:true,id:pad.id,raw:[pad.axes?.[1]??0,pad.axes?.[0]??0,axisConfig.gamepadRudder==='right-stick'?pad.axes?.[2]??0:button(pad,5)-button(pad,4)],output:[a.pitch,a.roll,padRudder(pad)],calibrated:padCalibration?.id===identity(pad)};
+   return {connected:true,id:pad.id,raw:[pad.axes?.[1]??0,pad.axes?.[0]??0,axisConfig.gamepadRudder==='right-stick'?pad.axes?.[2]??0:button(pad,5)-button(pad,4)],output:[a.pitch,a.roll,padRudder(pad)],calibrated:padCalibration?.id===identity(pad),rightStickAvailable:Number.isFinite(pad.axes?.[2])};
   },
   setProfile(next){if(!['traditional','instant'].includes(next))throw Error('Invalid control response');releaseAll();traditional=next==='traditional'},
   releaseAll,dispose(){releaseAll();disposers.forEach(fn=>fn())}

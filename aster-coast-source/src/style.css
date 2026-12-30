@@ -311,3 +311,5 @@ body[data-running=true][data-control-settings-open=true] .launch .stick-settings
 @media(min-width:530px) and (max-width:650px) and (orientation:landscape){
  body[data-running=true][data-controls-overlay] .instruments{left:76px;transform:none}
 }
+
+.axis-device{grid-column:1/-1}

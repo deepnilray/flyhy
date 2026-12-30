@@ -40,9 +40,20 @@ for(const response of ['precise','linear','quick'])for(const dead of [.03,.05,.0
 for(const center of [-.35,-.10,.10,.35]){assert.equal(centerAxis(center,center),0);approx(centerAxis(-1,center),-1);approx(centerAxis(1,center),1)}
 const tuned=axisSettings({independent:true,pitch:{response:'precise',dead:.15},roll:{response:'quick',dead:.05},rudder:{response:'linear',dead:.10},gamepadRudder:'right-stick'});
 const xy=shapeIndependentStick(.4,.4,tuned);assert(xy.roll>xy.pitch);assert(Math.hypot(xy.roll,xy.pitch)<=1);assert.equal(shapeIndependentStick(0,0,tuned).pitch,0);
-const tunedTest=test('traditional');tunedTest.i.setAxisTuning(tuned);tunedTest.pad.axes=[.09,-.08,.12];assert(tunedTest.i.calibrateGamepad().ok);assert.deepEqual(tunedTest.i.monitor().output,[0,0,0]);assert.deepEqual(tunedTest.i.monitor().raw,[-.08,.09,.12]);assert.equal(tunedTest.i.read().rudder,0);
+const tunedTest=test('traditional');tunedTest.i.setAxisTuning(tuned);tunedTest.pad.axes=[.09,-.08,.12];assert((await tunedTest.i.calibrateGamepad()).ok);assert.deepEqual(tunedTest.i.monitor().output,[0,0,0]);assert.deepEqual(tunedTest.i.monitor().raw,[-.08,.09,.12]);assert.equal(tunedTest.i.read().rudder,0);
 tunedTest.pad.axes=[.09,-.08,.55];assert(tunedTest.i.read().rudder>.3&&tunedTest.i.read().rudder<1);assert.equal(tunedTest.i.read().roll,0);assert.equal(tunedTest.i.read().pitch,0);
-tunedTest.pad.axes=[.09,-.08,.12];assert.equal(tunedTest.i.read().rudder,0);tunedTest.pad.axes=[1,-.08,.12];assert.equal(tunedTest.i.calibrateGamepad().ok,false);tunedTest.pad.axes=[.09,-.08,.12];tunedTest.pad.buttons[7].value=.5;assert.equal(tunedTest.i.calibrateGamepad().ok,false);
+tunedTest.pad.axes=[.09,-.08,.12];assert.equal(tunedTest.i.read().rudder,0);tunedTest.pad.axes=[1,-.08,.12];assert.equal((await tunedTest.i.calibrateGamepad()).ok,false);tunedTest.pad.axes=[.09,-.08,.12];tunedTest.pad.buttons[7].value=.5;assert.equal((await tunedTest.i.calibrateGamepad()).ok,false);
 tunedTest.pad.buttons[7].value=0;tunedTest.i.clearCalibration();assert(!tunedTest.i.monitor().calibrated);
 tunedTest.pad.axes=[0,0,.8];assert.equal(tunedTest.i.read().rudder,0);tunedTest.pad.axes=[0,0,0];assert.equal(tunedTest.i.read().rudder,0);tunedTest.pad.axes=[0,0,.5];approx(tunedTest.i.read().rudder,(.5-.1)/.9);
 console.log('PASS '+axisCases+' independent response monotonic/symmetry/endpoints; neutral calibration, held-trigger rejection, proportional right-stick yaw and neutral rearm.');
+
+const twin=test('traditional'),other={id:'second',index:1,connected:true,mapping:'standard',axes:[0,0],buttons:Array.from({length:16},()=>({value:0,pressed:false}))};
+const pickRoot={querySelector:()=>null,querySelectorAll:()=>[]},pickTarget=new EventTarget();let devices=[twin.pad,other];pickTarget.navigator={getGamepads:()=>devices};pickTarget.localStorage={getItem:()=>null};const selected=createInput(pickRoot,{target:pickTarget,profile:'traditional'});
+assert.equal(selected.listGamepads().devices.length,2);assert(selected.selectGamepad('1|second'));selected.read();other.axes=[.5,0];assert(selected.read().roll>.3);twin.pad.axes=[-.8,0];devices=[twin.pad];assert.equal(selected.read().roll,0);assert.equal(selected.listGamepads().selected,'1|second');assert.equal(selected.selectGamepad('9|missing'),false);
+devices=[twin.pad,other];assert.equal(selected.read().roll,0);other.axes=[0,0];selected.read();other.axes=[.5,0];assert(selected.read().roll>.3);assert(selected.selectGamepad(null));assert.equal(selected.read().roll,0);twin.pad.axes=[0,0];selected.read();twin.pad.axes=[-.5,0];assert(selected.read().roll<0);
+console.log('PASS explicit standard controller selection; disconnected selected device cannot silently transfer authority.');
+
+const jitter=test('traditional');jitter.pad.axes=[.02,0,0];const promise=jitter.i.calibrateGamepad();setTimeout(()=>jitter.pad.axes=[.10,0,0],75);assert.equal((await promise).ok,false);
+jitter.pad.axes=[0,0,0];const cancelled=jitter.i.calibrateGamepad();setTimeout(()=>jitter.i.releaseAll(),75);assert.equal((await cancelled).ok,false);
+const yawNear=test('traditional');yawNear.i.setAxisTuning({gamepadRudder:'right-stick',rudder:{dead:.06,response:'linear'}});yawNear.pad.axes=[0,0,.08];assert.equal(yawNear.i.read().rudder,0);yawNear.pad.axes=[0,0,0];assert.equal(yawNear.i.read().rudder,0);yawNear.pad.axes=[0,0,.08];assert(yawNear.i.read().rudder>0);
+console.log('PASS stable multiframe calibration, jitter/interruption rejection and exact shaped-yaw neutral rearm.');

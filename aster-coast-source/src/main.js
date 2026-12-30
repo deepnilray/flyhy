@@ -48,7 +48,7 @@ async function boot(){
   // control reference is available on demand instead of consuming runway view.
   const help=document.createElement('details'),helpTitle=document.createElement('summary');help.className='control-reference';helpTitle.textContent='Advanced control axes & shortcuts';
   const axes=document.createElement('div');axes.className='axis-controls';
-  axes.innerHTML='<label>Axis tuning<select id="axis-mode"><option value="linked">Linked stick (default)</option><option value="independent">Independent axes</option></select></label><label>Gamepad rudder<select id="axis-rudder-pad"><option value="bumpers">Bumpers</option><option value="right-stick">Right stick horizontal</option></select></label><div class="axis-grid" id="axis-grid"><span>Axis</span><span>Response</span><span>Dead zone</span></div><div class="axis-monitor"><output id="axis-monitor" aria-live="off">No gamepad detected</output><button type="button" id="axis-calibrate">CENTRE PAD</button><button type="button" id="axis-reset">RESET CENTRE</button><span id="axis-cal-status" role="status"></span></div>';
+  axes.innerHTML='<label class="axis-device">Controller device<select id="axis-device"><option value="auto">Auto · first standard controller</option></select></label><label>Axis tuning<select id="axis-mode"><option value="linked">Linked stick (default)</option><option value="independent">Independent axes</option></select></label><label>Gamepad rudder<select id="axis-rudder-pad"><option value="bumpers">Bumpers</option><option value="right-stick">Right stick horizontal</option></select></label><div class="axis-grid" id="axis-grid"><span>Axis</span><span>Response</span><span>Dead zone</span></div><div class="axis-monitor"><output id="axis-monitor" aria-live="off">No gamepad detected</output><button type="button" id="axis-calibrate">CENTRE PAD</button><button type="button" id="axis-reset">RESET CENTRE</button><span id="axis-cal-status" role="status"></span></div>';
   const grid=axes.querySelector('#axis-grid'),axisRows={};
   for(const [name,title] of [['pitch','Pitch'],['roll','Bank'],['rudder','Rudder']]){
    const label=document.createElement('span'),response=document.createElement('select'),dead=document.createElement('select');label.textContent=title;
@@ -58,30 +58,39 @@ async function boot(){
    axisRows[name]={response,dead};grid.append(label,response,dead);
   }
   help.append(helpTitle,axes,...panel.querySelectorAll(':scope > p'));panel.insertBefore(help,close);
-  const axisMode=axes.querySelector('#axis-mode'),padRudder=axes.querySelector('#axis-rudder-pad'),monitor=axes.querySelector('#axis-monitor'),calStatus=axes.querySelector('#axis-cal-status');
+  const axisDevice=axes.querySelector('#axis-device'),axisMode=axes.querySelector('#axis-mode'),padRudder=axes.querySelector('#axis-rudder-pad'),monitor=axes.querySelector('#axis-monitor'),calStatus=axes.querySelector('#axis-cal-status');
   const readAxisUI=()=>({independent:axisMode.value==='independent',gamepadRudder:padRudder.value,...Object.fromEntries(Object.entries(axisRows).map(([key,row])=>[key,{response:row.response.value,dead:Number(row.dead.value)}]))});
   const refreshAxisUI=()=>{const t=input.getAxisTuning();axisMode.value=t.independent?'independent':'linked';padRudder.value=t.gamepadRudder;for(const [k,row] of Object.entries(axisRows)){row.response.value=t[k].response;row.dead.value=String(t[k].dead);row.response.disabled=row.dead.disabled=!t.independent}};
   const pref='aster-coast-traditional-trial-v1';let saved={};
   try{saved=JSON.parse(localStorage.getItem(pref))||{};if(saved.axes)input.setAxisTuning(saved.axes)}catch{}
-  const saveTrial=()=>{try{localStorage.setItem(pref,JSON.stringify({axes:input.getAxisTuning(),background:background.value}))}catch{}};
+  const saveTrial=()=>{try{localStorage.setItem(pref,JSON.stringify({axes:input.getAxisTuning(),background:background.value,keyboard:response.value}))}catch{}};
   refreshAxisUI();
-  axes.addEventListener('change',e=>{if(e.target instanceof HTMLSelectElement){input.setAxisTuning(readAxisUI());refreshAxisUI();saveTrial()}});
-  const monitorPad=()=>{const live=input.monitor(),pct=list=>list.map(v=>Math.round(v*100)).join(' / ');
-   monitor.textContent=live.connected?'PITCH / BANK / RUDDER · RAW '+pct(live.raw)+' → OUTPUT '+pct(live.output)+(live.calibrated?' · centred':''):'No standard-mapped controller';
-   axes.querySelector('#axis-calibrate').disabled=!live.connected;
+  axes.addEventListener('change',e=>{if(e.target===axisDevice){if(input.selectGamepad(axisDevice.value==='auto'?null:axisDevice.value))calStatus.textContent='Controller selected; centre inputs before flight';return}if(e.target instanceof HTMLSelectElement){input.setAxisTuning(readAxisUI());refreshAxisUI();saveTrial()}});
+  let deviceSignature='',calibrating=false;
+  const refreshDeviceUI=()=>{const inventory=input.listGamepads(),signature=JSON.stringify(inventory);if(signature===deviceSignature)return;deviceSignature=signature;
+   axisDevice.replaceChildren(new Option('Auto · first standard controller','auto'));
+   for(const device of inventory.devices)axisDevice.add(new Option(device.name,device.key));
+   if(inventory.selected&&!inventory.devices.some(p=>p.key===inventory.selected)){const option=new Option('Selected controller disconnected',inventory.selected);option.disabled=true;axisDevice.add(option)}
+   axisDevice.value=inventory.selected??'auto';
   };
-  axes.querySelector('#axis-calibrate').addEventListener('click',()=>{calStatus.textContent=input.calibrateGamepad().message;monitorPad()});
+  const monitorPad=()=>{refreshDeviceUI();const live=input.monitor(),pct=list=>list.map(v=>Math.round(v*100)).join(' / ');
+   monitor.textContent=live.connected?'PITCH / BANK / RUDDER · RAW '+pct(live.raw)+' → OUTPUT '+pct(live.output)+(live.calibrated?' · centred':''):'No standard-mapped controller';
+   if(live.connected&&padRudder.value==='right-stick'&&!live.rightStickAvailable)monitor.textContent+=' · right stick unavailable; choose bumpers';
+   axes.querySelector('#axis-calibrate').disabled=calibrating||!live.connected;
+  };
+  axes.querySelector('#axis-calibrate').addEventListener('click',async()=>{if(calibrating)return;calibrating=true;calStatus.textContent='Release sticks and keep them still…';monitorPad();try{calStatus.textContent=(await input.calibrateGamepad()).message}finally{calibrating=false;monitorPad()}});
   axes.querySelector('#axis-reset').addEventListener('click',()=>{input.clearCalibration();calStatus.textContent='Calibration reset';monitorPad()});
   let monitorTimer=null;const syncMonitor=()=>{clearInterval(monitorTimer);monitorTimer=null;if(panel.open&&help.open&&panel.getClientRects().length){monitorPad();monitorTimer=setInterval(()=>{if(!panel.open||!help.open||!panel.getClientRects().length){clearInterval(monitorTimer);monitorTimer=null;return}monitorPad()},250)}};
   panel.addEventListener('toggle',syncMonitor);help.addEventListener('toggle',syncMonitor);
   const backdrop=document.createElement('button');backdrop.id='control-settings-backdrop';backdrop.type='button';backdrop.tabIndex=-1;backdrop.hidden=true;backdrop.setAttribute('aria-hidden','true');document.body.append(backdrop);
-  open.hidden=false;close.hidden=true;response.value=initialInputProfile;
+  open.hidden=false;close.hidden=true;response.value=!query.has('flightInput')&&['traditional','instant'].includes(saved.keyboard)?saved.keyboard:initialInputProfile;input.setProfile(response.value);
   if(['standard','quiet','strong'].includes(saved.background))background.value=saved.background;
   const updateBackground=()=>{document.body.dataset.controlsOverlay=background.value;};
-  response.addEventListener('change',()=>input.setProfile(response.value));
+  response.addEventListener('change',()=>{input.setProfile(response.value);saveTrial()});
   background.addEventListener('change',()=>{updateBackground();saveTrial()});updateBackground();
-  open.addEventListener('click',()=>{if(!session.snapshot().paused)session.togglePause();input.releaseAll();open.closest('details').open=false;panel.open=true;help.open=false;close.hidden=false;backdrop.hidden=false;document.body.dataset.controlSettingsOpen='true';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Flight controls');response.focus()});
-  const hidePanel=()=>{delete document.body.dataset.controlSettingsOpen;panel.open=false;close.hidden=true;backdrop.hidden=true;input.releaseAll();panel.removeAttribute('role');panel.removeAttribute('aria-modal');panel.removeAttribute('aria-label');open.closest('details').querySelector('summary').focus()};
+  let inertNodes=[];
+  open.addEventListener('click',()=>{if(!session.snapshot().paused)session.togglePause();input.releaseAll();open.closest('details').open=false;panel.open=true;help.open=false;close.hidden=false;backdrop.hidden=false;document.body.dataset.controlSettingsOpen='true';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Flight controls');inertNodes=[...document.body.children].filter(e=>e!==backdrop&&e!==panel.closest('.launch')&&!e.inert);for(const n of inertNodes)n.inert=true;response.focus()});
+  const hidePanel=()=>{delete document.body.dataset.controlSettingsOpen;panel.open=false;close.hidden=true;backdrop.hidden=true;input.releaseAll();panel.removeAttribute('role');panel.removeAttribute('aria-modal');panel.removeAttribute('aria-label');for(const n of inertNodes)n.inert=false;inertNodes=[];open.closest('details').querySelector('summary').focus()};
   close.addEventListener('click',hidePanel);backdrop.addEventListener('click',hidePanel);
   panel.querySelector(':scope > summary').addEventListener('click',e=>{if(document.body.dataset.controlSettingsOpen)e.preventDefault()});
   panel.addEventListener('keydown',e=>{
