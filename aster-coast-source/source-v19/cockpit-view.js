@@ -1,7 +1,7 @@
 // First-person camera composition: never changes state, flight physics, or the
 // measured world. Three sightlines share the same aircraft-local eye point.
 export const COCKPIT_VIEWS=Object.freeze(['wide','clear','panel']);
-export function cockpitComposition({profile='prop',sourced=false,eye,aspect=1.8,view='wide',agl,phase,runwayDistance}={}){
+export function cockpitComposition({profile='prop',sourced=false,eye,aspect=1.8,view='wide',agl,phase,runwayDistance,covered=true}={}){
  const selected=COCKPIT_VIEWS.includes(view)?view:'wide',portrait=aspect<.8;
  const original=eye??(profile==='jet'?[-.26,.65,-3.10]:[0,1.16,.20]);
  const pos=original.slice();
@@ -32,6 +32,10 @@ export function cockpitComposition({profile='prop',sourced=false,eye,aspect=1.8,
    const weight=runway?1:(1-t*t*(3-2*t))*(1-distanceWeight*distanceWeight*(3-2*distanceWeight));
    pos[0]-=.28*weight;pos[1]+=.225*weight;pos[2]-=.22*weight;
    elevation-=13.6*weight;if(!portrait)fov+=7*weight;
+   // Covered AC-07: move into the actual front seat, away from the old
+   // exaggerated sideways leaning view. The higher eye preserves tested
+   // runway sightlines despite the more centered and closer framing.
+   if(covered&&selected==='wide'){pos[0]+=.16*weight;pos[1]+=.105*(1-weight)+.06*weight;pos[2]-=.15*(1-weight)+.06*weight;elevation-=8.9*(1-weight)+3.8*weight;if(!portrait)fov+=2*(1-weight);near=.24;} 
    // The raised eye is still behind the windshield arch. Keep its real
    // near structure visible at the slightly closer first-person seat.
    if(weight>.001)near=.24;
