@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "f4f5a76b7189c7cdbed2fcc617595aa0bb6b2145",
+  "parentCompiled": "32944d30cb01cb3271d0afda1816f5abf387bb8c",
+  "build": "Vite 7.2.2, 4.94s, default no maps",
+  "regression": "All 32 default tests PASS, exact source closure regenerated identical, independent keyboard actual-native and 2D layout PASS",
+  "distComparison": "94 files each; 91 byte-identical, only index HTML plus previous entry JS/CSS replaced. All old cache variants retained in repository.",
+  "worldAndNativeByteIdentical": true,
+  "changed": [
+    {
+      "path": "aster-coast/index.html",
+      "bytes": 10565,
+      "gitBlob": "75a0220274ca1ccdcec968ea7fd7dd84b98ad0a0",
+      "sha256": "9599d87f7bb60886be9a43787a5e10c693cbaa4cb603eae09e521a38bb338dca"
+    },
+    {
+      "path": "aster-coast/assets/index-BlXtXVtJ.js",
+      "bytes": 1213230,
+      "gitBlob": "dc148fd2f07cdd9e6b9259875770c7daa5d592e3",
+      "sha256": "0fb958ddc0af9953bafb12a0632f60cc66cbdd8f4172974bae98d6876236e7e3"
+    },
+    {
+      "path": "aster-coast/assets/index-BF80AnOc.css",
+      "bytes": 33746,
+      "gitBlob": "76ed37f405f18f663411b3b668374b800752e324",
+      "sha256": "ecdd0ba8e9d15a44ce2449ce5d4f99be6f047b38a6702e19038586be1081b229"
+    }
+  ]
+}
