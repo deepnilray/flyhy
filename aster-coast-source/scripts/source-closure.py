@@ -8,6 +8,7 @@ starts += ['tests/day1-film-browser.cjs','tests/day1-legacy-skipped-browser.cjs'
 starts += ['tests/exact-city-attributes.mjs','tests/launch-readiness.mjs']
 starts += ['tests/osm-source-lifecycle.mjs','tests/geojson-decode-exact.mjs','tests/launch-readiness-browser.cjs']
 starts += ['tests/gamepad-rearm.mjs']
+starts += ['tests/asset-registry-parser-retention.mjs','tests/gltf-parser-retention-browser.cjs']
 pattern=re.compile(r'''(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)['"]([.][^'"]+)['"]''')
 seen=set();pending=[root/x for x in starts]
 while pending:
