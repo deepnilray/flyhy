@@ -1,0 +1,61 @@
+{
+  "pass": true,
+  "actualCurrentAllEight": [
+    {
+      "mission": "letters-1",
+      "target": "Leknes Airport (ENLK)",
+      "destination": "leknes",
+      "navText": "ENLK · 258° · 24.4 NM"
+    },
+    {
+      "mission": "cooler-1",
+      "target": "Svolvær Airport (ENSH)",
+      "destination": "airport",
+      "navText": "ENSH · 078° · 24.2 NM"
+    },
+    {
+      "mission": "classroom-1",
+      "target": "Leknes Airport (ENLK)",
+      "destination": "leknes",
+      "navText": "ENLK · 258° · 24.4 NM"
+    },
+    {
+      "mission": "catch-1",
+      "target": "Svolvær Airport (ENSH)",
+      "destination": "airport",
+      "navText": "ENSH · 078° · 24.2 NM"
+    },
+    {
+      "mission": "ferry-1",
+      "target": "Leknes Airport (ENLK)",
+      "destination": "leknes",
+      "navText": "ENLK · 258° · 24.4 NM"
+    },
+    {
+      "mission": "repair-1",
+      "target": "Svolvær Airport (ENSH)",
+      "destination": "airport",
+      "navText": "ENSH · 078° · 24.2 NM"
+    },
+    {
+      "mission": "harbour-1",
+      "target": "Leknes Airport (ENLK)",
+      "destination": "leknes",
+      "navText": "ENLK · 258° · 24.4 NM"
+    },
+    {
+      "mission": "harbour-2",
+      "target": "Svolvær Airport (ENSH)",
+      "destination": "airport",
+      "navText": "ENSH · 078° · 24.2 NM"
+    }
+  ],
+  "syntheticRequired": {
+    "mission": "letters-1",
+    "target": "Kabelvåg",
+    "destination": "leknes",
+    "navText": "ENLK · 258° · 24.4 NM"
+  },
+  "originalSyntheticRequiredFailure": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: destination must survive while route points to checkpoint\n+ actual - expected\n\n+ undefined\n- 'leknes'\n\n    at chartCheck (file:///workspace/scratch/6f44971decdf/work/chart-nav-test/tests/chart-checkpoint-destination.mjs:6:437)\n    at file:///workspace/scratch/6f44971decdf/work/chart-nav-test/tests/chart-checkpoint-destination.mjs:11:434 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',",
+  "scope": "Future-proof only: all eight current story waypoints are optional; same actual selected airport and bearing/NM before and after normal routes."
+}
