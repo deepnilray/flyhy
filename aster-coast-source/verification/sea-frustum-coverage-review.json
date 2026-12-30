@@ -1,0 +1,71 @@
+{
+  "source": "1cc57cb073b98e5e04fcba10736ea3bc068c6b04",
+  "base": "4fa1797a41290900167bddd123fc68056c2783a1",
+  "priorLiveTempSameWaterSource": true,
+  "sourceBlobs": {
+    "atmosphereOriginal": "9a5cec785255ba6d94b29a97b0b0b42a172197c0",
+    "coastalContract": "624845a812185eafcf46e8488acaafd36a064edb",
+    "planarSea": "1c53aa7b44eca05b46cea2dd4d848f755bcb33f8",
+    "coastalWater": "04b066618a273f42fc5fe3de44d18ae4a701f669",
+    "oceanSwells": "8e93c2fa09d676c2c87c24c42e70f660471426fa"
+  },
+  "actualCpuFixture": {
+    "cameras": 4320,
+    "positions": [
+      "Helle",
+      "Leknes",
+      "Coast"
+    ],
+    "heightsM": [
+      130,
+      650,
+      1800,
+      3600,
+      7200
+    ],
+    "headingsDeg": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "pitchDeg": [
+      -25,
+      0,
+      25
+    ],
+    "bankDeg": [
+      0,
+      45,
+      75,
+      90
+    ],
+    "originalHalfExtentM": 45000,
+    "actualCameraFarM": 65000,
+    "inClipSeaPlaneRays": 2527344,
+    "missingBaseline": 64980,
+    "missingConfirmedMarineN50": 3725,
+    "affectedPoses": 3036,
+    "visibilityGateFalseNegatives": 0,
+    "requiredMaxSampledExtentM": 121945.39170406779,
+    "candidateMissing": 0,
+    "candidateConfirmedSeaMissing": 0,
+    "candidateHalfExtentRangeM": [
+      66000,
+      129000
+    ],
+    "helperMsMedian": 0.000331,
+    "helperMsP95": 0.001453
+  },
+  "scope": "Existing two-triangle sea mesh scales only to cover plane/frustum intersection, no UV/geometry density/shader/mask/terrain/physics changes. Previous absent far rays are now shaded; estimated ~1.23% sampled screen rays overall adds fragments, actual performance pending.",
+  "reference": [
+    "https://github.com/mrdoob/three.js/blob/dev/examples/jsm/objects/Water.js",
+    "https://github.com/mrdoob/three.js/blob/dev/examples/webgl_shaders_ocean.html",
+    "https://github.com/mrdoob/three.js/blob/dev/LICENSE"
+  ],
+  "limits": "Actual WebGL screenshot and timing gate pending GPU scheduling. CPU geometric proof does not establish specific user's visible water symptom. Mirror state guard not applied; official source explicitly ensures depth mask and suppresses shadow updates, but no stale-depth defect established."
+}
