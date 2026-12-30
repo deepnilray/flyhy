@@ -1,0 +1,9 @@
+ // QA-only deterministic frozen native preview camera; never publish.
+ if(new URLSearchParams(location.search).get('qaSettled')==='1'){
+  const qaPose={...state,cam:'cockpit',cockpitView:'wide',groundScene:null,photoMode:false};
+  const info=()=>{const i=view.info(),t=view.terrain;
+    return {camera:{matrix:view.camera.matrixWorld.toArray(),projection:view.camera.projectionMatrix.toArray()},pose:[qaPose.x,qaPose.y,qaPose.z,qaPose.pitch,qaPose.roll,qaPose.heading,qaPose.speed,qaPose.time],detail:view.detail,skyline:i.terrainEffects.skyline,coverage:i.terrainCoverage,render:{calls:i.calls,triangles:i.triangles},memory:view.renderer.info.memory,coast:coast.info(),size:[canvas.width,canvas.height],pending:t.pending.length,job:!!t.job,morphs:t.morphs.size};
+  };
+  globalThis.__qaSettled={warm(n){for(let i=0;i<n;i++){view.frame(qaPose,.016,true,false);view.warmTerrainIdle(.05);}return info();},
+    capture(){view.frame(qaPose,0,true);view.renderer.getContext().finish();return {...info(),png:canvas.toDataURL('image/png')};}};
+ }
