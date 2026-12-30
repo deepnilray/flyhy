@@ -22,9 +22,9 @@ await ctx.addInitScript(mobile=>{if(mobile){Object.defineProperty(navigator,'dev
  p.bufferSubData=function(target,dst,a,offset,length){add(window.__geoGL.subData,target,bytes(a,offset,length));return oldSub.apply(this,arguments)};
 },mobile);
 const page=await ctx.newPage(),cdp=await ctx.newCDPSession(page);
-page.on('pageerror',e=>r.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')r.errors.push(m.text())});
+page.on('pageerror',e=>{r.errors.push(e.message);console.log('PAGEERROR',e.message)});page.on('requestfailed',q=>console.log('FAILED',q.url(),q.failure()));page.on('console',m=>{if(m.type()==='error'){r.errors.push(m.text());console.log('CONSOLE ERROR',m.text())}});
 await page.goto(url+(url.includes('?')?'&':'?')+'qaGeoMemory=1&geoAttributePrune='+prune+'&geoSparseBacking='+sparse+'&quality='+tier+'&play=free&departure=airport&aircraft=prop&mode=full&fdm=jsbsim&weather=clear&light=day',{waitUntil:'domcontentloaded',timeout:120000});
-await page.waitForFunction(()=>typeof engineRebuildStatus==='function'&&window.__qaGeoMemory&&document.querySelector('#loading').hidden&&!document.querySelector('#start').disabled,null,{timeout:240000});
+console.log('DOM ready',mode);const timer=setInterval(async()=>{try{console.log('startup',await page.evaluate(()=>({engine:typeof engineRebuildStatus,hook:!!window.__qaGeoMemory,loading:document.querySelector('#loading')?.hidden,disabled:document.querySelector('#start')?.disabled,text:document.querySelector('#loading')?.innerText.slice(0,400)})))}catch(e){console.log(e.message)}},10000);try{await page.waitForFunction(()=>typeof engineRebuildStatus==='function'&&window.__qaGeoMemory&&document.querySelector('#loading').hidden&&!document.querySelector('#start').disabled,null,{timeout:90000});}finally{clearInterval(timer)}console.log('APP ready',mode);
 const sample=async label=>{await cdp.send('HeapProfiler.collectGarbage');const x={label,heap:await cdp.send('Runtime.getHeapUsage'),pss:await pss(b)};assert(x.pss.allReadable,JSON.stringify(x.pss.rows));return x;};
 r.menu=await sample('menu');
 const resetGL=()=>page.evaluate(()=>window.__resetGeoGL()),gpu=()=>page.evaluate(()=>structuredClone(window.__geoGL));
