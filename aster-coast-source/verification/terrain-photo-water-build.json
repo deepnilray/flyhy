@@ -1,0 +1,45 @@
+{
+  "base": "ffe994635a7da4c4708d1972af272ddd9a4c1bd5",
+  "source": "257b1614e3fb944ea3f522f569d89746fdc02a28",
+  "independentSource": [
+    "a21b9bb95403005156d6f9f0caaf51ef95ef9822",
+    "ae23dbd320db0b87e19dc0cacfb4054877ef1115"
+  ],
+  "evidence": [
+    "32c6c7914c04eb29375d7fe50a82ccf4727ec53f",
+    "06e7e072"
+  ],
+  "defaultTestsPassed": 33,
+  "targetedTests": [
+    "qa/terrain-photo-tier-lifecycle.mjs PASS",
+    "verification/sea-stable-grid.mjs PASS",
+    "verification/sea-frustum-coverage.mjs PASS"
+  ],
+  "buildSeconds": 3.99,
+  "distFiles": 94,
+  "byteIdentical": 90,
+  "changed": [
+    {
+      "path": "assets/index-BqCO0NKZ.js",
+      "sha256": "90b850fc318a8aba3f2d2a2b9c42a2ca30fe26f2a0accae2d5a0eb3e2a78af44",
+      "size": 1220537
+    },
+    {
+      "path": "assets/terrain-stream-PhqSsVpM.js",
+      "sha256": "4795c5a951ed646f445f022b8829a9ad1eb3c93d3db0e4ad859e0d843b5320a1",
+      "size": 3486053
+    },
+    {
+      "path": "assets/visual-DkdJeO_m.js",
+      "sha256": "624a9d4e5522c031cf652f55974e07d431c17050d4586f9c4f6d733a5db9729f",
+      "size": 4739663
+    },
+    {
+      "path": "index.html",
+      "sha256": "db467e4543ec45688f9f75412c8f6bd60dfc62403aedda5a75aa44e117295ca6",
+      "size": 10565
+    }
+  ],
+  "preservedOldHashedFiles": true,
+  "scope": "Intentional High photo fidelity restoration and water shoreline coverage; no FPS or image parity claims. QA renderer instrumentation excluded; combined browser smoke required before deployment."
+}
