@@ -17,9 +17,15 @@ const url=process.argv[2],out=process.argv[3],assert=(v,m)=>{if(!v)throw Error(m
  await click(p,'#start');await wait(p,()=>engineRebuildStatus().storyScene.phase==='arrival');let s=await snap(p);assert(s.lock&&s.mission==='ferry-1'&&s.frozen,'Arrival lacks lease/frozen world');report.checks.push('actual offline arrival UI uses lease');
  // Test real browser Web Locks without another world allocation.
  const p2=await ctx.newPage();await p2.goto(new URL('loading-v38.css',url).href,{waitUntil:'domcontentloaded',timeout:120000}); // same origin; stop immediately after document starts
- const blocked=await p2.evaluate(async()=>{let held=false;await navigator.locks.request('flyhy-island-link-campaign-v2-scale060',{ifAvailable:true},lock=>{held=!!lock});return !held});assert(blocked,'Second tab obtained owned campaign lease');await p2.close();
+ const blocked=await p2.evaluate(async()=>{let held=false;await navigator.locks.request('flyhy-island-link-campaign-v2-scale060',{ifAvailable:true},lock=>{held=!!lock});return !held});assert(blocked,'Second tab obtained owned campaign lease');
  for(let i=0;i<25;i++){s=await snap(p);if(s.phase==='idle')throw Error('Arrival ended before choice');if(await p.locator('.offline-choices').isVisible())break;await click(p,'.offline-next')}
  assert((await p.locator('.offline-choice[data-choice=protected]').count())===1,'Day5 choice unavailable');await click(p,'.offline-choice[data-choice=protected]');s=await snap(p);assert(s.history.choices['d5-account']==='protected','Choice not persisted');
+ // A noncooperative legacy/manual storage write from a real second page
+ // should close the owned modal immediately, retain receipt and choice,
+ // and never overwrite the new canonical data.
+ const external=await p2.evaluate(key=>{const r=JSON.parse(localStorage.getItem(key));r.attempts+=1;const serialized=JSON.stringify(r);localStorage.setItem(key,serialized);return serialized},key);
+ await wait(p,()=>engineRebuildStatus().storyScene.phase==='idle');s=await snap(p);assert(!s.lock&&s.pending?.missionId==='ferry-1'&&s.history.choices['d5-account']==='protected','External overwrite retained stale scene or lost choice');assert(await p.evaluate(key=>localStorage.getItem(key),key)===external,'External ledger overwritten');await p2.close();report.checks.push('real cross-tab storage event closes stale modal without overwriting receipt or choice');
+ await click(p,'#start');await wait(p,()=>engineRebuildStatus().storyScene.phase==='arrival');
  await click(p,'.offline-back');await wait(p,()=>engineRebuildStatus().storyScene.phase==='idle');s=await snap(p);assert(!s.lock&&s.pending?.missionId==='ferry-1'&&s.receipts===5,'Back lost handover or lease');
  await p.reload({waitUntil:'domcontentloaded',timeout:120000});await wait(p,()=>typeof engineRebuildStatus==='function'&&engineRebuildStatus().presentationSuspended&&!document.querySelector('#loading')?.matches(':not([hidden])'));s=await snap(p);assert(s.pending?.missionId==='ferry-1'&&s.history.choices['d5-account']==='protected','Reload lost Day5 choice/pending');
  await click(p,'#start');await wait(p,()=>engineRebuildStatus().storyScene.phase==='arrival');for(let i=0;i<30;i++){s=await snap(p);if(s.phase==='idle')break;assert(!(await p.locator('.offline-choices').isVisible()),'Committed choice prompted twice');await click(p,'.offline-next')}
