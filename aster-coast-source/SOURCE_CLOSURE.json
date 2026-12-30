@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1129,
-    "sha256": "c71a071800362dbaf41cfe059a74157c7d2ad28fcb7a6091562f2df90e5db1a4"
+    "bytes": 1312,
+    "sha256": "5bfbee735ea6ce581c85f95f460b6b73f1468539d0441a2de5af3f5829824af5"
   },
   {
     "path": "public/assets/README.md",
@@ -300,16 +300,6 @@
     "sha256": "6bf91e2e43a2e718470fae93980a980fc0261df1057d761ecb0ae5a74227f74d"
   },
   {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
-    "bytes": 122471,
-    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
-  },
-  {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
-    "bytes": 1588236,
-    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
-  },
-  {
     "path": "public/fdm/sdk/wasm.d.ts",
     "bytes": 487,
     "sha256": "b7bbbab6f5e6b0b297dfeff117351e53d4d8598fecde7e805ea9aee7b2923353"
@@ -323,6 +313,16 @@
     "path": "public/fdm/sdk/wasm.js.map",
     "bytes": 751,
     "sha256": "d75a89efd5b3cf07ebfbe70d321f55c01bd8cdde1be50a15d1dcfad21a7ca763"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
+    "bytes": 122471,
+    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
+    "bytes": 1588236,
+    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
   },
   {
     "path": "public/loading-cinema-bridge.js",
@@ -615,6 +615,11 @@
     "sha256": "77d7b982ea7f33b1c91d890cbba70abeb9d764c8af6ff2ca1faec7bdc7df8280"
   },
   {
+    "path": "source-v19/exact-static-float-attribute.js",
+    "bytes": 787,
+    "sha256": "8e55311ea89d85a3d10259315ce65cdc8116f00c5ccb5252ae45d3dd007645d2"
+  },
+  {
     "path": "source-v19/finishing.js",
     "bytes": 32516,
     "sha256": "e506ab217ebd32fe0a5427edddd509b31bf3c500aa130f6d9bf5b555a00ca1c4"
@@ -756,8 +761,8 @@
   },
   {
     "path": "source-v19/lofoten-scenery.js",
-    "bytes": 52690,
-    "sha256": "3cb10f62aa4ed62e7f3c9f2020c378b366a1d46981c55a5b565bb57567e7fb16"
+    "bytes": 52758,
+    "sha256": "03eb24fbe226e5dc74c5ac96b1ba5843d230220b6e9bbc65abe66663694ad13e"
   },
   {
     "path": "source-v19/lofoten-terrain.js",
@@ -1393,6 +1398,11 @@
     "path": "tests/departure-advisory.mjs",
     "bytes": 921,
     "sha256": "a7d6f8e408e3eda2e646cd126cb560bef42a2f4a0e76aeb11b7cbffcb239c515"
+  },
+  {
+    "path": "tests/exact-city-attributes.mjs",
+    "bytes": 1881,
+    "sha256": "122fa20fc3d24533d594dfbe9ec7fd1439a1972e4417fed85f49807d757b247b"
   },
   {
     "path": "tests/forward-terrain-cull.mjs",
