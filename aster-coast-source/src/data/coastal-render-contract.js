@@ -196,7 +196,8 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
     next.bitmap.close();return;
    }
    const old=photo,oldBitmap=photoBitmap,oldKey=photoKey,oldSize=photoSize;
-   const nextTexture=makePhotoTexture(next.bitmap,key,next.size);
+   let nextTexture;
+   try{nextTexture=makePhotoTexture(next.bitmap,key,next.size);}catch(error){next.bitmap.close();throw error;}
    photoBitmap=next.bitmap;photoSize=next.size;photoKey=key;photoBlob=next.photoBlob;photoRetryBlob=null;photo=nextTexture;
    photoUniform.uLeknesActualPhoto.value=photo;photoUniform.uLeknesPhotoOrigin.value.set(currentSpec().minE-FRAME.east,currentSpec().maxN-FRAME.north);photoUniform.uActualPhotoSpan.value=currentSpec().span;photoUniform.uActualPhotoKind.value=currentSpec().kind;
    old.dispose();oldBitmap.close();if(oldKey!==key)photoSwitches++;else if(oldSize!==photoSize)photoTierSwitches++;
