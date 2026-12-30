@@ -14,6 +14,7 @@ const URLS={
  local:new URL('./coast-assets/coast-local-5m.gz',import.meta.url),
  photo:new URL('./coast-assets/leknes-sentinel2-10m.jpg',import.meta.url),
  reine:new URL('./coast-assets/reine-sentinel2-relief.webp',import.meta.url),
+ helle:new URL('./coast-assets/helle-sentinel2-relief.webp',import.meta.url),
  reineDistance:new URL('./coast-assets/reine-coast-distance-10m.gz',import.meta.url)
 };
 const SHA={
@@ -21,6 +22,7 @@ const SHA={
  local:'0b0c85f3d41a1fdfe1e3fd58dc78111d0c1d3a3b19c6e66fe2d89116e0b15b61',
  photo:'e5d3e0c0e6c6f003c689eb573f9b282bb194cec29b710ddde26f41187fac3a58',
  reine:'051c0bfc9075c6236ed0fdc62d73e5566200179ee1f5e059c4755e6a1c08b6d0',
+ helle:'682771a006ad078a68f6a070b6c58ba5dd204ed6ba7f1125d6ca6bb94169eabe',
  reineDistance:'a43d67ca3e56847d3e66a0d5a7d8177eae84150565496511d9298d5226bed19b'
 };
 const RAW_SHA={global:'76a22889d9d5f4bc0cadcc5cd885917bbc14fa7ac50ccf4e0ef229278dcbebfc',local:'ecacf7223ce74e31594d6fc8518b360b7ea77a5e6703380b4a054cf4548a7ef5',reineDistance:'4bd6d7dbb78d5470ce888182e5b58644507f5fdc9d9644477def8936be7b8806'};
@@ -36,12 +38,17 @@ export const COAST_LAYOUT=Object.freeze({global:G,local:L,total:TOTAL,codes:CODE
 // Both cannot consume GPU texture memory simultaneously.
 export const LOCAL_PHOTOS=Object.freeze({
  leknes:Object.freeze({asset:'photo',minE:428000,maxN:7568000,span:24000,native:2400,kind:0}),
- reine:Object.freeze({asset:'reine',minE:415200,maxN:7546000,span:16000,native:1600,kind:1,mime:'image/webp'})
+ reine:Object.freeze({asset:'reine',minE:415200,maxN:7546000,span:16000,native:1600,kind:1,mime:'image/webp'}),
+ // Native 10m eastern Sentinel reflectance with verified FDT2 highpass;
+ // intentionally High-only, preserving Low/Medium requests and shaders.
+ helle:Object.freeze({asset:'helle',minE:478000,maxN:7578000,span:16000,native:1600,kind:2,mime:'image/webp'})
 });
-export function chooseLocalPhoto(position,current='leknes'){
+export function chooseLocalPhoto(position,current='leknes',quality='low'){
  if(!position||!Number.isFinite(position.x)||!Number.isFinite(position.z))return 'leknes';
- const {east,north}=toProjected(position.x,position.z),r=LOCAL_PHOTOS.reine,m=current==='reine'?4100:2300;
- return east>=r.minE-m&&east<=r.minE+r.span+m&&north<=r.maxN+m&&north>=r.maxN-r.span-m?'reine':'leknes';
+ const {east,north}=toProjected(position.x,position.z);
+ const inCrop=key=>{const r=LOCAL_PHOTOS[key],m=current===key?4100:2300;return east>=r.minE-m&&east<=r.minE+r.span+m&&north<=r.maxN+m&&north>=r.maxN-r.span-m;};
+ if((quality==='high'||quality==='ultra')&&inCrop('helle'))return 'helle';
+ return inCrop('reine')?'reine':'leknes';
 }
 export function localPhotoSize(key,quality){
  const cap=quality==='high'||quality==='ultra'?2400:quality==='medium'?1200:800;
@@ -56,7 +63,7 @@ async function loadLocalPhoto(key,quality,source=null){
  return {bitmap,size,photoKey:key,photoBlob:blob};
 }
 export async function prepareCoastalRenderContract({quality='low',position=null}={}){
- const key=chooseLocalPhoto(position),results=await Promise.allSettled([maskData('global',G.size),maskData('local',L.size),loadLocalPhoto(key,quality).catch(error=>{if(key==='leknes')throw error;return loadLocalPhoto('leknes',quality)}),maskData('reineDistance',1000000).catch(()=>null)]);
+ const key=chooseLocalPhoto(position,'leknes',quality),results=await Promise.allSettled([maskData('global',G.size),maskData('local',L.size),loadLocalPhoto(key,quality).catch(error=>{if(key==='leknes')throw error;return loadLocalPhoto('leknes',quality)}),maskData('reineDistance',1000000).catch(()=>null)]);
  const failure=results.find(x=>x.status==='rejected');if(failure){if(results[2].status==='fulfilled')results[2].value.bitmap.close();throw failure.reason;}
  const [g,l,photo,reineDistance]=results.map(x=>x.value);
  return {g,l,...photo,reineDistance};
@@ -164,7 +171,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
  prepared.g=prepared.l=prepared.reineDistance=null;
  const mask=new T.DataTexture(packed,width,height,T.RedFormat,T.UnsignedByteType);
  mask.colorSpace=T.NoColorSpace;mask.minFilter=mask.magFilter=T.LinearFilter;mask.generateMipmaps=false;mask.unpackAlignment=1;mask.needsUpdate=true;
- const photoAnisotropy=(key,size)=>key==='reine'&&size>=1600?Math.min(4,view.renderer.capabilities.getMaxAnisotropy?.()||1):1;
+ const photoAnisotropy=(key,size)=>(key==='reine'||key==='helle')&&size>=1600?Math.min(4,view.renderer.capabilities.getMaxAnisotropy?.()||1):1;
  const makePhotoTexture=(bitmap,key,size)=>{const t=new T.Texture(bitmap);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=photoAnisotropy(key,size);t.needsUpdate=true;return t;};
  let photoKey=prepared.photoKey||'leknes',photoBitmap=prepared.bitmap,photoSize=prepared.size,photoBlob=prepared.photoBlob||null,photo=makePhotoTexture(photoBitmap,photoKey,photoSize),photoPending=null,photoRetryBlob=null,photoRetryAt=0,photoDisposed=false,photoSwitches=0,photoTierSwitches=0;
  prepared.photoBlob=null;
@@ -180,7 +187,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
  const photoUniform={uLeknesActualPhoto:{value:photo},uLeknesPhotoOrigin:{value:new T.Vector2(currentSpec().minE-FRAME.east,currentSpec().maxN-FRAME.north)},uActualPhotoSpan:{value:currentSpec().span},uActualPhotoKind:{value:currentSpec().kind}};
  function updatePhoto(position,quality){
   if(photoDisposed)return;
-  const key=chooseLocalPhoto(position,photoKey),size=localPhotoSize(key,quality);
+  const key=chooseLocalPhoto(position,photoKey,quality),size=localPhotoSize(key,quality);
   const an=quality==='high'||quality==='ultra'?photoAnisotropy(photoKey,photoSize):1;
   if(photo.anisotropy!==an){photo.anisotropy=an;photo.needsUpdate=true;}
   if(photoRetryBlob&&photoRetryBlob.key!==key)photoRetryBlob=null;
@@ -190,7 +197,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
    if(photoDisposed){next.bitmap.close();return;}
    // A rapid quality/region change can invalidate a decode before it completes.
    // Keep the previously valid texture in use and discard the stale bitmap.
-   const desired=chooseLocalPhoto(lastPhotoPosition,photoKey),desiredSize=localPhotoSize(desired,lastPhotoQuality);
+   const desired=chooseLocalPhoto(lastPhotoPosition,photoKey,lastPhotoQuality),desiredSize=localPhotoSize(desired,lastPhotoQuality);
    if(desired!==key||desiredSize!==next.size){
     // A changed tier for the same incoming region can reuse the verified
     // compressed bytes even though its decoded dimensions are obsolete.
@@ -233,12 +240,17 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
      if(actualPhotoEdge<0.)actualPhotoGate=0.;
      vec2 actualPhotoDx=dFdx(actualPhotoUV),actualPhotoDy=dFdy(actualPhotoUV);
      float satEdge=max(max(eastGate,regionGate),actualPhotoGate);
+     float reinePhotoKind=uActualPhotoKind==1.?1.:0.;
    `);
    const imageHook='// The image contains daylight shadows and observed colour, not measured material albedo.';
    s.fragmentShader=replaceChecked(s.fragmentShader,imageHook,`
      if(actualPhotoGate>.001){
        vec4 detailSample=textureGrad(uLeknesActualPhoto,clamp(actualPhotoUV,0.,1.),actualPhotoDx,actualPhotoDy);
        vec3 detailObs=detailSample.rgb;
+       // Helle alpha64 marks the 56 cells masked by both real Sentinel
+       // scenes. Feather across the validity transition to existing base
+       // imagery; valid relief alpha remains [96,160], no extra sampler.
+       if(uActualPhotoKind>1.5){actualPhotoGate*=smoothstep(74.,96.,detailSample.a*255.);satEdge=max(max(eastGate,regionGate),actualPhotoGate);}
        if(uActualPhotoKind>.5){
          // Scene solar azimuth 177.42°, elevation 43.24°. Remove only a
          // bounded portion of slope illumination before live lighting.
@@ -250,6 +262,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
          // terrain residual highpass, quantized in .25m steps at [96,160].
          // Only use bounded sub-mesh shading, not additional elevation.
          float measured=(detailSample.a*255.-128.)*.25;
+         if(uActualPhotoKind>1.5)measured=clamp(measured,-8.,8.);
          float reliefFade=actualPhotoGate*(1.-smoothstep(7.,25.,pixelFoot))*(1.-smoothstep(4200.,10500.,dist))*(1.-field);
          reineMeasuredRelief=measured*reliefFade*smoothstep(.10,.54,rock)*mix(.37,.55,uTerrainDetail);
        }
@@ -264,15 +277,15 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
    // actual 10m Reine crop, while original close material scans and the
    // existing Leknes/eastern imagery policy stay unchanged.
    const weightHook='float localWeight=mix(mix(.82,.64,rock),mix(.65,.30,rock),closeFade);';
-   s.fragmentShader=replaceChecked(s.fragmentShader,weightHook,weightHook+'\n float westPhoto=actualPhotoGate*uActualPhotoKind*smoothstep(140.,540.,dist);localWeight=mix(localWeight,mix(.93,.82,rock),westPhoto);');
+   s.fragmentShader=replaceChecked(s.fragmentShader,weightHook,weightHook+'\n float westPhoto=actualPhotoGate*reinePhotoKind*smoothstep(140.,540.,dist);localWeight=mix(localWeight,mix(.93,.82,rock),westPhoto);');
    const imgHook='vec3 img=pow(max(observed,vec3(.005)),vec3(.85))*.94;';
-   s.fragmentShader=replaceChecked(s.fragmentShader,imgHook,imgHook+'\n img=mix(img,clamp(observed*1.28,vec3(.003),vec3(.94)),actualPhotoGate*uActualPhotoKind*.72);');
+   s.fragmentShader=replaceChecked(s.fragmentShader,imgHook,imgHook+'\n img=mix(img,clamp(observed*1.28,vec3(.003),vec3(.94)),actualPhotoGate*reinePhotoKind*.72);');
    // Most Reine shores are rock, not generic bright beaches. Existing
    // observed neutral/bright gate still controls where the tint appears.
    const rockHook='layer*=mix(1.,.91+.20*rockCoarse.b-.10*fracture,rock*.62*(1.-field));';
    s.fragmentShader=replaceChecked(s.fragmentShader,rockHook,rockHook+'\n layer*=mix(1.,.86+.26*rockCoarse.b-.07*fracture,westPhoto*rock*(1.-smoothstep(4.,18.,pixelFoot)));');
    const shoreHook='layer=mix(layer,mix(sand,img,.55),candidate*.65);';
-   s.fragmentShader=replaceChecked(s.fragmentShader,shoreHook,'layer=mix(layer,mix(mix(sand,img,.55),mix(stone,img,.70),actualPhotoGate*uActualPhotoKind),candidate*.65);');
+   s.fragmentShader=replaceChecked(s.fragmentShader,shoreHook,'layer=mix(layer,mix(mix(sand,img,.55),mix(stone,img,.70),actualPhotoGate*reinePhotoKind),candidate*.65);');
    // The existing westSteepFar suppression remains for procedural bump.
    // Add only the bounded true surveyed residual gradient in western
    // scenes; same actual normal lighting, no new geometry or sample.
@@ -282,7 +295,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
    s.fragmentShader=replaceChecked(s.fragmentShader,normalHook,`vec3 realBump=realGrad/max(abs(det),1e-6);realBump*=min(1.,.31/max(length(realBump),1e-5));
    normal=normalize(normal-bump*(1.-field+field*nearPhotoFade*.40)*(1.-westSteepFar)-realBump);`);
   };
-  land.customProgramCacheKey=function(){return originalKey.call(this)+'|signed-coast-local-sentinel-relief-v4'};
+  land.customProgramCacheKey=function(){return originalKey.call(this)+'|signed-coast-local-sentinel-relief-v5-helle'};
   land.needsUpdate=true;
   // Water optics retain original shared atmosphere, detailed ripples,
   // rain response, measured bathymetry and solar/planar reflectance.

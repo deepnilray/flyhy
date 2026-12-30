@@ -1195,6 +1195,11 @@
     "sha256": "519b8795e355b5197ed6f54ec3ceb9a163b45254fff3ddcebd89ba650ebfdf85"
   },
   {
+    "path": "src/data/coast-assets/HELLE_VISUAL_PROVENANCE.md",
+    "bytes": 2627,
+    "sha256": "0662bef57bac5e8499a8c91800a0cac09191b6f9e521c6c1de2aedc1bc2c9617"
+  },
+  {
     "path": "src/data/coast-assets/PROVENANCE.md",
     "bytes": 5684,
     "sha256": "46f23ba0c26abb474ce5c053a1f90510a24dde065094c6beda979ec6bf5f346d"
@@ -1230,9 +1235,24 @@
     "sha256": "c7b51ccaf0a1bc1989cb6b06f05619c5dfe6c06309100845ffbfecebf239c9cc"
   },
   {
+    "path": "src/data/coast-assets/derive_helle_relief.py",
+    "bytes": 4148,
+    "sha256": "ea886d9d5a31af321303da0cdca8a33f343cb08cec8d7cf6dd9b4184018e4005"
+  },
+  {
     "path": "src/data/coast-assets/derive_reine_relief.py",
     "bytes": 2551,
     "sha256": "79d77106aedd4a18413dcc175d744ebdfc1ab8c22dd08d7ecf37bd897e961be4"
+  },
+  {
+    "path": "src/data/coast-assets/helle-photo-proof.json",
+    "bytes": 2304,
+    "sha256": "546bf018b5c2a3a69f8e907a02da663a8a067248cf13471a6857c9f66853a922"
+  },
+  {
+    "path": "src/data/coast-assets/helle-sentinel2-relief.webp",
+    "bytes": 856402,
+    "sha256": "682771a006ad078a68f6a070b6c58ba5dd204ed6ba7f1125d6ca6bb94169eabe"
   },
   {
     "path": "src/data/coast-assets/leknes-sentinel2-10m.jpg",
@@ -1266,8 +1286,8 @@
   },
   {
     "path": "src/data/coastal-render-contract.js",
-    "bytes": 26460,
-    "sha256": "60254e30ee4bce4d7d3f5c78afd60c4fbf4fa197fb6832cc7931f94b069e6697"
+    "bytes": 27551,
+    "sha256": "5a18f1b482dd72f7577f8cc1fbbaf7e47d7b447924ecfd5689ac8744058d1fff"
   },
   {
     "path": "src/data/fdt2.js",
