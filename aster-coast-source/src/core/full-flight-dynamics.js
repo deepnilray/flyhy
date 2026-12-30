@@ -232,9 +232,12 @@ export function createFullFlightDynamics(world) {
   }
   var TABLE_DEG = Math.PI / 180,
     modelCache = new WeakMap(),
+    taxiModelCache = new WeakMap(),
     clampTable = (r, z, f) => Math.max(z, Math.min(f, r));
-  function conventionalModel(model) {
-    let z = modelCache.get(model);
+  function conventionalModel(model, inFlight) {
+    // Ground roll can produce extreme air-relative angles in a near-stationary crosswind.
+    const cache = inFlight ? modelCache : taxiModelCache;
+    let z = cache.get(model);
     if (z) return z;
     let f = [
         { value: 0, dCL: 0, dCLmax: 0, dCD: 0, dCm: 0 },
@@ -256,7 +259,7 @@ export function createFullFlightDynamics(world) {
           CLmax: model.clMax,
           CLmin: -model.clMax * 0.78,
           stallRound: 1.6,
-          postStallDrop: model.fixedGear ? 2.65 : 3.45,
+          postStallDrop: inFlight ? (model.fixedGear ? 2.65 : 3.45) : 3.1,
           CD90: 1.6,
           CD0: model.cd0,
           oswald: model.efficiency,
@@ -265,10 +268,10 @@ export function createFullFlightDynamics(world) {
           mdd: model.compressMach + 0.108,
         },
       });
-    return ((z = { detents: f, model: t }), modelCache.set(model, z), z);
+    return ((z = { detents: f, model: t }), cache.set(model, z), z);
   }
-  function conventionalCoefficients(model, alpha, flaps = 0, gear = 0, mach = 0, height = 1 / 0) {
-    let { detents: v, model: b } = conventionalModel(model),
+  function conventionalCoefficients(model, alpha, flaps = 0, gear = 0, mach = 0, height = 1 / 0, inFlight = true) {
+    let { detents: v, model: b } = conventionalModel(model, inFlight),
       V = interpolateFlaps(v, clampTable(flaps, 0, 1), {});
     V.dCD = model.flapDrag * flaps * flaps;
     let X = b.liftParams(mach, V, {}),
@@ -580,9 +583,9 @@ export function createFullFlightDynamics(world) {
     ];
   }
   var flapFraction = (r) => clamp(r.flaps || 0, 0, 1);
-  function aeroCoefficients(model, alpha, flaps = 0, gear = 0, mach = 0, height = 1 / 0) {
+  function aeroCoefficients(model, alpha, flaps = 0, gear = 0, mach = 0, height = 1 / 0, inFlight = true) {
     if (!model.airborneOnly)
-      return conventionalCoefficients(model, alpha, flaps, gear, mach, height);
+      return conventionalCoefficients(model, alpha, flaps, gear, mach, height, inFlight);
     let v = Math.abs(alpha),
       b = model.alphaStall + flaps * 2 * DEG,
       V = model.clMax + model.flapLift * flaps,
@@ -632,7 +635,7 @@ export function createFullFlightDynamics(world) {
       Z = atmosphere(physicalMetres(state.y)),
       d = 0.5 * Z.density * V * V,
       n = Math.max(0, physicalMetres(state.y - surfaceY)),
-      P = aeroCoefficients(model, x, flapFraction(state), state.gear || 0, V / Z.speedOfSound, n),
+      P = aeroCoefficients(model, x, flapFraction(state), state.gear || 0, V / Z.speedOfSound, n, state.phase === "airborne"),
       W = d * model.area * P.cl,
       a = d * model.area * P.cd,
       prop = model.power ? propellerThrust(model, V, state.engineSpool || 0, Z.density) : null,
@@ -1190,7 +1193,8 @@ export function createFullFlightDynamics(world) {
         (model.yawMoment * Z +
           model.weathercock * v.beta -
           (model.yawDamp * state.yawRate * model.span) / (2 * b));
-    state.wingSeparation = separation;
+    if (separation > 0) state.wingSeparation = separation;
+    else if (state.wingSeparation) delete state.wingSeparation;
     ((state.rollRate = clamp(state.rollRate + (n / model.ix) * dt, -2.25, 2.25)),
       (state.pitchRate = clamp(state.pitchRate + (P / model.iy) * dt, -1.5, 1.5)),
       (state.yawRate = clamp(state.yawRate + (W / model.iz) * dt, -1, 1)),
