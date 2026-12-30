@@ -349,6 +349,26 @@ vec3 brockenGlory(vec3 ray,vec3 sun,float opacity,float distance){
  float shadow=exp(-pow(a/.006,2.));
  return gate*(vec3(red,green,blue)*.15+vec3(.092,.073,.11)*second*.37-shadow*.025);
 }`;
+// Effective second scattering order. Reuse the density and the direct
+// visibility already integrated along the solar ray, including on Low.
+const CLOUD_LIGHT=`
+uniform float uWeatherCloud;
+vec3 suspendedLight(float density,float visibility,float height,float phase){
+ float daylight=smoothstep(-.06,.16,uSun.y);
+ float diffuse=sqrt(visibility)*(1.-visibility)*daylight;
+ float ambient=mix(.48,.92,height);
+ float transmitted=visibility*(.64+.12*height);
+ float rim=min(.28,phase*.026)*(1.-density*.85)*visibility*daylight;
+ vec3 base=mix(uShadow*ambient,uCloud,clamp(.055+transmitted+.14*height+.24*diffuse,0.,1.));
+ return base+uCloud*rim;
+}
+float cloudAerialMix(float metres){
+ // Increase aerosol extinction in damp air and preserve visibility above it.
+ float lower=1.-smoothstep(800.,3400.,cameraPosition.y);
+ float extinction=mix(.000039,.000082+.000069*uWeatherCloud,lower);
+ return .86*(1.-exp(-max(metres,0.)*extinction));
+}
+`;
 const cloudFrag=`
 uniform vec3 uSun,uCloud,uShadow,uHorizon,uZenith;uniform float uTime,uSteps,uShadowSteps,uScatter,uCloudCoverBias;uniform highp sampler3D uCloudNoise;
 ${glslNoise}
@@ -356,6 +376,7 @@ ${AIR_COLOR}
 ${TERRAIN_SAMPLE}
 ${CLOUD_CAST}
 ${BROCKEN_GLSL}
+${CLOUD_LIGHT}
 float cn(vec2 p){return .56*n2(p)+.29*n2(p*2.08+17.2)+.15*n2(p*4.13+vec2(8.2,14.7));}
 float upperCloud(vec3 p,bool detail){
  vec2 q=p.xz*.00038+vec2(uTime*.0014,-uTime*.0008)+vec2(p.y*.00023,-p.y*.00012);
@@ -412,17 +433,14 @@ void main(){
     sunlight=exp(-od*1.76);
    }
    float vertical=uCloudLayer>.5?smoothstep(1420.,2300.,p.y):smoothstep(510.,845.,p.y);
-   float lit=clamp(.075+sunlight*.70+vertical*.22+.021*phase,0.,1.);
-   // Soft blue base (ambient sky bounce), warmer tops, forward-scatter / silver lining.
-   vec3 color=mix(uShadow*mix(.72,1.06,vertical),uCloud,lit);
-   color+=uCloud*min(.24,phase*.029)*(1.-density*.80)*sunlight;
+   vec3 color=suspendedLight(density,sunlight,vertical,phase);
    float sa=1.-exp(-density*len*(uCloudLayer>.5?.0028:.0059)),weight=(1.-opacity)*sa;
    accum+=weight*color;weighted+=weight*t;opacity+=weight;
    if(opacity>.983)break;
  }
  if(opacity*fade<.004)discard;
- float meanT=weighted/max(.001,opacity),fog=1.-exp(-meanT*.000065);
- vec3 col=mix(accum/max(opacity,.001),asterAirColor(ray,uHorizon,uZenith,uSun,uScatter),fog*.85);col=max(vec3(0.),col+brockenGlory(ray,uSun,opacity,meanT));
+ float meanT=weighted/max(.001,opacity),fog=cloudAerialMix(meanT);
+ vec3 col=mix(accum/max(opacity,.001),asterAirColor(ray,uHorizon,uZenith,uSun,uScatter),fog);col=max(vec3(0.),col+brockenGlory(ray,uSun,opacity,meanT));
  // Depth is the real world-space entry surface. No driver-dependent gl_FragDepth.
  gl_FragColor=vec4(col,min(uCloudLayer>.5?.78:.96,opacity*fade));${output}
 }`;
@@ -432,6 +450,7 @@ ${AIR_COLOR}
 ${TERRAIN_SAMPLE}
 ${CLOUD_CAST}
 ${BROCKEN_GLSL}
+${CLOUD_LIGHT}
 float simpleDensity(vec3 p,out float n){
  if(uCloudLayer>.5){vec2 q=p.xz*.00038+vec2(uTime*.0014,-uTime*.0008)+vec2(p.y*.00023,-p.y*.00012);float h=n2(q*.64+vec2(40.4,17.9));n=.59*n2(q)+.30*n2(q*2.23+14.7)+.11*n2(q*4.43-9.7);float top=1770.+500.*n2(q*.31+7.2);return smoothstep(.52+uCloudCoverBias*.75,.73+uCloudCoverBias*.75,h)*smoothstep(.44,.74,n+.12*(h-.5))*smoothstep(1260.,1500.,p.y)*(1.-smoothstep(top-270.,top,p.y))*.50;}
  vec2 q=p.xz*.00105+vec2(uTime*.0024,-uTime*.0015)+vec2((p.y-655.)*.00073,-(p.y-655.)*.00042);
@@ -460,16 +479,14 @@ void main(){
    float d=simpleDensity(p+uSun*(uSun.y>.02?lightPath*.5:110.),ns);
    float sunlight=uSun.y>.02?exp(-(.25*density+.75*d)*lightPath*(uCloudLayer>.5?.0038:.006)):exp(-d*1.46);
    float vertical=uCloudLayer>.5?smoothstep(1420.,2300.,p.y):smoothstep(510.,845.,p.y);
-   float lit=clamp(.075+sunlight*.70+vertical*.22+.021*phase,0.,1.);
-   vec3 color=mix(uShadow*mix(.72,1.06,vertical),uCloud,lit);
-   color+=uCloud*min(.20,phase*.024)*(1.-density*.8)*sunlight;
+   vec3 color=suspendedLight(density,sunlight,vertical,phase);
    float sa=1.-exp(-density*len*(uCloudLayer>.5?.0028:.0059)),weight=(1.-opacity)*sa;
    accum+=weight*color;weighted+=weight*t;opacity+=weight;
    if(opacity>.985)break;
  }
  if(opacity*fade<.004)discard;
  float distance=weighted/max(.001,opacity);
- vec3 col=mix(accum/max(.001,opacity),asterAirColor(ray,uHorizon,uZenith,uSun,uScatter),(1.-exp(-distance*.000065))*.85);
+ vec3 col=mix(accum/max(.001,opacity),asterAirColor(ray,uHorizon,uZenith,uSun,uScatter),cloudAerialMix(distance));
  col=max(vec3(0.),col+brockenGlory(ray,uSun,opacity,distance));
  gl_FragColor=vec4(col,min(uCloudLayer>.5?.86:.98,opacity*fade));${output}
 }
