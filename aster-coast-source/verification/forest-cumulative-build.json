@@ -1,0 +1,32 @@
+{
+  "base": "176a34ed05c00fd04a289fa774785d1c45aebff6",
+  "source": "3e552cc65ec1b232f6248c1c8df487c462792b11",
+  "independentSource": "6ffa10e4048662b5ba43f4aaf82e12c80d45cf52",
+  "evidence": "213ba806d",
+  "defaultTestsPassed": 35,
+  "targetedTests": [
+    "forest actual 94930 rows, 84 camera comparisons exact"
+  ],
+  "buildSeconds": 4.21,
+  "distFiles": 94,
+  "byteIdentical": 91,
+  "changed": [
+    {
+      "path": "assets/index-CXQ1gGHP.js",
+      "sha256": "02364e0a46307e554485205d213005f0df69f7fd9d6763a117902d82fde2ba3e",
+      "size": 1222719
+    },
+    {
+      "path": "assets/visual-C-8nKBYk.js",
+      "sha256": "516d736230ca952d22cef2f8c49f269af403e91dd9951cf4db0b8a8c20a48810",
+      "size": 4741388
+    },
+    {
+      "path": "index.html",
+      "sha256": "3821bd334ce0b6933daa3278d3d9c7ac1c77771dcdfcbf6e0689c0216f593d10",
+      "size": 10565
+    }
+  ],
+  "preservedOldHashedFiles": true,
+  "scope": "Exact forest transform residency only; no quality/shader/asset geometry changes, no Helle visual or aircraft ownership. Actual combined GPU gate pending."
+}
