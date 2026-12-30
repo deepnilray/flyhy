@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Exact actual inland lake shader ownership gate</title><canvas id="view"></canvas><script type="module">
+import * as T from '../source-v19/vendor/three.module.min.js';
+import {Atmosphere} from '../source-v19/atmosphere.js';
+import {makeInlandWater} from '../source-v19/inland-water.js';
+import {prepareCoastalRenderContract,installCoastalRenderContract} from '../src/data/coastal-render-contract.js';
+const assert=(v,msg)=>{if(!v)throw Error(msg)},canvas=document.querySelector('#view'),renderer=new T.WebGLRenderer({canvas,antialias:false,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(640,360,false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const scene=new T.Scene(),atmo=new Atmosphere(scene);scene.background=new T.Color(0x172432);for(const child of scene.children)child.visible=false;
+const lakeMaterial=new T.ShaderMaterial({uniforms:{...atmo.u,uLakeSurface:{value:1}},vertexShader:atmo.water.material.vertexShader,fragmentShader:atmo.water.material.fragmentShader,side:T.DoubleSide}),lakes=makeInlandWater(T,lakeMaterial);scene.add(lakes);
+const meshes=lakes.children.filter(o=>o.isMesh);assert(meshes.length>0,'Missing source lake mesh');for(const m of meshes)if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();meshes.sort((a,b)=>(b.geometry.index?.count||0)-(a.geometry.index?.count||0));const target=meshes[0],sphere=target.geometry.boundingSphere,ctr=sphere.center.clone(),radius=Math.max(120,sphere.radius);
+const camera=new T.PerspectiveCamera(54,640/360,.42,65000);camera.position.copy(ctr).add(new T.Vector3(radius*.25,radius*.75,radius*.68));camera.lookAt(ctr);camera.updateMatrixWorld(true);
+const land={onBeforeCompile(){},customProgramCacheKey(){return 'qa'}},view={renderer,terrain:{mat:land},atmo,lakes,surfaceHeight(){return 0}},terrain={rawHeight:()=>0};
+const fixtures=[{light:'golden',weather:'clear',detail:0,time:12.5},{light:'golden',weather:'rain',detail:1,time:12.5},{light:'dusk',weather:'clear',detail:1,time:31.25},{light:'night',weather:'rain',detail:0,time:31.25}];
+const report={state:'running',rows:[],meshCount:meshes.length,targetIndexCount:target.geometry.index?.count,targetCenter:ctr.toArray(),radius,errors:[]};window.__lakeDistanceQA=report;
+const hash=async a=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',a))].map(v=>v.toString(16).padStart(2,'0')).join('');
+function render(f){atmo.apply(f.light,f.weather,'lofoten');for(const child of scene.children)child.visible=child===lakes;atmo.u.uWaterDetail.value=f.detail;atmo.u.uTime.value=f.time;renderer.render(scene,camera);const gl=renderer.getContext();gl.finish();const p=new Uint8Array(640*360*4);gl.readPixels(0,0,640,360,gl.RGBA,gl.UNSIGNED_BYTE,p);assert(gl.getError()===gl.NO_ERROR,'GL error');let count=0;for(let i=0;i<p.length;i+=4)if(p[i]!==p[0]||p[i+1]!==p[1]||p[i+2]!==p[2])count++;assert(count>500,'Actual lake not visibly sampled');return {p,count,textures:renderer.info.memory.textures,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};}
+try{
+ const prep=()=>prepareCoastalRenderContract({quality:'low',position:{x:ctr.x,z:ctr.z}}),old=installCoastalRenderContract(view,await prep(),terrain,{releaseLegacyDistance:false});const base=[];
+ for(const f of fixtures)base.push(render(f));old.dispose();
+ const next=installCoastalRenderContract(view,await prep(),terrain,{releaseLegacyDistance:true});assert(next.info().legacyDistanceReleasedBytes===6589383,'Legacy source not retired');
+ for(let i=0;i<fixtures.length;i++){const b=render(fixtures[i]),a=base[i];let diff=0,max=0;for(let j=0;j<a.p.length;j++){diff+=a.p[j]!==b.p[j];max=Math.max(max,Math.abs(a.p[j]-b.p[j]));}report.rows.push({fixture:fixtures[i],changedChannels:diff,max,baseline:await hash(a.p),candidate:await hash(b.p),baselineVisiblePixels:a.count,candidateVisiblePixels:b.count,baselineTextures:a.textures,candidateTextures:b.textures,calls:[a.calls,b.calls],triangles:[a.triangles,b.triangles]});assert(diff===0,'Actual inland pixel regression: '+diff);assert(a.calls===b.calls&&a.triangles===b.triangles,'Geometry/render counter change');}
+ await next.dispose();const restored=render(fixtures[0]);assert(await hash(restored.p)===await hash(base[0].p),'Nonterminal source restoration changed lake pixels');
+ report.restored=true;report.pass=true;report.state='pass';renderer.dispose();
+}catch(e){report.errors.push(String(e.stack||e));report.pass=false;report.state='failed';}
+</script>
