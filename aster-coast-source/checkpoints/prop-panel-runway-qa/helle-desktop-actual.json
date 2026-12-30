@@ -1,0 +1,276 @@
+{
+  "pass": true,
+  "scope": "desktop Helle only; mobile resize race requires rerun",
+  "source": "130caa6bf7d3d034ea3ed293738781cc86df5ca3",
+  "captures": [
+    {
+      "sample": {
+        "fdmModel": "ac07-jsbsim",
+        "phase": "taxi",
+        "time": 0.5833333333333335,
+        "x": -0.011993427565201387,
+        "y": 9.848415165531636,
+        "z": 462.1694657151395,
+        "pitch": 0.18482956719228277,
+        "roll": 0.011835212496292675,
+        "heading": -0.001993103803940439,
+        "metrics": {
+          "trackDeg": 11.82209553196725,
+          "bankDeg": 0.6781077256780618,
+          "pitchDeg": 10.589954129347468,
+          "speedKind": "GS",
+          "speedKnots": 2.1314156585653015,
+          "speedUnit": "kt",
+          "iasKnots": 2.1304857138661526,
+          "tasKnots": 2.1314932240057107,
+          "groundSpeedKnots": 2.1314156585653015,
+          "mach": 0.0032226786692269144,
+          "altitudeFeet": 32.31107441168281,
+          "altitudeUnit": "ft",
+          "verticalFpm": -1.8350379362843228,
+          "verticalUnit": "ft/min",
+          "headingDeg": 12.360325416113767,
+          "headingUnit": "deg",
+          "throttlePercent": 0,
+          "nearMetres": 0.9795142949267941,
+          "indicatedApproximate": false
+        }
+      },
+      "camera": {
+        "matrix": [
+          0.9999323136219106,
+          0.011633358678105622,
+          0.00018204559738914557,
+          0,
+          -0.01151402925949391,
+          0.987184772541549,
+          0.15916548618435342,
+          0,
+          0.0016719165483068542,
+          -0.15915680892741166,
+          0.9872519004119966,
+          0,
+          -0.024905228162929862,
+          10.951821907826233,
+          462.57925449788513,
+          1
+        ],
+        "projection": [
+          0.9001881725855909,
+          0,
+          0,
+          0,
+          0,
+          1.6003345290410504,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "render": {
+        "calls": 131,
+        "triangles": 201265
+      },
+      "memory": {
+        "textures": 75,
+        "geometries": 134
+      },
+      "glError": 0,
+      "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "sha": "b7f66d26af90c011afd114b59f0ffc611e1e9162a04a2e872b9f18fc62ef38c0",
+      "label": "helle-desktop-old"
+    },
+    {
+      "sample": {
+        "fdmModel": "ac07-jsbsim",
+        "phase": "taxi",
+        "time": 0.5833333333333335,
+        "x": -0.011993427565201387,
+        "y": 9.848415165531636,
+        "z": 462.1694657151395,
+        "pitch": 0.18482956719228277,
+        "roll": 0.011835212496292675,
+        "heading": -0.001993103803940439,
+        "metrics": {
+          "trackDeg": 11.82209553196725,
+          "bankDeg": 0.6781077256780618,
+          "pitchDeg": 10.589954129347468,
+          "speedKind": "GS",
+          "speedKnots": 2.1314156585653015,
+          "speedUnit": "kt",
+          "iasKnots": 2.1304857138661526,
+          "tasKnots": 2.1314932240057107,
+          "groundSpeedKnots": 2.1314156585653015,
+          "mach": 0.0032226786692269144,
+          "altitudeFeet": 32.31107441168281,
+          "altitudeUnit": "ft",
+          "verticalFpm": -1.8350379362843228,
+          "verticalUnit": "ft/min",
+          "headingDeg": 12.360325416113767,
+          "headingUnit": "deg",
+          "throttlePercent": 0,
+          "nearMetres": 0.9795142949267941,
+          "indicatedApproximate": false
+        }
+      },
+      "camera": {
+        "matrix": [
+          0.9999323136219106,
+          0.011633358678105625,
+          0.00018204559738914443,
+          0,
+          -0.01161841353510682,
+          0.9975735321175346,
+          0.0686444497790857,
+          0,
+          0.0006169616359473766,
+          -0.06864191856593692,
+          0.9976411711501921,
+          0,
+          -0.16849307886708853,
+          11.259765181444731,
+          462.5557285682907,
+          1
+        ],
+        "projection": [
+          0.635790592328486,
+          0,
+          0,
+          0,
+          0,
+          1.130294386361753,
+          0,
+          0,
+          0,
+          0,
+          -1.000007384642651,
+          -1,
+          0,
+          0,
+          -0.48000177231423624,
+          0
+        ]
+      },
+      "render": {
+        "calls": 142,
+        "triangles": 206373
+      },
+      "memory": {
+        "textures": 75,
+        "geometries": 138
+      },
+      "glError": 0,
+      "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "sha": "c68d88e42add6cab3da8b4f5b308bd079056870395fc7d2dac491c7c639c701f",
+      "label": "helle-desktop-new"
+    },
+    {
+      "sample": {
+        "fdmModel": "ac07-jsbsim",
+        "phase": "taxi",
+        "time": 0.5833333333333335,
+        "x": -0.011993427565201387,
+        "y": 9.848415165531636,
+        "z": 462.1694657151395,
+        "pitch": 0.18482956719228277,
+        "roll": 0.011835212496292675,
+        "heading": -0.001993103803940439,
+        "metrics": {
+          "trackDeg": 11.82209553196725,
+          "bankDeg": 0.6781077256780618,
+          "pitchDeg": 10.589954129347468,
+          "speedKind": "GS",
+          "speedKnots": 2.1314156585653015,
+          "speedUnit": "kt",
+          "iasKnots": 2.1304857138661526,
+          "tasKnots": 2.1314932240057107,
+          "groundSpeedKnots": 2.1314156585653015,
+          "mach": 0.0032226786692269144,
+          "altitudeFeet": 32.31107441168281,
+          "altitudeUnit": "ft",
+          "verticalFpm": -1.8350379362843228,
+          "verticalUnit": "ft/min",
+          "headingDeg": 12.360325416113767,
+          "headingUnit": "deg",
+          "throttlePercent": 0,
+          "nearMetres": 0.9795142949267941,
+          "indicatedApproximate": false
+        }
+      },
+      "camera": {
+        "matrix": [
+          0.9999323136219106,
+          0.011633358678105622,
+          0.00018204559738914557,
+          0,
+          -0.01151402925949391,
+          0.987184772541549,
+          0.15916548618435342,
+          0,
+          0.0016719165483068542,
+          -0.15915680892741166,
+          0.9872519004119966,
+          0,
+          -0.024905228162929862,
+          10.951821907826233,
+          462.57925449788513,
+          1
+        ],
+        "projection": [
+          0.9001881725855909,
+          0,
+          0,
+          0,
+          0,
+          1.6003345290410504,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "render": {
+        "calls": 132,
+        "triangles": 202929
+      },
+      "memory": {
+        "textures": 75,
+        "geometries": 139
+      },
+      "glError": 0,
+      "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "sha": "add299e691e9126b08d0f3c6600c40d5dd4ffa93bbc84f41181ed892fe4ae106",
+      "label": "helle-desktop-revert"
+    }
+  ],
+  "checks": [
+    {
+      "label": "helle-desktop",
+      "old": {
+        "calls": 131,
+        "triangles": 201265
+      },
+      "new": {
+        "calls": 142,
+        "triangles": 206373
+      },
+      "oldHash": "b7f66d26af90c011afd114b59f0ffc611e1e9162a04a2e872b9f18fc62ef38c0",
+      "newHash": "c68d88e42add6cab3da8b4f5b308bd079056870395fc7d2dac491c7c639c701f",
+      "revertHash": "add299e691e9126b08d0f3c6600c40d5dd4ffa93bbc84f41181ed892fe4ae106"
+    }
+  ],
+  "errors": []
+}
