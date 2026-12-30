@@ -204,3 +204,16 @@ index 0000000..81cd025
 +assert.equal(campaign.status,'day-complete');assert.equal(s.landings,1);assert.equal(s.crashes,0);assert(s.landingSample.sinkRate<3);assert(s.groundSpeed<.65);
 +console.log(JSON.stringify({status:campaign.status,time:s.time,sink:s.landingSample.sinkRate,gs:s.groundSpeed,receipt:campaign.completed[0]}));n.dispose();
 +const a=createTestPilot(f);assert(a.toggle({fdmModel:'ac07-jsbsim',physicsMode:'full',time:0,groundSpeed:0,phase:'parked'}));const manual={pitch:.3};assert.deepEqual(a.command({},manual),manual);assert(!a.enabled);assert(!a.toggle({fdmModel:'ac07-jsbsim',physicsMode:'full',time:0,groundSpeed:0,phase:'parked'}));console.log('MANUAL OVERRIDE PASS');
+diff --git a/aster-coast-source/src/ui/story-ui.js b/aster-coast-source/src/ui/story-ui.js
+index 6d88516..f3ffb03 100644
+--- a/aster-coast-source/src/ui/story-ui.js
++++ b/aster-coast-source/src/ui/story-ui.js
+@@ -69,7 +69,7 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
+   const complete=['day-complete','leg-complete','finished'].includes(s.status);
+   put(day,'DAY '+m.day+' / '+m.totalDays+'  ·  LEG '+m.legNumber+' / '+m.legCount+'  ·  '+s.completed.length+' / '+engine.legs.length+' delivered');
+   put(title,m.title);put(route,m.from.icao+'  →  '+m.to.icao+'  ·  '+Math.round(m.distance/1000)+' KM');
+-  put(cargo,m.cargo+' · '+m.weather.toUpperCase());
++  put(cargo,m.cargo+' · CLEAR WEATHER (TEST)');
+   teaser.hidden=complete;put(teaser,complete?'':m.dispatcher+' · '+m.dispatch);
+   put(scene,complete?m.arrival:m.story);
+   put(dispatch,complete?m.handoverWho+': '+m.handoverLine:m.dispatcher+': '+m.dispatch);
