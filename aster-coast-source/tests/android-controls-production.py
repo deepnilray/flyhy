@@ -30,6 +30,10 @@ try:
   # Minimum phone landscape in actual clear cockpit mode and open chart.
   page.set_viewport_size({'width':568,'height':320});page.wait_for_timeout(250);page.locator('#look-view').tap();wait(page,"()=>engineRebuildStatus().state.cockpitView==='clear'");page.screenshot(path=str(out/'actual-clear-568x320.png'),timeout=90000);lay=page.evaluate(layout_js);assert not lay['overlaps'] and all(x['hit'] for x in lay['items']);mark('clear first-person view keeps controls reachable')
   page.locator('.flight-chart button[aria-label="Open flight chart"]').tap();page.wait_for_timeout(400);lay=page.evaluate(layout_js);result['layouts'].append({'chartOpen':lay});page.screenshot(path=str(out/'actual-chart-open-568x320.png'),timeout=90000);assert not lay['overlaps'] and all(x['hit'] for x in lay['items']),f'chart covers control: {lay}';mark('small landscape chart open leaves primary controls touchable')
+  panel=page.locator('.flight-chart .chart-body:not(.afis-panel)').bounding_box()
+  brake=page.locator('[data-control=brake]').bounding_box()
+  assert panel['y']+panel['height']<=brake['y'] or panel['x']+panel['width']<=brake['x'],(panel,brake)
+  mark('full brake hit area clear of expanded chart',{'chart':panel,'brake':brake})
   final=snap(page);assert final['tick']==z['tick'] and final['model']=='ac07-jsbsim' and not final['failed'];mark('paused layout/camera/chart checks do not advance simulation',final['tick'])
   page.locator('.flight-chart button[aria-label="Open flight chart"]').tap();page.locator('#pause').tap();wait(page,"()=>!engineRebuildStatus().paused")
   # Two and three simultaneous true CDP touch contacts, no synthetic DOM pointer.

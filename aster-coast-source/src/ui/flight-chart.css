@@ -26,3 +26,8 @@ body[data-running=true] .flight-chart .chart-body button{padding-inline:1px;font
  body[data-running=true] .flight-chart .chart-body button{font-size:9px}
  .chart-body .chart-scale{font-size:9px;line-height:1.15}
 }
+/* Keep range, bearing and units together above the brake on short screens. */
+@media(max-width:720px) and (max-height:350px) and (orientation:landscape){
+ body[data-running=true] .flight-chart .chart-body:not(.afis-panel){row-gap:2px;padding-block:3px}
+ .chart-navigation{word-spacing:-2px;letter-spacing:-.3px}
+}
