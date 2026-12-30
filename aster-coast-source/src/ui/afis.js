@@ -1,0 +1,60 @@
+import {FRAME} from '../data/world-frame.js';
+import './afis.css';
+const GROUND=new Set(['parked','taxi','takeoff','landed']);
+const WEATHER={clear:'Clear',overcast:'Overcast',rain:'Rain',snow:'Snow',maritime:'Maritime conditions',storm:'Storm conditions'};
+const angular=(v)=>((v%360)+360)%360;
+export function selectInformationAirport(state,airfields,route){
+ if(!state||!Array.isArray(airfields))return null;
+ const nearest=()=>airfields.reduce((best,a)=>!best||Math.hypot(a.x-state.x,a.z-state.z)<Math.hypot(best.x-state.x,best.z-state.z)?a:best,null);
+ return !GROUND.has(state.phase)&&route?.destination?airfields.find(a=>a.id===route.destination)??nearest():nearest();
+}
+// For the native and Full simulations only, these are the same published
+// game presets and oscillation frequencies used by the current flight solver.
+// Maritime conditions use the exact shared spatial weather function instead.
+const PRESET={clear:[0,0,0,0],overcast:[3,0,-1.5,.5],rain:[5,.1,-3,1],snow:[4,-.1,-2,.8]};
+export function informationWind(state,airport,weather,maritimeWeather){
+ let w=null;
+ if(weather==='maritime'&&typeof maritimeWeather==='function')w=maritimeWeather({...state,x:airport.x,z:airport.z})?.wind;
+ else if((state.fdmModel==='ac07-jsbsim'||state.physicsMode==='full')&&PRESET[weather]){
+  const [wx,,wz,amp]=PRESET[weather],t=Number(state.time)||0;
+  w={x:wx+amp*Math.sin(.37*t+airport.x*.0009),z:wz+.7*amp*Math.sin(.53*t+airport.z*.0006)};
+ }
+ if(!w||![w.x,w.z].every(Number.isFinite))return null;
+ const speed=Math.hypot(w.x,w.z)*1.943844;
+ const offset=Number.isFinite(state.trueHeadingDeg)&&Number.isFinite(state.heading)?state.trueHeadingDeg-state.heading*180/Math.PI:FRAME.headingCorrectionDeg;
+ const from=angular(Math.atan2(-w.x,w.z)*180/Math.PI+offset);
+ return {speedKnots:Math.round(speed),fromDeg:angular(Math.round(from/10)*10)};
+}
+export function informationReport(state,airfields,route,environment,maritimeWeather){
+ const a=selectInformationAirport(state,airfields,route);
+ if(!a)return null;
+ const service=a.id==='airport'?'Helle Information':a.id==='leknes'?'Leknes Information':a.name+' Information';
+ const weather=environment?.weather??'clear',wind=informationWind(state,a,weather,maritimeWeather);
+ // No runway designation, clearance, traffic availability, or instructions are
+ // invented when these are not modeled and verified.
+ const windText=wind?(wind.speedKnots<1?'Wind calm.':'Wind approximately '+String(wind.fromDeg===0?360:wind.fromDeg).padStart(3,'0')+' degrees, '+wind.speedKnots+' knots.'):null;
+ const position=GROUND.has(state.phase)?'on the ground':Math.hypot(state.x-a.x,state.z-a.z)/1852<.1?'overhead':(Math.hypot(state.x-a.x,state.z-a.z)/1852).toFixed(1)+' NM away';
+ const pilot=service+', Aster Coast, '+position+', request information.';
+ const response=['Aster Coast, '+service+'.',WEATHER[weather]?WEATHER[weather]+'.':null,windText,Number.isFinite(a.runwayLength)?'Runway length '+Math.round(a.runwayLength)+' metres.':null].filter(Boolean).join(' ');
+ return {airport:a.id,service,pilot,response,weather,wind};
+}
+export function createAFIS({flight,route,chartPanel=document.querySelector('.flight-chart')}){
+ const mapToggle=chartPanel?.querySelector('button[aria-label="Open flight chart"]');
+ if(!chartPanel||!mapToggle)throw Error('AFIS needs the existing chart controls');
+ const toggle=document.createElement('button');toggle.type='button';toggle.textContent='INFO';toggle.setAttribute('aria-label','Contact simulated aerodrome Information');toggle.setAttribute('aria-expanded','false');
+ const panel=document.createElement('aside');panel.className='chart-body afis-panel';panel.hidden=true;panel.setAttribute('aria-label','Simulated aerodrome information');
+ const title=document.createElement('strong'),pilot=document.createElement('p'),info=document.createElement('p'),request=document.createElement('button'),notice=document.createElement('small');
+ title.textContent='AERODROME INFO';info.textContent='Request current information.';info.setAttribute('aria-live','polite');request.type='button';request.textContent='REQUEST';request.setAttribute('aria-label','Request updated aerodrome information');request.title='Requests are limited to one every five seconds';notice.textContent='SIMULATION · TRAFFIC NOT MODELED';
+ panel.append(title,notice,request,pilot,info);chartPanel.insertBefore(toggle,mapToggle);chartPanel.append(panel);
+ let state=null,environment=null,opened=false,last=-Infinity;
+ function close(){opened=false;panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='INFO'}
+ function transmit(){
+  if(!state||performance.now()-last<5000)return;
+  const r=informationReport(state,flight.airfields,route?.(),environment,flight.maritimeWeather?.bind(flight));
+  if(!r)return;last=performance.now();title.textContent=r.service;pilot.textContent='PILOT: '+r.pilot;info.textContent=r.response;
+ }
+ function clicked(){if(opened){close();return}if(mapToggle.getAttribute('aria-expanded')==='true')mapToggle.click();opened=true;panel.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.textContent='CLOSE';transmit()}
+ function mapClicked(){if(mapToggle.getAttribute('aria-expanded')==='true')close()}
+ toggle.addEventListener('click',clicked);request.addEventListener('click',transmit);mapToggle.addEventListener('click',mapClicked);
+ return{update(next,ms,env){state=next;environment=env},reset(){close();state=null;environment=null;last=-Infinity;title.textContent='AERODROME INFO';pilot.textContent='';info.textContent='Request current information.'},dispose(){mapToggle.removeEventListener('click',mapClicked);toggle.remove();panel.remove()}};
+}
