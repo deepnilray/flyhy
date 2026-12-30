@@ -9,3 +9,17 @@ function sessionRig(){let now=0,id=0,queue=new Map(),focused=true,steps=0;Object
 const observations={};for(const profile of ['instant','traditional']){const t=inputRig(profile),r=t.i;ptr(t.lever,'pointerdown',1,60,24);ptr(t.lever,'lostpointercapture',1);const a=r.read();ptr(t.plus,'pointerdown',2);ptr(t.plus,'pointercancel',2);const b=r.read();ptr(t.gear,'pointerdown',3);ptr(t.gear,'lostpointercapture',3);const c=r.read();ptr(t.flaps,'pointerdown',4);ptr(t.flaps,'pointercancel',4);const d=r.read();observations[profile]={canceledAbsolute:a.throttleSet,canceledNudge:b.powerNudge,canceledGear:c.gearToggle,canceledFlaps:d.flapsToggle};r.dispose();}
 {const a=sessionRig();a.hidden(true);a.ss.start();a.frame(1000);a.frame(1100);observations.hiddenLaunch={paused:a.ss.snapshot().paused,steps:a.steps()};a.ss.dispose();const b=sessionRig();b.focus(false);b.ss.start();b.frame(1000);b.frame(1100);observations.blurLaunch={paused:b.ss.snapshot().paused,steps:b.steps()};b.ss.dispose();const c=sessionRig();c.ss.start();c.frame(17);c.hidden(true);c.ss.togglePause();c.frame(150);observations.hiddenResume={paused:c.ss.snapshot().paused,steps:c.steps()};c.ss.dispose();}
 console.log(JSON.stringify(observations,null,2));for(const [k,r] of Object.entries(observations))if(k==='instant'||k==='traditional'){assert.equal(r.canceledAbsolute,undefined);assert.equal(r.canceledNudge,undefined);assert.equal(r.canceledGear,false);assert.equal(r.canceledFlaps,false)}for(const k of ['hiddenLaunch','blurLaunch','hiddenResume'])assert.equal(observations[k].paused,true,k);assert.equal(observations.hiddenLaunch.steps,0);assert.equal(observations.blurLaunch.steps,0);assert.equal(observations.hiddenResume.steps,1);
+
+for(const profile of ['instant','traditional']){
+ const t=inputRig(profile),r=t.i;
+ ptr(t.lever,'pointerdown',1,60,24);ptr(t.lever,'pointerup',1);assert.equal(r.read().throttleSet,.8);assert.equal(r.read().throttleSet,undefined);
+ ptr(t.plus,'pointerdown',2);ptr(t.plus,'pointerup',2);assert.equal(r.read().powerNudge,.05);assert.equal(r.read().powerNudge,undefined);
+ ptr(t.gear,'pointerdown',3);ptr(t.gear,'pointerup',3);assert.equal(r.read().gearToggle,true);assert.equal(r.read().gearToggle,false);
+ ptr(t.flaps,'pointerdown',4);assert.equal(r.read().flapsToggle,true);ptr(t.flaps,'lostpointercapture',4);assert.equal(r.read().flapsToggle,false);
+ ptr(t.plus,'pointerdown',5);ptr(t.minus,'pointerdown',6);ptr(t.minus,'pointercancel',6);assert.equal(r.read().powerNudge,.05);ptr(t.plus,'pointerup',5);
+ r.dispose();
+}
+{
+ const a=sessionRig();a.focus(false);a.ss.start();a.frame(1000);assert.equal(a.steps(),0);a.focus(true);a.frame(1100);assert.equal(a.steps(),0);a.ss.togglePause();a.frame(1117);assert.equal(a.ss.snapshot().paused,false);assert.ok(a.steps()<=2);assert.ok(a.steps()>0);a.ss.dispose();
+}
+console.log('Deliberate commands, cancellation isolation and explicit focused resume passed');
