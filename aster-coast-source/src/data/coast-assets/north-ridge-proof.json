@@ -1,0 +1,56 @@
+{
+  "bounds": [
+    482000,
+    7572200,
+    498000,
+    7588200
+  ],
+  "size": [
+    1600,
+    1600
+  ],
+  "nativeSpacingM": 10,
+  "primaryValid": 2560000,
+  "secondaryFill": 0,
+  "valid": 2560000,
+  "masked": 0,
+  "surveyActive": 981272,
+  "surveyTiles": 14,
+  "reliefPercentilesM": [
+    -7.0,
+    -3.06,
+    -0.020000000000000018,
+    3.12,
+    7.57
+  ],
+  "alphaRange": [
+    96,
+    160
+  ],
+  "alphaExactDecoded": true,
+  "terrainPackSHA256": "fd249ba4eceb7ee0d9f5e9e1f73a819bc1c79b8bcc9b13db01aaa214a1148ce0",
+  "surveyTileSHA256": [
+    "48523a4c24e72fe27bac2d6ee5657ef2ec69f0aeeabd15199e78cd363fe84ffc",
+    "07e83be91a199de72d5eb528d2640928f012ffaa3843940d099c52c76964a34b",
+    "ae2cb0a2d4315155b2b26c705320fdbf70befff2407c1d3adbb0ea62926d09e2",
+    "6e7bbf2b81b56b329ebe7dbf2e0dee41c050a823593852dc95495dedc14f4b0a",
+    "c22c6a047899aad0a959e9afa09809614db49a494d677ef05a2c696c43ed8707",
+    "384d0e378384e33bf8c7a86f98470a990181d45f20a006879a10fbc63dcb5447",
+    "c346dc8c90b454d51fa98598b80a9d2eabc41134d506a9d7d7268b1fa928cca8",
+    "dfeaa4bb801b6e40d1a04d747be4a3a00e2d2993b9337cdbd7243fd3fa3398fe",
+    "0287b1f95570addc4d2351dec3c4d261382841040907d5188f19b9be248d07e4",
+    "cfd4e32a3dbb1e4cc3521f826b12032ce82b5b3c6edf000d355883f860887552",
+    "c828876cf4c7cde0948d3444ce0a675b5373526bbc76d158f152a22f19744230",
+    "d30cc2034ff2c17c2bfe7e8cb9a5e28b52d7ca3c287ca1d81c32338691a2934d",
+    "7530abaa2ad9e58db01ba8904679e307242dfcb144bfde4fb45aaeb8d1e8bc9d",
+    "47cad73a5d3c5c19db60088c3b1e19ae283443e2adccde6de62ccfc1141a373c"
+  ],
+  "inputSHA256": {
+    "0-B02.tif": "1498f6089054656a29fc884d8fc5206c7c2c901e4c083af03777abba0368ce0a",
+    "0-B03.tif": "5bd4b02eddca0fda49f46c2e1b5627e575edb8963f5491f2da9f5a3c6b8175b4",
+    "0-B04.tif": "62ec7131af450cdd5deed4fe5cd42c3aecf37751c88dad7e055e225ebdfa9753",
+    "0-SCL.tif": "a413279f35e443caa879291697de30cddb730d1976877039b25edcf789ea6261"
+  },
+  "outputSHA256": "87b158bdfbaf70b27f63032f9e6f57abe1289707bc92509150e5e793bbd1c1c9",
+  "outputBytes": 1162242
+}
