@@ -270,11 +270,3 @@ body[data-running=true] .pilot-cue,body[data-running=true] .warning{top:82px}
 body[data-ground-story=true] .attitude-status{display:none!important}
 @media(max-width:700px) and (orientation:landscape){body[data-running=true] .pilot-cue,body[data-running=true] .warning{top:103px}body[data-running=true] .flight-chart .chart-body{top:73px}}
 @media(pointer:coarse) and (orientation:portrait){body[data-running=true] .attitude-status{top:calc(max(8px,env(safe-area-inset-top)) + 48px);font-size:8px;gap:4px;padding:3px 4px}.attitude-status b{font-size:10px;min-width:20px}body[data-running=true] .pilot-cue,body[data-running=true] .warning{top:165px}}
-
-/* Actual preparation status, independent of the initial boot sequence.
-   No animated timers or extra media while the flight engine prepares. */
-.sortie-readiness:not([hidden]){position:fixed;inset:0;z-index:100;display:grid;align-content:center;justify-items:center;gap:12px;padding:24px;background:#08131e;color:#e1f1f5;text-align:center;box-sizing:border-box}
-.sortie-readiness[hidden]{display:none!important}
-.sortie-readiness-mark{font-size:.78rem;letter-spacing:.14em;color:#9ad2df}
-.sortie-readiness h2{font-size:clamp(1.4rem,3vw,2.4rem);line-height:1.2;margin:0;max-width:32ch}
-.sortie-readiness p{font-size:1rem;line-height:1.5;margin:0;color:#bfd5e0;max-width:42ch}
