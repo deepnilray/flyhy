@@ -5,10 +5,10 @@ import * as T from './vendor/three.module.min.js';
 import {COAST_DISTANCE_META,COAST_DISTANCE_GZIP} from './coast-distance-data.js';
 import {WEST_COAST_META,WEST_COAST_GZIP} from './west-coast-distance-data.js';
 const raw=Uint8Array.from(atob(COAST_DISTANCE_GZIP),c=>c.charCodeAt(0));
-const coastBytes=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+let coastBytes=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 if(coastBytes.length!==COAST_DISTANCE_META.width*COAST_DISTANCE_META.height)throw Error('Invalid N50 shore distance field');
 const westPacked=Uint8Array.from(atob(WEST_COAST_GZIP),c=>c.charCodeAt(0));
-const westBytes=new Uint8Array(await new Response(new Blob([westPacked]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+let westBytes=new Uint8Array(await new Response(new Blob([westPacked]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 if(westBytes.length!==WEST_COAST_META.width*WEST_COAST_META.height)throw Error('Invalid west N50 distance field');
 export {COAST_DISTANCE_META};
 export const COAST_DISTANCE_GLSL=`
@@ -39,9 +39,32 @@ export function makeRippleNormal(){
  return {texture:tex,stats:{size:n,layersLow:2,layersHigh:3,rmsSlope:Math.sqrt(rms/(n*n)),peakSlope:peak,mipmapped:true,periodic:true}};
 }
 let shared=null;
+function distanceTexture(data,meta){const t=new T.DataTexture(data,meta.width,meta.height,T.RedFormat,T.UnsignedByteType);t.colorSpace=T.NoColorSpace;t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;return t;}
+// The caller may retire only these exact two source textures after every
+// remaining water/terrain shader no longer references their samplers.
+export function releaseCoastalDistanceSources(east,west){
+ if(!shared||!coastBytes||!westBytes||shared.uniforms.uCoastDistance.value!==east||shared.uniforms.uWestCoastDistance.value!==west)return 0;
+ const bytes=coastBytes.byteLength+westBytes.byteLength;
+ east.dispose();west.dispose();east.image.data=null;west.image.data=null;
+ shared.uniforms.uCoastDistance.value=null;shared.uniforms.uWestCoastDistance.value=null;
+ coastBytes=westBytes=null;return bytes;
+}
+let restoring=null;
+export function restoreCoastalDistanceSources(){
+ if(coastBytes&&westBytes)return Promise.resolve();
+ if(restoring)return restoring;
+ restoring=Promise.all([raw,westPacked].map(p=>new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())).then(([a,b])=>{
+  const m=COAST_DISTANCE_META,w=WEST_COAST_META;
+  if(a.byteLength!==m.width*m.height||b.byteLength!==w.width*w.height)throw Error('Coast source restore dimensions mismatch');
+  coastBytes=new Uint8Array(a);westBytes=new Uint8Array(b);
+  shared.uniforms.uCoastDistance.value=distanceTexture(coastBytes,m);
+  shared.uniforms.uWestCoastDistance.value=distanceTexture(westBytes,w);
+ }).finally(()=>{restoring=null;});
+ return restoring;
+}
 export function makeCoastalWaterUniforms(){
  if(shared)return shared;
- const m=COAST_DISTANCE_META,t=new T.DataTexture(coastBytes,m.width,m.height,T.RedFormat,T.UnsignedByteType);t.colorSpace=T.NoColorSpace;t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;const normal=makeRippleNormal(),w=WEST_COAST_META,west=new T.DataTexture(westBytes,w.width,w.height,T.RedFormat,T.UnsignedByteType);west.colorSpace=T.NoColorSpace;west.minFilter=west.magFilter=T.LinearFilter;west.generateMipmaps=false;west.needsUpdate=true;
+ const m=COAST_DISTANCE_META,t=distanceTexture(coastBytes,m),normal=makeRippleNormal(),w=WEST_COAST_META,west=distanceTexture(westBytes,w);
  shared={uniforms:{uCoastDistance:{value:t},uWestCoastDistance:{value:west},uWestCoastBounds:{value:new T.Vector4(w.minE,w.minN,w.maxE-w.minE,w.maxN-w.minN)},uCoastBounds:{value:new T.Vector4(m.minE,m.minN,m.maxE-m.minE,m.maxN-m.minN)},uCoastCS:{value:new T.Vector2(Math.cos(.223133453),Math.sin(.223133453))},uRippleNormal:{value:normal.texture}},stats:{shore:m,westShore:w,ripple:normal.stats}};return shared;
 }
 export const RIPPLE_NORMAL_GLSL=`
