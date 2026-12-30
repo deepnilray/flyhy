@@ -1,3 +1,5 @@
+import {createMeasuredNormalWindow} from './measured-normal-window.js';
+import {renderTerrain} from '../src/data/render-terrain-binding.js';
 import {terrainPhotos} from './terrain-photo-materials.js';
 import {HORIZON_REGION_0,HORIZON_REGION_1,HORIZON_REGION_META} from './lofoten-horizons-region-blended.js';
 import {COAST_DISTANCE_GLSL,makeCoastalWaterUniforms} from './coastal-water.js';
@@ -126,8 +128,9 @@ export function makeTerrainMaterial(atmo,shadowQuality,shadowPower){
 
  const horizonTex=(b,w=256,h=288)=>{const t=new T.DataTexture(b,w,h,T.RGBAFormat);t.colorSpace=T.NoColorSpace;t.flipY=false;t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;return t;};
  const horizon0=horizonTex(HORIZON_REGION_0,HORIZON_REGION_META.width,HORIZON_REGION_META.height),horizon1=horizonTex(HORIZON_REGION_1,HORIZON_REGION_META.width,HORIZON_REGION_META.height),coast=makeCoastalWaterUniforms().uniforms,forestMap=portable?null:forestMaskTextures();
- mat.userData.updateLandUse=()=>{};
- mat.customProgramCacheKey=()=> 'lofoten-terrain-v19-licensed-material-scans-'+(portable?'portable':'full');
+ const measured=createMeasuredNormalWindow({material:mat,provider:renderTerrain(),enabled:!portable&&(atmo.terrainProfile?.units??0)>=24});
+ mat.userData.updateLandUse=measured.update;mat.userData.measuredNormalInfo=measured.info;mat.userData.disposeMeasuredNormal=measured.dispose;
+ mat.customProgramCacheKey=()=> 'lofoten-terrain-v19-licensed-material-scans-'+(portable?'portable':'full')+(measured.active()?'|surveyed-normal-window-v1':'');
  mat.onBeforeCompile=s=>{
   Object.assign(s.uniforms,{
    uTerrainAtlas:{value:terrainAtlas()},uRockAtlas:rockSampler,uSurfaceTurf:turfSampler,uSurfaceMoor:moorSampler,uPhotoReady:photoReady,uPhotoStrength:photoStrength,uOrganicGround:{value:organicGroundAtlas()},uLeknes:{value:new T.Vector4(LEKNES.x,LEKNES.z,Math.cos(LEKNES.heading),Math.sin(LEKNES.heading))},uLeknesHalf:{value:new T.Vector2(LEKNES.runwayWidth/2-.02,LEKNES.runwayLength/2-.05)},uForestNear:{value:forestMap?.near.texture??photoFallback},uForestWide:{value:forestMap?.wide.texture??photoFallback},uForestNearBounds:{value:forestMap?.near.bounds??new T.Vector4(0,0,1,1)},uForestWideBounds:{value:forestMap?.wide.bounds??new T.Vector4(0,0,1,1)},uCanopyRelief:{value:portable?photoFallback:canopyReliefAtlas()},uSatellite:sat,uSatelliteReady:satReady,uSatelliteRegion:satRegion,uSatelliteRegionReady:satRegionReady,uHorizonA:{value:horizon0},uHorizonB:{value:horizon1},cloudShadowTime:atmo.u.uTime,cloudShadowSun:atmo.u.uSun,cloudShadowQuality:shadowQuality,cloudShadowPower:shadowPower,cloudShadowCoverBias:atmo.u.uCloudCoverBias??{value:0},
@@ -444,6 +447,33 @@ vec4 triplanarRock(vec3 p,vec3 n,float invScale,vec3 pdx,vec3 pdy){
  `)
  .replace('#include <tonemapping_fragment>','gl_FragColor.rgb=asterHaze(gl_FragColor.rgb,rockWorld,uHorizon,uZenith,uSun,uHazeDensity,uScatter);\n#include <tonemapping_fragment>')
  .replace('#include <fog_fragment>','');
+ // Only the High/full active variant acquires this additional sampler. The
+ // original Low/Medium/portable shader is byte-for-byte unchanged.
+ if(measured.active()){
+  Object.assign(s.uniforms,measured.uniforms);
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uMeasuredSlope;uniform vec3 uMeasuredBounds;');
+  const geoLine='vec2 geo=vec2(486288.521882+.975208*xy.x-.221287*xy.y,7569949.741299-.221287*xy.x-.975208*xy.y);';
+  if(!s.fragmentShader.includes(geoLine))throw Error('Measured normal shader coordinate hook missing');
+  s.fragmentShader=s.fragmentShader.replace(geoLine,geoLine+`
+   float measuredBlend=0.;
+   vec2 measuredEN=vec2(.9752088472092223*xy.x-.22128647569352214*xy.y,-.22128647569352214*xy.x-.9752088472092223*xy.y);
+   vec2 measuredUV=vec2(measuredEN.x-uMeasuredBounds.x,uMeasuredBounds.y-measuredEN.y)/uMeasuredBounds.z;
+   vec2 measuredEdge=min(measuredUV,1.-measuredUV);
+   float measuredFade=smoothstep(.01,.10,min(measuredEdge.x,measuredEdge.y))*(1.-smoothstep(1600.,2600.,dist))*(1.-smoothstep(6.,16.,pixelFoot))*(1.-field);
+   if(measuredFade>.003){
+     vec4 survey=texture2D(uMeasuredSlope,measuredUV);
+     vec3 surveyNormal=normalize(survey.rgb*2.-1.);
+     vec3 normalDelta=surveyNormal-worldNormal;
+     measuredBlend=measuredFade*smoothstep(.98,.999,survey.a)*.75;
+     normalDelta*=min(1.,.45/max(length(normalDelta),1e-5));
+     worldNormal=normalize(worldNormal+normalDelta*measuredBlend);
+     slope=1.-max(0.,worldNormal.y);
+   }
+  `);
+  const normalLine='vec3 pt=-vViewPosition;vec3 sx=dFdx(pt),sy=dFdy(pt);';
+  if(!s.fragmentShader.includes(normalLine))throw Error('Measured normal lighting hook missing');
+  s.fragmentShader=s.fragmentShader.replace(normalLine,'if(measuredBlend>.003) normal=normalize((viewMatrix*vec4(worldNormal,0.)).xyz);\n '+normalLine);
+ }
  };
  return mat;
 }
