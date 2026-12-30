@@ -1,3 +1,4 @@
+import {toWorld} from '../data/world-frame.js';
 import {warmDepartureTerrain} from '../core/launch-readiness.js';
 import {prepareRendererInputs} from '../core/renderer-inputs.js';
 import {deviceQualityPolicy,createAdaptiveQuality,readLocalQualitySignals} from '../core/adaptive-render-quality.js';
@@ -31,15 +32,39 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  const quality=auto?createAdaptiveQuality(deviceQualityPolicy({...signals,software:view.software})):null;
  let lastDrawTime=null;
  const coast=installCoastalRenderContract(view,coastData,terrain);
+ // QA-only actual renderer fixture; never merge this hook to production.
+ const geoQA=new URLSearchParams(location.search).get('qaGeoMemory')==='1';
+ if(geoQA){
+  let qaPose={...state};
+  const gl=()=>view.renderer.getContext(),info=()=>({camera:{matrix:view.camera.matrixWorld.toArray(),projection:view.camera.projectionMatrix.toArray()},pose:[qaPose.x,qaPose.y,qaPose.z,qaPose.heading,qaPose.pitch],detail:view.detail,light:view.settings.light,scenery:{visible:view.coastalScenery.userData.visibleSectors,triangles:view.coastalScenery.userData.candidateTriangles,backing:view.coastalScenery.userData.geoBacking?{...view.coastalScenery.userData.geoBacking}:null},render:{calls:view.renderer.info.render.calls,triangles:view.renderer.info.render.triangles},memory:{...view.renderer.info.memory},terrain:{built:view.terrain.built,morphed:view.terrain.morphed,tiles:view.terrain.map.size,pending:view.terrain.pending.length,job:!!view.terrain.job,morphs:view.terrain.morphs.size},size:[canvas.width,canvas.height]});
+  globalThis.__qaGeoMemory={
+   fixedPose({east,north,altitude=120,heading=0,pitch=-.12,light='day'}){
+    const {x,z}=toWorld(east,north);view.applySettings({...view.settings,light});
+    qaPose={...state,x,z,y:terrain.rawHeight(x,z)+altitude,heading,pitch,roll:0,cam:'chase',zoom:1,phase:'airborne',groundScene:null,photoMode:false};
+    return {x,z,y:qaPose.y,east,north,heading,pitch,light};
+   },
+   warm(n=8){for(let i=0;i<n;i++){view.frame(qaPose,.016,true,false);view.warmTerrainIdle(.05);}return info();},
+   timedDraw(){const before=performance.now();view.frame(qaPose,0,true);gl().finish();return {ms:performance.now()-before,backing:view.coastalScenery.userData.geoBacking?{...view.coastalScenery.userData.geoBacking}:null};},
+   capture(){view.frame(qaPose,0,true);gl().finish();return {...info(),png:canvas.toDataURL('image/png')};},
+   info,
+   async ctxCycle(){
+    const ext=gl().getExtension('WEBGL_lose_context');if(!ext)return {supported:false};
+    const wait=name=>new Promise((resolve,reject)=>{const handler=()=>{clearTimeout(timer);resolve();};const timer=setTimeout(()=>{canvas.removeEventListener(name,handler);reject(Error(name+' timeout'));},20000);canvas.addEventListener(name,handler,{once:true});});
+    const before=info(),lost=wait('webglcontextlost');ext.loseContext();await lost;const restored=wait('webglcontextrestored');ext.restoreContext();await restored;
+    return {supported:true,before,restored:true,lost:gl().isContextLost()};
+   }
+  };
+ }
+
  view.frame(state,0,true);
  if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
- const lost=e=>{e.preventDefault();onLost(Error('WebGL context was lost. Retry the engine startup.'));};
+ const lost=e=>{e.preventDefault();if(geoQA)return;onLost(Error('WebGL context was lost. Retry the engine startup.'));};
  canvas.addEventListener('webglcontextlost',lost,{once:true}); 
  const resize=()=>view.resize();window.addEventListener('resize',resize);
  return Object.freeze({
   name:'V19 editable Three.js renderer + V48 authoritative terrain binding',
   prepareAircraft:name=>view.ensureAircraft(name),
-  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
+  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();if(geoQA)return;coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
    if(quality){if(dt<=0||document.hidden){quality.reset();lastDrawTime=null;}else{if(lastDrawTime!==null){const next=quality.observe(before-lastDrawTime,performance.now()-before);if(next)view.setQuality(next);}lastDrawTime=before;}}},
   warmDeparture:options=>warmDepartureTerrain({terrain:view.terrain,step:()=>view.warmTerrainIdle(.016),...options}),
   groundAnimated:!view.software,
