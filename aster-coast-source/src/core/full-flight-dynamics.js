@@ -256,7 +256,7 @@ export function createFullFlightDynamics(world) {
           CLmax: model.clMax,
           CLmin: -model.clMax * 0.78,
           stallRound: 1.6,
-          postStallDrop: 3.1,
+          postStallDrop: model.fixedGear ? 2.65 : 3.45,
           CD90: 1.6,
           CD0: model.cd0,
           oswald: model.efficiency,
@@ -297,7 +297,9 @@ export function createFullFlightDynamics(world) {
         cd: Z.CD,
         clMax: X.CLmax,
         stallAlpha: X.alphaStall,
-        postStall: clampTable((Math.abs(alpha) - X.alphaStall) / (26 * TABLE_DEG), 0, 1),
+        // Inverted stall starts at the negative CL limit, not the positive one.
+        postStall: clampTable(Math.max(alpha-X.alphaStall, X.alphaStallNeg-alpha) / (26 * TABLE_DEG), 0, 1),
+        stallAlphaNeg: X.alphaStallNeg,
         groundEffect: 1 - x,
         induced: Z.K * u * u * x,
         aspectRatio: b.AR,
@@ -1152,13 +1154,21 @@ export function createFullFlightDynamics(world) {
       (state.gamma = Math.atan2(state.vy, Math.max(1, m))),
       (state.vertical = state.vy));
   }
+  // A bounded handling approximation. Preserve attached-flow trim, rudder
+  // and nose-down recovery. JSBSim owns its own control derivatives.
+  function separationResponse(model,coef) {
+    if (model.airborneOnly) return 0;
+    const depth=clamp(coef.postStall*26/(model.fixedGear?12:9),0,1);
+    return depth*depth*(3-2*depth);
+  }
   function stepAirborne(state, input, dt, model, geometry) {
     let s = surfaceForCollision(state, input, state.x, state.z),
       v = forceSnapshot(state, input, model, s),
       b = Math.max(14, v.tas),
       V = clamp(Number(input.sensitivity) || 1, 0.55, 1.35),
       X = (A) => A * (0.66 + 0.34 * A * A),
-      u = X(state.controlRoll) * V,
+      separation = separationResponse(model, v.coef),
+      u = X(state.controlRoll) * V * (1-separation*(model.fixedGear?0.55:0.72)),
       x = X(state.controlPitch) * V,
       Z = X(state.controlRudder) * V,
       d = v.q * model.area,
@@ -1180,6 +1190,7 @@ export function createFullFlightDynamics(world) {
         (model.yawMoment * Z +
           model.weathercock * v.beta -
           (model.yawDamp * state.yawRate * model.span) / (2 * b));
+    state.wingSeparation = separation;
     ((state.rollRate = clamp(state.rollRate + (n / model.ix) * dt, -2.25, 2.25)),
       (state.pitchRate = clamp(state.pitchRate + (P / model.iy) * dt, -1.5, 1.5)),
       (state.yawRate = clamp(state.yawRate + (W / model.iz) * dt, -1, 1)),
@@ -1341,6 +1352,7 @@ export function createFullFlightDynamics(world) {
     atmosphere,
     forceSnapshot,
     aeroCoefficients,
+    separationResponse,
     availableThrust,
     orientationBasis,
     rotatedContactFloor,
