@@ -32,7 +32,8 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  view.frame(state,0,true);
  if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
  const lost=e=>{e.preventDefault();onLost(Error('WebGL context was lost. Retry the engine startup.'));};
- canvas.addEventListener('webglcontextlost',lost,{once:true}); 
+ canvas.addEventListener('webglcontextlost',lost,{once:true});
+ const restored=()=>view.terrain.mat.userData.restoreSatelliteSources?.();canvas.addEventListener('webglcontextrestored',restored); 
  const resize=()=>view.resize();window.addEventListener('resize',resize);
  return Object.freeze({
   name:'V19 editable Three.js renderer + V48 authoritative terrain binding',
@@ -48,7 +49,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
   prepareSafety:(state,dt,force=false)=>view.terrain.prepareSafety(state,dt,force),
   obstacleTop:(x,z)=>view.coastalRoofHeight?.(x,z)??-Infinity,
   setEnvironment:environment=>view.applySettings({...view.settings,...environment}),
-  resize,info:()=>({...view.info(),coastalRender:coast.info(),qualityPolicy:quality?.info()??{tier:view.detail,reason:'explicit quality'}}),
-  dispose(){window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);coast.dispose();view.cloudQuarter.dispose();view.renderer.dispose()}
+  resize,info:()=>({...view.info(),coastalRender:coast.info(),satelliteResidency:view.terrain.mat.userData.satelliteResidencyInfo?.()??null,qualityPolicy:quality?.info()??{tier:view.detail,reason:'explicit quality'}}),
+  dispose(){window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('webglcontextrestored',restored);view.terrain.mat.userData.disposeSatelliteSources?.();coast.dispose();view.cloudQuarter.dispose();view.renderer.dispose()}
  });
 }
