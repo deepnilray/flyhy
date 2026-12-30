@@ -3,6 +3,7 @@ import {prepareJetty,fitJetty} from './environment-assets.js';
 import {makeRoadFollowers,syncRoadFollowers} from './road-follow.js';
 // Original renderer for actual OSM-derived geometry. Data is separate ODbL-1.0.
 import * as T from './vendor/three.module.min.js';
+import {compactImmutableGeoBacking,makeGeoBackingStats} from './immutable-geo-backing.js';
 import {terrainHeight,terrainColor,inAirfield,mappedSurface} from './world.js';
 import {makeTownLighting} from './town-lighting.js';
 import {LofotenOSM} from './lofoten-osm-data.js';
@@ -487,6 +488,13 @@ export function makeGeographicScenery({height=terrainHeight,land=defaultLand,reg
  // Use actual apron polygons, but don't overlap authoritative runway geometry.
  for(const {bounds,tris}of apronMeshes){let s=bucket(bounds.x,bounds.z);for(const tri of tris){s.b.tri(...tri,0x92928b,G_KIND.concrete);s.f.tri(...tri,0x92928b,G_KIND.concrete)}counts.airway++;counts.mappedConcreteAprons++}
  for(const s of sectors.values()){s.m=s.b.mesh(mat);s.fm=s.f.mesh(farMat);s.dm=s.d.mesh(mat);s.am=s.a.mesh(aoMat);if(s.am)s.am.renderOrder=1;s.nm=s.n.mesh(nightMat);if(s.cottages.length){s.cm=registry.instances(cabinId,s.cottages,{castShadow:false,receiveShadow:true,name:'Mapped waterfront cottage instances'});counts.cabinAsset.batches++;s.cm.userData.triangles=0;s.cm.traverse(o=>{if(o.isInstancedMesh)s.cm.userData.triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*o.count;});counts.cabinAsset.instanceTriangles+=s.cm.userData.triangles;}for(let m of[s.m,s.fm,s.dm,s.am,s.nm,s.cm])if(m){m.visible=false;root.add(m)}}
+ // These atlas shader attributes are immutable: road following changes only
+ // position/normal, and the authored models keep ordinary BufferAttributes.
+ // Keep this explicit A/B option isolated until browser upload/parity gates.
+ if(new URLSearchParams(globalThis.location?.search||'').get('geoSparseBacking')==='on'){
+  const backing=makeGeoBackingStats();for(const s of sectors.values())for(const mesh of [s.m,s.dm])if(mesh)for(const name of ['geoFacade','geoRoad','geoKind'])compactImmutableGeoBacking(mesh.geometry.attributes[name],backing);
+  root.userData.geoBacking=backing;
+ }
  for(const [s,list] of jettyBuckets){s.jm=registry.instances(jettySource.id,list,{castShadow:false,receiveShadow:true,name:'Authored jetty on mapped pier'});s.jm.userData.triangles=0;s.jm.traverse(o=>{if(o.isInstancedMesh)s.jm.userData.triangles+=o.count*(o.geometry.index?.count||o.geometry.attributes.position.count)/3;});s.jm.userData.placements=list.length;counts.jettyAsset.batches++;counts.jettyAsset.triangles+=s.jm.userData.triangles;s.jm.visible=false;root.add(s.jm);}
  root.userData.jettyPlacements=jettyPlacements;
  const lighting=makeTownLighting(lampSectors,height);root.add(lighting);counts.inferredStreetLamps=lighting.userData.stats.inferredLamps;counts.lighting=lighting.userData.stats;
