@@ -1,6 +1,7 @@
+import {sharedTerrainBuffer} from '../src/data/shared-terrain-decode.js';
 import {packedGeo00,packedGeo01,packedGeo02,packedGeo03,packedGeo04,packedGeo07,packedGeo08,packedGeo09,packedGeo10,packedGeo12} from "../src/data/shared-geography-b64.js";
 // Kartverket national terrain model, 10m WCS extracts. See DTM_DETAIL_PROVENANCE.md.
-async function unpack(s){const b=Uint8Array.from(atob(s),c=>c.charCodeAt(0));return await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();}
+async function unpack(s){return sharedTerrainBuffer(s)}
 export const DTM_DETAIL_PATCHES=[
  {...{"name":"svolvaer","width":600,"height":600,"east":478005,"north":7572995,"step":10,"quantum":0.25},delta:new Int16Array(await unpack(packedGeo09)),active:new Uint8Array(await unpack(packedGeo08))},
  {...{"name":"henningsvaer","width":600,"height":600,"east":464005,"north":7564495,"step":10,"quantum":0.25},delta:new Int16Array(await unpack(packedGeo02)),active:new Uint8Array(await unpack(packedGeo03))},
