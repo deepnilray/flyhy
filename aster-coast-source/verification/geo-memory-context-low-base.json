@@ -1,0 +1,551 @@
+{
+  "tier": "low",
+  "mode": "base",
+  "rep": 0,
+  "prune": "off",
+  "sparse": "off",
+  "errors": [],
+  "frames": [
+    {
+      "fixture": "helle-close-day",
+      "pose": {
+        "x": -0.3449045005068667,
+        "z": 0.8384067713753536,
+        "y": 124,
+        "east": 486288,
+        "north": 7569949,
+        "heading": -0.9,
+        "pitch": -0.12,
+        "light": "day"
+      },
+      "first": {
+        "ms": 683.7000000000698,
+        "backing": null
+      },
+      "initialUpload": {
+        "data": {
+          "34962": {
+            "calls": 228,
+            "bytes": 1651789
+          },
+          "34963": {
+            "calls": 68,
+            "bytes": 342138
+          }
+        },
+        "subData": {
+          "34962": {
+            "calls": 30,
+            "bytes": 390754
+          },
+          "34963": {
+            "calls": 2,
+            "bytes": 43392
+          }
+        }
+      },
+      "steady": {
+        "n": 8,
+        "p50": 9.20000000006985,
+        "p95": 20,
+        "max": 22.29999999993015
+      },
+      "backing": null,
+      "steadyUploads": {
+        "data": {},
+        "subData": {}
+      },
+      "selfExact": true
+    }
+  ],
+  "captures": [
+    {
+      "camera": {
+        "matrix": [
+          0.5360088206078264,
+          -0.009189919486609244,
+          -0.8441623597451124,
+          0,
+          -0.27244579915110406,
+          0.944554717522134,
+          -0.1832748540624103,
+          0,
+          0.7990418204046164,
+          0.328225427087103,
+          0.503785905179934,
+          0,
+          10.891866775821164,
+          128.99166416030354,
+          7.585128952866919,
+          1
+        ],
+        "projection": [
+          1.2266791004732116,
+          0,
+          0,
+          0,
+          0,
+          2.654659386665104,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "pose": [
+        -0.3449045005068667,
+        124,
+        0.8384067713753536,
+        -0.9,
+        -0.12
+      ],
+      "detail": "low",
+      "light": "day",
+      "scenery": {
+        "visible": 24,
+        "triangles": 42004,
+        "backing": null
+      },
+      "render": {
+        "calls": 206,
+        "triangles": 265491
+      },
+      "memory": {
+        "geometries": 245,
+        "textures": 89
+      },
+      "terrain": {
+        "built": 17,
+        "morphed": 10,
+        "tiles": 16,
+        "pending": 0,
+        "job": false,
+        "morphs": 0
+      },
+      "size": [
+        607,
+        280
+      ],
+      "label": "helle-close-day",
+      "sha": "8dd75467945a37f76016726f2a52c5ca79de776ce9846518cb1a794a99fc6989"
+    },
+    {
+      "camera": {
+        "matrix": [
+          0.5360088206078264,
+          -0.009189919486609244,
+          -0.8441623597451124,
+          0,
+          -0.27244579915110406,
+          0.944554717522134,
+          -0.1832748540624103,
+          0,
+          0.7990418204046164,
+          0.328225427087103,
+          0.503785905179934,
+          0,
+          10.891866775821164,
+          128.99166416030354,
+          7.585128952866919,
+          1
+        ],
+        "projection": [
+          1.2266791004732116,
+          0,
+          0,
+          0,
+          0,
+          2.654659386665104,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "pose": [
+        -0.3449045005068667,
+        124,
+        0.8384067713753536,
+        -0.9,
+        -0.12
+      ],
+      "detail": "low",
+      "light": "day",
+      "scenery": {
+        "visible": 24,
+        "triangles": 42004,
+        "backing": null
+      },
+      "render": {
+        "calls": 206,
+        "triangles": 265491
+      },
+      "memory": {
+        "geometries": 245,
+        "textures": 89
+      },
+      "terrain": {
+        "built": 17,
+        "morphed": 10,
+        "tiles": 16,
+        "pending": 0,
+        "job": false,
+        "morphs": 0
+      },
+      "size": [
+        607,
+        280
+      ],
+      "label": "helle-close-day-repeat",
+      "sha": "8dd75467945a37f76016726f2a52c5ca79de776ce9846518cb1a794a99fc6989"
+    },
+    {
+      "camera": {
+        "matrix": [
+          0.5360088206078264,
+          -0.009189919486609244,
+          -0.8441623597451124,
+          0,
+          -0.27244579915110406,
+          0.944554717522134,
+          -0.1832748540624103,
+          0,
+          0.7990418204046164,
+          0.328225427087103,
+          0.503785905179934,
+          0,
+          10.891866775821164,
+          128.99166416030354,
+          7.585128952866919,
+          1
+        ],
+        "projection": [
+          1.2266791004732116,
+          0,
+          0,
+          0,
+          0,
+          2.654659386665104,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "pose": [
+        -0.3449045005068667,
+        124,
+        0.8384067713753536,
+        -0.9,
+        -0.12
+      ],
+      "detail": "low",
+      "light": "day",
+      "scenery": {
+        "visible": 24,
+        "triangles": 42004,
+        "backing": null
+      },
+      "render": {
+        "calls": 209,
+        "triangles": 269811
+      },
+      "memory": {
+        "geometries": 187,
+        "textures": 84
+      },
+      "terrain": {
+        "built": 17,
+        "morphed": 10,
+        "tiles": 16,
+        "pending": 0,
+        "job": false,
+        "morphs": 0
+      },
+      "size": [
+        607,
+        280
+      ],
+      "label": "context-restored",
+      "sha": "09005e2cda867e070afbc472d126805e4e743d2eed5f1e03e494cb6f2f9b2c68"
+    }
+  ],
+  "context": {
+    "supported": true,
+    "before": {
+      "camera": {
+        "matrix": [
+          0.5360088206078264,
+          -0.009189919486609244,
+          -0.8441623597451124,
+          0,
+          -0.27244579915110406,
+          0.944554717522134,
+          -0.1832748540624103,
+          0,
+          0.7990418204046164,
+          0.328225427087103,
+          0.503785905179934,
+          0,
+          10.891866775821164,
+          128.99166416030354,
+          7.585128952866919,
+          1
+        ],
+        "projection": [
+          1.2266791004732116,
+          0,
+          0,
+          0,
+          0,
+          2.654659386665104,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "pose": [
+        -0.3449045005068667,
+        124,
+        0.8384067713753536,
+        -0.9,
+        -0.12
+      ],
+      "detail": "low",
+      "light": "day",
+      "scenery": {
+        "visible": 24,
+        "triangles": 42004,
+        "backing": null
+      },
+      "render": {
+        "calls": 206,
+        "triangles": 265491
+      },
+      "memory": {
+        "geometries": 245,
+        "textures": 89
+      },
+      "terrain": {
+        "built": 17,
+        "morphed": 10,
+        "tiles": 16,
+        "pending": 0,
+        "job": false,
+        "morphs": 0
+      },
+      "size": [
+        607,
+        280
+      ]
+    },
+    "restored": true,
+    "lost": false,
+    "after": {
+      "camera": {
+        "matrix": [
+          0.5360088206078264,
+          -0.009189919486609244,
+          -0.8441623597451124,
+          0,
+          -0.27244579915110406,
+          0.944554717522134,
+          -0.1832748540624103,
+          0,
+          0.7990418204046164,
+          0.328225427087103,
+          0.503785905179934,
+          0,
+          10.891866775821164,
+          128.99166416030354,
+          7.585128952866919,
+          1
+        ],
+        "projection": [
+          1.2266791004732116,
+          0,
+          0,
+          0,
+          0,
+          2.654659386665104,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "pose": [
+        -0.3449045005068667,
+        124,
+        0.8384067713753536,
+        -0.9,
+        -0.12
+      ],
+      "detail": "low",
+      "light": "day",
+      "scenery": {
+        "visible": 24,
+        "triangles": 42004,
+        "backing": null
+      },
+      "render": {
+        "calls": 209,
+        "triangles": 269811
+      },
+      "memory": {
+        "geometries": 187,
+        "textures": 84
+      },
+      "terrain": {
+        "built": 17,
+        "morphed": 10,
+        "tiles": 16,
+        "pending": 0,
+        "job": false,
+        "morphs": 0
+      },
+      "size": [
+        607,
+        280
+      ],
+      "label": "context-restored",
+      "sha": "09005e2cda867e070afbc472d126805e4e743d2eed5f1e03e494cb6f2f9b2c68"
+    },
+    "uploads": {
+      "data": {
+        "34962": {
+          "calls": 791,
+          "bytes": 8361170
+        },
+        "34963": {
+          "calls": 187,
+          "bytes": 1629066
+        }
+      },
+      "subData": {}
+    },
+    "sameCamera": true,
+    "sameRender": false,
+    "samePNG": false,
+    "backingBefore": null,
+    "backingAfter": null
+  },
+  "menu": {
+    "label": "menu",
+    "heap": {
+      "usedSize": 77202224,
+      "totalSize": 79273984,
+      "embedderHeapUsedSize": 2580224,
+      "backingStorageSize": 279942077
+    },
+    "pss": {
+      "rows": [
+        {
+          "id": 33,
+          "type": "browser",
+          "pssKiB": 54076,
+          "rssKiB": 99396,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 71,
+          "type": "renderer",
+          "pssKiB": 529681,
+          "rssKiB": 572472,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 52,
+          "type": "GPU",
+          "pssKiB": 227167,
+          "rssKiB": 264044,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 55,
+          "type": "network.mojom.NetworkService",
+          "pssKiB": 26112,
+          "rssKiB": 62292,
+          "swapPssKiB": 0
+        }
+      ],
+      "allReadable": true,
+      "totalPssKiB": 837036
+    }
+  },
+  "settled": {
+    "label": "settled",
+    "heap": {
+      "usedSize": 79396276,
+      "totalSize": 80584704,
+      "embedderHeapUsedSize": 2509536,
+      "backingStorageSize": 285057115
+    },
+    "pss": {
+      "rows": [
+        {
+          "id": 33,
+          "type": "browser",
+          "pssKiB": 56200,
+          "rssKiB": 101576,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 71,
+          "type": "renderer",
+          "pssKiB": 539993,
+          "rssKiB": 583924,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 52,
+          "type": "GPU",
+          "pssKiB": 328790,
+          "rssKiB": 366804,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 55,
+          "type": "network.mojom.NetworkService",
+          "pssKiB": 26060,
+          "rssKiB": 62292,
+          "swapPssKiB": 0
+        }
+      ],
+      "allReadable": true,
+      "totalPssKiB": 951043
+    }
+  },
+  "pass": true
+}
