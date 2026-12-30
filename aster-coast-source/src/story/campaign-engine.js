@@ -105,7 +105,7 @@ export function createCampaignEngine(world) {
         "letters",
         "A letter with no stamp",
         "Ingrid \xB7 operations manager",
-        "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid checks the manifest and leaves tomorrow\u2019s line blank.",
+        "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid offers Trygve temporary work carrying spare parts and island post. She checks the manifest and leaves tomorrow\u2019s line blank.",
         "Marta calls from the quay. Anders got his letter. Ingrid puts your name in pencil on tomorrow\u2019s roster.",
         [
           legDefinition(

@@ -14,7 +14,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const notice=m=>{pendingNotice=m;ui?.notice(m)};
  const local=(()=>{try{return globalThis.localStorage}catch{return null}})();
  const history=createLastLightHistory(local),scenes=createOfflineStory(root,history);
- const film=openingFilm?createOpeningFilm(root,openingFilm):null,filmKey='aster-coast-opening-film-recovered-v1';
+ const film=openingFilm?createOpeningFilm(root,openingFilm):null,filmKey='aster-coast-opening-film-'+(openingFilm?.sha256||'unregistered');
  let filmPlayed=false,filmWatched=false;try{const f=local?.getItem(filmKey);filmPlayed=f==='watched'||f==='skipped';filmWatched=f==='watched'}catch{}
  const freeze=()=>session?.suspendPresentation(true),release=()=>session?.suspendPresentation(false);
  const store=createCampaignStore({engine,storage:local,onNotice:notice});
@@ -53,7 +53,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   // title/story/film/next-day/epilogue clicks. Keep the gesture synchronous
   // before Web Locks; the approved film has its own native video audio.
   const audioMission=engine.currentMission(store.state),audioStatus=store.state.status;
-  const startsFlight=!ui.story||(['ready','failed','active'].includes(audioStatus)&&audioMission&&scenePlayed===audioMission.id&&(!film||filmPlayed));
+  const startsFlight=!ui.story||(['ready','failed','active'].includes(audioStatus)&&audioMission&&scenePlayed===audioMission.id&&(audioMission.id!=='letters-1'||!film||filmPlayed));
   if(startsFlight)try{onStart()}catch{}
   busy=true;++previewSeq;$('start').disabled=true;let retryPreview=false;const initialKey=choiceKey();
   try{
@@ -72,7 +72,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    if(store.state.status==='finished'&&!restartArmed){restartArmed=true;notice('Restart clears the saved story. Select RESTART STORY once more to confirm.');return}
    const pending=engine.currentMission(store.state);
    if(pending?.id==='letters-1'&&film&&!filmPlayed&&['ready','failed','active'].includes(store.state.status)&&freeze()){
-    let opened=false;try{opened=film.show(result=>{if(result==='menu')return;filmPlayed=true;filmWatched=result==='finished';if(result!=='error')try{local?.setItem(filmKey,filmWatched?'watched':'skipped')}catch{}if(result==='error')notice('Opening film unavailable; continuing with the story transcript.');void start()})}catch{film.close();notice('Opening film unavailable; continuing with the story transcript.')}
+    let opened=false;try{opened=film.show(result=>{if(result==='menu')return;filmPlayed=true;filmWatched=result==='finished';if(result!=='error')try{local?.setItem(filmKey,filmWatched?'watched':'skipped')}catch{}if(result==='error')notice('Opening film unavailable; continuing with the story transcript.');void start()})}catch{filmPlayed=true;filmWatched=false;film.close();notice('Opening film unavailable; continuing with the story transcript.')}
     if(opened)return;
    }
    if(['ready','failed','active'].includes(store.state.status)&&pending&&scenePlayed!==pending.id){
