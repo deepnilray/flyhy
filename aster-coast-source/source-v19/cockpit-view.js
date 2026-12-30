@@ -25,7 +25,7 @@ export function cockpitComposition({profile='prop',sourced=false,eye,aspect=1.8,
   // runway at positive ground pitch from the old low eye point. A pilot can
   // sit taller and lean slightly left into the protected windshield envelope on takeoff
   // and landing. Blend out gradually with height (no teleport or attitude
-  // compensation); the original cruise seat and Panel view remain intact.
+  // compensation); the original cruise seat remains intact.
   if(profile==='prop'){
    const runway=['parked','taxi','takeoff','landed'].includes(phase),t=Number.isFinite(agl)?Math.max(0,Math.min(1,(agl-50)/130)):1;
    const distanceWeight=Number.isFinite(runwayDistance)?Math.max(0,Math.min(1,(runwayDistance-1800)/1400)):1;
@@ -36,6 +36,20 @@ export function cockpitComposition({profile='prop',sourced=false,eye,aspect=1.8,
    // near structure visible at the slightly closer first-person seat.
    if(weight>.001)near=.24;
   }
+ }
+ // PANEL is an instrument sightline, but the original low seat hid the
+ // complete runway during the taildragger ground roll. Keep the actual
+ // aircraft-local panel and gauges in frame by raising the pilot's head
+ // inside the canopy, modestly looking down and widening the view. The
+ // same runway proximity/height transition preserves the original cruise
+ // Panel sightline. WIDE/CLEAR and all other aircraft remain unchanged.
+ if(selected==='panel'&&profile==='prop'){
+  const runway=['parked','taxi','takeoff','landed'].includes(phase),t=Number.isFinite(agl)?Math.max(0,Math.min(1,(agl-50)/130)):1;
+  const distanceWeight=Number.isFinite(runwayDistance)?Math.max(0,Math.min(1,(runwayDistance-1800)/1400)):1;
+  const weight=runway?1:(1-t*t*(3-2*t))*(1-distanceWeight*distanceWeight*(3-2*distanceWeight));
+  pos[0]-=.14*weight;pos[1]+=.30*weight;pos[2]-=.08*weight;
+  elevation-=11*weight;if(!portrait)fov+=19*weight;
+  near-=.18*weight;
  }
  if(selected==='clear'){
   // Accessibility sightline: same eye and body attitude, no interior mesh.
