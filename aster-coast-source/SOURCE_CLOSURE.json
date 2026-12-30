@@ -1171,8 +1171,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 10134,
-    "sha256": "4b40e94e6a53829e23d54901f4af9889af471833ba07c83707c9e68de992673b"
+    "bytes": 10260,
+    "sha256": "519b8795e355b5197ed6f54ec3ceb9a163b45254fff3ddcebd89ba650ebfdf85"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
