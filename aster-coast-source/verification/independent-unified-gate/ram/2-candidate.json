@@ -1,0 +1,260 @@
+{
+  "kind": "candidate",
+  "rep": 2,
+  "coldMs": 12045.557586999996,
+  "launchMs": 405.10228500000085,
+  "menuState": {
+    "tick": 0,
+    "mode": "ac07-jsbsim",
+    "aircraft": "prop",
+    "paused": true,
+    "running": false,
+    "frozen": true,
+    "frames": 0,
+    "callbacks": 0,
+    "camera": {
+      "mode": "cockpit",
+      "cockpitView": "wide",
+      "interior": true,
+      "verticalFov": 73,
+      "position": [
+        -0.2800000103176057,
+        11.440018761974866,
+        462.6506804651942
+      ]
+    },
+    "detail": "low",
+    "triangles": 190175,
+    "calls": 133,
+    "registry": 1052804,
+    "audio": "locked"
+  },
+  "menuNet": {
+    "count": 37,
+    "encoded": 26802285,
+    "transfer": 26813385,
+    "decoded": 26802285,
+    "navigation": 10023
+  },
+  "menuMemory": {
+    "pre": {
+      "usedSize": 77923828,
+      "totalSize": 338792448,
+      "embedderHeapUsedSize": 2436112,
+      "backingStorageSize": 416299529
+    },
+    "after": {
+      "usedSize": 77595096,
+      "totalSize": 79007744,
+      "embedderHeapUsedSize": 2336552,
+      "backingStorageSize": 341231487
+    },
+    "procPre": {
+      "rows": [
+        {
+          "id": 199,
+          "type": "browser",
+          "rssKiB": 92708,
+          "pssKiB": 48258,
+          "privateKiB": 29152
+        },
+        {
+          "id": 239,
+          "type": "renderer",
+          "rssKiB": 908112,
+          "pssKiB": 866351,
+          "privateKiB": 839764
+        },
+        {
+          "id": 226,
+          "type": "GPU",
+          "rssKiB": 265936,
+          "pssKiB": 229657,
+          "privateKiB": 207716
+        },
+        {
+          "id": 228,
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 61812,
+          "pssKiB": 25924,
+          "privateKiB": 13352
+        }
+      ],
+      "allReadable": true,
+      "rssKiB": 1328568,
+      "pssKiB": 1170190,
+      "privateKiB": 1089984
+    },
+    "procAfter": {
+      "rows": [
+        {
+          "id": 199,
+          "type": "browser",
+          "rssKiB": 92708,
+          "pssKiB": 48254,
+          "privateKiB": 29152
+        },
+        {
+          "id": 239,
+          "type": "renderer",
+          "rssKiB": 633324,
+          "pssKiB": 591516,
+          "privateKiB": 564912
+        },
+        {
+          "id": 226,
+          "type": "GPU",
+          "rssKiB": 297756,
+          "pssKiB": 261471,
+          "privateKiB": 239536
+        },
+        {
+          "id": 228,
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 61812,
+          "pssKiB": 25918,
+          "privateKiB": 13352
+        }
+      ],
+      "allReadable": true,
+      "rssKiB": 1085600,
+      "pssKiB": 927159,
+      "privateKiB": 846952
+    }
+  },
+  "flightState": {
+    "tick": 0,
+    "mode": "ac07-jsbsim",
+    "aircraft": "prop",
+    "paused": true,
+    "running": true,
+    "frozen": false,
+    "frames": 2,
+    "callbacks": 33,
+    "camera": {
+      "mode": "cockpit",
+      "cockpitView": "wide",
+      "interior": true,
+      "verticalFov": 73,
+      "position": [
+        -0.2800000103176057,
+        11.440018761974866,
+        462.6506804651942
+      ]
+    },
+    "detail": "low",
+    "triangles": 190623,
+    "calls": 134,
+    "registry": 1052804,
+    "audio": "suspended"
+  },
+  "flightNet": {
+    "count": 37,
+    "encoded": 26802285,
+    "transfer": 26813385,
+    "decoded": 26802285,
+    "navigation": 10023
+  },
+  "flightMemory": {
+    "pre": {
+      "usedSize": 79686400,
+      "totalSize": 84832256,
+      "embedderHeapUsedSize": 3516864,
+      "backingStorageSize": 341928428
+    },
+    "after": {
+      "usedSize": 78891628,
+      "totalSize": 80113664,
+      "embedderHeapUsedSize": 2685280,
+      "backingStorageSize": 341906608
+    },
+    "procPre": {
+      "rows": [
+        {
+          "id": 199,
+          "type": "browser",
+          "rssKiB": 94484,
+          "pssKiB": 47477,
+          "privateKiB": 29492
+        },
+        {
+          "id": 239,
+          "type": "renderer",
+          "rssKiB": 655652,
+          "pssKiB": 610554,
+          "privateKiB": 582916
+        },
+        {
+          "id": 226,
+          "type": "GPU",
+          "rssKiB": 345652,
+          "pssKiB": 307266,
+          "privateKiB": 284768
+        },
+        {
+          "id": 228,
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 61812,
+          "pssKiB": 24124,
+          "privateKiB": 13280
+        },
+        {
+          "id": 278,
+          "type": "audio.mojom.AudioService",
+          "rssKiB": 49828,
+          "pssKiB": 17352,
+          "privateKiB": 9648
+        }
+      ],
+      "allReadable": true,
+      "rssKiB": 1207428,
+      "pssKiB": 1006773,
+      "privateKiB": 920104
+    },
+    "procAfter": {
+      "rows": [
+        {
+          "id": 199,
+          "type": "browser",
+          "rssKiB": 94484,
+          "pssKiB": 47505,
+          "privateKiB": 29492
+        },
+        {
+          "id": 239,
+          "type": "renderer",
+          "rssKiB": 651016,
+          "pssKiB": 605923,
+          "privateKiB": 578280
+        },
+        {
+          "id": 226,
+          "type": "GPU",
+          "rssKiB": 345688,
+          "pssKiB": 307311,
+          "privateKiB": 284804
+        },
+        {
+          "id": 228,
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 61812,
+          "pssKiB": 24144,
+          "privateKiB": 13280
+        },
+        {
+          "id": 278,
+          "type": "audio.mojom.AudioService",
+          "rssKiB": 49828,
+          "pssKiB": 17375,
+          "privateKiB": 9648
+        }
+      ],
+      "allReadable": true,
+      "rssKiB": 1202828,
+      "pssKiB": 1002258,
+      "privateKiB": 915504
+    }
+  },
+  "errors": [],
+  "scope": "Fresh isolated headless Chromium instance per run; SwiftShader software renderer, 844x390 mobile simulation; process PSS/private from exact CDP process list smaps_rollup where readable; no separate physical GPU/VRAM accounting; JS heap separately."
+}
