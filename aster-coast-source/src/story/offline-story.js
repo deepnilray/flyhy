@@ -30,17 +30,17 @@ export function createOfflineStory(root,history){
   const chosen=entry.options?.find(x=>history.get(entry.id)===x.id);choice=entry.options&&!chosen?entry.id:null;
   const view=chosen?.reply||entry;speaker.textContent=view.speaker;line.textContent=view.text;choices.replaceChildren();choices.hidden=!choice;next.hidden=!!choice;
   next.textContent=entry.film?'Watch reunion':i===entries.length-1?(phase==='opening'?'Begin flight':phase==='epilogue'?'Close the logbook':'Complete handover'):'Continue';
-  if(choice)for(const opt of entry.options){const b=el('button','offline-choice',opt.text);b.type='button';b.dataset.choice=opt.id;b.addEventListener('click',()=>{history.choose(entry.id,opt.id);paint();next.focus({preventScroll:true})});choices.append(b)}
+  if(choice)for(const opt of entry.options){const b=el('button','offline-choice',opt.text);b.type='button';b.dataset.choice=opt.id;b.addEventListener('click',()=>{if(!history.choose(entry.id,opt.id)){finish('menu');return}paint();next.focus({preventScroll:true})});choices.append(b)}
  }
  function finish(reason){
   if(phase==='idle')return;
   const film=activeFilm();if(film){film.close();return}
   const cb=callback,kind=phase;callback=null;++sequence;
-  if(kind==='epilogue'&&reason!=='menu')history.completeEpilogue();
+  if(kind==='epilogue'&&reason!=='menu'&&history.completeEpilogue()===false)reason='menu';
   phase='idle';mission=null;entries=[];i=0;choice=null;session=null;stillKey=null;panel.hidden=true;still.hidden=true;still.removeAttribute('src');delete panel.dataset.still;for(const [n,v]of locked)n.inert=v;locked=[];oldFocus?.focus?.({preventScroll:true});cb?.(reason);
  }
  function beginEpilogue(){
-  if(!history.beginEpilogue()){finish('continue');return}
+  if(!(history.enterEpilogue?.()??history.beginEpilogue())){finish(history.epilogueStatus()==='complete'?'continue':'menu');return}
   phase='epilogue';entries=epilogue(history);i=0;title.textContent='The Last Light';setStill('epilogue');paint();
  }
  function openFilm(entry){
@@ -52,13 +52,13 @@ export function createOfflineStory(root,history){
    const opened=player.show(reason=>{
     if(phase==='idle'||token!==sequence)return;
     if(reason==='menu'){finish('menu');return}
-    history.recordFilm(entry.film,reason);
+    if(!history.recordFilm(entry.film,reason)){finish('menu');return}
     if(reason==='finished')i++;
     else entries.splice(i,1,...entry.fallback);
     paint();next.focus({preventScroll:true});
    });
    if(!opened)throw Error('Film already open');
-  }catch{if(player.active){player.close();return}history.recordFilm(entry.film,'error');entries.splice(i,1,...entry.fallback);paint();}
+  }catch{if(player.active){player.close();return}if(!history.recordFilm(entry.film,'error')){finish('menu');return}entries.splice(i,1,...entry.fallback);paint();}
  }
  function advance(){if(phase==='idle'||choice||activeFilm())return;const entry=resolveEntry();if(entry?.film){openFilm(entry);return}if(++i<entries.length){paint();return}if(phase==='arrival'&&mission.id==='harbour-2'){beginEpilogue();return}finish('continue')}
  next.addEventListener('click',advance);back.addEventListener('click',()=>finish('menu'));skip.addEventListener('click',()=>{if(phase==='arrival'&&mission.id==='harbour-2'){beginEpilogue();return}finish('skip')});

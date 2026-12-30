@@ -82,7 +82,8 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
   if(m.id!==lastMission){detail.open=false;aircraft.value=m.recommendedAircraft;lastMission=m.id}
   aircraft.disabled=complete;
   if(!running){
-   start.textContent=({ready:'BEGIN SORTIE',active:'RESUME STORY',failed:'RETRY SORTIE','day-complete':'NEXT DAY','leg-complete':'NEXT LEG',finished:'RESTART STORY'})[s.status];
+   const pending=store.pendingArrival?.();
+   start.textContent=pending?(s.status==='finished'?'RESUME EPILOGUE':'RESUME HANDOVER'):({ready:'BEGIN SORTIE',active:'RESUME STORY',failed:'RETRY SORTIE','day-complete':'NEXT DAY','leg-complete':'NEXT LEG',finished:'RESTART STORY'})[s.status];
   }
  }
  function setRunning(value){
