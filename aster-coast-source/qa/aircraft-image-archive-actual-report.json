@@ -1,0 +1,356 @@
+{
+  "pass": true,
+  "baseline": {
+    "pss": 127934464,
+    "rss": 384012288,
+    "privateDirty": 47546368,
+    "processes": 6
+  },
+  "both": {
+    "pss": 273816576,
+    "rss": 544997376,
+    "privateDirty": 181784576,
+    "processes": 6
+  },
+  "setup": {
+    "jet": {
+      "name": "jet",
+      "textures": 11,
+      "uniqueImages": 11,
+      "decodedBytes": 40108032,
+      "canvasTextures": 7
+    },
+    "concorde": {
+      "name": "concorde",
+      "textures": 4,
+      "uniqueImages": 4,
+      "decodedBytes": 16777216,
+      "canvasTextures": 1
+    },
+    "archive": {
+      "registeredSources": 15,
+      "closedImages": 0,
+      "decodedBytesReleased": 0,
+      "restoredImages": 0,
+      "decodedBytesRestored": 0
+    },
+    "registry": {
+      "assets": {
+        "citation-x-cockpit": {
+          "status": "released-source",
+          "id": "citation-x-cockpit",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams and PAF Team contributors",
+          "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+          "url": "http://127.0.0.1:4219/assets/aircraft/citationx-cockpit.glb",
+          "embedded": false
+        },
+        "citation-x-paf": {
+          "status": "released-source",
+          "id": "citation-x-paf",
+          "source": "https://github.com/GDsouza/CitationX-PAFTeam/tree/33951e4f076902e480573075b5e22139aa333d54",
+          "license": "GPL-2.0",
+          "author": "Syd Adams (creator), C.Le Moigne, C.Thiriot, F-ORKI, Laurent, Silveraire40",
+          "sha256": "e7f8ad6fa55c906c15533783f13d0d4abaf0f03a1f25bc5741d22cb95d933c7b",
+          "url": "http://127.0.0.1:4219/assets/aircraft/citationx-paf-webp.glb",
+          "embedded": false
+        },
+        "red-cottage": {
+          "status": "ready",
+          "id": "red-cottage",
+          "source": "https://tevy.dev/models/red-cottage/v2/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "tevy.dev",
+          "sha256": "e363542fbc70e7480d6a65d9b2c67220a357d6711fbe203119a196aa4840dc41",
+          "url": "http://127.0.0.1:4219/assets/scenery/red-cottage-webp.glb",
+          "embedded": false
+        },
+        "concorde": {
+          "status": "released-source",
+          "id": "concorde",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "09b5a56992cfbe86a073ee2212e93daf77c07a093269c6583c79378363d1c5a4",
+          "url": "http://127.0.0.1:4219/assets/aircraft/concorde-webp.glb",
+          "embedded": false
+        },
+        "concorde-cockpit": {
+          "status": "released-source",
+          "id": "concorde-cockpit",
+          "source": "https://github.com/FGMEMBERS/Concorde/tree/af22b7012bec173884a259eb84da1c29de72c23f",
+          "license": "GPL-2.0",
+          "author": "Original 3D model developer anonymous/unknown per upstream README; project maintainers godarklight (earlier), Islandmonkey (continuation January 2015), FGMEMBERS contributors",
+          "sha256": "8078721a93b511b8ed6ad838cab80acbbb195e01f587914fb5235f992239581d",
+          "url": "http://127.0.0.1:4219/assets/aircraft/concorde-cockpit-webp.glb",
+          "embedded": false
+        },
+        "young-spruce": {
+          "status": "ready",
+          "id": "young-spruce",
+          "source": "https://tevy.dev/models/young-spruce/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "00839008e44235a309c365357f9a5a2925d43d21ae40d5453d7f0caae6ba35de",
+          "url": "http://127.0.0.1:4219/assets/scenery/young-spruce-webp.glb",
+          "embedded": false
+        },
+        "silver-birch": {
+          "status": "ready",
+          "id": "silver-birch",
+          "source": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "ded1ea8434899b6cf572163d62adcbff8ab66f6ea8ca5b38ceb2d7f1d9cf3869",
+          "url": "http://127.0.0.1:4219/assets/scenery/silver-birch-webp.glb",
+          "embedded": false
+        },
+        "wooden-jetty": {
+          "status": "ready",
+          "id": "wooden-jetty",
+          "source": "https://tevy.dev/models/wooden-jetty/v1/lod2.glb",
+          "license": "CC0-1.0",
+          "author": "Tevy",
+          "sha256": "ef4623944950c883697fbd41efdf401cf209c2d156a0ccd22e0b90af81949774",
+          "url": "http://127.0.0.1:4219/assets/scenery/wooden-jetty-webp.glb",
+          "embedded": false
+        }
+      },
+      "uniqueSources": 4,
+      "sourceBytes": 1052804,
+      "parses": 4
+    }
+  },
+  "cycles": [
+    {
+      "iteration": 0,
+      "name": "jet",
+      "suspended": {
+        "name": "jet",
+        "closed": 11,
+        "detached": 11,
+        "expectedImages": 11,
+        "expectedTextures": 11,
+        "archive": {
+          "registeredSources": 15,
+          "closedImages": 11,
+          "decodedBytesReleased": 40108032,
+          "restoredImages": 0,
+          "decodedBytesRestored": 0
+        }
+      },
+      "inactive": {
+        "pss": 232119296,
+        "rss": 503300096,
+        "privateDirty": 140087296,
+        "processes": 6
+      },
+      "restored": {
+        "name": "jet",
+        "textures": 11,
+        "uniqueImages": 11,
+        "decodedBytes": 40108032,
+        "canvasTextures": 7
+      },
+      "active": {
+        "pss": 274869248,
+        "rss": 546050048,
+        "privateDirty": 182837248,
+        "processes": 6
+      }
+    },
+    {
+      "iteration": 0,
+      "name": "concorde",
+      "suspended": {
+        "name": "concorde",
+        "closed": 4,
+        "detached": 4,
+        "expectedImages": 4,
+        "expectedTextures": 4,
+        "archive": {
+          "registeredSources": 15,
+          "closedImages": 15,
+          "decodedBytesReleased": 56885248,
+          "restoredImages": 11,
+          "decodedBytesRestored": 40108032
+        }
+      },
+      "inactive": {
+        "pss": 257317888,
+        "rss": 528498688,
+        "privateDirty": 165285888,
+        "processes": 6
+      },
+      "restored": {
+        "name": "concorde",
+        "textures": 4,
+        "uniqueImages": 4,
+        "decodedBytes": 16777216,
+        "canvasTextures": 1
+      },
+      "active": {
+        "pss": 274623488,
+        "rss": 545804288,
+        "privateDirty": 182591488,
+        "processes": 6
+      }
+    },
+    {
+      "iteration": 1,
+      "name": "jet",
+      "suspended": {
+        "name": "jet",
+        "closed": 11,
+        "detached": 11,
+        "expectedImages": 11,
+        "expectedTextures": 11,
+        "archive": {
+          "registeredSources": 15,
+          "closedImages": 26,
+          "decodedBytesReleased": 96993280,
+          "restoredImages": 15,
+          "decodedBytesRestored": 56885248
+        }
+      },
+      "inactive": {
+        "pss": 234388480,
+        "rss": 505597952,
+        "privateDirty": 142385152,
+        "processes": 6
+      },
+      "restored": {
+        "name": "jet",
+        "textures": 11,
+        "uniqueImages": 11,
+        "decodedBytes": 40108032,
+        "canvasTextures": 7
+      },
+      "active": {
+        "pss": 275047424,
+        "rss": 546267136,
+        "privateDirty": 183054336,
+        "processes": 6
+      }
+    },
+    {
+      "iteration": 1,
+      "name": "concorde",
+      "suspended": {
+        "name": "concorde",
+        "closed": 4,
+        "detached": 4,
+        "expectedImages": 4,
+        "expectedTextures": 4,
+        "archive": {
+          "registeredSources": 15,
+          "closedImages": 30,
+          "decodedBytesReleased": 113770496,
+          "restoredImages": 26,
+          "decodedBytesRestored": 96993280
+        }
+      },
+      "inactive": {
+        "pss": 257594368,
+        "rss": 528814080,
+        "privateDirty": 165601280,
+        "processes": 6
+      },
+      "restored": {
+        "name": "concorde",
+        "textures": 4,
+        "uniqueImages": 4,
+        "decodedBytes": 16777216,
+        "canvasTextures": 1
+      },
+      "active": {
+        "pss": 274707456,
+        "rss": 545927168,
+        "privateDirty": 182714368,
+        "processes": 6
+      }
+    },
+    {
+      "iteration": 2,
+      "name": "jet",
+      "suspended": {
+        "name": "jet",
+        "closed": 11,
+        "detached": 11,
+        "expectedImages": 11,
+        "expectedTextures": 11,
+        "archive": {
+          "registeredSources": 15,
+          "closedImages": 41,
+          "decodedBytesReleased": 153878528,
+          "restoredImages": 30,
+          "decodedBytesRestored": 113770496
+        }
+      },
+      "inactive": {
+        "pss": 234467328,
+        "rss": 505688064,
+        "privateDirty": 142475264,
+        "processes": 6
+      },
+      "restored": {
+        "name": "jet",
+        "textures": 11,
+        "uniqueImages": 11,
+        "decodedBytes": 40108032,
+        "canvasTextures": 7
+      },
+      "active": {
+        "pss": 275170304,
+        "rss": 546476032,
+        "privateDirty": 183263232,
+        "processes": 6
+      }
+    },
+    {
+      "iteration": 2,
+      "name": "concorde",
+      "suspended": {
+        "name": "concorde",
+        "closed": 4,
+        "detached": 4,
+        "expectedImages": 4,
+        "expectedTextures": 4,
+        "archive": {
+          "registeredSources": 15,
+          "closedImages": 45,
+          "decodedBytesReleased": 170655744,
+          "restoredImages": 41,
+          "decodedBytesRestored": 153878528
+        }
+      },
+      "inactive": {
+        "pss": 257602560,
+        "rss": 528908288,
+        "privateDirty": 165695488,
+        "processes": 6
+      },
+      "restored": {
+        "name": "concorde",
+        "textures": 4,
+        "uniqueImages": 4,
+        "decodedBytes": 16777216,
+        "canvasTextures": 1
+      },
+      "active": {
+        "pss": 274727936,
+        "rss": 546033664,
+        "privateDirty": 182820864,
+        "processes": 6
+      }
+    }
+  ],
+  "final": {
+    "registeredSources": 15,
+    "closedImages": 45,
+    "decodedBytesReleased": 170655744,
+    "restoredImages": 45,
+    "decodedBytesRestored": 170655744
+  }
+}
