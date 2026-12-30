@@ -1,0 +1,39 @@
+{
+  "fixed-menu": {
+    "shape": [
+      390,
+      844,
+      3
+    ],
+    "pixels": 329160,
+    "different": 1195,
+    "max_channel_diff": 47,
+    "mean_channel_diff": 0.038267104143881396,
+    "sha256": [
+      "45d0d1f339abf6ae0dac6cbd44928e21f67e6d5664dd683ee4ed92a39db09bd0",
+      "724ac53e490195846b6cb2977cad0bf0e23db9c03f8175e1160dca2774e98b74"
+    ],
+    "bounds": [
+      26,
+      154,
+      419,
+      203
+    ]
+  },
+  "settled-fixed": {
+    "shape": [
+      390,
+      844,
+      3
+    ],
+    "pixels": 329160,
+    "different": 0,
+    "max_channel_diff": 0,
+    "mean_channel_diff": 0.0,
+    "sha256": [
+      "cb184f8fd42dc12ee4143988e7821036ad2c0a2ee693ad46e3d6a3fb219147e7",
+      "cb184f8fd42dc12ee4143988e7821036ad2c0a2ee693ad46e3d6a3fb219147e7"
+    ],
+    "bounds": null
+  }
+}
