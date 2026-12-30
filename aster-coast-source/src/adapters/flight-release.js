@@ -38,7 +38,7 @@ export function makeFlightRelease(){
   async spawnAc07(opts){
    if(!initialized||opts.aircraft!=='prop'||opts.fdm!=='jsbsim')throw Error('JSBSim requires AC-07');
    const app=opts.departure==='approach-helle'||opts.departure==='approach-leknes',air=opts.departure==='approach-leknes'||opts.departure==='leknes'?release.p:release.x;
-   const f=this.spawn({...opts,departure:app?air.id:opts.departure});f.physicsMode=opts.mode;
+   const f=this.spawn({...opts,departure:app?air.id:opts.departure});f.physicsMode=opts.mode;if(opts.controllerProfile==='manual-fg'&&opts.mode==='full'){f.controllerProfile='manual-fg';f.manualRunwayAid=opts.manualRunwayAid===true;}
    if(app){const sn=Math.sin(air.heading),cs=Math.cos(air.heading);Object.assign(f,{x:air.x-1000*sn,z:air.z+1000*cs,y:release.E(air.x-300*sn,air.z+300*cs)+1.3+700*Math.tan(Math.PI/60),heading:air.heading,phase:'airborne',approachStart:true})}
    jsbModule??=import('../fdm/ac07-runtime.js').catch(e=>{jsbModule=null;throw e});const {createRuntime}=await jsbModule;
    jsb.set(f,await createRuntime(f,this.campaignWorld()));return f;

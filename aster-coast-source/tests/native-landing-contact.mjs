@@ -7,6 +7,7 @@ const sourceURL=new URL('../src/fdm/ac07-runtime.js',import.meta.url);
 const src=(await readFile(sourceURL,'utf8'))
  .replace("import {createCivilianFdmBridge,makeProjection} from "+"'./ac07-bridge.js';", "const createCivilianFdmBridge=async dep=>dep.fixtureBridge;")
  .replace("'./ac07-assist.js'",JSON.stringify(new URL('./ac07-assist.js',sourceURL).href))
+ .replace("'./manual-runway-aid.js'",JSON.stringify(new URL('./manual-runway-aid.js',sourceURL).href))
  .replace("'../data/world-frame.js'",JSON.stringify(new URL('../data/world-frame.js',sourceURL).href));
 const {createRuntime}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
 const dt=1/60, airfield={id:'fixture',name:'Fixture',x:0,z:0,heading:0,runwayLength:900,runwayWidth:30,slope:0};

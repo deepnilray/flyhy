@@ -3,6 +3,7 @@ import {makeFlightRelease} from './adapters/flight-release.js';
 import {createRenderer} from './adapters/renderer-v19.js';
 import {createHUD} from './ui/hud.js';
 import {createInput} from './core/input.js';
+import {createTraditionalInput} from './core/manual-flight-input.js';
 import {createSession} from './core/session.js';
 import {createPlayController} from './story/play-controller.js';
 import {createFlightAudio} from '../source-v19/flight-audio.js';
@@ -10,6 +11,7 @@ import {createFlightChart} from './ui/flight-chart.js';
 const hud=createHUD();
 const flight=makeFlightRelease();
 const query=new URLSearchParams(location.search);
+const manualTrial=query.get('controller')==='manual-fg';
 const allowed=(value,items,defaultValue)=>items.includes(value)?value:defaultValue;
 function selected(){
  const departure=document.querySelector('#departure').value,aircraft=document.querySelector('#aircraft').value;
@@ -21,6 +23,21 @@ document.querySelector('#flight-mode').value=allowed(query.get('mode'),['accessi
 document.querySelector('#fdm-engine').value=query.get('fdm')==='jsbsim'?'jsbsim':'standard';
 document.querySelector('#weather-select').value=allowed(query.get('weather'),['clear','maritime','overcast','rain'],'clear');
 document.querySelector('#light-select').value=allowed(query.get('light'),['day','dusk','night'],'day');
+if(manualTrial){
+ document.querySelector('#aircraft').value='prop';
+ document.querySelector('#flight-mode').value='full';
+ document.querySelector('#fdm-engine').value='jsbsim';
+ document.querySelector('#flight-mode option[value="full"]').textContent='Full manual · trial';
+ document.querySelector('.eyebrow').textContent='ASTER COAST · MANUAL FLIGHT TRIAL';
+ document.querySelector('#flight-mode option[value="accessible"]').disabled=true;
+ for(const o of document.querySelector('#aircraft').options)if(o.value!=='prop')o.disabled=true;
+ document.querySelector('#fdm-engine option[value="standard"]').disabled=true;
+ const option=document.createElement('label'),caption=document.createElement('span'),box=document.createElement('input');
+ caption.textContent='OPTIONAL RUNWAY STEERING AID';box.type='checkbox';box.id='manual-runway-aid';box.checked=query.get('departureAssist')==='on';
+ option.append(caption,box);document.querySelector('.setup').append(option);
+ const note=document.createElement('p');note.textContent='Trial: analog control is direct. WASD/QE gradually deflect; release to center. Numpad 5 centers, comma/period brake left/right independently. Wind and propeller effects remain. Optional runway steering aid applies only before airborne; pedal input overrides it.';
+ document.querySelector('.stick-settings').append(note);
+}
 document.querySelector('#retry').addEventListener('click',()=>location.reload());
 let session=null;
 async function boot(){
@@ -33,7 +50,7 @@ async function boot(){
  const view=await createRenderer({canvas:document.querySelector('#scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:allowed(query.get('quality'),['auto','low','medium','high'],'auto'),...play.initialEnvironment()}});
  flight.setCampaignSurface(view.surfaceHeight);
  const chart=createFlightChart({view,flight,route:()=>play.navigation()});
- const input=createInput(document,{onAction:action=>audio.cue(action)});
+ const input=(manualTrial?createTraditionalInput:createInput)(document,{onAction:action=>audio.cue(action)});
  session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:play.observe,audio,chart});
  window.engineRebuildStatus=()=>({...session.snapshot(),...play.snapshot()});
  play.attachSession(session);

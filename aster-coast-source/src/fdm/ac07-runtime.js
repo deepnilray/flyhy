@@ -1,5 +1,6 @@
 import {createCivilianFdmBridge,makeProjection} from './ac07-bridge.js';
 import {createAc07Assist} from './ac07-assist.js';
+import {makeManualRunwayAid} from './manual-runway-aid.js';
 import {toProjected} from '../data/world-frame.js';
 const url=p=>new URL(p,new URL('fdm/',document.baseURI)).href;
 let deps=null;
@@ -28,13 +29,16 @@ function obstacle(cmd,x,z){return cmd.obstacleTop?.(x,z)??-Infinity}
 export async function createRuntime(s,world,providedDeps=null){
  const surfaceHeight=world.terrainHeight,dep=providedDeps??await(deps??=load().catch(e=>{deps=null;throw e})),bridge=await createCivilianFdmBridge({...dep,surfaceHeight});let disposed=false,contact=null;
  const assist=createAc07Assist(world),mode=s.physicsMode==='accessible'?'accessible':'full';
+ const runwayAid=s.controllerProfile==='manual-fg'&&s.manualRunwayAid===true&&mode==='full'?makeManualRunwayAid(world):null;
  function crash(reason){s.phase='crashed';s.crashes=(s.crashes||0)+1;s.warning='SORTIE ENDED · '+reason;s.collided=true;}
  try{const ground=['parked','taxi','takeoff','landed'].includes(s.phase),app=s.approachStart;
  const init=bridge.initialize({x:s.x,z:s.z,y:s.y,heading:s.heading,onGround:ground,speedKnots:ground?0:app?82:92,levelTrim:!ground&&!app,throttle:ground?0:app?.3:Math.max(.4,Math.min(.8,s.throttle)),pitchDeg:ground?10.9:app?5:3,gammaDeg:app?-3:0,flaps:app?.5:0});
  Object.assign(s,init,{fdmModel:'ac07-jsbsim',physicsMode:mode,aircraft:'prop',pause:false,warning:'',departed:!ground,gear:1,gearTarget:1,flapTarget:app?.5:0,landings:0,crashes:0,landingSample:null,brake:false,brakePressure:0,cam:'cockpit',speed:ground?init.groundSpeed:init.tas});
  return {step(s,cmd,dt){if(disposed)throw Error('Released flight engine');if(s.phase==='crashed')return s;
  const [wx,wy,wz,am]=winds[cmd.weather]??winds.clear,t=s.time,wind=cmd.wind??{x:wx+am*Math.sin(.37*t+s.x*.0009),y:wy+.25*am*Math.sin(.71*t+s.z*.0013),z:wz+.7*am*Math.sin(.53*t+s.z*.0006)};
- const before=s.phase,previousWow=s.wow,previousVertical=s.vertical,rot=s.propPhase||0,controls=mode==='accessible'?assist(s,{...cmd,wind},dt):{...cmd,wind},q=bridge.step(controls,dt);Object.assign(s,q);
+ const before=s.phase,previousWow=s.wow,previousVertical=s.vertical,rot=s.propPhase||0;
+ const request={...cmd,wind},aided=runwayAid?.(s,request),controls=mode==='accessible'?assist(s,request,dt):aided?.command??request,q=bridge.step(controls,dt);Object.assign(s,q);
+ if(runwayAid)s.runwayAssistActive=!!aided.active&&!s.departed&&q.phase!=='airborne';
  s.propPhase=(rot+q.rpm*Math.PI*2/60*dt)%(Math.PI*2);s.gearTarget=1;s.brakePressure=Math.max(0,Math.min(1,Number(cmd.brake)||0));s.brake=s.brakePressure>0;s.departed ||=q.phase==='airborne';s.maxAlt=Math.max(s.maxAlt||0,s.y);
  s.speed=q.phase==='airborne'?q.tas:q.groundSpeed;s.stall=q.phase==='airborne'&&(q.iasKnots<57||Math.abs(q.alpha)>15*D);s.warning=s.stall?'STALL · REDUCE ANGLE OF ATTACK':'';
  if(!inside(s.x,s.z)){crash('OUTSIDE MEASURED WORLD');return s;}

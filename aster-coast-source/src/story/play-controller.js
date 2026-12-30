@@ -6,20 +6,22 @@ import {createCampaignEngine} from './campaign-engine.js';
 import {createCampaignStore} from './campaign-storage.js';
 import {createJournal} from './journal.js';
 import {createStoryUI} from '../ui/story-ui.js';
+import {makeTrialStorage} from './manual-trial-storage.js';
 
 export function createPlayController({flight,root=document,query=new URLSearchParams(location.search),onStart=()=>{}}){
  const engine=createCampaignEngine(flight.campaignWorld());
+ const manualTrial=query.get('controller')==='manual-fg';
  let scenePlayed=null;
  let ui,session,current=null,active=false,restartArmed=false,busy=false,pendingNotice='';
  const notice=m=>{pendingNotice=m;ui?.notice(m)};
- const local=(()=>{try{return globalThis.localStorage}catch{return null}})();
+ const local=manualTrial?makeTrialStorage():(()=>{try{return globalThis.localStorage}catch{return null}})();
  const history=createLastLightHistory(local),scenes=createOfflineStory(root,history);
  // Film completion is scoped to this sortie-entry flow, never a saved global preference.
  const film=openingFilm?createOpeningFilm(root,{...openingFilm,recoverable:true}):null;
  let filmPlayed=false;
  const resetDay1Briefing=()=>{if(engine.currentMission(store.state)?.id==='letters-1'){filmPlayed=false;scenePlayed=null}};
  const freeze=()=>session?.suspendPresentation(true),release=()=>session?.suspendPresentation(false);
- const store=createCampaignStore({engine,storage:local,onNotice:notice});
+ const store=createCampaignStore({engine,storage:local,...(manualTrial?{locks:null}:{}),onNotice:m=>notice(manualTrial&&(m.includes('Web Locks')||m.includes('Safe story saving'))?'Manual flight trial · progress stays in this tab.':m)});
  const recoverFinale=()=>recoverLegacyEpilogue(history,store.state,engine.legs.length);recoverFinale();
  const journal=createJournal({placeCount:flight.points().length,storage:local,onNotice:notice});
  const $=id=>root.getElementById(id);
@@ -43,19 +45,20 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const paintProgress=()=>!launchPanel?Promise.resolve():new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);resolve()};const timer=setTimeout(finish,40);globalThis.requestAnimationFrame?.(()=>setTimeout(finish,0))});
 
  const mode=()=>$('flight-mode').value;
+ const trialOpts=()=>manualTrial?{controllerProfile:'manual-fg',manualRunwayAid:!!$('manual-runway-aid')?.checked}:{};
  const isJsb=()=>!ui.story&&$('aircraft').value==='prop'&&$('fdm-engine').value==='jsbsim';
  function limitFdm(){const ok=!ui.story&&$('aircraft').value==='prop';$('fdm-choice').hidden=!ok;$('fdm-engine').disabled=!ok;const aok=isJsb();for(const o of $('departure').querySelectorAll('[data-ac07-approach]')){o.hidden=!aok;o.disabled=!aok}if(!aok&&$('departure').value.startsWith('approach-'))$('departure').value='airport'}
  let previewSeq=0;
- function freeChoice(){const aircraft=$('aircraft').value;return {departure:$('departure').value,aircraft,mode:aircraft==='concorde'?'accessible':mode(),fdm:isJsb()?'jsbsim':null,weather:$('weather-select')?.value??'clear',light:$('light-select')?.value??'day'}}
- function missionChoice(){const mission=engine.currentMission(store.state);const aircraft=mission.allowedAircraft.includes($('aircraft').value)?$('aircraft').value:mission.recommendedAircraft;return {departure:mission.departure,aircraft,mode:mode(),fdm:aircraft==='prop'?'jsbsim':null,weather:mission.weather,light:mission.light}}
+ function freeChoice(){const aircraft=$('aircraft').value;return {departure:$('departure').value,aircraft,mode:aircraft==='concorde'?'accessible':mode(),fdm:isJsb()?'jsbsim':null,...trialOpts(),weather:$('weather-select')?.value??'clear',light:$('light-select')?.value??'day'}}
+ function missionChoice(){const mission=engine.currentMission(store.state);const aircraft=mission.allowedAircraft.includes($('aircraft').value)?$('aircraft').value:mission.recommendedAircraft;return {departure:mission.departure,aircraft,mode:mode(),fdm:aircraft==='prop'?'jsbsim':null,...trialOpts(),weather:mission.weather,light:mission.light}}
  const choice=()=>ui.story?missionChoice():freeChoice();
  const choiceKey=()=>JSON.stringify([ui.story,choice()]);
- const makeState=async opts=>{await session?.prepareAircraft?.(opts.aircraft);const f=opts.fdm==='jsbsim'?await flight.spawnAc07(opts):flight.spawn(opts);f.cam='cockpit';f.zoom=1;return f};
+ const makeState=async opts=>{if(manualTrial&&(opts.aircraft!=='prop'||opts.fdm!=='jsbsim'||opts.mode!=='full'))throw Error('Manual flight trial requires Touring prop, Full manual physics and JSBSim AC-07');await session?.prepareAircraft?.(opts.aircraft);const f=opts.fdm==='jsbsim'?await flight.spawnAc07(opts):flight.spawn(opts);if(manualTrial)f.controllerProfile='manual-fg';f.cam='cockpit';f.zoom=1;return f};
  const env=opts=>({weather:opts.weather??'clear',light:opts.light??'day'});
  async function preview(){
   limitFdm();if(!session||active||busy||scenes.active||film?.active)return;
   // The renderer already drew a static initial preview; no continuous world on menus.
-  ++previewSeq;freeze();recoverFinale();ui.updateMenu();if(ui.story&&store.state.status==='finished'&&history.epilogueStatus()==='pending')$('start').textContent='RESUME EPILOGUE';$('start').disabled=false;ui.notice(pendingNotice);
+  ++previewSeq;freeze();recoverFinale();ui.updateMenu();if(ui.story&&store.state.status==='finished'&&history.epilogueStatus()==='pending')$('start').textContent='RESUME EPILOGUE';$('start').disabled=false;ui.notice(pendingNotice);if(manualTrial&&ui.story&&store.state.status==='day-complete'){$('start').textContent='TRIAL COMPLETE';$('start').disabled=true;notice('Manual trial completed · your regular campaign remains unchanged. Free flight is available.')}
  }
  function stop(outcome='ended'){
   if(current&&active)journal.finalize(current,outcome);
@@ -70,6 +73,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  }
  async function start(){
   if(!session||active||busy||scenes.active||film?.active)return;
+  if(manualTrial&&ui.story&&store.state.status==='day-complete'){notice('Manual trial completed · your regular campaign remains unchanged. Free flight is available.');return;}
   // Unlock aircraft audio only on the actual flight-launch gesture, not
   // title/story/film/next-day/epilogue clicks. Keep the gesture synchronous
   // before Web Locks; the approved film has its own native video audio.
@@ -184,7 +188,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{scenePlayed=null;resetDay1Briefing();restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
  if(pendingNotice)ui.notice(pendingNotice);else ui.notice('');
  const changed=()=>{if(!active){store.reload();ui.updateMenu();preview()}else if(ui.story&&!store.check()){stop();store.relinquish();ui.updateMenu()}};
- globalThis.addEventListener('storage',e=>{if(e.key===null||e.key==='flyhy-island-link-campaign-v2-scale100'||e.key==='flyhy-island-link-campaign-v2-scale060')changed()});
+ if(!manualTrial)globalThis.addEventListener('storage',e=>{if(e.key===null||e.key==='flyhy-island-link-campaign-v2-scale100'||e.key==='flyhy-island-link-campaign-v2-scale060')changed()});
  globalThis.addEventListener('pagehide',()=>{
   if(active&&current)journal.finalize(current);
   // A cached/restored page must never keep a film open after releasing
@@ -194,7 +198,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  globalThis.addEventListener('pageshow',e=>{
   if(!e.persisted)return;
   if(active){stop();store.reload();resetDay1Briefing();ui.updateMenu();notice('Previous sortie was paused when this page was closed. Start it again to continue safely.')}
-  else{store.reload();resetDay1Briefing();recoverFinale();ui.updateMenu();void preview()}
+  else{if(!manualTrial)store.reload();resetDay1Briefing();recoverFinale();ui.updateMenu();void preview()}
  });
  return Object.freeze({
   async initialState(){limitFdm();current=await makeState(choice());return current},
@@ -205,7 +209,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    $('reset').addEventListener('click',reset);
    $('pause').addEventListener('click',()=>session.togglePause());
    $('camera').addEventListener('click',()=>{if(!ui.story)session.toggleCamera()});
-   for(const id of ['departure','aircraft','flight-mode','fdm-engine','weather-select','light-select'])$(id)?.addEventListener('change',preview);
+   for(const id of ['departure','aircraft','flight-mode','fdm-engine','weather-select','light-select','manual-runway-aid'])$(id)?.addEventListener('change',preview);
    ui.updateMenu();if(ui.story&&store.state.status==='finished'&&history.epilogueStatus()==='pending')$('start').textContent='RESUME EPILOGUE';
   },
   observe,

@@ -6,8 +6,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 9980,
-    "sha256": "dd86534eacc108e777eb3a228bb6afddf2280b794385ba0fc9115aa35282a217"
+    "bytes": 10109,
+    "sha256": "c06593458ce7dd75bd5c580709de6f9c6fc268cae8cc5a0bf4fae3d118e12fe6"
   },
   {
     "path": "package-lock.json",
@@ -1051,8 +1051,8 @@
   },
   {
     "path": "src/adapters/flight-release.js",
-    "bytes": 4996,
-    "sha256": "30b70b028e949211f34f785f1375d4da8ea18b61fc90c8f7a334741114bc9d04"
+    "bytes": 5136,
+    "sha256": "783e5e87e44246375489c1027d6110ebfb6408a32ba5fad2439a24346af6d53a"
   },
   {
     "path": "src/adapters/release-physics/chunk-WOT6VMZA.js",
@@ -1150,14 +1150,19 @@
     "sha256": "98ead988136ad2e9e3182cead536017d8b4ebc2b7ceae47a79631a130dc76583"
   },
   {
+    "path": "src/core/manual-flight-input.js",
+    "bytes": 13482,
+    "sha256": "9f4d1a56dc309ef946866d02b867aade0c81fafb1c5469ea08554bb7433e2c11"
+  },
+  {
     "path": "src/core/pilot-command.js",
     "bytes": 325,
     "sha256": "cf7b00e4634cb0a338c2b31e262b810335737ffa5d306435f862852b93c9da78"
   },
   {
     "path": "src/core/session.js",
-    "bytes": 10068,
-    "sha256": "ba35fdd59c4e21f473e6e411b7516f8324aaa5b190259449ecf2c4e1fa33e577"
+    "bytes": 10165,
+    "sha256": "53df87309623df7d74ab6ae089ca0a3b600338f9a8a73f077d203f3049d7cff2"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -1266,8 +1271,8 @@
   },
   {
     "path": "src/fdm/ac07-assist.js",
-    "bytes": 4147,
-    "sha256": "d72e3dba1558d1bb4f69db08895da3673aeb10b7217932df9751a657dc23437b"
+    "bytes": 4483,
+    "sha256": "ba99aa16b3d144ab3a99997b56b180de0590c03fe2b03a74808a5d4d6c767900"
   },
   {
     "path": "src/fdm/ac07-bridge.js",
@@ -1276,13 +1281,18 @@
   },
   {
     "path": "src/fdm/ac07-runtime.js",
-    "bytes": 8611,
-    "sha256": "3a88311dcbbcf7565b96c24a4dd5d0a94422fe54a84ca2eb0443d4052bf87992"
+    "bytes": 8945,
+    "sha256": "bc8186e8e2d95969d825200aafb3a909ba6d0af30850786f05dc344a139fa5c9"
+  },
+  {
+    "path": "src/fdm/manual-runway-aid.js",
+    "bytes": 1749,
+    "sha256": "ca147e7cb612330c73503cdabdad842044d802c838434ab4d054f4e65631bd57"
   },
   {
     "path": "src/main.js",
-    "bytes": 4600,
-    "sha256": "56f3db6203a02946e4630de574115fa7cd103b23fec0c0f6afe644c702fb527d"
+    "bytes": 6110,
+    "sha256": "f46268aeb88931cbe9f6fc80896b3a285e8ff9aa72bf762dcbc39fa933745150"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -1310,6 +1320,11 @@
     "sha256": "a9a13766e0b72528330cdab4a3e8df85a04ef12988ce83a9ec2c765abefde253"
   },
   {
+    "path": "src/story/manual-trial-storage.js",
+    "bytes": 455,
+    "sha256": "5975e025f632f86b001ff0c757520e1be723cf79455bf0f67e1680bb5581be37"
+  },
+  {
     "path": "src/story/offline-media.js",
     "bytes": 743,
     "sha256": "0031a0338ea6420abdba58afb89987fb29871290398229159cd434d919c6fbaa"
@@ -1331,13 +1346,13 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 15807,
-    "sha256": "3b620a9de5e734e1a47b6a6cf58eb50014798b43fe414942e28cc75d3f6136eb"
+    "bytes": 16953,
+    "sha256": "25bc87b9bdb50142878c1fb03346236d228f6e678f2214c1e4aaa4c1eb6fba7c"
   },
   {
     "path": "src/style.css",
-    "bytes": 28350,
-    "sha256": "5611b8d7827ddb17b48a55b51ccd4e2314d13f9f673964db2f078f783b1ebd87"
+    "bytes": 29063,
+    "sha256": "f4ccc9b8d824a59c35a29a9f64e493b91cd20e40fa0e667250d47234daffaf41"
   },
   {
     "path": "src/ui/flight-chart.css",
@@ -1351,8 +1366,8 @@
   },
   {
     "path": "src/ui/hud.js",
-    "bytes": 5302,
-    "sha256": "cce1aaaef6b713c635744e660c26907c1d40cf345a72f4bc9507f18bcd9cd230"
+    "bytes": 5466,
+    "sha256": "3421f0908d6d031a804b4aa0dbb47488736d19d8bd32e9ebacf304ff673dc14e"
   },
   {
     "path": "src/ui/offline-story.css",
@@ -1511,8 +1526,8 @@
   },
   {
     "path": "tests/native-landing-contact.mjs",
-    "bytes": 3370,
-    "sha256": "2154ca31c816af7603e5e265cece0b9ca152a1e7cebb4e883642c3be84d77e0f"
+    "bytes": 3473,
+    "sha256": "0829795661f740e065e802c5ad9a96b0850e00da7c2294fe24be91ac6578883b"
   },
   {
     "path": "tests/nearby-lamp-index.mjs",

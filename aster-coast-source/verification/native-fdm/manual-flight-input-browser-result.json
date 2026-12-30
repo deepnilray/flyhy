@@ -1,0 +1,67 @@
+{
+  "keyboard": [
+    {
+      "key": "KeyW",
+      "held": -0.135,
+      "released": 0
+    },
+    {
+      "key": "KeyS",
+      "held": 0.135,
+      "released": 0
+    },
+    {
+      "key": "KeyA",
+      "held": -0.135,
+      "released": 0
+    },
+    {
+      "key": "KeyD",
+      "held": 0.135,
+      "released": 0
+    },
+    {
+      "key": "KeyQ",
+      "held": -0.18,
+      "released": 0
+    },
+    {
+      "key": "KeyE",
+      "held": 0.18,
+      "released": 0
+    }
+  ],
+  "touch": {
+    "mixed": {
+      "pitch": 0.3235914799391451,
+      "roll": 0.5476163506662457,
+      "rudder": 0.601063829787234,
+      "throttle": 0,
+      "throttleSet": 0.8,
+      "trim": 0,
+      "brake": 0,
+      "leftBrake": 0,
+      "rightBrake": 0,
+      "gearToggle": false,
+      "flapsToggle": false
+    },
+    "centered": {
+      "pitch": 0,
+      "roll": 0,
+      "rudder": 0,
+      "throttle": 0,
+      "trim": 0,
+      "brake": 0,
+      "leftBrake": 0,
+      "rightBrake": 0,
+      "gearToggle": false,
+      "flapsToggle": false
+    }
+  },
+  "frameRateInvariant": true,
+  "focusRelease": true,
+  "padRearm": true,
+  "differentialBrakes": true,
+  "trimTap": true,
+  "flapsEdge": true
+}
