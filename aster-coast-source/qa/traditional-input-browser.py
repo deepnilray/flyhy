@@ -44,7 +44,7 @@ with sync_playwright() as pw:
    monitor=p.locator('#axis-monitor').text_content();assert 'OUTPUT 0 / 0 / 0' not in monitor,monitor
    p.evaluate("qaPad.axes=[0,0,0,0]");p.locator('#axis-reset').click();p.locator('#axis-mode').select_option('linked');p.locator('#axis-rudder-pad').select_option('bumpers');p.locator('.control-reference summary').click()
   else:
-   p.locator('.control-reference summary').tap();screen(p,width+'-advanced');p.locator('.control-reference summary').tap()
+   p.locator('.control-reference summary').tap();screen(p,width+'-advanced');p.locator('#axis-grid').scroll_into_view_if_needed();screen(p,width+'-axis-values');p.locator('.control-reference summary').tap()
   p.locator('#control-background').select_option('quiet')
   if mobile:p.locator('#close-control-settings').tap()
   else:p.locator('#close-control-settings').click()
@@ -66,13 +66,21 @@ with sync_playwright() as pw:
   try:
    t=s(p)['tick'];p.wait_for_function(f"engineRebuildStatus().clock.tick>={t+8}",timeout=90000);held=s(p);print('HELD',width,held,flush=True)
   finally:p.keyboard.up('s')
-  t=s(p)['tick'];p.wait_for_function(f"engineRebuildStatus().clock.tick>={t+18}",timeout=90000);released=s(p);print('RELEASED',width,released,flush=True)
+  t=s(p)['tick'];p.wait_for_function(f"engineRebuildStatus().clock.tick>={t+18}&&Math.abs(engineRebuildStatus().state.controlPitch)<.0005",timeout=90000);released=s(p);print('RELEASED',width,released,flush=True)
   p.keyboard.down('x')
   try:
    t=s(p)['tick'];p.wait_for_function(f"engineRebuildStatus().clock.tick>={t+15}",timeout=90000);powered=s(p);print('POWERED',width,powered,flush=True)
   finally:p.keyboard.up('x')
+  touch=None
+  if mobile:
+   cdp=ctx.new_cdp_session(p);joystick=p.locator('[data-joystick]').bounding_box();lever=p.locator('[data-throttle]').bounding_box()
+   sp={'x':joystick['x']+joystick['width']*.70,'y':joystick['y']+joystick['height']*.70,'id':12}
+   tp={'x':lever['x']+lever['width']*.5,'y':lever['y']+lever['height']*.20,'id':13}
+   cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[sp]});cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[sp,tp]})
+   t=s(p)['tick'];p.wait_for_function(f"engineRebuildStatus().clock.tick>={t+10}",timeout=90000);touch=s(p);print('TOUCH',touch,flush=True)
+   cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});assert touch['pitch']>0 and abs(touch['roll'])>0 and touch['power']>powered['power'],touch
   p.evaluate("document.querySelector('#pause').click()");p.wait_for_function("engineRebuildStatus().paused")
-  report={'width':width,'engine':model,'initial':before,'samePausedPose':before['position']==after['position'],'settingsRect':sizes,'hudBounds':hud,'held':held,'released':released,'powered':powered,'errors':errors}
+  report={'width':width,'engine':model,'initial':before,'samePausedPose':before['position']==after['position'],'settingsRect':sizes,'hudBounds':hud,'held':held,'released':released,'powered':powered,'touch':touch,'errors':errors}
   (out/(width+'-report.json')).write_text(json.dumps(report,indent=2));print('RESULT',json.dumps(report),flush=True)
   assert held['pitch'] is not None and held['pitch']>0,(width,held)
   assert released['pitch'] is not None and abs(released['pitch'])<.001,(width,released)

@@ -1,0 +1,124 @@
+{
+  "width": "mobile",
+  "engine": "standard",
+  "initial": {
+    "tick": 17,
+    "phase": "parked",
+    "power": 0,
+    "model": "standard",
+    "pitch": 0,
+    "roll": 0,
+    "rudder": 0,
+    "paused": true,
+    "failed": false,
+    "position": [
+      0,
+      10.09145287551464,
+      462.5
+    ]
+  },
+  "samePausedPose": true,
+  "settingsRect": {
+    "width": 458,
+    "height": 276,
+    "scrollHeight": 276,
+    "rect": {
+      "x": 54,
+      "y": 28.8125,
+      "width": 460,
+      "height": 278.375,
+      "top": 28.8125,
+      "right": 514,
+      "bottom": 307.1875,
+      "left": 54
+    }
+  },
+  "hudBounds": {
+    "primary": {
+      "x": 76,
+      "y": 7,
+      "width": 296.625,
+      "height": 40.1875,
+      "top": 7,
+      "right": 372.625,
+      "bottom": 47.1875,
+      "left": 76
+    },
+    "chart": {
+      "x": 421.640625,
+      "y": 7,
+      "width": 137.359375,
+      "height": 44,
+      "top": 7,
+      "right": 559,
+      "bottom": 51,
+      "left": 421.640625
+    },
+    "overlap": false
+  },
+  "held": {
+    "tick": 37,
+    "phase": "parked",
+    "power": 0,
+    "model": "standard",
+    "pitch": 0.35023657198965713,
+    "roll": 0,
+    "rudder": 0,
+    "paused": false,
+    "failed": false,
+    "position": [
+      0,
+      10.09145287551464,
+      462.5
+    ]
+  },
+  "released": {
+    "tick": 77,
+    "phase": "parked",
+    "power": 0,
+    "model": "standard",
+    "pitch": 0.0003456142820950516,
+    "roll": 0,
+    "rudder": 0,
+    "paused": false,
+    "failed": false,
+    "position": [
+      0,
+      10.09145287551464,
+      462.5
+    ]
+  },
+  "powered": {
+    "tick": 99,
+    "phase": "taxi",
+    "power": 0.26666666666666705,
+    "model": "standard",
+    "pitch": 4.2432240166359195e-06,
+    "roll": 0,
+    "rudder": 0,
+    "paused": false,
+    "failed": false,
+    "position": [
+      0,
+      10.091394563564133,
+      462.489715705378
+    ]
+  },
+  "touch": {
+    "tick": 418,
+    "phase": "taxi",
+    "power": 0.7999999732301947,
+    "model": "standard",
+    "pitch": 0.5062276343642096,
+    "roll": -0.5062279458329392,
+    "rudder": 0,
+    "paused": false,
+    "failed": false,
+    "position": [
+      0,
+      9.953455390307173,
+      438.1618191873954
+    ]
+  },
+  "errors": []
+}
