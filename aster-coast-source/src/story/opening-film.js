@@ -29,7 +29,7 @@ export function createOpeningFilm(root=document,{src='cinematics/aster-coast-ope
  }
  retry.onclick=()=>{if(active&&failed){loadMedia();skip.focus({preventScroll:true})}};proceed.onclick=()=>done('error');
  async function playNow(){
-  if(!active||failed)return;let a=++attempt;try{await video.play();if(a!==attempt||!active)return;play.hidden=true;status.hidden=true;pause.textContent='Pause'}catch{if(a!==attempt||!active)return;status.textContent='Tap Play to watch with sound.';status.hidden=false;play.hidden=false;pause.textContent='Play';play.focus({preventScroll:true})}
+  if(!active||failed)return;let a=++attempt;try{await video.play();if(a!==attempt||!active)return;play.hidden=true;status.hidden=true;pause.textContent='Pause'}catch(err){if(a!==attempt||!active)return;if(video.error||err?.name==='NotSupportedError'){mediaFailure();return}status.textContent='Tap Play to watch with sound.';status.hidden=false;play.hidden=false;pause.textContent='Play';play.focus({preventScroll:true})}
  }
  play.onclick=()=>void playNow();
  pause.onclick=()=>{if(!active)return;if(video.paused)void playNow();else{video.pause();pause.textContent='Play';play.hidden=false}};
