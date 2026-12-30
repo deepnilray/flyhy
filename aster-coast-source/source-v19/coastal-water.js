@@ -5,11 +5,18 @@ import * as T from './vendor/three.module.min.js';
 import {COAST_DISTANCE_META,COAST_DISTANCE_GZIP} from './coast-distance-data.js';
 import {WEST_COAST_META,WEST_COAST_GZIP} from './west-coast-distance-data.js';
 const raw=Uint8Array.from(atob(COAST_DISTANCE_GZIP),c=>c.charCodeAt(0));
-let coastBytes=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-if(coastBytes.length!==COAST_DISTANCE_META.width*COAST_DISTANCE_META.height)throw Error('Invalid N50 shore distance field');
 const westPacked=Uint8Array.from(atob(WEST_COAST_GZIP),c=>c.charCodeAt(0));
-let westBytes=new Uint8Array(await new Response(new Blob([westPacked]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-if(westBytes.length!==WEST_COAST_META.width*WEST_COAST_META.height)throw Error('Invalid west N50 distance field');
+let coastBytes=null,westBytes=null;
+// Keep the transient decompression result inside a short-lived async
+// function. A top-level await result can remain retained by module
+// evaluation even after the exported texture is retired.
+async function decodeInitialDistanceRasters(){
+ coastBytes=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ if(coastBytes.length!==COAST_DISTANCE_META.width*COAST_DISTANCE_META.height)throw Error('Invalid N50 shore distance field');
+ westBytes=new Uint8Array(await new Response(new Blob([westPacked]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ if(westBytes.length!==WEST_COAST_META.width*WEST_COAST_META.height)throw Error('Invalid west N50 distance field');
+}
+await decodeInitialDistanceRasters();
 export {COAST_DISTANCE_META};
 export const COAST_DISTANCE_GLSL=`
 uniform sampler2D uCoastDistance,uWestCoastDistance;uniform vec4 uCoastBounds,uWestCoastBounds;uniform vec2 uCoastCS;
