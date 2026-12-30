@@ -80,14 +80,29 @@
     "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd"
   },
   {
+    "path": "public/assets/aircraft/citationx-paf-webp.glb",
+    "bytes": 946752,
+    "sha256": "e7f8ad6fa55c906c15533783f13d0d4abaf0f03a1f25bc5741d22cb95d933c7b"
+  },
+  {
     "path": "public/assets/aircraft/citationx-paf.glb",
     "bytes": 1387148,
     "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc"
   },
   {
+    "path": "public/assets/aircraft/concorde-cockpit-webp.glb",
+    "bytes": 820676,
+    "sha256": "8078721a93b511b8ed6ad838cab80acbbb195e01f587914fb5235f992239581d"
+  },
+  {
     "path": "public/assets/aircraft/concorde-cockpit.glb",
     "bytes": 1115372,
     "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2"
+  },
+  {
+    "path": "public/assets/aircraft/concorde-webp.glb",
+    "bytes": 1340636,
+    "sha256": "09b5a56992cfbe86a073ee2212e93daf77c07a093269c6583c79378363d1c5a4"
   },
   {
     "path": "public/assets/aircraft/concorde.glb",
@@ -125,9 +140,19 @@
     "sha256": "898331d7ef4be46fc98905e9db14190a409a46570aa17129262518d179b8f9d5"
   },
   {
+    "path": "public/assets/scenery/red-cottage-webp.glb",
+    "bytes": 111584,
+    "sha256": "e363542fbc70e7480d6a65d9b2c67220a357d6711fbe203119a196aa4840dc41"
+  },
+  {
     "path": "public/assets/scenery/red-cottage.glb",
     "bytes": 155268,
     "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043"
+  },
+  {
+    "path": "public/assets/scenery/silver-birch-webp.glb",
+    "bytes": 709556,
+    "sha256": "ded1ea8434899b6cf572163d62adcbff8ab66f6ea8ca5b38ceb2d7f1d9cf3869"
   },
   {
     "path": "public/assets/scenery/silver-birch.glb",
@@ -135,9 +160,19 @@
     "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149"
   },
   {
+    "path": "public/assets/scenery/wooden-jetty-webp.glb",
+    "bytes": 103768,
+    "sha256": "ef4623944950c883697fbd41efdf401cf209c2d156a0ccd22e0b90af81949774"
+  },
+  {
     "path": "public/assets/scenery/wooden-jetty.glb",
     "bytes": 138872,
     "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d"
+  },
+  {
+    "path": "public/assets/scenery/young-spruce-webp.glb",
+    "bytes": 127896,
+    "sha256": "00839008e44235a309c365357f9a5a2925d43d21ae40d5453d7f0caae6ba35de"
   },
   {
     "path": "public/assets/scenery/young-spruce.glb",
@@ -300,16 +335,6 @@
     "sha256": "6bf91e2e43a2e718470fae93980a980fc0261df1057d761ecb0ae5a74227f74d"
   },
   {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
-    "bytes": 122471,
-    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
-  },
-  {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
-    "bytes": 1588236,
-    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
-  },
-  {
     "path": "public/fdm/sdk/wasm.d.ts",
     "bytes": 487,
     "sha256": "b7bbbab6f5e6b0b297dfeff117351e53d4d8598fecde7e805ea9aee7b2923353"
@@ -323,6 +348,16 @@
     "path": "public/fdm/sdk/wasm.js.map",
     "bytes": 751,
     "sha256": "d75a89efd5b3cf07ebfbe70d321f55c01bd8cdde1be50a15d1dcfad21a7ca763"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
+    "bytes": 122471,
+    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
+    "bytes": 1588236,
+    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
   },
   {
     "path": "public/loading-cinema-bridge.js",
@@ -606,8 +641,8 @@
   },
   {
     "path": "source-v19/environment-asset-manifest.js",
-    "bytes": 728,
-    "sha256": "e9b7b30f9f9e902fe6e4a12e0e8a24157cb1d21368769addc86858fc9a6d6c24"
+    "bytes": 743,
+    "sha256": "74b6434f973e019cce5fd03d6afab2bc94855db837c4ca6f4ad0827075f85dbe"
   },
   {
     "path": "source-v19/environment-assets.js",
@@ -636,8 +671,8 @@
   },
   {
     "path": "source-v19/flyhy-assets.js",
-    "bytes": 16006,
-    "sha256": "3a99ff79a013497e31aa6e3c5c0c044ab9663c2c25a7c7f0d5d8b2a7d9513c86"
+    "bytes": 16026,
+    "sha256": "87a1826811bba5af0838cbfcb03c4857c47277d33a7c7129403127eb3146a55a"
   },
   {
     "path": "source-v19/forest-foliage-atlas.js",
@@ -1526,7 +1561,7 @@
   },
   {
     "path": "vite.config.js",
-    "bytes": 182,
-    "sha256": "1c3d1d8b1d6d4891f6d52ded9939778f2b3c62c8ac8fb1aca47a9febfc4b8e12"
+    "bytes": 218,
+    "sha256": "2c29fa34ede971003bc8f72b62285a4849093e5a064f459e02ecd9c13c57585a"
   }
 ]
