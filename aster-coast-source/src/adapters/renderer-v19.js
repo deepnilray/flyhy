@@ -30,7 +30,8 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  let lastDrawTime=null;
  const coast=installCoastalRenderContract(view,coastData,terrain);
  // QA branch ONLY: fixed renderer pose for photo-tier isolation. Never merge this hook.
- if(new URLSearchParams(location.search).get('qaPhotoTier')==='1'){
+ const photoQA=new URLSearchParams(location.search).get('qaPhotoTier')==='1';
+ if(photoQA){
   let qaPose={...state};
   globalThis.__qaPhotoTier={
    fixedPose({east,north,altitude=700,heading=0,pitch=-.10}){
@@ -54,7 +55,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  return Object.freeze({
   name:'V19 editable Three.js renderer + V48 authoritative terrain binding',
   prepareAircraft:name=>view.ensureAircraft(name),
-  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
+  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();if(!photoQA)coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
    if(quality){if(dt<=0||document.hidden){quality.reset();lastDrawTime=null;}else{if(lastDrawTime!==null){const next=quality.observe(before-lastDrawTime,performance.now()-before);if(next)view.setQuality(next);}lastDrawTime=before;}}},
   warmDeparture:options=>warmDepartureTerrain({terrain:view.terrain,step:()=>view.warmTerrainIdle(.016),...options}),
   groundAnimated:!view.software,
