@@ -1,0 +1,1303 @@
+{
+  "pass": true,
+  "pairs": 24,
+  "rows": [
+    {
+      "label": "airport startup",
+      "phase": "parked",
+      "agl": 1.15,
+      "pitch": 10.9,
+      "gs": 0,
+      "aspect": 1.778,
+      "view": "old-panel",
+      "distanceToEnd": 937,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          0,
+          -0.28,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport startup",
+      "phase": "parked",
+      "agl": 1.15,
+      "pitch": 10.9,
+      "gs": 0,
+      "aspect": 1.778,
+      "view": "panel",
+      "distanceToEnd": 937,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 2,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          -0.093,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport startup",
+      "phase": "parked",
+      "agl": 1.15,
+      "pitch": 10.9,
+      "gs": 0,
+      "aspect": 2.164,
+      "view": "old-panel",
+      "distanceToEnd": 937,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          0,
+          -0.28,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport startup",
+      "phase": "parked",
+      "agl": 1.15,
+      "pitch": 10.9,
+      "gs": 0,
+      "aspect": 2.164,
+      "view": "panel",
+      "distanceToEnd": 937,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 2,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          -0.093,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport startup",
+      "phase": "parked",
+      "agl": 1.15,
+      "pitch": 10.9,
+      "gs": 0,
+      "aspect": 0.462,
+      "view": "old-panel",
+      "distanceToEnd": 937,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.573,
+      "topNdc": -0.085,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          0,
+          -0.181,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport startup",
+      "phase": "parked",
+      "agl": 1.15,
+      "pitch": 10.9,
+      "gs": 0,
+      "aspect": 0.462,
+      "view": "panel",
+      "distanceToEnd": 937,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 2,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.759,
+      "topNdc": -0.293,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          -0.086,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport roll",
+      "phase": "takeoff",
+      "agl": 1.16,
+      "pitch": 8.6,
+      "gs": 65,
+      "aspect": 1.778,
+      "view": "old-panel",
+      "distanceToEnd": 573,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          -0.002,
+          -0.217,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport roll",
+      "phase": "takeoff",
+      "agl": 1.16,
+      "pitch": 8.6,
+      "gs": 65,
+      "aspect": 1.778,
+      "view": "panel",
+      "distanceToEnd": 573,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 6,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          -0.001,
+          -0.05,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport roll",
+      "phase": "takeoff",
+      "agl": 1.16,
+      "pitch": 8.6,
+      "gs": 65,
+      "aspect": 2.164,
+      "view": "old-panel",
+      "distanceToEnd": 573,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          -0.001,
+          -0.217,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport roll",
+      "phase": "takeoff",
+      "agl": 1.16,
+      "pitch": 8.6,
+      "gs": 65,
+      "aspect": 2.164,
+      "view": "panel",
+      "distanceToEnd": 573,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 6,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          -0.001,
+          -0.05,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport roll",
+      "phase": "takeoff",
+      "agl": 1.16,
+      "pitch": 8.6,
+      "gs": 65,
+      "aspect": 0.462,
+      "view": "old-panel",
+      "distanceToEnd": 573,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.573,
+      "topNdc": -0.085,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          -0.004,
+          -0.14,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport roll",
+      "phase": "takeoff",
+      "agl": 1.16,
+      "pitch": 8.6,
+      "gs": 65,
+      "aspect": 0.462,
+      "view": "panel",
+      "distanceToEnd": 573,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 6,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.759,
+      "topNdc": -0.293,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          -0.003,
+          -0.046,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport liftoff",
+      "phase": "airborne",
+      "agl": 1.6,
+      "pitch": 6.4,
+      "gs": 82.9,
+      "aspect": 1.778,
+      "view": "old-panel",
+      "distanceToEnd": 185.8,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          -0.029,
+          -0.168,
+          0.995
+        ]
+      }
+    },
+    {
+      "label": "airport liftoff",
+      "phase": "airborne",
+      "agl": 1.6,
+      "pitch": 6.4,
+      "gs": 82.9,
+      "aspect": 1.778,
+      "view": "panel",
+      "distanceToEnd": 185.8,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 4,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          -0.02,
+          -0.017,
+          0.997
+        ]
+      }
+    },
+    {
+      "label": "airport liftoff",
+      "phase": "airborne",
+      "agl": 1.6,
+      "pitch": 6.4,
+      "gs": 82.9,
+      "aspect": 2.164,
+      "view": "old-panel",
+      "distanceToEnd": 185.8,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          -0.024,
+          -0.168,
+          0.995
+        ]
+      }
+    },
+    {
+      "label": "airport liftoff",
+      "phase": "airborne",
+      "agl": 1.6,
+      "pitch": 6.4,
+      "gs": 82.9,
+      "aspect": 2.164,
+      "view": "panel",
+      "distanceToEnd": 185.8,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 4,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          -0.017,
+          -0.017,
+          0.997
+        ]
+      }
+    },
+    {
+      "label": "airport liftoff",
+      "phase": "airborne",
+      "agl": 1.6,
+      "pitch": 6.4,
+      "gs": 82.9,
+      "aspect": 0.462,
+      "view": "old-panel",
+      "distanceToEnd": 185.8,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.573,
+      "topNdc": -0.085,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          -0.073,
+          -0.108,
+          0.995
+        ]
+      }
+    },
+    {
+      "label": "airport liftoff",
+      "phase": "airborne",
+      "agl": 1.6,
+      "pitch": 6.4,
+      "gs": 82.9,
+      "aspect": 0.462,
+      "view": "panel",
+      "distanceToEnd": 185.8,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 4,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.759,
+      "topNdc": -0.293,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          -0.071,
+          -0.015,
+          0.997
+        ]
+      }
+    },
+    {
+      "label": "airport approach spawn",
+      "phase": "airborne",
+      "agl": 47.33,
+      "pitch": -3,
+      "gs": 82.1,
+      "aspect": 1.778,
+      "view": "old-panel",
+      "distanceToEnd": 1474.5,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 3,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          0.077,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport approach spawn",
+      "phase": "airborne",
+      "agl": 47.33,
+      "pitch": -3,
+      "gs": 82.1,
+      "aspect": 1.778,
+      "view": "panel",
+      "distanceToEnd": 1474.5,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 3,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          0.158,
+          1
+        ]
+      }
+    },
+    {
+      "label": "airport approach spawn",
+      "phase": "airborne",
+      "agl": 47.33,
+      "pitch": -3,
+      "gs": 82.1,
+      "aspect": 2.164,
+      "view": "old-panel",
+      "distanceToEnd": 1474.5,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 3,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          0.077,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport approach spawn",
+      "phase": "airborne",
+      "agl": 47.33,
+      "pitch": -3,
+      "gs": 82.1,
+      "aspect": 2.164,
+      "view": "panel",
+      "distanceToEnd": 1474.5,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 3,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          0.158,
+          1
+        ]
+      }
+    },
+    {
+      "label": "airport approach spawn",
+      "phase": "airborne",
+      "agl": 47.33,
+      "pitch": -3,
+      "gs": 82.1,
+      "aspect": 0.462,
+      "view": "old-panel",
+      "distanceToEnd": 1474.5,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 3,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.573,
+      "topNdc": -0.085,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          0.05,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "airport approach spawn",
+      "phase": "airborne",
+      "agl": 47.33,
+      "pitch": -3,
+      "gs": 82.1,
+      "aspect": 0.462,
+      "view": "panel",
+      "distanceToEnd": 1474.5,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 3,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.759,
+      "topNdc": -0.293,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          0.145,
+          1
+        ]
+      }
+    },
+    {
+      "label": "leknes startup",
+      "phase": "parked",
+      "agl": 1.15,
+      "pitch": 10.9,
+      "gs": 0,
+      "aspect": 1.778,
+      "view": "old-panel",
+      "distanceToEnd": 1058.9,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          0,
+          -0.271,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "leknes startup",
+      "phase": "parked",
+      "agl": 1.15,
+      "pitch": 10.9,
+      "gs": 0,
+      "aspect": 1.778,
+      "view": "panel",
+      "distanceToEnd": 1058.9,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 3,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          -0.087,
+          1
+        ]
+      }
+    },
+    {
+      "label": "leknes startup",
+      "phase": "parked",
+      "agl": 1.15,
+      "pitch": 10.9,
+      "gs": 0,
+      "aspect": 2.164,
+      "view": "old-panel",
+      "distanceToEnd": 1058.9,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          0,
+          -0.271,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "leknes startup",
+      "phase": "parked",
+      "agl": 1.15,
+      "pitch": 10.9,
+      "gs": 0,
+      "aspect": 2.164,
+      "view": "panel",
+      "distanceToEnd": 1058.9,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 3,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          -0.087,
+          1
+        ]
+      }
+    },
+    {
+      "label": "leknes startup",
+      "phase": "parked",
+      "agl": 1.15,
+      "pitch": 10.9,
+      "gs": 0,
+      "aspect": 0.462,
+      "view": "old-panel",
+      "distanceToEnd": 1058.9,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.573,
+      "topNdc": -0.085,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          0,
+          -0.176,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "leknes startup",
+      "phase": "parked",
+      "agl": 1.15,
+      "pitch": 10.9,
+      "gs": 0,
+      "aspect": 0.462,
+      "view": "panel",
+      "distanceToEnd": 1058.9,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 3,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.759,
+      "topNdc": -0.293,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          -0.08,
+          1
+        ]
+      }
+    },
+    {
+      "label": "leknes roll",
+      "phase": "takeoff",
+      "agl": 1.14,
+      "pitch": 8.8,
+      "gs": 65,
+      "aspect": 1.778,
+      "view": "old-panel",
+      "distanceToEnd": 688.8,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          -0.006,
+          -0.214,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "leknes roll",
+      "phase": "takeoff",
+      "agl": 1.14,
+      "pitch": 8.8,
+      "gs": 65,
+      "aspect": 1.778,
+      "view": "panel",
+      "distanceToEnd": 688.8,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 6,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          -0.004,
+          -0.048,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "leknes roll",
+      "phase": "takeoff",
+      "agl": 1.14,
+      "pitch": 8.8,
+      "gs": 65,
+      "aspect": 2.164,
+      "view": "old-panel",
+      "distanceToEnd": 688.8,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          -0.005,
+          -0.214,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "leknes roll",
+      "phase": "takeoff",
+      "agl": 1.14,
+      "pitch": 8.8,
+      "gs": 65,
+      "aspect": 2.164,
+      "view": "panel",
+      "distanceToEnd": 688.8,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 6,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          -0.003,
+          -0.048,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "leknes roll",
+      "phase": "takeoff",
+      "agl": 1.14,
+      "pitch": 8.8,
+      "gs": 65,
+      "aspect": 0.462,
+      "view": "old-panel",
+      "distanceToEnd": 688.8,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.573,
+      "topNdc": -0.085,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          -0.014,
+          -0.139,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "leknes roll",
+      "phase": "takeoff",
+      "agl": 1.14,
+      "pitch": 8.8,
+      "gs": 65,
+      "aspect": 0.462,
+      "view": "panel",
+      "distanceToEnd": 688.8,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 6,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.759,
+      "topNdc": -0.293,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          -0.014,
+          -0.044,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "leknes liftoff",
+      "phase": "airborne",
+      "agl": 1.6,
+      "pitch": 6.5,
+      "gs": 83.5,
+      "aspect": 1.778,
+      "view": "old-panel",
+      "distanceToEnd": 265,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          -0.033,
+          -0.156,
+          0.997
+        ]
+      }
+    },
+    {
+      "label": "leknes liftoff",
+      "phase": "airborne",
+      "agl": 1.6,
+      "pitch": 6.5,
+      "gs": 83.5,
+      "aspect": 1.778,
+      "view": "panel",
+      "distanceToEnd": 265,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 5,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          -0.023,
+          -0.008,
+          0.998
+        ]
+      }
+    },
+    {
+      "label": "leknes liftoff",
+      "phase": "airborne",
+      "agl": 1.6,
+      "pitch": 6.5,
+      "gs": 83.5,
+      "aspect": 2.164,
+      "view": "old-panel",
+      "distanceToEnd": 265,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          -0.027,
+          -0.156,
+          0.997
+        ]
+      }
+    },
+    {
+      "label": "leknes liftoff",
+      "phase": "airborne",
+      "agl": 1.6,
+      "pitch": 6.5,
+      "gs": 83.5,
+      "aspect": 2.164,
+      "view": "panel",
+      "distanceToEnd": 265,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 5,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          -0.019,
+          -0.008,
+          0.998
+        ]
+      }
+    },
+    {
+      "label": "leknes liftoff",
+      "phase": "airborne",
+      "agl": 1.6,
+      "pitch": 6.5,
+      "gs": 83.5,
+      "aspect": 0.462,
+      "view": "old-panel",
+      "distanceToEnd": 265,
+      "far": 0,
+      "farBlocked": 3,
+      "near": 0,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.573,
+      "topNdc": -0.085,
+      "farCenter": {
+        "visible": false,
+        "blocked": true,
+        "ndc": [
+          -0.083,
+          -0.101,
+          0.997
+        ]
+      }
+    },
+    {
+      "label": "leknes liftoff",
+      "phase": "airborne",
+      "agl": 1.6,
+      "pitch": 6.5,
+      "gs": 83.5,
+      "aspect": 0.462,
+      "view": "panel",
+      "distanceToEnd": 265,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 0,
+      "lines": 5,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.759,
+      "topNdc": -0.293,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          -0.082,
+          -0.008,
+          0.998
+        ]
+      }
+    },
+    {
+      "label": "leknes approach spawn",
+      "phase": "airborne",
+      "agl": 51.1,
+      "pitch": -3,
+      "gs": 82.1,
+      "aspect": 1.778,
+      "view": "old-panel",
+      "distanceToEnd": 1535.5,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 3,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          0.083,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "leknes approach spawn",
+      "phase": "airborne",
+      "agl": 51.1,
+      "pitch": -3,
+      "gs": 82.1,
+      "aspect": 1.778,
+      "view": "panel",
+      "distanceToEnd": 1535.5,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 3,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          0.162,
+          1
+        ]
+      }
+    },
+    {
+      "label": "leknes approach spawn",
+      "phase": "airborne",
+      "agl": 51.1,
+      "pitch": -3,
+      "gs": 82.1,
+      "aspect": 2.164,
+      "view": "old-panel",
+      "distanceToEnd": 1535.5,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 3,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.886,
+      "topNdc": -0.131,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          0.083,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "leknes approach spawn",
+      "phase": "airborne",
+      "agl": 51.1,
+      "pitch": -3,
+      "gs": 82.1,
+      "aspect": 2.164,
+      "view": "panel",
+      "distanceToEnd": 1535.5,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 3,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.828,
+      "topNdc": -0.319,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          0.162,
+          1
+        ]
+      }
+    },
+    {
+      "label": "leknes approach spawn",
+      "phase": "airborne",
+      "agl": 51.1,
+      "pitch": -3,
+      "gs": 82.1,
+      "aspect": 0.462,
+      "view": "old-panel",
+      "distanceToEnd": 1535.5,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 3,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.573,
+      "topNdc": -0.085,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          0.053,
+          0.999
+        ]
+      }
+    },
+    {
+      "label": "leknes approach spawn",
+      "phase": "airborne",
+      "agl": 51.1,
+      "pitch": -3,
+      "gs": 82.1,
+      "aspect": 0.462,
+      "view": "panel",
+      "distanceToEnd": 1535.5,
+      "far": 3,
+      "farBlocked": 0,
+      "near": 3,
+      "lines": 0,
+      "gauges": 3,
+      "status": true,
+      "statusBottom": -0.759,
+      "topNdc": -0.293,
+      "farCenter": {
+        "visible": true,
+        "blocked": false,
+        "ndc": [
+          0,
+          0.149,
+          1
+        ]
+      }
+    }
+  ],
+  "existingRunwayContract": "PASS"
+}
