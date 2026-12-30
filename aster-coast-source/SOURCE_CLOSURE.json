@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1129,
-    "sha256": "c71a071800362dbaf41cfe059a74157c7d2ad28fcb7a6091562f2df90e5db1a4"
+    "bytes": 1305,
+    "sha256": "126a71fdb244ab7a8958c3ca6572e76727b9c691fb0863a8643532b6d781248d"
   },
   {
     "path": "public/assets/README.md",
@@ -300,16 +300,6 @@
     "sha256": "6bf91e2e43a2e718470fae93980a980fc0261df1057d761ecb0ae5a74227f74d"
   },
   {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
-    "bytes": 122471,
-    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
-  },
-  {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
-    "bytes": 1588236,
-    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
-  },
-  {
     "path": "public/fdm/sdk/wasm.d.ts",
     "bytes": 487,
     "sha256": "b7bbbab6f5e6b0b297dfeff117351e53d4d8598fecde7e805ea9aee7b2923353"
@@ -323,6 +313,16 @@
     "path": "public/fdm/sdk/wasm.js.map",
     "bytes": 751,
     "sha256": "d75a89efd5b3cf07ebfbe70d321f55c01bd8cdde1be50a15d1dcfad21a7ca763"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
+    "bytes": 122471,
+    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
+    "bytes": 1588236,
+    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
   },
   {
     "path": "public/loading-cinema-bridge.js",
@@ -596,8 +596,8 @@
   },
   {
     "path": "source-v19/dtm-detail-data.js",
-    "bytes": 1502,
-    "sha256": "7ba0397e57b2f95ff48ee49ad9ddfdc0225698ab23a51c5322e075144169fff2"
+    "bytes": 1444,
+    "sha256": "48410c29e238696dfd35b49e9d374d235cc0150b523a5cd04b7cf1fe4babe763"
   },
   {
     "path": "source-v19/dtm-detail.js",
@@ -721,8 +721,8 @@
   },
   {
     "path": "source-v19/lofoten-data.js",
-    "bytes": 876,
-    "sha256": "0a6981d74d681550f0db951f92b36fb5c058a2b63c64a1e6ef97a774aa96fd5c"
+    "bytes": 813,
+    "sha256": "cd4834cf70da782db278d1cc4d6e16d28af79de4c4436701eceabd96a3c3489a"
   },
   {
     "path": "source-v19/lofoten-forest.js",
@@ -746,8 +746,8 @@
   },
   {
     "path": "source-v19/lofoten-region-data.js",
-    "bytes": 576,
-    "sha256": "03a5d4b2938273f11717df4a409dfc595b5c7ece3c256e3005b0875626a6e519"
+    "bytes": 524,
+    "sha256": "8e7d20dfb38ac425d12a92c1e5f63fea50a439dca723c70df0ffb58b19b62ada"
   },
   {
     "path": "source-v19/lofoten-region-imagery.js",
@@ -761,8 +761,8 @@
   },
   {
     "path": "source-v19/lofoten-terrain.js",
-    "bytes": 4362,
-    "sha256": "a0203263eb6d34463be3ef8bd3cbc0e50a8dd550d67bf05138ffe41babe24f1b"
+    "bytes": 4356,
+    "sha256": "9a8b3666e05b723b8413c63e340672e7c3c6c1fc5e2617cadca4355ac6e4f026"
   },
   {
     "path": "source-v19/n50-lakes.js",
@@ -1041,8 +1041,8 @@
   },
   {
     "path": "src/adapters/release-physics/chunk-Z7LI7W3I.js",
-    "bytes": 330414,
-    "sha256": "186d98782ae5c3753b17cb5759405df8e8b991396f9bb96f522399d6234d09a0"
+    "bytes": 330073,
+    "sha256": "3aa934478db940a6e67cad7137b0d8c634cf55cd15ca75064c9b7d90ae5e448d"
   },
   {
     "path": "src/adapters/release-physics/licenses/FlightCraft-LICENSE.txt",
@@ -1218,6 +1218,11 @@
     "path": "src/data/shared-geography-b64.js",
     "bytes": 4087225,
     "sha256": "089df3f43aa4210fd5238d5d0f836227cd66268fb8cd93a113afc65f7ce0d786"
+  },
+  {
+    "path": "src/data/shared-terrain-decode.js",
+    "bytes": 1452,
+    "sha256": "91c2d4892389fa0cccddd6072bfca9f7f44d8efd0ac4e076cef8775f966a1b88"
   },
   {
     "path": "src/data/terrain-safety.js",
@@ -1478,6 +1483,11 @@
     "path": "tests/sh-cache-contracts.mjs",
     "bytes": 1777,
     "sha256": "14f8aca5e317c486f89b109b7bdf6f1c5139c7bad3d810f66a1e4db7a5ac08fa"
+  },
+  {
+    "path": "tests/shared-terrain-decode.mjs",
+    "bytes": 4079,
+    "sha256": "84cd3365566244466a27ca67f861a3624fae4d01b2cd128f59b24b8f96def4b3"
   },
   {
     "path": "tests/solar-height-contracts.mjs",
