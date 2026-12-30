@@ -2,6 +2,7 @@ const {chromium}=require('playwright'),fs=require('fs');
 const assert=(v,m)=>{if(!v)throw Error(m)};
 const report={errors:[],requests:[],checks:[]};
 (async()=>{let browser;try{
+ const {openingFilm:expected}=await import('../src/story/offline-media.js');
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
  const ctx=await browser.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true,reducedMotion:'reduce',deviceScaleFactor:1});
  await ctx.addInitScript(()=>{Object.defineProperty(navigator,'deviceMemory',{get:()=>4});Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>4});const p=WebGL2RenderingContext.prototype,g=p.getParameter;p.getParameter=function(q){const v=g.call(this,q);return q===this.MAX_TEXTURE_IMAGE_UNITS?Math.min(16,v):v}});
@@ -14,7 +15,7 @@ const report={errors:[],requests:[],checks:[]};
  await boot();assert(!report.requests.length,'eager media fetch');report.checks.push('no movie on menu');console.log('BOOT OK');
  await tap('#start');await wait(()=>engineRebuildStatus().openingFilm.active);
  if(await film().locator('.aster-film-start').isVisible())await film().locator('.aster-film-start').tap();
- await wait(()=>engineRebuildStatus().openingFilm.time>0.1);const a=await snap();await p.waitForTimeout(700);const b=await snap();assert(a.frozen&&b.frozen&&!a.running&&a.tick===b.tick&&a.frames===b.frames&&a.callbacks===b.callbacks,'film advanced live renderer/clock');assert(!b.film.muted&&b.film.duration===20&&b.film.source.includes('day1-14b91401.mp4')&&b.film.time>a.film.time,'actual movie not playing');report.play=b;report.checks.push('actual unmuted native playback; no background frames/ticks');console.log('MOVIE OK');
+ await wait(()=>engineRebuildStatus().openingFilm.time>0.1);const a=await snap();await p.waitForTimeout(700);const b=await snap();assert(a.frozen&&b.frozen&&!a.running&&a.tick===b.tick&&a.frames===b.frames&&a.callbacks===b.callbacks,'film advanced live renderer/clock');assert(!b.film.muted&&Math.abs(b.film.duration-expected.duration)<.02&&b.film.source.endsWith(expected.src)&&b.film.time>a.film.time,'actual movie not playing');report.play=b;report.checks.push('actual unmuted native playback; no background frames/ticks');console.log('MOVIE OK');
  await film().locator('.aster-film-back').tap();assert(!(await snap()).film.active&&!(await snap()).film.source,'movie not released on Back');await tap('#start');await wait(()=>engineRebuildStatus().openingFilm.active&&engineRebuildStatus().openingFilm.time>0.1);report.checks.push('back/resume');
  // Observe a real native end of the approved movie, without spending another 40 seconds.
  await p.evaluate(()=>{const v=document.querySelector('.aster-film:not([hidden]) video');v.currentTime=Math.max(0,v.duration-.35)});
