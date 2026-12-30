@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import {toProjected,projectionHeading,FRAME} from '../src/data/world-frame.js';
-const source=(await (await import('node:fs/promises')).readFile(new URL('../src/ui/flight-chart.js',import.meta.url),'utf8')).replace("import './flight-chart.css';","").replace("'../data/world-frame.js'",JSON.stringify(new URL('../src/data/world-frame.js',import.meta.url).href));const {chartPoint,createFlightChart}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const source=(await (await import('node:fs/promises')).readFile(new URL('../src/ui/flight-chart.js',import.meta.url),'utf8')).replace("import "+" './flight-chart.css';".trimStart(),"").replace("'../data/world-frame.js'",JSON.stringify(new URL('../src/data/world-frame.js',import.meta.url).href));const {chartPoint,createFlightChart}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 const W=192,r=10000,f={...toProjected(0,0),range:r};
 for(const heading of [0,Math.PI/2,Math.PI,Math.PI*1.5,Math.PI-.0001,-Math.PI+.0001]){
  let p=toProjected(1000*Math.sin(heading),-1000*Math.cos(heading)),angle=projectionHeading(heading),[x,y]=chartPoint(f,p.east,p.north,W,angle);
