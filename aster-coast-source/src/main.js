@@ -31,7 +31,11 @@ async function boot(){
  const play=createPlayController({flight,query,onStart:()=>{void audio.unlock()}});
  const initial=await play.initialState();
  hud.status('Initializing editable Three.js scene and licensed assets…');
- const view=await createRenderer({canvas:document.querySelector('#scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:allowed(query.get('quality'),['auto','low','medium','high'],'auto'),...play.initialEnvironment()}});
+ // Keep the exact native preview pose, but never retain its FGFDMExec behind
+ // the title or a film. The actual launch initializes a fresh native runtime
+ // after binding the authoritative coastal surface. Even a renderer failure
+ // must release the preview's native owner.
+ let view;try{view=await createRenderer({canvas:document.querySelector('#scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:allowed(query.get('quality'),['auto','low','medium','high'],'auto'),...play.initialEnvironment()}})}finally{flight.disposeState(initial)}
  flight.setCampaignSurface(view.surfaceHeight);
  const map=createFlightChart({view,flight,route:()=>play.navigation()});
  const afis=createAFIS({flight,missionRoute:()=>play.informationRoute()});

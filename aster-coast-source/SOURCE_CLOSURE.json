@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1747,
-    "sha256": "c4fa57d5514b10e6ad9673048e0613b4392f0bbe91d8695a692e3a96dd75b6f4"
+    "bytes": 1788,
+    "sha256": "3f8a62e49bc9285c4713160f60732d35d5221b384022052ea37390816c96ef51"
   },
   {
     "path": "public/assets/README.md",
@@ -1066,8 +1066,8 @@
   },
   {
     "path": "src/adapters/flight-release.js",
-    "bytes": 4996,
-    "sha256": "30b70b028e949211f34f785f1375d4da8ea18b61fc90c8f7a334741114bc9d04"
+    "bytes": 5407,
+    "sha256": "de98ff2677038cf0e9a4ab3af492d6d7456948c7e1598573b39ccaec197a0092"
   },
   {
     "path": "src/adapters/release-physics/chunk-WOT6VMZA.js",
@@ -1171,8 +1171,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 10097,
-    "sha256": "74be00e29ab802a61ca8b4e0d6ab89b31ed9a08333e9013a689dda0947fc9c56"
+    "bytes": 10134,
+    "sha256": "4b40e94e6a53829e23d54901f4af9889af471833ba07c83707c9e68de992673b"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -1296,8 +1296,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 4877,
-    "sha256": "417dc597082f019aa88dcafecedf0a6a0676f770cb5bfe14b5fd4492104bbca2"
+    "bytes": 5199,
+    "sha256": "2f15278b49a0508e7478a795d869c5ce310e1f33f6d594ed5cccaa029da6bfed"
   },
   {
     "path": "src/story/campaign-engine.js",
