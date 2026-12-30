@@ -270,3 +270,11 @@ body[data-running=true] .pilot-cue,body[data-running=true] .warning{top:82px}
 body[data-ground-story=true] .attitude-status{display:none!important}
 @media(max-width:700px) and (orientation:landscape){body[data-running=true] .pilot-cue,body[data-running=true] .warning{top:103px}body[data-running=true] .flight-chart .chart-body{top:73px}}
 @media(pointer:coarse) and (orientation:portrait){body[data-running=true] .attitude-status{top:calc(max(8px,env(safe-area-inset-top)) + 48px);font-size:8px;gap:4px;padding:3px 4px}.attitude-status b{font-size:10px;min-width:20px}body[data-running=true] .pilot-cue,body[data-running=true] .warning{top:165px}}
+
+/* The compact keyboard cockpit hides touch banks, not flight instruments. */
+.keyboard-power-status{display:none}
+@media(pointer:fine){
+ body[data-running=true] #cockpit-controls-visible:not(:checked)~.keyboard-power-status{display:flex;position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));align-items:center;gap:8px;padding:8px 12px;min-width:88px;border:1px solid #c0d5df55;border-radius:7px;background:#0a1b238c;color:#e2f1f4;pointer-events:none;z-index:6}
+ .keyboard-power-status small{display:inline;font-size:10px;letter-spacing:.08em}
+ .keyboard-power-status output{font:600 15px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#f0f6fa}
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "width": 1280,
+    "height": 720,
+    "hasTouch": false,
+    "actualThrottle": 0.7000000000000012,
+    "first": {
+      "keyboard": true,
+      "touch": false,
+      "text": "70%",
+      "touchText": "70%",
+      "box": {
+        "x": 1168.890625,
+        "y": 674,
+        "right": 1270,
+        "bottom": 710,
+        "width": 101.109375,
+        "height": 36
+      }
+    },
+    "checked": {
+      "keyboard": false,
+      "touch": true
+    },
+    "coarse": false
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "hasTouch": false,
+    "actualThrottle": 0.7000000000000012,
+    "first": {
+      "keyboard": true,
+      "touch": false,
+      "text": "70%",
+      "touchText": "70%",
+      "box": {
+        "x": 456.890625,
+        "y": 274,
+        "right": 558,
+        "bottom": 310,
+        "width": 101.109375,
+        "height": 36
+      }
+    },
+    "checked": {
+      "keyboard": false,
+      "touch": true
+    },
+    "coarse": false
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "hasTouch": true,
+    "actualThrottle": 0.7000000000000012,
+    "first": {
+      "keyboard": false,
+      "touch": true,
+      "text": "70%",
+      "touchText": "70%",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "checked": {
+      "keyboard": false,
+      "touch": true
+    },
+    "coarse": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "hasTouch": true,
+    "actualThrottle": 0.7000000000000012,
+    "first": {
+      "keyboard": false,
+      "touch": true,
+      "text": "70%",
+      "touchText": "70%",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "right": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "checked": {
+      "keyboard": false,
+      "touch": true
+    },
+    "coarse": true
+  }
+]
