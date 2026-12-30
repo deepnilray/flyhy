@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1547,
-    "sha256": "534dce061470310cdd80412a1e0448be0f69c1f3cfa7f78948cc9a79c8edb25d"
+    "bytes": 1675,
+    "sha256": "a19edf98fd18e6b86a0a2fab8f56c0880a88c99e007d9218a1767d8799bb2358"
   },
   {
     "path": "public/assets/README.md",
@@ -371,13 +371,13 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 5703,
-    "sha256": "006439fead60c65f92659baafdd722a513e5016c15af7529b51922d83501e2e9"
+    "bytes": 5801,
+    "sha256": "d5835d8cd3f27763922d3cf13467ffb885cb849b8703a3ce52d61906856857cd"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
-    "bytes": 4125,
-    "sha256": "d3dd017b00bef0d9b1c5e33f385e00b0b5869b762a57c8b087884260717fbc8c"
+    "bytes": 4237,
+    "sha256": "2ba108d228adbcc436a8389efb68b2b81c94928e7fe8d50a2454f44c943d5d14"
   },
   {
     "path": "source-v19/CAST_PROVENANCE.md",
@@ -456,8 +456,8 @@
   },
   {
     "path": "source-v19/asset-registry.js",
-    "bytes": 9895,
-    "sha256": "ac5ddc69c1cf021853d06168565190b9dd274e4726c6a17ade6f0912cb6c8daf"
+    "bytes": 10239,
+    "sha256": "f84020cecef932f8a4a2b76cdd792e5e43eb9ca958a33ee0d8d75d82ba4cd5aa"
   },
   {
     "path": "source-v19/assets/materials/PROVENANCE.json",
@@ -1286,8 +1286,8 @@
   },
   {
     "path": "src/story/campaign-engine.js",
-    "bytes": 34098,
-    "sha256": "459f5c96d84921b6fcdb245f520d5ed7d9eb5066c47278c0cf5183d8330eed21"
+    "bytes": 34306,
+    "sha256": "fe2df707cafcb184bf513652ecfffb73364a463336d40d5770820613bf3b69ce"
   },
   {
     "path": "src/story/campaign-storage.js",
@@ -1400,6 +1400,11 @@
     "sha256": "621defad55eadeedc4497628d2d435e1cfcbb95ae24e4eed4fb213b7d15cd7e1"
   },
   {
+    "path": "tests/asset-registry-parser-retention.mjs",
+    "bytes": 4750,
+    "sha256": "eb25ad222854efd2eba6b36ad5e654d944c58f0dcdd1426b86dc377bb53e98de"
+  },
+  {
     "path": "tests/attitude-production.py",
     "bytes": 5652,
     "sha256": "41fe7dfc68bae4446fa96c8fcb90e425e060c1643a184777babb53cd3ce68720"
@@ -1463,6 +1468,11 @@
     "path": "tests/geojson-decode-exact.mjs",
     "bytes": 1419,
     "sha256": "68df7e0bbe282f114307f2b172ad51a4ac321756a0c215a1b1440e28ccb9e66d"
+  },
+  {
+    "path": "tests/gltf-parser-retention-browser.cjs",
+    "bytes": 10328,
+    "sha256": "46ff82916948a5c9cf6f3363694dc45189362f1f75fa67695e54ac410b4df4ad"
   },
   {
     "path": "tests/ground-story-contract.mjs",
