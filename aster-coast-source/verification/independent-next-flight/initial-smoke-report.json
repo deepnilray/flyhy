@@ -1,0 +1,320 @@
+{
+  "checks": [
+    {
+      "name": "Day1 menu native",
+      "data": {
+        "tick": 0,
+        "running": false,
+        "paused": true,
+        "frozen": true,
+        "frames": 0,
+        "callbacks": 0,
+        "phase": "parked",
+        "fdm": "ac07-jsbsim",
+        "mode": "accessible",
+        "throttle": 0,
+        "controlPitch": 0,
+        "controlRoll": 0,
+        "controlRudder": 0,
+        "fdmRoll": 1.766595126197601e-17,
+        "pitch": 0.19024088846738182,
+        "roll": -1.766595126197601e-17,
+        "heading": 6.788971699742617e-8,
+        "x": -8.79509798323852e-11,
+        "y": 10.02294593678713,
+        "z": 462.50000000068127,
+        "near": 1.152170936783266,
+        "velocity": 0,
+        "ias": 0,
+        "warning": "",
+        "camera": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.2800000103176057,
+            11.440018761974866,
+            462.6506804651942
+          ]
+        },
+        "mission": "letters-1",
+        "selection": null,
+        "storyPhase": "idle",
+        "film": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "keyboardPower": "0%"
+      }
+    },
+    {
+      "name": "native unmuted film freezes world",
+      "data": {
+        "a": {
+          "tick": 0,
+          "running": false,
+          "paused": true,
+          "frozen": true,
+          "frames": 0,
+          "callbacks": 0,
+          "phase": "parked",
+          "fdm": "ac07-jsbsim",
+          "mode": "accessible",
+          "throttle": 0,
+          "controlPitch": 0,
+          "controlRoll": 0,
+          "controlRudder": 0,
+          "fdmRoll": 1.766595126197601e-17,
+          "pitch": 0.19024088846738182,
+          "roll": -1.766595126197601e-17,
+          "heading": 6.788971699742617e-8,
+          "x": -8.79509798323852e-11,
+          "y": 10.02294593678713,
+          "z": 462.50000000068127,
+          "near": 1.152170936783266,
+          "velocity": 0,
+          "ias": 0,
+          "warning": "",
+          "camera": {
+            "mode": "cockpit",
+            "cockpitView": "wide",
+            "interior": true,
+            "verticalFov": 73,
+            "position": [
+              -0.2800000103176057,
+              11.440018761974866,
+              462.6506804651942
+            ]
+          },
+          "mission": "letters-1",
+          "selection": null,
+          "storyPhase": "idle",
+          "film": {
+            "active": true,
+            "failed": false,
+            "paused": false,
+            "muted": false,
+            "volume": 1,
+            "time": 0.120145,
+            "duration": 20,
+            "readyState": 4,
+            "source": "http://127.0.0.1:4189/cinematics/day1-aa44d865.mp4",
+            "captions": false
+          },
+          "keyboardPower": "0%"
+        },
+        "filmDOM": {
+          "muted": false,
+          "currentTime": 0.382659,
+          "readyState": 4,
+          "paused": false,
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "name": "actual mission flight",
+      "data": {
+        "tick": 7,
+        "running": true,
+        "paused": false,
+        "frozen": false,
+        "frames": 4,
+        "callbacks": 3,
+        "phase": "parked",
+        "fdm": "ac07-jsbsim",
+        "mode": "accessible",
+        "throttle": 0,
+        "controlPitch": 0.031689286854427075,
+        "controlRoll": 0.0031067611860453267,
+        "controlRudder": 0.013639304243446266,
+        "fdmRoll": 0.000023355817651557747,
+        "pitch": 0.1925411043749814,
+        "roll": -0.000023355817651557747,
+        "heading": -0.00041682135027183736,
+        "x": 0.0032200412965721625,
+        "y": 9.969815019455552,
+        "z": 462.48656034475715,
+        "near": 1.099116222300779,
+        "velocity": -0.633429993001883,
+        "ias": 16.805578149050575,
+        "warning": "",
+        "camera": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.27668260319050214,
+            11.386543916848073,
+            462.64061793432063
+          ]
+        },
+        "mission": "letters-1",
+        "selection": null,
+        "storyPhase": "idle",
+        "film": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "keyboardPower": "0%"
+      }
+    },
+    {
+      "name": "pause freezes simulation",
+      "data": {
+        "tick": 102,
+        "running": true,
+        "paused": true,
+        "frozen": false,
+        "frames": 17,
+        "callbacks": 27,
+        "phase": "taxi",
+        "fdm": "ac07-jsbsim",
+        "mode": "accessible",
+        "throttle": 0,
+        "controlPitch": -0.0536511966429814,
+        "controlRoll": 0.03238962865828409,
+        "controlRudder": 0.005048850011716748,
+        "fdmRoll": 0.022633101265170298,
+        "pitch": 0.21169196001746363,
+        "roll": -0.022633101265170298,
+        "heading": -0.002431139946655171,
+        "x": 0.050627807248247336,
+        "y": 9.837288017231227,
+        "z": 460.18875940361704,
+        "near": 0.979617751412718,
+        "velocity": -0.0157505387653812,
+        "ias": 15.298430959318608,
+        "warning": "",
+        "camera": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.1967203003244415,
+            11.256642515883636,
+            460.3716575196144
+          ]
+        },
+        "mission": "letters-1",
+        "selection": null,
+        "storyPhase": "idle",
+        "film": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "keyboardPower": "0%"
+      }
+    },
+    {
+      "name": "actual chart open",
+      "data": {
+        "opened": "true",
+        "canvas": {
+          "x": 765,
+          "y": 105,
+          "width": 180,
+          "height": 180,
+          "top": 105,
+          "right": 945,
+          "bottom": 285,
+          "left": 765
+        },
+        "nav": "ENLK · 258° · 24.2 NM"
+      }
+    },
+    {
+      "name": "actual Info panel closes map and reports simulation",
+      "data": {
+        "text": "Helle Information\nSIMULATION · TRAFFIC NOT MODELED\nREQUEST\n\nPILOT: Helle Information, Aster Coast, on the ground, request information.\n\nAster Coast, Helle Information. Maritime conditions. Wind approximately 250 degrees, 17 knots. Runway length 949 metres.",
+        "hidden": false,
+        "chart": "false"
+      }
+    },
+    {
+      "name": "actual keyboard power HUD",
+      "data": {
+        "tick": 108,
+        "running": true,
+        "paused": false,
+        "frozen": false,
+        "frames": 20,
+        "callbacks": 664,
+        "phase": "taxi",
+        "fdm": "ac07-jsbsim",
+        "mode": "accessible",
+        "throttle": 0.0825,
+        "controlPitch": -0.05432423428618025,
+        "controlRoll": 0.032843587239293835,
+        "controlRudder": 0.006364777500745658,
+        "fdmRoll": 0.02329930764575394,
+        "pitch": 0.2118882452381149,
+        "roll": -0.02329930764575394,
+        "heading": -0.0026420123642973913,
+        "x": 0.05314697072643071,
+        "y": 9.835706859201194,
+        "z": 459.9691550069054,
+        "near": 0.9792817503120403,
+        "velocity": -0.015803277679176494,
+        "ias": 15.283098435719735,
+        "warning": "",
+        "camera": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.1937770404901253,
+            11.255430522639458,
+            460.18923320830953
+          ]
+        },
+        "mission": "letters-1",
+        "selection": null,
+        "storyPhase": "idle",
+        "film": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "keyboardPower": "8%"
+      }
+    }
+  ],
+  "errors": []
+}
