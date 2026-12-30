@@ -3,6 +3,8 @@ import {alignParallelLight} from './parallel-sun.js';
 import {CLOUD_LIGHT_GLSL} from './cloud-shafts.js';
 import{makeBathymetryUniforms,BATHYMETRY_GLSL}from './bathymetry.js';
 import{makeCoastalWaterUniforms,COAST_DISTANCE_GLSL,RIPPLE_NORMAL_GLSL}from './coastal-water.js';
+import {createSeaCoverage} from './sea-coverage.js';
+import {createSeaGrid} from './sea-grid.js';
 import*as T from'./vendor/three.module.min.js';import{installValleyMist}from'./valley-mist.js';import{noise,smooth,terrainHeight,mappedSurface}from'./world.js';
 // Original daylight palettes in LINEAR light. Warmer twilight only near the setting sun;
 // the opposite hemisphere remains blue rather than turning into one uniform orange sphere.
@@ -575,7 +577,7 @@ constructor(scene){
  this.u={uSun:{value:vec(p.sun).normalize()},uZenith:{value:vec(p.top)},uHorizon:{value:vec(p.horizon)},uCloud:{value:vec(p.cloud)},uShadow:{value:vec(p.shadow)},uWater:{value:vec(p.water)},uTime:{value:0},uScatter:{value:.7},uSteps:{value:7},uShadowSteps:{value:1},uWaterDetail:{value:0},uHazeDensity:{value:.000048},uCloudNoise:{value:makeCloudNoise()},uInvProjection:{value:new T.Matrix4()},uCameraWorld:{value:new T.Matrix4()},uCloudVP:{value:new T.Matrix4()},uLocalFogCloud:{value:0},uCloudCoverBias:{value:.04},uWetness:{value:0},uSnowCover:{value:0},uRainRate:{value:0},uWeatherCloud:{value:0},uStormFlash:{value:0},uSkyDetail:{value:0},uGeoWater:{value:0},uLakeSurface:{value:0},uAurora:{value:0},uGeoCS:{value:new T.Vector2(1,0)},uLocalTerrain:{value:null},uLocalInfo:{value:new T.Vector4(0,0,16000,0)}};
  const marine=makeCoastalWaterUniforms(),bathy=makeBathymetryUniforms();Object.assign(this.u,marine.uniforms,bathy.uniforms,{uRainbowAmount:{value:0},uShaftEnable:{value:1}});this.marineStats={...marine.stats,bathymetry:bathy.stats};this.localData=new Uint8Array(96*96*4);let tile=new T.DataTexture(this.localData,96,96,T.RGBAFormat,T.UnsignedByteType);tile.minFilter=tile.magFilter=T.LinearFilter;tile.needsUpdate=true;this.u.uLocalTerrain.value=tile;this.localJob=null;this.localCenter=null;this.localFade=0;
  this.sky=new T.Mesh(new T.SphereGeometry(50000,32,18),new T.ShaderMaterial({uniforms:this.u,vertexShader:skyVert,fragmentShader:skyFrag,side:T.BackSide,depthWrite:false}));this.sky.renderOrder=10;this.sky.frustumCulled=false;scene.add(this.sky);
- this.u.uSurfaceSky={value:new T.Vector3()};this.u.uSurfaceGround={value:new T.Vector3()};this.u.uSurfaceSunColor={value:new T.Color(0)};this.u.uSurfaceSunPower={value:0};this.water=new T.Mesh(new T.PlaneGeometry(90000,90000),new T.ShaderMaterial({uniforms:this.u,vertexShader:worldVert,fragmentShader:waterFrag,side:T.DoubleSide}));this.water.rotation.x=-Math.PI/2;scene.add(this.water);
+ this.u.uSurfaceSky={value:new T.Vector3()};this.u.uSurfaceGround={value:new T.Vector3()};this.u.uSurfaceSunColor={value:new T.Color(0)};this.u.uSurfaceSunPower={value:0};this.seaGrid=createSeaGrid(T);this.seaCoverage=createSeaCoverage(T);this.water=new T.Mesh(this.seaGrid.geometry,new T.ShaderMaterial({uniforms:this.u,vertexShader:worldVert,fragmentShader:waterFrag,side:T.DoubleSide}));this.water.rotation.x=-Math.PI/2;scene.add(this.water);
  this.cloudEntry=new T.PlaneGeometry(92000,92000);this.cloudEntry.rotateX(-Math.PI/2);this.cloudInterior=new T.SphereGeometry(33000,24,14);
  let quad=(frag,layer=0)=>new T.Mesh(this.cloudEntry,new T.ShaderMaterial({uniforms:{...this.u,uCloudLayer:{value:layer}},vertexShader:cloudVert,fragmentShader:frag,side:T.DoubleSide,transparent:true,depthWrite:false,depthTest:true}));
  this.volume=quad(cloudFrag);this.simple=quad(simpleFrag);for(let c of[this.volume,this.simple]){c.renderOrder=3;c.frustumCulled=false;scene.add(c)}
@@ -630,7 +632,7 @@ update(f,camera,dt,detail,atmosphere,dpr,mistQuality='auto'){
  let high=detail==='high'&&atmosphere!=='off',cinema=high&&atmosphere==='high';
  const cy=camera.position.y,inside=cy>=465&&cy<=845;this.updateSkyEnvironment(cy);
  const q=camera.quaternion,elev=Math.asin(clamp(2*(q.x*q.w-q.y*q.z),-1,1)),halfDiag=Math.atan(Math.tan(camera.fov*Math.PI/360)/Math.max(.01,camera.zoom||1)*Math.hypot(1,camera.aspect)),canUp=elev+halfDiag>-.003,canDown=elev-halfDiag<.003,visible=inside||(cy>=845?canDown:canUp);
- this.water.visible=cy<=.3||canDown;this.volume.visible=high&&visible;this.simple.visible=!high&&atmosphere!=='off'&&visible;const upperInside=cy>=1250&&cy<=2300,upperVisible=upperInside||(cy>=2300?canDown:canUp);
+ this.water.visible=cy<=.3||canDown;if(this.water.visible)this.seaGrid.updateHalf(this.seaCoverage(camera,f.x,f.z));this.volume.visible=high&&visible;this.simple.visible=!high&&atmosphere!=='off'&&visible;const upperInside=cy>=1250&&cy<=2300,upperVisible=upperInside||(cy>=2300?canDown:canUp);
  this.volume2.visible=high&&upperVisible;this.simple2.visible=!high&&atmosphere!=='off'&&upperVisible;this.volume.renderOrder=this.simple.renderOrder=cy<1250?3:2;this.volume2.renderOrder=this.simple2.renderOrder=cy<1250?2:3;
  const w=this.weather==='maritime'&&f.maritimeWeather?f.maritimeWeather:(this.weatherPreset||WEATHER.clear);
  const breaking=clamp(w.breaks||0),aboveLower=smooth(750,1150,cy),aboveUpper=smooth(1900,2450,cy);
