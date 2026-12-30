@@ -1,3 +1,4 @@
+import {applyWaterFootprintFilter} from './water-footprint-filter.js';
 import {ASTER_AIR_GLSL,skyRadiance,sunTransmission} from './sky-radiance.js';
 import {alignParallelLight} from './parallel-sun.js';
 import {CLOUD_LIGHT_GLSL} from './cloud-shafts.js';
@@ -163,7 +164,7 @@ vec3 localTerrainAt(vec2 p){
 }
 float localCoastAt(vec2 p){vec2 uv=(p-uLocalInfo.xy)/uLocalInfo.z;float gate=smoothstep(0.,.055,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)))*uLocalInfo.w;return texture2D(uLocalTerrain,(clamp(uv,0.,1.)*95.+.5)/96.).b*gate;}
 `;
-const waterFrag=`
+const waterFragBase=`
 varying vec3 vWorld;uniform vec3 uSun,uHorizon,uWater,uZenith,uCloud,uShadow,uSurfaceSky,uSurfaceSunColor;uniform float uSurfaceSunPower,uTime,uWaterDetail,uHazeDensity,uScatter,uCloudCoverBias,uWetness,uRainRate,uGeoWater,uLakeSurface; ${glslNoise}
 ${AERIAL_PERSPECTIVE}
 ${TERRAIN_SAMPLE}
@@ -305,6 +306,7 @@ void main(){
  vec3 foamTint=vec3(.70,.79,.83)*surfaceDiffuse;col=mix(col,foamTint,clamp(whitewater,0.,.78));col=asterHaze(col,vWorld,uHorizon,uZenith,uSun,uHazeDensity,uScatter);
  gl_FragColor=vec4(col,1.); ${output}
 }`;
+const waterFrag=applyWaterFootprintFilter(waterFragBase,new URLSearchParams(globalThis.location?.search||'').get('waterFootprintFilter')==='on');
 
 // One screen-aligned cloud layer. The old entry-plane alpha compositing imposed a hard depth
 // plane; this one reconstructs the view ray and projects a meaningful optical depth instead.
