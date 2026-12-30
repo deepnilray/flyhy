@@ -1,0 +1,51 @@
+{
+  "old": {
+    "meshes": 19,
+    "tris": 16414,
+    "texels": 1243136,
+    "textures": 26,
+    "fingerprint": "6fdf7677e23f57b2b98be941082d56e01bce0ec609a9dbdfbc89abaec78d3e0d"
+  },
+  "all": {
+    "meshes": 28,
+    "tris": 18918,
+    "texels": 1243136,
+    "textures": 26,
+    "fingerprint": "2d5380993898090b457ee37a182b8b3d3c6f7fc506584bbc176b5d5bf61546e7"
+  },
+  "extra": {
+    "meshes": 9,
+    "tris": 2504,
+    "texels": 233472,
+    "textures": 12,
+    "fingerprint": "15d269a4957a9d19fc2c77ac1959da31fd8d3a58ad24f7d5e137d3649710a8ab"
+  },
+  "fixtureCount": 24,
+  "faceRayCount": 25272,
+  "faceNewObstruction": 0,
+  "runwayRayCount": 180,
+  "runwayNewObstruction": 0,
+  "windowRayCount": 50616,
+  "centralWindowNewObstruction": 0,
+  "outerWindowNewObstruction": 0,
+  "controls": [
+    {
+      "flaps": 0,
+      "trimNorm": -0.6,
+      "flapX": -0.23399999999999999,
+      "trimAngle": 2.356194490192345
+    },
+    {
+      "flaps": 0.5,
+      "trimNorm": 0,
+      "flapX": -0.19,
+      "trimAngle": 0
+    },
+    {
+      "flaps": 1,
+      "trimNorm": 0.6,
+      "flapX": -0.146,
+      "trimAngle": -2.356194490192345
+    }
+  ]
+}
