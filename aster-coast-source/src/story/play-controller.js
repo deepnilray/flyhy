@@ -113,6 +113,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    if(pending?.id==='letters-1'&&film&&!filmPlayed&&['ready','failed','active'].includes(store.state.status)&&freeze()){
     let opened=false;try{opened=film.show(result=>{if(result==='menu'){if(store.owned)store.relinquish();void preview();return}filmPlayed=true;void start()})}catch{filmPlayed=true;film.close();notice('Briefing video unavailable. Essential mission instructions follow.')}
     if(opened)return;
+    if(!store.owned||!store.check()){retryPreview=true;return}
    }
    if(['ready','failed','active'].includes(store.state.status)&&pending&&scenePlayed!==pending.id){
     if(!freeze())throw Error('Unable to suspend live world presentation for story');
@@ -178,7 +179,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
      const mission=result.mission||engine.currentMission(store.state),handover=store.pendingArrival?.();
      if(handover){
       const done=handoverDone(handover);
-      queueMicrotask(()=>{try{if(freeze()&&scenes.arrival(mission,session,done))return}catch(e){notice('Story scene unavailable; return to the saved menu.')}done('menu')});return;
+      queueMicrotask(()=>{if(pageHiding||!store.owned||!store.check()){done('menu');return}try{if(freeze()&&scenes.arrival(mission,session,done))return}catch(e){notice('Story scene unavailable; return to the saved menu.')}done('menu')});return;
      }
     }
     if(store.owned)store.relinquish();
