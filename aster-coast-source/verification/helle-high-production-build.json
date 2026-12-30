@@ -1,0 +1,33 @@
+{
+  "base": "b11aabf4cacbc412eb64446fdf41596446a1219c",
+  "source": "2142cfcc5ee90166e4dfea34fd38207cb04d2567",
+  "independentSource": "520dc53f8f65b9ebf8d043c6fd400393572bccc6",
+  "evidence": "cbba5f23",
+  "defaultTestsPassed": 33,
+  "targetedTests": [
+    "qa/helle-photo-selection.mjs PASS",
+    "qa/terrain-photo-tier-lifecycle.mjs PASS"
+  ],
+  "buildSeconds": 3.81,
+  "distFiles": 95,
+  "byteIdentical": 92,
+  "changed": [
+    {
+      "path": "assets/helle-sentinel2-relief-BIZ-3Atx.webp",
+      "sha256": "682771a006ad078a68f6a070b6c58ba5dd204ed6ba7f1125d6ca6bb94169eabe",
+      "size": 856402
+    },
+    {
+      "path": "assets/index-ujDKhvKN.js",
+      "sha256": "0b18e6165abcc7cc66f7dd1c06bd8c36259a51fb42230f172245a162a380aed4",
+      "size": 1221410
+    },
+    {
+      "path": "index.html",
+      "sha256": "095f390100d3829b503b99e3bef741c6a3a835abb3336d7c9d1abb9a2900b872",
+      "size": 10565
+    }
+  ],
+  "preservedOldHashedFiles": true,
+  "scope": "High-only Helle imagery, exact Low and Medium selection unchanged. Production QA adapter instrumentation excluded. Existing disposable test directory untouched."
+}
