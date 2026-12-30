@@ -30,3 +30,5 @@ ca147e7cb612330c73503cdabdad842044d802c838434ab4d054f4e65631bd57  src/fdm/manual
 
 
 All 32 default test targets passed against the final source after storage isolation; the dedicated storage gate passed as well. The final production build compiled (5.45s). No 3D renderer change and identical visual bundle hash. Actual full 3D app URL trial still requires independent browser confirmation; no claim deployed or approved.
+
+Actual upstream C172P reference engine comparison completed; see C172P_REFERENCE_COMPARISON.md and executable study fixtures. No aircraft model distributed.
