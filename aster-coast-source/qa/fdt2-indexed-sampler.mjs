@@ -1,7 +1,10 @@
 import fs from 'node:fs';import zlib from 'node:zlib';import {performance} from 'node:perf_hooks';import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../', import.meta.url));
-const source=fs.readFileSync(root+'/src/adapters/release-physics/chunk-Z7LI7W3I.js','utf8');const start=source.indexOf('var Pr=class{'),end=source.indexOf(';async function Br',start);
+const source=fs.readFileSync(root+'/src/adapters/release-physics/chunk-Z7LI7W3I.js','utf8');
+// Compact production storage has a stronger full-cell/active-mask gate; retain this original entry point on successor branches.
+if(source.includes('function compactFdtDelta(')){await import('./fdt2-compact-residual-pages.mjs');process.exit(0);}
+const start=source.indexOf('var Pr=class{'),end=source.indexOf(';async function Br',start);
 // Exact b11aabf baseline class retained as oracle; production candidate is extracted directly above.
 const old="var Pr=class{#z;#t;#r;constructor(z,f,t,e,s){this.#r=z,this.#t=f,this.#z=t,this.stats=Object.freeze({complete:!0,verified:s,readyTiles:t.size,zeroTiles:z.tiles.length-t.size,decodedBytes:e,packBytes:z.packBytes,coreCells:z.coreCells,quantum:z.quantum,sourceCells:z.metrics?.cells??null,mappedDrySourcePercent:z.metrics?.mapped_dry_source_percent??null,active10mCells:z.metrics?.active_90pct??null,changedCells:z.metrics?.changed_cells??null}),Object.freeze(this)}#f(z,f){let t=this.#r,[e,,,s]=t.bounds,v=(z-e-.5*t.step)/t.step,b=(s-f-.5*t.step)/t.step;if(!Number.isFinite(v)||!Number.isFinite(b)||v<0||b<0||v>t.width-1||b>t.height-1)return null;let V=Math.min(t.width-2,Math.floor(v)),X=Math.min(t.height-2,Math.floor(b)),u=v-V,x=b-X,Z=Math.floor(V/t.coreCells)+\",\"+Math.floor(X/t.coreCells),d=this.#z.get(Z);if(!d)return null;let n=V-d.x,P=X-d.y,W=P*d.w+n;if(n<0||P<0||n+1>=d.w||P+1>=d.h)throw Error(\"Missing terrain tile halo \"+Z);return{data:d,base:W,s:u,t:x}}deltaProjected(z,f){let t=this.#f(z,f);if(!t)return 0;let{data:e,base:s,s:v,t:b}=t,V=e.delta,X=e.w;return this.#r.quantum*((V[s]*(1-v)+V[s+1]*v)*(1-b)+(V[s+X]*(1-v)+V[s+X+1]*v)*b)}hasSourceDetailProjected(z,f){let t=this.#f(z,f);if(!t)return!1;let{data:e,base:s}=t,v=b=>(e.active[b>>3]>>(b&7)&1)!==0;return v(s)&&v(s+1)&&v(s+e.w)&&v(s+e.w+1)}}";
 const candidate=source.slice(start,end);
