@@ -1,4 +1,5 @@
 import {makeAuthoredForest} from './environment-assets.js';
+import {createForestTransformStore} from './forest-transform-store.js';
 import {FOLIAGE_ATLAS_SIZE,FOLIAGE_ATLAS_B64} from './forest-foliage-atlas.js';
 import {AERIAL_PERSPECTIVE} from './atmosphere.js';
 // Original low-poly Nordic forest stand-in, placed only inside Kartverket N50 mapped forest.
@@ -164,15 +165,17 @@ export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null
  const nearMat=fade(new T.MeshStandardMaterial({vertexColors:true,map:leafAtlas,alphaTest:.45,side:T.DoubleSide,roughness:.92,metalness:0,envMapIntensity:.12}),0);
  const midMat=fade(new T.MeshLambertMaterial({vertexColors:true,map:leafAtlas,alphaTest:.45,side:T.DoubleSide}),1);
  const farMats={};for(let type of ['birch','spruce'])farMats[type]=fade(new T.MeshLambertMaterial({map:baked[type].texture,alphaTest:.50,alphaToCoverage:true,side:T.DoubleSide}),2);
- const wind=installForestWind(nearMat),windLow=installForestWind(midMat),p=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3(),m=new T.Matrix4(),axis=new T.Vector3(0,1,0),frustum=new T.Frustum(),pm=new T.Matrix4(),clusters=[],active=[],plans=[],pool=[];
+ const wind=installForestWind(nearMat),windLow=installForestWind(midMat),p=new T.Vector3(),frustum=new T.Frustum(),pm=new T.Matrix4(),clusters=[],active=[],plans=[],pool=[];
+ const transformStore=createForestTransformStore(T,{lazy:new URLSearchParams(globalThis.location?.search||'').get('forestTransforms')!=='off'});
  let index=0,maxCount=1;
  for(const bucket of buckets.values())for(const species of ['birch','spruce']){
-  let trees=bucket[species];if(!trees.length)continue;trees.sort((a,b)=>a.order-b.order);const matrices=new Float32Array(trees.length*16),colors=new Float32Array(trees.length*3),box=new T.Box3();
-  for(let i=0;i<trees.length;i++){let t=trees[i];p.set(t.x,t.y-.10,t.z);q.setFromAxisAngle(axis,t.a);s.set(t.w,t.h,t.w);m.compose(p,q,s);matrices.set(m.elements,i*16);colors.set([t.shade,t.shade,t.shade*.95],i*3);box.expandByPoint(p);}
+  let trees=bucket[species];if(!trees.length)continue;trees.sort((a,b)=>a.order-b.order);const heights=transformStore.heightsFor(trees),basis=transformStore.basisFor(trees),box=new T.Box3();
+  for(const t of trees){p.set(t.x,t.y-.10,t.z);box.expandByPoint(p);}
   box.expandByScalar(45);const sphere=box.getBoundingSphere(new T.Sphere());maxCount=Math.max(maxCount,trees.length);
-  const c={id:index++,species,trees,matrices,colors,sphere,version:0,refreshed:-9999,quality:'',revision:-1,terrainStamp:'',tileKeys:[...new Set(trees.map(t=>Math.floor(t.x/1450)+','+Math.floor(t.z/1450)))],distance:0,tiers:[null,null,null],plans:[]};
-  clusters.push(c);
+  const c={id:index++,species,trees,heights,basis,matrices:null,colors:null,sphere,version:0,refreshed:-9999,quality:'',revision:-1,terrainStamp:'',tileKeys:[...new Set(trees.map(t=>Math.floor(t.x/1450)+','+Math.floor(t.z/1450)))],distance:0,tiers:[null,null,null],plans:[]};
+  clusters.push(c);if(!transformStore.lazy)transformStore.ensure(c);
  }
+ buckets.clear();
  totals.clusters=clusters.length;totals.poolCapacity=maxCount;totals.geometryTriangles={near:g.birch[1].index.count/3,mid:g.birch[0].index.count/3,impostor:4};totals.impostorOpaquePixels={birch:baked.birch.opaque,spruce:baked.spruce.opaque};totals.buildMs=Math.round(performance.now()-start);totals.lodPolicy='geometry 0–450m; crossed cards 450–2500m; mapped terrain canopy relief only beyond';group.userData.totals=totals;
  // Align every visible cluster to the actual current triangulated terrain,
  // not the source DEM interpolation. Recompute its conservative sphere as LOD
@@ -184,7 +187,7 @@ export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null
  }
  function align(c,quality,frame,revision){if(!surfaceHeight)return;
   alignBox.makeEmpty();let maxError=0;
-  for(let i=0;i<c.trees.length;i++){const t=c.trees[i],h=surfaceHeight(t.x,t.z),y=(Number.isFinite(h)?h:t.y)-.10;maxError=Math.max(maxError,Math.abs(c.matrices[i*16+13]-y));c.matrices[i*16+13]=y;alignBox.expandByPoint(alignP.set(t.x,y,t.z));}
+  for(let i=0;i<c.trees.length;i++){const t=c.trees[i],h=surfaceHeight(t.x,t.z),y=(Number.isFinite(h)?h:t.y)-.10;maxError=Math.max(maxError,Math.abs(c.heights[i]-y));c.heights[i]=y;if(c.matrices)c.matrices[i*16+13]=y;alignBox.expandByPoint(alignP.set(t.x,y,t.z));}
   alignBox.expandByScalar(45);c.sphere=alignBox.getBoundingSphere(c.sphere);
   c.version++;c.refreshed=frame;c.quality=quality;c.revision=revision;return maxError;
  }
@@ -202,7 +205,7 @@ export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null
   rootMat.uniforms.uDark.value.set(.036,.054,.032).multiplyScalar(Math.max(.12,Math.min(1,atmo?.hemi?.intensity??1)));
   const high=quality==='high',medium=quality==='medium',range=high?480:medium?350:245,cap=high?MAX_ROOTS:medium?170:115,selected=[],parts=[];
   for(const c of active){if(c.distance>range||!c.plans.length)continue;const ids=[...new Set(c.plans.filter(p=>p.tier!==2).flatMap(p=>p.indices.concat(p.authoredIndices||[])))];if(!ids.length)continue;let used=0;
-   for(const i of ids){const t=c.trees[i],distance=Math.hypot(t.x-camera.position.x,c.matrices[i*16+13]-camera.position.y,t.z-camera.position.z);if(distance>range)continue;selected.push({t,c,i,distance});used++;}
+   for(const i of ids){const t=c.trees[i],distance=Math.hypot(t.x-camera.position.x,c.heights[i]-camera.position.y,t.z-camera.position.z);if(distance>range)continue;selected.push({t,c,i,distance});used++;}
    if(used)parts.push(c.id+':'+c.version+':'+used);
   }
   selected.sort((a,b)=>a.distance-b.distance);selected.length=Math.min(cap,selected.length);
@@ -212,7 +215,7 @@ export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null
   const id=parts.join('|')+'@'+Math.floor(camera.position.x/24)+','+Math.floor(camera.position.z/24)+'#'+sunKey;if(id===lastRootKey){rootContact.visible=rootCount>0;return;}lastRootKey=id;
   const start=performance.now();let n=0;function vertex(x,y,z,r,knd=0){const k=n*3;rootPositions[k]=x;rootPositions[k+1]=y;rootPositions[k+2]=z;rootRadius[n]=r;rootKind[n++]=knd;}
   for(const {t,c,i} of selected){
-   const rx=t.w*.56,rz=t.w*.48,h=surfaceHeight?surfaceHeight(t.x,t.z):c.matrices[i*16+13]+.10;if(!Number.isFinite(h))continue;
+   const rx=t.w*.56,rz=t.w*.48,h=surfaceHeight?surfaceHeight(t.x,t.z):c.heights[i]+.10;if(!Number.isFinite(h))continue;
    for(let j=0;j<ROOT_SEG;j++){const a=j*Math.PI*2/ROOT_SEG,b=(j+1)*Math.PI*2/ROOT_SEG,ax=t.x+Math.cos(a)*rx,az=t.z+Math.sin(a)*rz,bx=t.x+Math.cos(b)*rx,bz=t.z+Math.sin(b)*rz;
     const ay=surfaceHeight?surfaceHeight(ax,az):h,by=surfaceHeight?surfaceHeight(bx,bz):h;
     if(!Number.isFinite(ay)||!Number.isFinite(by)||Math.max(Math.abs(ay-h),Math.abs(by-h))>rx*1.3)continue;
@@ -243,7 +246,7 @@ export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null
  function release(holder){if(holder.cluster)holder.cluster.tiers[holder.tier]=null;holder.cluster=null;holder.tier=-1;holder.version=-1;holder.selection='';holder.mesh.visible=false;}
  function materialAndGeometry(c,tier){return tier===0?[nearMat,g[c.species][1]]:tier===1?[midMat,g[c.species][0]]:[farMats[c.species],baked[c.species].card];}
  let frame=0;
- group.userData.stats={visible:0,detailed:0,middle:0,impostors:0,clusters:0,triangles:0,pool:0};
+ group.userData.stats={visible:0,detailed:0,middle:0,impostors:0,clusters:0,triangles:0,pool:0,transforms:transformStore.info()};
  group.userData.update=(camera,quality,t=0,terrainState={})=>{
   const high=quality==='high',medium=quality==='medium',nearDetail=high,maxRange=2500,ab0=410,ab1=490,bc0=0,bc1=1;
   ranges.value.set(ab0,ab1,bc0,bc1);limit.value=maxRange;tipTime.value=Number.isFinite(t)?t%6000:0;tipEnable.value=high?1:medium?.65:0;wind.update(t,nearDetail?'high':quality);windLow.update(t,medium?'high':'low');camera.updateMatrixWorld();frustum.setFromProjectionMatrix(pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
@@ -261,7 +264,7 @@ export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null
    const geom=tier===0?g[c.species][1]:tier===1?g[c.species][0]:baked[c.species].card,per=geom.index.count/3;
    // A shared deterministic subset through both transition meshes prevents shimmer.
    const density=high?.72:medium?.54:.38,available=Math.floor((maxTriangles-triangles)/per),indices=[];
-   const cap=Math.min(c.trees.length,Math.max(1,Math.round(c.trees.length*density)));for(let i=0;i<cap&&indices.length<available;i++){const t=c.trees[i],d=Math.hypot(t.x-camera.position.x,c.matrices[i*16+13]-camera.position.y,t.z-camera.position.z);if(tier===2?d>=ab0&&d<maxRange:d<ab1)indices.push(i);}
+   const cap=Math.min(c.trees.length,Math.max(1,Math.round(c.trees.length*density)));for(let i=0;i<cap&&indices.length<available;i++){const t=c.trees[i],d=Math.hypot(t.x-camera.position.x,c.heights[i]-camera.position.y,t.z-camera.position.z);if(tier===2?d>=ab0&&d<maxRange:d<ab1)indices.push(i);}
    const count=indices.length;if(!count)continue;const plan={c,tier,count,indices};plans.push(plan);c.plans.push(plan);draws++;visible+=count;triangles+=count*per;if(tier===0)detailed+=count;else if(tier===1)middle+=count;else impostors+=count;
   }
   for(const h of pool)h.keep=false;
@@ -281,15 +284,15 @@ export function makeLofotenForest({obstacleTop=null,surfaceHeight=null,atmo=null
   const authoredStats=authored.replace(plans,camera,reserved.triangles);
   for(const {c,tier,count} of plans){
    let holder=c.tiers[tier];if(!holder){holder=pool.find(h=>h.cluster===null)||allocate();c.tiers[tier]=holder;holder.cluster=c;holder.tier=tier;holder.version=-1;const [mat,geo]=materialAndGeometry(c,tier);holder.mesh.material=mat;holder.mesh.geometry=geo;holder.mesh.name=c.species+' / '+['near detailed','near low-poly','impostor'][tier];}
-   const plan=c.plans.find(x=>x.tier===tier),mesh=holder.mesh,ids=plan.indices.filter(i=>{const t=c.trees[i],d=Math.hypot(t.x-camera.position.x,c.matrices[i*16+13]-camera.position.y,t.z-camera.position.z);return tier===2?d>=ab0&&d<maxRange:d<ab1;});plan.indices=ids;plan.count=ids.length;const selection=ids.join(',');
-   if(holder.version!==c.version||holder.selection!==selection){for(let j=0;j<ids.length;j++){const i=ids[j];mesh.instanceMatrix.array.set(c.matrices.subarray(i*16,i*16+16),j*16);mesh.instanceColor.array.set(c.colors.subarray(i*3,i*3+3),j*3);}mesh.instanceMatrix.needsUpdate=mesh.instanceColor.needsUpdate=true;mesh.boundingSphere.copy(c.sphere);holder.version=c.version;holder.selection=selection;}
+   const plan=c.plans.find(x=>x.tier===tier),mesh=holder.mesh,ids=plan.indices.filter(i=>{const t=c.trees[i],d=Math.hypot(t.x-camera.position.x,c.heights[i]-camera.position.y,t.z-camera.position.z);return tier===2?d>=ab0&&d<maxRange:d<ab1;});plan.indices=ids;plan.count=ids.length;const selection=ids.join(',');
+   if(holder.version!==c.version||holder.selection!==selection){transformStore.writeSelection(c,ids,mesh.instanceMatrix.array,mesh.instanceColor.array);mesh.instanceMatrix.needsUpdate=mesh.instanceColor.needsUpdate=true;mesh.boundingSphere.copy(c.sphere);holder.version=c.version;holder.selection=selection;}
    mesh.visible=ids.length>0;mesh.count=ids.length;
   }
   // Report actual submitted visible trees (post-alignment distance filtering).
   visible=detailed=middle=impostors=draws=triangles=0;let maxSubmittedDistance=0;
-  for(const p of plans){if(!p.count)continue;draws++;visible+=p.count;triangles+=p.count*materialAndGeometry(p.c,p.tier)[1].index.count/3;if(p.tier===2)impostors+=p.count;else detailed+=p.count;for(const i of p.indices){const t=p.c.trees[i];maxSubmittedDistance=Math.max(maxSubmittedDistance,Math.hypot(t.x-camera.position.x,p.c.matrices[i*16+13]-camera.position.y,t.z-camera.position.z));}}
-  contacts(camera,active,quality,frame);group.userData.stats={visible:visible+authoredStats.trees,detailed:detailed+authoredStats.trees,middle,impostors,clusters:draws+authoredStats.draws,triangles:triangles+authoredStats.triangles,authored:authoredStats,maxSubmittedDistance,lodHandoff:[410,490,2150,2500],total:totals.trees,pool:pool.length,culledClusters:clusters.length-active.length,rootContacts:rootCount,rootTriangles:rootGeo.drawRange.count/3,contactDraws:rootContact.visible?1:0,rootBuildMs:Math.round(rootMs*100)/100,groundedClusters:grounded,maxAlignment:Math.round(maxAlignment*1000)/1000,alignmentMs:Math.round((performance.now()-alignmentStart)*100)/100};
+  for(const p of plans){if(!p.count)continue;draws++;visible+=p.count;triangles+=p.count*materialAndGeometry(p.c,p.tier)[1].index.count/3;if(p.tier===2)impostors+=p.count;else detailed+=p.count;for(const i of p.indices){const t=p.c.trees[i];maxSubmittedDistance=Math.max(maxSubmittedDistance,Math.hypot(t.x-camera.position.x,p.c.heights[i]-camera.position.y,t.z-camera.position.z));}}
+  contacts(camera,active,quality,frame);group.userData.stats={transforms:transformStore.info(),visible:visible+authoredStats.trees,detailed:detailed+authoredStats.trees,middle,impostors,clusters:draws+authoredStats.draws,triangles:triangles+authoredStats.triangles,authored:authoredStats,maxSubmittedDistance,lodHandoff:[410,490,2150,2500],total:totals.trees,pool:pool.length,culledClusters:clusters.length-active.length,rootContacts:rootCount,rootTriangles:rootGeo.drawRange.count/3,contactDraws:rootContact.visible?1:0,rootBuildMs:Math.round(rootMs*100)/100,groundedClusters:grounded,maxAlignment:Math.round(maxAlignment*1000)/1000,alignmentMs:Math.round((performance.now()-alignmentStart)*100)/100};
  };
- group.userData.dispose=()=>{authored.dispose();rootGeo.dispose();rootMat.dispose();for(const h of pool)h.mesh.dispose();for(const gs of Object.values(g))for(const geom of gs)geom.dispose();for(const x of Object.values(baked)){x.card.dispose();x.texture.dispose();}nearMat.dispose();midMat.dispose();for(const mat of Object.values(farMats))mat.dispose();};
+ group.userData.dispose=()=>{transformStore.dispose();authored.dispose();rootGeo.dispose();rootMat.dispose();for(const h of pool)h.mesh.dispose();for(const gs of Object.values(g))for(const geom of gs)geom.dispose();for(const x of Object.values(baked)){x.card.dispose();x.texture.dispose();}nearMat.dispose();midMat.dispose();for(const mat of Object.values(farMats))mat.dispose();};
  return group;
 }

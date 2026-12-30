@@ -26,7 +26,7 @@ export function makeAuthoredForest(registry,group,surfaceHeight){
  }
  // Called only after current terrain LOD alignment. Reserve from the existing near
  // budget; remove exact chosen candidate IDs from procedural plans, never duplicate.
- function replace(plans,camera,budget){selected.clear();for(const a of Object.values(models)){a.used=0;a.placements.length=0;}if(active){const choices=[];for(const plan of plans){if(plan.tier===2||!eligibleSpecies.has(plan.c.species))continue;const c=plan.c;for(const i of plan.indices){const t=c.trees[i],h=c.matrices[i*16+13];const distance=Math.hypot(t.x-camera.position.x,h-camera.position.y,t.z-camera.position.z);if(distance<nearLimit&&visibleCandidate(t,h))choices.push({plan,c,i,t,h,distance});}}
+ function replace(plans,camera,budget){selected.clear();for(const a of Object.values(models)){a.used=0;a.placements.length=0;}if(active){const choices=[];for(const plan of plans){if(plan.tier===2||!eligibleSpecies.has(plan.c.species))continue;const c=plan.c;for(const i of plan.indices){const t=c.trees[i],h=c.heights[i];const distance=Math.hypot(t.x-camera.position.x,h-camera.position.y,t.z-camera.position.z);if(distance<nearLimit&&visibleCandidate(t,h))choices.push({plan,c,i,t,h,distance});}}
   choices.sort((a,b)=>a.distance-b.distance||a.c.id-b.c.id||a.i-b.i);let spent=0;for(const a of choices){const model=models[a.c.species];if(model.used>=model.cap||spent+model.tris>budget)continue;const canPair=currentQuality==='medium'&&a.c.species==='birch'&&model.cap-model.used>=2&&spent+2*model.tris<=budget;
     const local=canPair?[[-.32,-.07,.88,.58],[.36,.23,.73,.51]]:[[0,0,1,1]];
     for(const [lx,lz,hs,ws] of local){
