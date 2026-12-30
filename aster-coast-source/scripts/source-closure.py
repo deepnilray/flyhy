@@ -7,6 +7,7 @@ starts=['src/main.js','src/data/fdt2.js','tests/native-landing-contact.mjs','tes
 starts += ['tests/day1-film-browser.cjs','tests/day1-legacy-skipped-browser.cjs','tests/day1-qa-static.cjs','tests/perf-ab-browser.cjs','tests/session-cadence.mjs','tests/suspended-audio-work.mjs','tests/staged-flight-ownership.mjs','tests/static-world-transforms.mjs','tests/nearby-lamp-index.mjs','tests/shared-terrain-decode.mjs']
 starts += ['tests/exact-city-attributes.mjs','tests/launch-readiness.mjs']
 starts += ['tests/osm-source-lifecycle.mjs','tests/geojson-decode-exact.mjs','tests/launch-readiness-browser.cjs']
+starts += ['tests/gamepad-rearm.mjs']
 pattern=re.compile(r'''(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)['"]([.][^'"]+)['"]''')
 seen=set();pending=[root/x for x in starts]
 while pending:

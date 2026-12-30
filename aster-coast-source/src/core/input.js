@@ -31,6 +31,7 @@ export function shapeStick(dx,dy,p=defaults){
 export function createInput(root=document,{target=window,onAction=()=>{}}={}){
  const keys=new Map(),pointers=new Map(),sticks=new Map(),throttlePointers=new Map(),rudderPointers=new Map(),rudderKeys=new Map(),edges=[],disposers=[],unreadTrim=new Map();
  let throttleTarget=null,powerNudge=0,trimTap=0,settings=defaults,padAPI=true;
+ let padIdentity=null,padArmed=false,padEdges={gear:false,flaps:false};
  // A complete trim press/release between fixed physics ticks still contributes
  // one existing-rate tick; a held source already sampled must never add a nudge.
  const markTrim=(id,action)=>{if(TRIM.has(action))unreadTrim.set(id,action)};
@@ -47,6 +48,21 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
   }catch{padAPI=false;}return null;
  }
  const button=(pad,i)=>{const b=pad?.buttons?.[i];return Number.isFinite(b?.value)?Math.min(1,Math.max(0,b.value)):b?.pressed?1:0};
+ // A paused, blurred, replaced or disconnected controller must pass through
+ // neutral before it can issue a new flight command. Never replay held inputs.
+ function resetPad(){padIdentity=null;padArmed=false;padEdges={gear:false,flaps:false}}
+ function armedPad(){
+  const pad=readPad();if(!pad){resetPad();return null;}
+  const identity=String(pad.index??0)+'|'+String(pad.id??'');
+  if(identity!==padIdentity){resetPad();padIdentity=identity;}
+  if(!padArmed){
+   const a=shapeStick(pad.axes?.[0],pad.axes?.[1],settings);
+   const neutral=!a.roll&&!a.pitch&&[4,5,6,7].every(i=>button(pad,i)<=.03)&&[0,1,2,12,13].every(i=>button(pad,i)<=.5);
+   if(!neutral)return null;
+   padArmed=true;
+  }
+  return pad;
+ }
  const controls=[...root.querySelectorAll?.('[data-control]')||[]];
  const levers=[...root.querySelectorAll?.('[data-throttle]')||[]],joysticks=[...root.querySelectorAll?.('[data-joystick]')||[]],rudders=[...root.querySelectorAll?.('[data-rudder]')||[]];
  const heldKeys=new Set(),heldActions=new Set();
@@ -61,6 +77,7 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
  const rudderValue=()=>{let sum=0;for(const p of rudderKeys.values())sum+=p.value;return clampRudder((rudderPointers.values().next().value?.value||0)+sum)};
  const syncRudder=()=>{const value=rudderValue();for(const el of rudders){const radius=el.getBoundingClientRect().width*.40;el.style.setProperty('--rudder-x',value*radius+'px');el.setAttribute('aria-valuenow',String(Math.round(value*100)));el.setAttribute('aria-valuetext',Math.abs(value)<.01?'Centered':Math.round(Math.abs(value)*100)+' percent '+(value<0?'left':'right'));if(Math.abs(value)>.01)el.setAttribute('data-held','true');else el.removeAttribute('data-held')}};
  const releaseAll=()=>{
+  resetPad();
   const captures=[...pointers.entries(),...sticks.entries(),...throttlePointers.entries(),...rudderPointers.entries()];keys.clear();rudderKeys.clear();rudderPointers.clear();syncRudder();pointers.clear();sticks.clear();throttlePointers.clear();edges.length=0;unreadTrim.clear();trimTap=0;throttleTarget=null;powerNudge=0;sync();for(const lever of levers){lever.removeAttribute('data-held');lever.style.removeProperty('--lever-request')}for(const el of joysticks){el.style.setProperty("--stick-x","0px");el.style.setProperty("--stick-y","0px")}
   for(const [id,p] of captures)try{if(p.el.hasPointerCapture?.(id))p.el.releasePointerCapture(id)}catch{}
  };
@@ -92,6 +109,7 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
   keys.delete(e.code);finishTrim('k:'+e.code,true);if(!editable(e.target))e.preventDefault();sync();
  };
  on(target,'keydown',down);on(target,'keyup',up);on(target,'blur',releaseAll);
+ on(target,'gamepaddisconnected',resetPad);on(target,'gamepadconnected',resetPad);
  for(const el of controls){
   const action=el.dataset.control;
   on(el,'pointerdown',e=>{
@@ -159,13 +177,16 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
    const gearIndex=edges.indexOf('gear'),flapsIndex=edges.indexOf('flaps');
    if(gearIndex>=0&&flapsIndex>=0){edges.splice(Math.max(gearIndex,flapsIndex),1);edges.splice(Math.min(gearIndex,flapsIndex),1)}else if(gearIndex>=0)edges.splice(gearIndex,1);else if(flapsIndex>=0)edges.splice(flapsIndex,1);
    const stick=sticks.values().next().value,clamp=x=>Math.max(-1,Math.min(1,x));
-   const pad=readPad(),analog=stick??(pad?shapeStick(pad.axes?.[0],pad.axes?.[1],settings):null);
+   const pad=armedPad(),gearPressed=button(pad,1)>.5,flapsPressed=button(pad,2)>.5,padGear=gearPressed&&!padEdges.gear,padFlaps=flapsPressed&&!padEdges.flaps;
+   padEdges={gear:gearPressed,flaps:flapsPressed};
+   if(padGear)onAction('gear');if(padFlaps)onAction('flaps');
+   const analog=stick??(pad?shapeStick(pad.axes?.[0],pad.axes?.[1],settings):null);
    const trigger=i=>{const v=button(pad,i);return v>.03?(v-.03)/.97:0};
    const targetValue=throttleTarget,nudge=Math.max(-.5,Math.min(.5,powerNudge));throttleTarget=null;powerNudge=0;if(!throttlePointers.size)for(const lever of levers)if(lever.style.getPropertyValue('--lever-request'))lever.style.removeProperty('--lever-request');
-   const trim=clamp(axis('trimUp','trimDown')+trimTap);trimTap=0;unreadTrim.clear();
+   const trim=clamp(axis('trimUp','trimDown')+trimTap+Number(button(pad,12)>.5)-Number(button(pad,13)>.5));trimTap=0;unreadTrim.clear();
    return {...(targetValue!==null?{throttleSet:targetValue}:nudge?{powerNudge:nudge}:{}),pitch:clamp(axis('pitchUp','pitchDown')+(analog?.pitch||0)),roll:clamp(axis('rollRight','rollLeft')+(analog?.roll||0)),
     rudder:clamp(axis('rudderRight','rudderLeft')+button(pad,5)-button(pad,4)+rudderValue()),throttle:clamp(Number(heldKeys.has('powerUp'))-Number(heldKeys.has('powerDown'))+(targetValue===null&&!throttlePointers.size?trigger(7)-trigger(6):0)),
-    trim,brake:active('brake')||button(pad,0)>.5,gearToggle:gearIndex>=0,flapsToggle:flapsIndex>=0};
+    trim,brake:active('brake')||button(pad,0)>.5,gearToggle:gearIndex>=0||padGear,flapsToggle:flapsIndex>=0||padFlaps};
   },
   releaseAll,dispose(){releaseAll();disposers.forEach(fn=>fn())}
  });
