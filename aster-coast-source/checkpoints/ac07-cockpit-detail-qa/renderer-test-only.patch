@@ -1,0 +1,27 @@
+--- a/src/adapters/renderer-v19.js
++++ b/src/adapters/renderer-v19.js
+@@ -29,6 +29,24 @@
+  const quality=auto?createAdaptiveQuality(deviceQualityPolicy({...signals,software:view.software})):null;
+  let lastDrawTime=null;
+  const coast=installCoastalRenderContract(view,coastData,terrain);
++ // Isolated QA hook only, absent from runtime candidate patch.
++ if(new URLSearchParams(location.search).get('qaCockpitDetail')==='1'){
++  let qaPose={...state},detail=view.propCockpit.group.getObjectByName('AC07 interior detailing');
++  if(!detail)throw Error('Cockpit detail QA group missing');
++  detail.visible=false;
++  globalThis.__qaCockpitDetail={
++   configure({scenario='runway',viewMode='wide',bank=0}){
++    const ground=scenario==='runway',x=state.x,z=state.z;
++    qaPose={...state,x,z,y:ground?state.y:terrain.rawHeight(x,z)+350,heading:state.heading,pitch:ground?state.pitch:4*Math.PI/180,roll:bank*Math.PI/180,cam:'cockpit',cockpitView:viewMode,zoom:1,phase:ground?'takeoff':'airborne',groundScene:null,photoMode:false,rpm:1900,propPhase:1.2,controlRoll:.08,controlPitch:.2,instrumentReadout:{speedKind:'IAS',speedKnots:ground?72:98,altitudeFeet:ground?35:1300,verticalFpm:ground?0:320,headingDeg:12}};
++    view.frame(qaPose,0,true,false);return {x,z,y:qaPose.y,pitch:qaPose.pitch,roll:qaPose.roll,heading:qaPose.heading,phase:qaPose.phase};
++   },
++   toggle(on){detail.visible=!!on;},
++   warm(count=8){for(let i=0;i<count;i++){view.frame(qaPose,.016,true,false);view.warmTerrainIdle(.05);}return {pending:view.terrain.pending.length,job:!!view.terrain.job,morphs:view.terrain.morphs.size};},
++   timedDraw(){const before=performance.now();view.frame(qaPose,0,true);view.renderer.getContext().finish();return performance.now()-before;},
++   draw(){view.frame(qaPose,0,true);const gl=view.renderer.getContext();gl.finish();return {frame:canvas.toDataURL('image/png'),glError:gl.getError(),context:gl.getParameter(gl.VERSION)};},
++   info(){return {active:detail.visible,camera:{matrix:view.camera.matrixWorld.toArray(),projection:view.camera.projectionMatrix.toArray()},view:view.info().cameraView,quality:view.detail,terrain:{built:view.terrain.built,morphed:view.terrain.morphed,tiles:view.terrain.map.size,pending:view.terrain.pending.length,morphs:view.terrain.morphs.size},memory:{textures:view.renderer.info.memory.textures,geometries:view.renderer.info.memory.geometries},render:{calls:view.renderer.info.render.calls,triangles:view.renderer.info.render.triangles}};}
++  };
++ }
+  view.frame(state,0,true);
+  if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
+  const lost=e=>{e.preventDefault();onLost(Error('WebGL context was lost. Retry the engine startup.'));};
