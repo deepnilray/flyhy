@@ -1,0 +1,57 @@
+{
+  "source": "dbf1586867d237914293967e3a6cc84c40e17b78",
+  "baseline": {
+    "pssKiB": 973998,
+    "rendererPssKiB": 541615,
+    "backingStorageSize": 285057103,
+    "menuPssKiB": 859069,
+    "p95Ms": 13.4,
+    "firstMs": 607,
+    "sha": "8dd75467945a37f76016726f2a52c5ca79de776ce9846518cb1a794a99fc6989"
+  },
+  "candidate": {
+    "pssKiB": 942022,
+    "rendererPssKiB": 507230,
+    "backingStorageSize": 249339536,
+    "menuPssKiB": 848286,
+    "p95Ms": 11.1,
+    "firstMs": 648.1,
+    "sha": "8dd75467945a37f76016726f2a52c5ca79de776ce9846518cb1a794a99fc6989",
+    "sparse": {
+      "attributes": 479,
+      "originalBytes": 28809596,
+      "packedBytes": 6823200,
+      "savedBytes": 21986396,
+      "expandedBytes": 0,
+      "peakExpandedBytes": 85040,
+      "expansions": 7,
+      "firstUploads": 7,
+      "failOpen": 0,
+      "decodeMs": 0.8000000002793968,
+      "maxDecodeMs": 0.5,
+      "packMs": 42.89999999944121
+    },
+    "contextRestore": "20 second webglcontextrestored event timeout; baseline forced restore not tested"
+  },
+  "comparison": {
+    "settledPssDeltaKiB": -31976,
+    "rendererPssDeltaKiB": -34385,
+    "backingStorageDeltaBytes": -35717567,
+    "menuPssDeltaKiB": -10783,
+    "settledChangedPixels": 0,
+    "settledMAE": 0,
+    "firstChangedPixels": 1278,
+    "firstMAE": 0.007242880677806543,
+    "firstMaxChannelDelta": 45,
+    "drawCalls": 206,
+    "triangles": 265491,
+    "scenerySectors": 24,
+    "sceneryTriangles": 42004
+  },
+  "libraryImages": {
+    "baseline": "libfile_0300eafcc91081919b46a459514c048e",
+    "candidate": "libfile_39f752c1f2148191992e5c531f2c5597",
+    "candidateFirstTransient": "libfile_e25c870abb548191a4689d82769c2459"
+  },
+  "scope": "One real low-tier mobile-emulated Chrome SwiftShader Helle pose, same exact source, two fresh browser runs. Independent browser process-tree PSS after GC, not component-summed estimate. Short sample p95 is not proof on physical Android. Exact-byte static server required; Vite preview triggered geography integrity check. HOLD forced-context restore until baseline comparison and full tier/mode gates."
+}
