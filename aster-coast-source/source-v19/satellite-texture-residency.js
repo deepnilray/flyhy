@@ -14,7 +14,7 @@ export function createSatelliteTextureResidency({placeholder,decode,makeTexture,
    // changes use a new live bitmap/texture, never mark this one for upload.
    record.texture.source.dataReady=false;
    record.texture.image={width:w,height:h};
-   record.released=true;record.texture.onUpdate=null;
+   record.released=true;record.releasedRGBABytes=w*h*4;record.texture.onUpdate=null;
   }
   img.close();closed++;closedRGBABytes+=w*h*4;
  };
@@ -53,7 +53,7 @@ export function createSatelliteTextureResidency({placeholder,decode,makeTexture,
   restore(){return request(true);},
   dispose(){if(disposed)return;disposed=true;releaseRecord(active);active=null;releasePlaceholder();},
   wait(){return pending??Promise.resolve()},
-  info(){return {active:!!active,released:!!active?.released,anisotropy:active?.texture.anisotropy??null,desired,pending:!!pending,decoded,closed,closedRGBABytes,swaps,failures,disposed};}
+  info(){return {active:!!active,released:!!active?.released,releasedActiveRGBABytes:active?.releasedRGBABytes??0,anisotropy:active?.texture.anisotropy??null,desired,pending:!!pending,decoded,closed,closedRGBABytes,swaps,failures,disposed};}
  });
  return api;
 }
