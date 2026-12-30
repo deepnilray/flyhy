@@ -14,8 +14,10 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const notice=m=>{pendingNotice=m;ui?.notice(m)};
  const local=(()=>{try{return globalThis.localStorage}catch{return null}})();
  const history=createLastLightHistory(local),scenes=createOfflineStory(root,history);
- const film=openingFilm?createOpeningFilm(root,openingFilm):null,filmKey='aster-coast-opening-film-'+(openingFilm?.sha256||'unregistered');
- let filmPlayed=false,filmWatched=false;try{const f=local?.getItem(filmKey);filmPlayed=f==='watched'||f==='skipped';filmWatched=f==='watched'}catch{}
+ // Film completion is scoped to this sortie-entry flow, never a saved global preference.
+ const film=openingFilm?createOpeningFilm(root,{...openingFilm,recoverable:true}):null;
+ let filmPlayed=false;
+ const resetDay1Briefing=()=>{if(engine.currentMission(store.state)?.id==='letters-1'){filmPlayed=false;scenePlayed=null}};
  const freeze=()=>session?.suspendPresentation(true),release=()=>session?.suspendPresentation(false);
  const store=createCampaignStore({engine,storage:local,onNotice:notice});
  const recoverFinale=()=>recoverLegacyEpilogue(history,store.state,engine.legs.length);recoverFinale();
@@ -45,7 +47,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   if(ui.story&&store.owned&&store.state.status==='active'&&store.check()){
    engine.resetSortie(store.state);store.save();
   }
-  stop();if(store.owned)store.relinquish();ui.updateMenu();void preview();
+  stop();resetDay1Briefing();if(store.owned)store.relinquish();ui.updateMenu();void preview();
  }
  async function start(){
   if(!session||active||busy||scenes.active||film?.active)return;
@@ -72,19 +74,19 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    if(store.state.status==='finished'&&!restartArmed){restartArmed=true;notice('Restart clears the saved story. Select RESTART STORY once more to confirm.');return}
    const pending=engine.currentMission(store.state);
    if(pending?.id==='letters-1'&&film&&!filmPlayed&&['ready','failed','active'].includes(store.state.status)&&freeze()){
-    let opened=false;try{opened=film.show(result=>{if(result==='menu')return;filmPlayed=true;filmWatched=result==='finished';if(result!=='error')try{local?.setItem(filmKey,filmWatched?'watched':'skipped')}catch{}if(result==='error')notice('Opening film unavailable; continuing with the story transcript.');void start()})}catch{filmPlayed=true;filmWatched=false;film.close();notice('Opening film unavailable; continuing with the story transcript.')}
+    let opened=false;try{opened=film.show(result=>{if(result==='menu')return;filmPlayed=true;void start()})}catch{filmPlayed=true;film.close();notice('Briefing video unavailable. Essential mission instructions follow.')}
     if(opened)return;
    }
    if(['ready','failed','active'].includes(store.state.status)&&pending&&scenePlayed!==pending.id){
     if(!freeze())throw Error('Unable to suspend live world presentation for story');
-    if(scenes.opening(pending,session,result=>{if(result==='menu'){scenePlayed=null;return}scenePlayed=pending.id;void start()},{brief:filmWatched}))return;
+    if(scenes.opening(pending,session,result=>{if(result==='menu'){scenePlayed=null;return}scenePlayed=pending.id;void start()},{brief:pending.id==='letters-1'&&!!film}))return;
    }
    if(!await store.acquire()){ui.updateMenu();return}
    if(!ui.story){store.relinquish();retryPreview=true;return}
    if(!store.check()){store.relinquish();ui.updateMenu();return}
    if(store.state.status==='finished'){
     if(!store.restart()){store.relinquish();return}
-    restartArmed=false;scenePlayed=null;history.reset();filmPlayed=filmWatched=false;try{local?.removeItem(filmKey)}catch{}store.relinquish();ui.updateMenu();retryPreview=true;return
+    restartArmed=false;scenePlayed=null;history.reset();filmPlayed=false;store.relinquish();ui.updateMenu();retryPreview=true;return
    }
    const s=store.state;
    if(s.status==='day-complete'||s.status==='leg-complete'){
@@ -117,7 +119,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
     const saved=store.save(),finale=!!(result.finished&&saved);
     if(finale)history.beginEpilogue();
     if(!saved)notice('This sortie could not be saved because the stored story changed.');
-    stop(result.legCompleted?'landed':state.phase==='crashed'?'crashed':'ended');
+    stop(result.legCompleted?'landed':state.phase==='crashed'?'crashed':'ended');if(result.failed)resetDay1Briefing();
     if(!finale)store.relinquish();ui.updateMenu();
     if(result.legCompleted&&saved){
      const mission=result.mission||engine.currentMission(store.state),done=()=>{if(finale&&store.owned)store.relinquish();void preview()};
@@ -135,7 +137,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);if(!wasPaused)session.togglePause()}catch(e){notice('Reset failed: '+e.message)}finally{busy=false}}
  }
  const defaultStory=query.get('play')==='story'||(!query.has('play')&&!query.has('departure')&&!query.has('aircraft')&&!query.has('mode'));
- ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{scenePlayed=null;restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
+ ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{scenePlayed=null;resetDay1Briefing();restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
  if(pendingNotice)ui.notice(pendingNotice);else ui.notice('');
  const changed=()=>{if(!active){store.reload();ui.updateMenu();preview()}else if(ui.story&&!store.check()){stop();store.relinquish();ui.updateMenu()}};
  globalThis.addEventListener('storage',e=>{if(e.key===null||e.key==='flyhy-island-link-campaign-v2-scale100'||e.key==='flyhy-island-link-campaign-v2-scale060')changed()});
@@ -147,8 +149,8 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  });
  globalThis.addEventListener('pageshow',e=>{
   if(!e.persisted)return;
-  if(active){stop();store.reload();ui.updateMenu();notice('Previous sortie was paused when this page was closed. Start it again to continue safely.')}
-  else{store.reload();recoverFinale();ui.updateMenu();void preview()}
+  if(active){stop();store.reload();resetDay1Briefing();ui.updateMenu();notice('Previous sortie was paused when this page was closed. Start it again to continue safely.')}
+  else{store.reload();resetDay1Briefing();recoverFinale();ui.updateMenu();void preview()}
  });
  return Object.freeze({
   async initialState(){limitFdm();current=await makeState(choice());return current},
