@@ -1,0 +1,303 @@
+{
+  "tier": "low",
+  "mode": "base",
+  "rep": 0,
+  "prune": "off",
+  "sparse": "off",
+  "errors": [],
+  "frames": [
+    {
+      "fixture": "helle-close-day",
+      "pose": {
+        "x": -0.3449045005068667,
+        "z": 0.8384067713753536,
+        "y": 124,
+        "east": 486288,
+        "north": 7569949,
+        "heading": -0.9,
+        "pitch": -0.12,
+        "light": "day"
+      },
+      "first": {
+        "ms": 607,
+        "backing": null
+      },
+      "initialUpload": {
+        "data": {
+          "34962": {
+            "calls": 228,
+            "bytes": 1651789
+          },
+          "34963": {
+            "calls": 68,
+            "bytes": 342138
+          }
+        },
+        "subData": {
+          "34962": {
+            "calls": 30,
+            "bytes": 390754
+          },
+          "34963": {
+            "calls": 2,
+            "bytes": 43392
+          }
+        }
+      },
+      "steady": {
+        "n": 8,
+        "p50": 8,
+        "p95": 13.399999999906868,
+        "max": 81.90000000037253
+      },
+      "backing": null,
+      "steadyUploads": {
+        "data": {},
+        "subData": {}
+      },
+      "selfExact": true
+    }
+  ],
+  "captures": [
+    {
+      "camera": {
+        "matrix": [
+          0.5360088206078264,
+          -0.009189919486609244,
+          -0.8441623597451124,
+          0,
+          -0.27244579915110406,
+          0.944554717522134,
+          -0.1832748540624103,
+          0,
+          0.7990418204046164,
+          0.328225427087103,
+          0.503785905179934,
+          0,
+          10.891866775821164,
+          128.99166416030354,
+          7.585128952866919,
+          1
+        ],
+        "projection": [
+          1.2266791004732116,
+          0,
+          0,
+          0,
+          0,
+          2.654659386665104,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "pose": [
+        -0.3449045005068667,
+        124,
+        0.8384067713753536,
+        -0.9,
+        -0.12
+      ],
+      "detail": "low",
+      "light": "day",
+      "scenery": {
+        "visible": 24,
+        "triangles": 42004,
+        "backing": null
+      },
+      "render": {
+        "calls": 206,
+        "triangles": 265491
+      },
+      "memory": {
+        "geometries": 245,
+        "textures": 89
+      },
+      "terrain": {
+        "built": 17,
+        "morphed": 9,
+        "tiles": 16,
+        "pending": 0,
+        "job": false,
+        "morphs": 0
+      },
+      "size": [
+        607,
+        280
+      ],
+      "label": "helle-close-day",
+      "sha": "8dd75467945a37f76016726f2a52c5ca79de776ce9846518cb1a794a99fc6989"
+    },
+    {
+      "camera": {
+        "matrix": [
+          0.5360088206078264,
+          -0.009189919486609244,
+          -0.8441623597451124,
+          0,
+          -0.27244579915110406,
+          0.944554717522134,
+          -0.1832748540624103,
+          0,
+          0.7990418204046164,
+          0.328225427087103,
+          0.503785905179934,
+          0,
+          10.891866775821164,
+          128.99166416030354,
+          7.585128952866919,
+          1
+        ],
+        "projection": [
+          1.2266791004732116,
+          0,
+          0,
+          0,
+          0,
+          2.654659386665104,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "pose": [
+        -0.3449045005068667,
+        124,
+        0.8384067713753536,
+        -0.9,
+        -0.12
+      ],
+      "detail": "low",
+      "light": "day",
+      "scenery": {
+        "visible": 24,
+        "triangles": 42004,
+        "backing": null
+      },
+      "render": {
+        "calls": 206,
+        "triangles": 265491
+      },
+      "memory": {
+        "geometries": 245,
+        "textures": 89
+      },
+      "terrain": {
+        "built": 17,
+        "morphed": 9,
+        "tiles": 16,
+        "pending": 0,
+        "job": false,
+        "morphs": 0
+      },
+      "size": [
+        607,
+        280
+      ],
+      "label": "helle-close-day-repeat",
+      "sha": "8dd75467945a37f76016726f2a52c5ca79de776ce9846518cb1a794a99fc6989"
+    }
+  ],
+  "context": null,
+  "menu": {
+    "label": "menu",
+    "heap": {
+      "usedSize": 77231256,
+      "totalSize": 80060416,
+      "embedderHeapUsedSize": 2641936,
+      "backingStorageSize": 279942065
+    },
+    "pss": {
+      "rows": [
+        {
+          "id": 33,
+          "type": "browser",
+          "pssKiB": 49680,
+          "rssKiB": 94976,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 60,
+          "type": "renderer",
+          "pssKiB": 529805,
+          "rssKiB": 572700,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 57,
+          "type": "GPU",
+          "pssKiB": 253241,
+          "rssKiB": 290084,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 59,
+          "type": "network.mojom.NetworkService",
+          "pssKiB": 26343,
+          "rssKiB": 62848,
+          "swapPssKiB": 0
+        }
+      ],
+      "allReadable": true,
+      "totalPssKiB": 859069
+    }
+  },
+  "settled": {
+    "label": "settled",
+    "heap": {
+      "usedSize": 79409860,
+      "totalSize": 80584704,
+      "embedderHeapUsedSize": 2527808,
+      "backingStorageSize": 285057103
+    },
+    "pss": {
+      "rows": [
+        {
+          "id": 33,
+          "type": "browser",
+          "pssKiB": 50132,
+          "rssKiB": 95452,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 60,
+          "type": "renderer",
+          "pssKiB": 541615,
+          "rssKiB": 585664,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 57,
+          "type": "GPU",
+          "pssKiB": 355908,
+          "rssKiB": 393884,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 59,
+          "type": "network.mojom.NetworkService",
+          "pssKiB": 26343,
+          "rssKiB": 62848,
+          "swapPssKiB": 0
+        }
+      ],
+      "allReadable": true,
+      "totalPssKiB": 973998
+    }
+  },
+  "pass": true
+}
