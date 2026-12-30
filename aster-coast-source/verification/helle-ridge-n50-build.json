@@ -1,0 +1,40 @@
+{
+  "base": "176a34ed05c00fd04a289fa774785d1c45aebff6",
+  "source": "608e91b8c41c8f676cf1665f289f192c774ee95e",
+  "helleStage": "ce6e558ac531b12d1370c83f83f4350f71d8e68f",
+  "independentSource": "d4f0b8d37b73de42ee1486ee1d6e67aabd5d6c84",
+  "evidence": "032cdf1",
+  "defaultTestsPassed": 35,
+  "targetedTests": [
+    "Helle crop selection",
+    "North ridge selection 49128 exact Low/Medium",
+    "terrain photo lifecycle"
+  ],
+  "buildSeconds": 5.09,
+  "distFiles": 96,
+  "byteIdentical": 92,
+  "changed": [
+    {
+      "path": "assets/helle-sentinel2-relief-BIZ-3Atx.webp",
+      "sha256": "682771a006ad078a68f6a070b6c58ba5dd204ed6ba7f1125d6ca6bb94169eabe",
+      "size": 856402
+    },
+    {
+      "path": "assets/index-Cll1QORa.js",
+      "sha256": "4e86e7d501c9df34797c82b1d2544d094be9d65a08886730466437fed8636074",
+      "size": 1223990
+    },
+    {
+      "path": "assets/north-ridge-sentinel2-relief-C7Vw9vPn.webp",
+      "sha256": "87b158bdfbaf70b27f63032f9e6f57abe1289707bc92509150e5e793bbd1c1c9",
+      "size": 1162242
+    },
+    {
+      "path": "index.html",
+      "sha256": "d838529e2f5d72e193f9a9a996bbdffccb7ea5e948c69c534b968e2f6af220a7",
+      "size": 10565
+    }
+  ],
+  "preservedOldHashedFiles": true,
+  "scope": "High-only Helle and ridge measured imagery. Original optimized terrain/physics/render chunks unchanged. AllSettled startup failure cleanup preserved. No aircraft ownership or AP changes."
+}
