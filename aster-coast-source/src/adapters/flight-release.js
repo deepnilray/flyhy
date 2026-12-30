@@ -11,7 +11,7 @@ async function sha(b){return [...new Uint8Array(await crypto.subtle.digest('SHA-
 export function makeFlightRelease(){
  if(MAP_SCALE!==1||release.a(1)!==1||release.b(1)!==1)throw Error('Solver coordinate contract mismatch');
  let initialized=false,campaignSurface=null;const fullFlight=createFullFlightDynamics(release);
- const jsb=new WeakMap();let jsbModule;
+ const jsb=new WeakMap();let jsbModule,nativeCreated=0,nativeDisposed=0;
  const adapter={
   name:'Editable full-flight dynamics + V48 geometry/accessible bridge',
   async prepare({baseURL=document.baseURI,manifest,pack,onProgress}={}){
@@ -41,11 +41,14 @@ export function makeFlightRelease(){
    const f=this.spawn({...opts,departure:app?air.id:opts.departure});f.physicsMode=opts.mode;
    if(app){const sn=Math.sin(air.heading),cs=Math.cos(air.heading);Object.assign(f,{x:air.x-1000*sn,z:air.z+1000*cs,y:release.E(air.x-300*sn,air.z+300*cs)+1.3+700*Math.tan(Math.PI/60),heading:air.heading,phase:'airborne',approachStart:true})}
    jsbModule??=import('../fdm/ac07-runtime.js').catch(e=>{jsbModule=null;throw e});const {createRuntime}=await jsbModule;
-   jsb.set(f,await createRuntime(f,this.campaignWorld()));return f;
+   jsb.set(f,await createRuntime(f,this.campaignWorld()));nativeCreated++;return f;
   },
-  disposeState(s){const r=jsb.get(s);if(r){r.dispose();jsb.delete(s)}},
-  step(state,cmd,dt){if(jsb.has(state))return jsb.get(state).step(state,cmd,dt);if(!initialized)throw Error('Prepare terrain before stepping');return state.physicsMode==='full'?fullFlight.step(state,cmd,dt,release.geometryPolicy):release.P(state,cmd,dt);},
-  instruments:state=>jsb.has(state)?Object.freeze({...instrumentReadout({...state,physicsMode:'full'},{iasKnots:state.iasKnots,tasKnots:state.tasKnots,mach:state.mach}),headingDeg:state.trueHeadingDeg,trackDeg:state.trueTrackDeg,indicatedApproximate:false}):instrumentReadout(state,state.physicsMode==='full'?fullFlight.instruments(state.tas??state.speed,state.y):release.L(state)),
+  disposeState(s){const r=jsb.get(s);if(r){r.dispose();jsb.delete(s);nativeDisposed++}},
+  runtimeInfo:()=>({nativeCreated,nativeDisposed,nativeLive:nativeCreated-nativeDisposed}),
+  step(state,cmd,dt){if(jsb.has(state))return jsb.get(state).step(state,cmd,dt);if(state.fdmModel==='ac07-jsbsim')throw Error('Native flight state has no live runtime');if(!initialized)throw Error('Prepare terrain before stepping');return state.physicsMode==='full'?fullFlight.step(state,cmd,dt,release.geometryPolicy):release.P(state,cmd,dt);},
+  // Instruments read committed JSBSim fields, including a detached preview.
+  // Never substitute legacy approximations for the same frozen state.
+  instruments:state=>state.fdmModel==='ac07-jsbsim'?Object.freeze({...instrumentReadout({...state,physicsMode:'full'},{iasKnots:state.iasKnots,tasKnots:state.tasKnots,mach:state.mach}),headingDeg:state.trueHeadingDeg,trackDeg:state.trueTrackDeg,indicatedApproximate:false}):instrumentReadout(state,state.physicsMode==='full'?fullFlight.instruments(state.tas??state.speed,state.y):release.L(state)),
   setCampaignSurface:sample=>{if(typeof sample!=='function')throw TypeError('Campaign surface sampler required');campaignSurface=sample},
   campaignWorld:()=>Object.freeze({terrainHeight:(x,z)=>campaignSurface?campaignSurface(x,z):release.E(x,z),safeBeacon:release.G,beacons:release.s,
    physicalMetres:release.b,sourceUnits:release.a,inAirfield:release.B,onRunway:release.C,
