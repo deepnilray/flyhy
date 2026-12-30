@@ -1,0 +1,830 @@
+{
+  "model": "Actual custom accessible solver, civilian J-12, deterministic QA controls; not native JSBSim or real browser session",
+  "priorAttempts": [
+    [
+      {
+        "mission": "classroom-1",
+        "mode": "accessible",
+        "firstAir": {
+          "time": 12.083333333333513,
+          "phase": "airborne",
+          "x": 0,
+          "y": 7.99164635743182,
+          "z": 62.63925052716636,
+          "heading": 0,
+          "roll": 0,
+          "speed": 60.09990708603408,
+          "near": 0,
+          "vertical": -0.3559535374584268,
+          "w": "",
+          "idx": 0,
+          "stage": "takeoff"
+        },
+        "touch": null,
+        "final": {
+          "res": {
+            "changed": true,
+            "checkpoint": null,
+            "legCompleted": false,
+            "dayCompleted": false,
+            "finished": false,
+            "failed": true,
+            "reason": "Sortie interrupted. No delivery credited; retry this leg.",
+            "status": "failed"
+          },
+          "info": {
+            "time": 959.2166666661229,
+            "phase": "crashed",
+            "x": -40049.73491009673,
+            "y": 28.100934471750453,
+            "z": 16143.787576003866,
+            "heading": 0.17248270321880077,
+            "roll": 0,
+            "speed": 0,
+            "near": 0,
+            "vertical": 0,
+            "w": "FLIGHT ENDED — RETRY",
+            "idx": 7,
+            "stage": "approach"
+          },
+          "warn": {
+            "PULL UP": 1036,
+            "TERRAIN AHEAD": 346,
+            "FLIGHT ENDED — RETRY": 1
+          }
+        },
+        "receipt": {
+          "id": "cooler-1",
+          "day": 2,
+          "leg": 0,
+          "from": "leknes",
+          "to": "airport",
+          "aircraft": "prop",
+          "time": 1360.15,
+          "distance": 64618,
+          "airborneTime": 1311.97,
+          "sinkRate": 1.9,
+          "mapScale": 1,
+          "optionalWaypoints": []
+        },
+        "status": "failed"
+      },
+      {
+        "mission": "harbour-2",
+        "mode": "accessible",
+        "firstAir": {
+          "time": 11.400000000000146,
+          "phase": "airborne",
+          "x": -40881.79067814882,
+          "y": 23.43096273007227,
+          "z": 19023.614517529575,
+          "heading": 0.2812339084580058,
+          "roll": 0,
+          "speed": 60.12325331786038,
+          "near": 0,
+          "vertical": -0.029539138890405957,
+          "w": "",
+          "idx": 0,
+          "stage": "takeoff"
+        },
+        "touch": null,
+        "final": {
+          "res": {
+            "changed": true,
+            "checkpoint": null,
+            "legCompleted": false,
+            "dayCompleted": false,
+            "finished": false,
+            "failed": true,
+            "reason": "Sortie interrupted. No delivery credited; retry this leg.",
+            "status": "failed"
+          },
+          "info": {
+            "time": 916.8333333328281,
+            "phase": "crashed",
+            "x": 0.00003607845325336365,
+            "y": 1.43,
+            "z": -3093.2210300241663,
+            "heading": -6.475662133857694e-8,
+            "roll": 0,
+            "speed": 0,
+            "near": 0,
+            "vertical": 0,
+            "w": "FLIGHT ENDED — RETRY",
+            "idx": 7,
+            "stage": "approach"
+          },
+          "warn": {
+            "TERRAIN AHEAD": 342,
+            "PULL UP": 1169,
+            "FLIGHT ENDED — RETRY": 1
+          }
+        },
+        "receipt": {
+          "id": "harbour-1",
+          "day": 7,
+          "leg": 0,
+          "from": "airport",
+          "to": "leknes",
+          "aircraft": "prop",
+          "time": 1596.9,
+          "distance": 64887.4,
+          "airborneTime": 1550,
+          "sinkRate": 1.79,
+          "mapScale": 1,
+          "optionalWaypoints": [
+            3
+          ]
+        },
+        "status": "failed"
+      }
+    ],
+    [
+      {
+        "mission": "classroom-1",
+        "mode": "accessible",
+        "firstAir": {
+          "time": 12.083333333333513,
+          "phase": "airborne",
+          "x": 0,
+          "y": 7.99164635743182,
+          "z": 62.63925052716636,
+          "heading": 0,
+          "roll": 0,
+          "speed": 60.09990708603408,
+          "near": 0,
+          "vertical": -0.3559535374584268,
+          "w": "",
+          "idx": 0,
+          "stage": "takeoff"
+        },
+        "touch": null,
+        "final": {
+          "res": {
+            "changed": true,
+            "checkpoint": null,
+            "legCompleted": false,
+            "dayCompleted": false,
+            "finished": false,
+            "failed": true,
+            "reason": "Sortie interrupted. No delivery credited; retry this leg.",
+            "status": "failed"
+          },
+          "info": {
+            "time": 934.1499999994791,
+            "phase": "crashed",
+            "x": -40432.945226190735,
+            "y": 13.948782918970368,
+            "z": 17472.852255540387,
+            "heading": 0.16885175014580533,
+            "roll": 0,
+            "speed": 0,
+            "near": 0,
+            "vertical": 0,
+            "w": "FLIGHT ENDED — RETRY",
+            "idx": 7,
+            "stage": "approach"
+          },
+          "warn": {
+            "PULL UP": 1593,
+            "TERRAIN AHEAD": 276,
+            "FLIGHT ENDED — RETRY": 1
+          }
+        },
+        "receipt": {
+          "id": "cooler-1",
+          "day": 2,
+          "leg": 0,
+          "from": "leknes",
+          "to": "airport",
+          "aircraft": "prop",
+          "time": 1360.15,
+          "distance": 64618,
+          "airborneTime": 1311.97,
+          "sinkRate": 1.9,
+          "mapScale": 1,
+          "optionalWaypoints": []
+        },
+        "status": "failed"
+      },
+      {
+        "mission": "harbour-2",
+        "mode": "accessible",
+        "firstAir": {
+          "time": 11.400000000000146,
+          "phase": "airborne",
+          "x": -40881.79067814882,
+          "y": 23.43096273007227,
+          "z": 19023.614517529575,
+          "heading": 0.2812339084580058,
+          "roll": 0,
+          "speed": 60.12325331786038,
+          "near": 0,
+          "vertical": -0.029539138890405957,
+          "w": "",
+          "idx": 0,
+          "stage": "takeoff"
+        },
+        "touch": null,
+        "final": {
+          "res": {
+            "changed": true,
+            "checkpoint": null,
+            "legCompleted": false,
+            "dayCompleted": false,
+            "finished": false,
+            "failed": true,
+            "reason": "Sortie interrupted. No delivery credited; retry this leg.",
+            "status": "failed"
+          },
+          "info": {
+            "time": 887.999999999521,
+            "phase": "crashed",
+            "x": -0.003444942076940745,
+            "y": 3.397826251653204,
+            "z": -1470.594352467018,
+            "heading": -0.000019374410780769237,
+            "roll": 0,
+            "speed": 0,
+            "near": 0,
+            "vertical": 0,
+            "w": "FLIGHT ENDED — RETRY",
+            "idx": 7,
+            "stage": "approach"
+          },
+          "warn": {
+            "TERRAIN AHEAD": 158,
+            "PULL UP": 1484,
+            "FLIGHT ENDED — RETRY": 1
+          }
+        },
+        "receipt": {
+          "id": "harbour-1",
+          "day": 7,
+          "leg": 0,
+          "from": "airport",
+          "to": "leknes",
+          "aircraft": "prop",
+          "time": 1596.9,
+          "distance": 64887.4,
+          "airborneTime": 1550,
+          "sinkRate": 1.79,
+          "mapScale": 1,
+          "optionalWaypoints": [
+            3
+          ]
+        },
+        "status": "failed"
+      }
+    ],
+    [
+      {
+        "mission": "classroom-1",
+        "mode": "accessible",
+        "firstAir": {
+          "time": 12.083333333333513,
+          "phase": "airborne",
+          "x": 0,
+          "y": 7.99164635743182,
+          "z": 62.63925052716636,
+          "heading": 0,
+          "roll": 0,
+          "speed": 60.09990708603408,
+          "near": 0,
+          "vertical": -0.3559535374584268,
+          "w": "",
+          "idx": 0,
+          "stage": "takeoff"
+        },
+        "touch": {
+          "info": {
+            "time": 916.3333333328286,
+            "phase": "landed",
+            "x": -40808.317362389724,
+            "y": 23.368478338794116,
+            "z": 18774.993382036275,
+            "heading": 0.19104665455749847,
+            "roll": 0.010538615195627626,
+            "speed": 83.24216879525322,
+            "near": 0,
+            "vertical": 0,
+            "w": "",
+            "idx": 7,
+            "stage": "approach"
+          },
+          "sample": {
+            "time": 916.3333333328286,
+            "x": -40808.317362389724,
+            "y": 23.362871887464202,
+            "z": 18774.993382036275,
+            "aircraft": "jet",
+            "runway": "leknes",
+            "runwayName": "Leknes Airport",
+            "speed": 83.24216879525322,
+            "tas": 80.20985483613434,
+            "sinkRate": 0.5488698875400785,
+            "trackError": 0.0023957431959160114,
+            "vertical": -0.6033619901522824,
+            "bank": 0.010538615195627626,
+            "pitch": 0.032407787833876746,
+            "heading": 0.19104665455749847,
+            "headingError": -0.09018725390048671,
+            "lateralOffset": 1.584190468476688,
+            "thresholdDistance": 577.8164023879117
+          }
+        },
+        "final": {
+          "res": {
+            "changed": true,
+            "checkpoint": null,
+            "legCompleted": false,
+            "dayCompleted": false,
+            "finished": false,
+            "failed": true,
+            "reason": "Sortie interrupted. No delivery credited; retry this leg.",
+            "status": "failed"
+          },
+          "info": {
+            "time": 924.1499999994882,
+            "phase": "crashed",
+            "x": -40686.52561326842,
+            "y": 23.082968298269343,
+            "z": 18348.738785169648,
+            "heading": 0.27900484613907567,
+            "roll": 0,
+            "speed": 0,
+            "near": 0,
+            "vertical": 0,
+            "w": "FLIGHT ENDED — RETRY",
+            "idx": 7,
+            "stage": "rollout"
+          },
+          "warn": {
+            "PULL UP": 314,
+            "TERRAIN AHEAD": 272,
+            "FLIGHT ENDED — RETRY": 1
+          }
+        },
+        "receipt": {
+          "id": "cooler-1",
+          "day": 2,
+          "leg": 0,
+          "from": "leknes",
+          "to": "airport",
+          "aircraft": "prop",
+          "time": 1360.15,
+          "distance": 64618,
+          "airborneTime": 1311.97,
+          "sinkRate": 1.9,
+          "mapScale": 1,
+          "optionalWaypoints": []
+        },
+        "status": "failed"
+      },
+      {
+        "mission": "harbour-2",
+        "mode": "accessible",
+        "firstAir": {
+          "time": 11.400000000000146,
+          "phase": "airborne",
+          "x": -40881.79067814882,
+          "y": 23.43096273007227,
+          "z": 19023.614517529575,
+          "heading": 0.2812339084580058,
+          "roll": 0,
+          "speed": 60.12325331786038,
+          "near": 0,
+          "vertical": -0.029539138890405957,
+          "w": "",
+          "idx": 0,
+          "stage": "takeoff"
+        },
+        "touch": null,
+        "final": {
+          "res": {
+            "changed": true,
+            "checkpoint": null,
+            "legCompleted": false,
+            "dayCompleted": false,
+            "finished": false,
+            "failed": true,
+            "reason": "Sortie interrupted. No delivery credited; retry this leg.",
+            "status": "failed"
+          },
+          "info": {
+            "time": 880.0833333328616,
+            "phase": "crashed",
+            "x": 0.020571447044695237,
+            "y": 1.43,
+            "z": -920.0433836542815,
+            "heading": -0.000050312029820163946,
+            "roll": 0,
+            "speed": 0,
+            "near": 0,
+            "vertical": 0,
+            "w": "FLIGHT ENDED — RETRY",
+            "idx": 7,
+            "stage": "approach"
+          },
+          "warn": {
+            "TERRAIN AHEAD": 186,
+            "PULL UP": 750,
+            "FLIGHT ENDED — RETRY": 1
+          }
+        },
+        "receipt": {
+          "id": "harbour-1",
+          "day": 7,
+          "leg": 0,
+          "from": "airport",
+          "to": "leknes",
+          "aircraft": "prop",
+          "time": 1596.9,
+          "distance": 64887.4,
+          "airborneTime": 1550,
+          "sinkRate": 1.79,
+          "mapScale": 1,
+          "optionalWaypoints": [
+            3
+          ]
+        },
+        "status": "failed"
+      }
+    ]
+  ],
+  "successes": [
+    {
+      "mission": "classroom-1",
+      "mode": "accessible",
+      "firstAir": {
+        "time": 12.083333333333513,
+        "phase": "airborne",
+        "x": 0,
+        "y": 7.99164635743182,
+        "z": 62.63925052716636,
+        "heading": 0,
+        "roll": 0,
+        "speed": 60.09990708603408,
+        "near": 0,
+        "vertical": -0.3559535374584268,
+        "w": "",
+        "idx": 0,
+        "stage": "takeoff"
+      },
+      "touch": {
+        "info": {
+          "time": 1018.7333333327355,
+          "phase": "landed",
+          "x": -40878.332251067994,
+          "y": 23.480195798835183,
+          "z": 19013.016061185775,
+          "heading": 0.17922154507418855,
+          "roll": 0.0019793692911748146,
+          "speed": 66.90239553708038,
+          "near": 0,
+          "vertical": 0,
+          "w": "",
+          "idx": 7,
+          "stage": "approach"
+        },
+        "sample": {
+          "time": 1018.7333333327355,
+          "x": -40878.332251067994,
+          "y": 23.475570316025852,
+          "z": 19013.016061185775,
+          "aircraft": "jet",
+          "runway": "leknes",
+          "runwayName": "Leknes Airport",
+          "speed": 66.90239553708038,
+          "tas": 64.58086239888175,
+          "sinkRate": 1.0275707681670592,
+          "trackError": 0.0007863845806372338,
+          "vertical": -1.0713666181601915,
+          "bank": 0.0019793692911748146,
+          "pitch": 0.12050083560111283,
+          "heading": 0.17922154507418855,
+          "headingError": -0.10201236338379663,
+          "lateralOffset": 0.3810490386065908,
+          "thresholdDistance": 329.71272874151776
+        }
+      },
+      "final": {
+        "res": {
+          "changed": true,
+          "checkpoint": null,
+          "legCompleted": true,
+          "dayCompleted": true,
+          "finished": false,
+          "failed": false,
+          "reason": "",
+          "status": "day-complete",
+          "record": {
+            "id": "classroom-1",
+            "day": 3,
+            "leg": 0,
+            "from": "airport",
+            "to": "leknes",
+            "aircraft": "jet",
+            "time": 1028.73,
+            "distance": 87255.1,
+            "airborneTime": 1006.67,
+            "sinkRate": 1.03,
+            "mapScale": 1,
+            "optionalWaypoints": []
+          },
+          "mission": {
+            "id": "classroom-1",
+            "day": 3,
+            "totalDays": 7,
+            "leg": 0,
+            "legNumber": 1,
+            "legCount": 1,
+            "title": "A map drawn in blue",
+            "note": "Liv · schoolteacher",
+            "story": "Liv’s two pupils have drawn the islands as a chain of sausages. One asks whether Henningsvær really looks like a hook. The lesson is in Leknes; the route is your decision.",
+            "briefing": "Liv’s two pupils have drawn the islands as a chain of sausages. One asks whether Henningsvær really looks like a hook. The lesson is in Leknes; the route is your decision.",
+            "arrival": "Liv folds a drawing into your hand: blue water, yellow wings, a plane much too large for its islands. There is a tiny figure in the cockpit. You tuck it into the flight notes.",
+            "handoverWho": "Liv",
+            "handoverLine": "They made the wings yellow. Apparently that’s the right colour for a plane.",
+            "dispatcher": "Liv",
+            "dispatch": "“One has brought a ruler. The other has brought twelve questions. You can answer the easy ones.”",
+            "decision": "Fly directly or log Henningsvær if conditions permit a safe view. The school visit comes first.",
+            "routeOutcome": "No Henningsvær on the route. The drawing has yellow wings anyway.",
+            "memory": "Straight to Helle. Eirik has already poured your coffee.",
+            "cargo": "School visit passengers",
+            "departure": "airport",
+            "destination": "leknes",
+            "fromId": "airport",
+            "toId": "leknes",
+            "fromName": "Svolvær Airport (ENSH)",
+            "toName": "Leknes Airport (ENLK)",
+            "from": {
+              "id": "airport",
+              "icao": "ENSH",
+              "name": "Svolvær Airport (ENSH)",
+              "x": 0,
+              "z": 0
+            },
+            "to": {
+              "id": "leknes",
+              "icao": "ENLK",
+              "name": "Leknes Airport (ENLK)",
+              "x": -40834.08626009946,
+              "z": 18858.484896538335
+            },
+            "aircraft": "jet",
+            "recommendedAircraft": "jet",
+            "allowedAircraft": [
+              "prop",
+              "jet"
+            ],
+            "weather": "maritime",
+            "light": "day",
+            "waypoints": [
+              {
+                "id": "beacon-3",
+                "index": 3,
+                "name": "Henningsvær",
+                "x": -16823.670448515484,
+                "z": 13891.99049983021,
+                "y": 260,
+                "radius": 1500,
+                "vertical": 650,
+                "minClearance": 125,
+                "required": false
+              }
+            ],
+            "distance": 44978.49545383002,
+            "physicalDistanceMeters": 44978.49545383002,
+            "sourceDistanceMeters": 44978.49545383002,
+            "mapScale": 1,
+            "coordinateUnits": "source metres",
+            "status": "day-complete",
+            "attemptsThisLeg": 1,
+            "reason": ""
+          }
+        },
+        "info": {
+          "time": 1028.7499999993931,
+          "phase": "landed",
+          "x": -40787.095191380184,
+          "y": 23.329385907389852,
+          "z": 18695.334108740662,
+          "heading": 0.2842806461073523,
+          "roll": 3.512461123959972e-25,
+          "speed": 0.6020466401348666,
+          "near": 0,
+          "vertical": 0,
+          "w": "",
+          "idx": 7,
+          "stage": "rollout"
+        },
+        "warn": {
+          "PULL UP": 314,
+          "TERRAIN AHEAD": 201
+        }
+      },
+      "receipt": {
+        "id": "classroom-1",
+        "day": 3,
+        "leg": 0,
+        "from": "airport",
+        "to": "leknes",
+        "aircraft": "jet",
+        "time": 1028.73,
+        "distance": 87255.1,
+        "airborneTime": 1006.67,
+        "sinkRate": 1.03,
+        "mapScale": 1,
+        "optionalWaypoints": []
+      },
+      "status": "day-complete"
+    },
+    {
+      "mission": "harbour-2",
+      "mode": "accessible",
+      "firstAir": {
+        "time": 11.400000000000146,
+        "phase": "airborne",
+        "x": -40881.79067814882,
+        "y": 23.43096273007227,
+        "z": 19023.614517529575,
+        "heading": 0.2812339084580058,
+        "roll": 0,
+        "speed": 60.12325331786038,
+        "near": 0,
+        "vertical": -0.029539138890405957,
+        "w": "",
+        "idx": 0,
+        "stage": "takeoff"
+      },
+      "touch": {
+        "info": {
+          "time": 870.3666666662037,
+          "phase": "landed",
+          "x": 0.0002679854582385766,
+          "y": 8.902103107174183,
+          "z": 213.4655038140852,
+          "heading": -4.666257833607952e-7,
+          "roll": -5.621454450698833e-8,
+          "speed": 64.62261113201843,
+          "near": 0,
+          "vertical": 0,
+          "w": "",
+          "idx": 7,
+          "stage": "approach"
+        },
+        "sample": {
+          "time": 870.3666666662037,
+          "x": 0.0002679854582385766,
+          "y": 8.894045285825651,
+          "z": 213.4655038140852,
+          "aircraft": "jet",
+          "runway": "airport",
+          "runwayName": "Svolvær Airport",
+          "speed": 64.62261113201843,
+          "tas": 64.63186494261878,
+          "sinkRate": 0.7272517357209588,
+          "trackError": -4.6662578336079516e-7,
+          "vertical": -1.0936619408394634,
+          "bank": -5.621454450698833e-8,
+          "pitch": 0.11984604942569306,
+          "heading": -4.666257833607952e-7,
+          "headingError": -4.666257833607952e-7,
+          "lateralOffset": 0.0002679854582385766,
+          "thresholdDistance": 189.6814961859148
+        }
+      },
+      "final": {
+        "res": {
+          "changed": true,
+          "checkpoint": null,
+          "legCompleted": true,
+          "dayCompleted": true,
+          "finished": true,
+          "failed": false,
+          "reason": "",
+          "status": "finished",
+          "record": {
+            "id": "harbour-2",
+            "day": 7,
+            "leg": 1,
+            "from": "leknes",
+            "to": "airport",
+            "aircraft": "jet",
+            "time": 877.48,
+            "distance": 78882.2,
+            "airborneTime": 858.98,
+            "sinkRate": 0.73,
+            "mapScale": 1,
+            "optionalWaypoints": []
+          },
+          "mission": {
+            "id": "harbour-2",
+            "day": 7,
+            "totalDays": 7,
+            "leg": 1,
+            "legNumber": 2,
+            "legCount": 2,
+            "title": "The light at the quay",
+            "note": "The Skrova community",
+            "story": "Marta calls from Skrova. The lamp works, the coffee is boiling, and the ferry crew is ready at Helle. Liv and the visiting friends have taken their seats. Eirik has the last receipt.",
+            "briefing": "Marta calls from Skrova. The lamp works, the coffee is boiling, and the ferry crew is ready at Helle. Liv and the visiting friends have taken their seats. Eirik has the last receipt.",
+            "arrival": "The last ferry ties up at Skrova. The pump hums. In the hall, someone has pinned a yellow-winged aeroplane beside the post list. Ingrid sends a photograph of next week’s roster. This time your name is in ink.",
+            "handoverWho": "Eirik",
+            "handoverLine": "There you are. Eight receipts. You can put your pen down.",
+            "dispatcher": "Marta",
+            "dispatch": "“I put your cup out. It’ll still be there when you come.”",
+            "decision": "Log Svolvær if conditions allow, or fly directly home to Helle. There is no reward for risking the arrival.",
+            "routeOutcome": "No final checkpoint. Eight receipts, eight signatures. Close the logbook.",
+            "memory": "Henningsvær logged. Ingrid’s first two boxes are crossed out.",
+            "cargo": "Visiting friends and the final harbour boxes",
+            "departure": "leknes",
+            "destination": "airport",
+            "fromId": "leknes",
+            "toId": "airport",
+            "fromName": "Leknes Airport (ENLK)",
+            "toName": "Svolvær Airport (ENSH)",
+            "from": {
+              "id": "leknes",
+              "icao": "ENLK",
+              "name": "Leknes Airport (ENLK)",
+              "x": -40834.08626009946,
+              "z": 18858.484896538335
+            },
+            "to": {
+              "id": "airport",
+              "icao": "ENSH",
+              "name": "Svolvær Airport (ENSH)",
+              "x": 0,
+              "z": 0
+            },
+            "aircraft": "jet",
+            "recommendedAircraft": "jet",
+            "allowedAircraft": [
+              "prop",
+              "jet"
+            ],
+            "weather": "clear",
+            "light": "golden",
+            "waypoints": [
+              {
+                "id": "beacon-1",
+                "index": 1,
+                "name": "Svolvær",
+                "x": -3949.309346416313,
+                "z": 2061.537947942804,
+                "y": 240,
+                "radius": 1500,
+                "vertical": 650,
+                "minClearance": 125,
+                "required": false
+              }
+            ],
+            "distance": 44978.49545383002,
+            "physicalDistanceMeters": 44978.49545383002,
+            "sourceDistanceMeters": 44978.49545383002,
+            "mapScale": 1,
+            "coordinateUnits": "source metres",
+            "status": "finished",
+            "attemptsThisLeg": 1,
+            "reason": ""
+          }
+        },
+        "info": {
+          "time": 877.4999999995306,
+          "phase": "landed",
+          "x": 0.000009155025574578787,
+          "y": 7.674914735108668,
+          "z": -14.753999365671977,
+          "heading": -2.2173630817418626e-7,
+          "roll": -1.8197518719913285e-23,
+          "speed": 0.5455645341344149,
+          "near": 0,
+          "vertical": 0,
+          "w": "",
+          "idx": 7,
+          "stage": "rollout"
+        },
+        "warn": {
+          "TERRAIN AHEAD": 220
+        }
+      },
+      "receipt": {
+        "id": "harbour-2",
+        "day": 7,
+        "leg": 1,
+        "from": "leknes",
+        "to": "airport",
+        "aircraft": "jet",
+        "time": 877.48,
+        "distance": 78882.2,
+        "airborneTime": 858.98,
+        "sinkRate": 0.73,
+        "mapScale": 1,
+        "optionalWaypoints": []
+      },
+      "status": "finished"
+    }
+  ]
+}
