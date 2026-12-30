@@ -248,7 +248,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
        // Helle alpha64 marks the 56 cells masked by both real Sentinel
        // scenes. Feather across the validity transition to existing base
        // imagery; valid relief alpha remains [96,160], no extra sampler.
-       if(uActualPhotoKind>1.5)actualPhotoGate*=smoothstep(74.,96.,detailSample.a*255.);
+       if(uActualPhotoKind>1.5){actualPhotoGate*=smoothstep(74.,96.,detailSample.a*255.);satEdge=max(max(eastGate,regionGate),actualPhotoGate);}
        if(uActualPhotoKind>.5){
          // Scene solar azimuth 177.42°, elevation 43.24°. Remove only a
          // bounded portion of slope illumination before live lighting.
