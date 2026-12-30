@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 import {gzipSync, gunzipSync} from 'node:zlib';
-import {sharedTerrainBuffer,sharedLakeHeights,terrainDecodeStats} from '../src/data/shared-terrain-decode.js';
+import {sharedTerrainBuffer,sharedLakeHeights,sharedN50,terrainDecodeStats} from '../src/data/shared-terrain-decode.js';
 import * as geo from '../src/data/shared-geography-b64.js';
 import {toWorld} from '../src/data/world-frame.js';
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
@@ -19,6 +19,9 @@ assert.equal(rendererStats.hits-physicsStats.hits,16);
 for(const [p,r] of [[physics.h,raster.DEM_WIDE],[physics.i,raster.DEM_NEAR],[physics.g,raster.DEM_REGION]]){
  assert.strictEqual(p.raw.buffer,r.raw.buffer);
  assert.strictEqual(p.n50.buffer,r.n50.buffer);
+ assert.strictEqual(p.lakeAt,r.lakeAt);
+ assert.equal(p.n50.byteLength,p.width*p.height);
+ assert.equal(p.n50.buffer.byteLength,p.n50.byteLength);
 }
 let bytes=0;const refs=[];
 for(const [key,encoded] of Object.entries(geo)){
