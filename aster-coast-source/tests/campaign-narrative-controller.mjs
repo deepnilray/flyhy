@@ -58,4 +58,11 @@ assert.equal(JSON.parse(memory.get(CAMPAIGN_KEY)).completed.length,5);
 a=await setup(receipts[5]);await a.click();assert.equal(a.scene.kind,'opening');a.end('continue');await flush();assert(a.running&&a.active&&a.store.owned);
 a.controller.observe({phase:'landed',testReceipt:'repair-1'});assert(a.store.owned,'lease released at receipt before arrival');assert.equal(a.controller.snapshot().pendingHandover.missionId,'repair-1');
 await flush();assert.equal(a.scene.kind,'arrival');assert(a.store.owned);assert(a.history.choose('d6-hall','come'));a.end('menu');await flush();assert(!a.store.owned);a=await setup();await a.click();assert.equal(a.scene.mission,'repair-1');assert.equal(a.history.get('d6-hall'),'come');a.end('continue');await flush();assert.equal(JSON.parse(memory.get(CAMPAIGN_KEY)).completed.length,6);assert.equal(a.controller.snapshot().pendingHandover,null);
-console.log('PASS actual controller handover Back/reload/pagehide/pageshow, lease, immutable Day 5 choice, distinct Next Day and opening scene, no duplicate receipt or flight launch');
+// A manual/old-client canonical overwrite can bypass Web Locks. The actual
+// storage event must close the stale choice-free modal immediately, release
+// its lease and reload exactly the external ledger without rewriting it.
+const seeded=JSON.parse(memory.get(CAMPAIGN_KEY));seeded.narrative.handover.status='pending';memory.set(CAMPAIGN_KEY,JSON.stringify(seeded));
+a=await setup();await a.click();assert.equal(a.scene.kind,'arrival');assert(a.store.owned);
+const external=JSON.parse(memory.get(CAMPAIGN_KEY));external.attempts+=1;const externalRaw=JSON.stringify(external);memory.set(CAMPAIGN_KEY,externalRaw);
+a.events.get('storage')({key:CAMPAIGN_KEY});await flush();assert.equal(a.scene,null,'stale modal remained after external overwrite');assert(!a.store.owned);assert.equal(memory.get(CAMPAIGN_KEY),externalRaw);assert.equal(a.store.state.attempts,external.attempts);assert.equal(a.controller.snapshot().pendingHandover.missionId,'repair-1');
+console.log('PASS actual controller handover Back/reload/pagehide/pageshow, lease, immutable Day 5 choice, distinct Next Day and opening scene, no duplicate receipt or flight launch; immediate external-write conflict closes owned modal');
