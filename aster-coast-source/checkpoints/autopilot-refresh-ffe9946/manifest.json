@@ -1,0 +1,585 @@
+{
+  "base": "ffe994635a7da4c4708d1972af272ddd9a4c1bd5",
+  "mode": "one-mission test, full native AC07, clear weather, approved Day1 cinematic unchanged",
+  "storage": "memory-only (including preferences), no production localStorage or Web Locks, no cross-tab production storage events",
+  "buildSeconds": 4.4,
+  "distFiles": 94,
+  "productionSharedFiles": 91,
+  "sourcePatch": "a4b85e22dabb6dc0e38673f352a593a23a1a27ba",
+  "nativeRoute": {
+    "status": "day-complete",
+    "time": 1413.15,
+    "sink": 1.8103375826605226,
+    "groundSpeed": 0.6125442042160902,
+    "receipt": "letters-1",
+    "landings": 1,
+    "crashes": 0,
+    "override": "PASS"
+  },
+  "files": [
+    {
+      "path": "aster-coast-autopilot-test/assets/BufferGeometryUtils-CfNAqoAS.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e85b17d4bd471a34d22ed2ec22f82d5e35db136c"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0ed505fc72513506c8d8fb90f8bfdf30075aa1f"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/ac07-runtime-DmxIYFRG.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afd8d5b35ee09b2af85d774efc71f8125c89ed33"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/CITATION_COCKPIT_NOTICE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f9449a03952e17a1aa7c7006a224cf5ee476757"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/CONCORDE_COCKPIT_NOTICE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "594bada13e01a394f0cc2701e10dae03693fb310"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/CONCORDE_SOURCE_AND_LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1ba0e39f6c3beabdebdfcd3a394673800eb704a"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/CitationX-cockpit-source-code.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cc0bd956271c8997c1da1b40d4f08ccd6a2f4f2"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/CitationX-cockpit-source-textures-a.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4edade113100ad861b62eda873ea4219181f954d"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/CitationX-cockpit-source-textures-b.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ede7e197b00a1c176901056d2e1277e13c5d4044"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/CitationX-source.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7a590a3e319962a3aee70624d9cf01677780844"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/Concorde-cockpit-source.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00a5c3a5b9fa1fb1909e1b52be826e80df39451c"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/Concorde-source.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef97a6af47a1f58cf329653bb871e83eca2de675"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/SOURCE_AND_LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36ec09cb2a0eddfdaf981d9052b080e05f691262"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/citationx-cockpit.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efb00c5ca8390a5a9518c758aee56ae186fbaf92"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/citationx-paf-webp.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15a27e85928d70ad3d9d6d17e807bc3a196e9cfe"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/citationx-paf.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ece2fdf2015b954b9a923d8841aad425c13a67aa"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/concorde-cockpit-webp.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a39f5b6d263e639ca75bc66c07a75186fc073533"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/concorde-cockpit.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0343a66e748e9cdbde4ec94062f09bb9d06457f2"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/concorde-webp.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce2351c40f0cae2dcb1096fb2db8eb14f320eda4"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/aircraft/concorde.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d54aa9584a9d4c0cb73443261ac2ce75db11d624"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/coast-global-guarded-fHL--3ha.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d03f95ce637592c15eb652875f17938bf002b457"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/coast-local-5m-gjpn93UH.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d813f48366165be722726900ebe3f00bbf505235"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/flyhy-assets-Da0gj-Jp.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fee4fe88a2542dd36ac27203291163394021648b"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/fonts/Tektur-OFL.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3509ad01d1d0e39d386d35a774093162363f0cae"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/fonts/Tektur-variable.woff",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33d44ac323e71b5b8ccd5f436fe13ce85cc202f4"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/index-CelOmi56.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0237a53ebe1bdf2475bc2abfdd381689675731d1"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/index-DRDbFzeg.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cf93d1a444ae5248c63ee4100243c139b287ffb"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/instruments-DT6ZG-Cl.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abe03068748fd990cccfa4cd09eb56e5816063e7"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/leknes-sentinel2-10m-BUjl3FvE.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5268af4d90de5d23443f86a4c7d0613d31bec5b"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/moor-photo-CDcwjBpG.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21bae44da26304ae0cf66f3c8f20cad75c95852e"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/reine-coast-distance-10m-QAxiEXg9.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fda76403716f860264eb7044709235432103643f"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/reine-sentinel2-relief-CezGwCpy.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1df11eacd5a08265d6092c5f5756f19a0b3caba0"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/render-terrain-binding-CHfv6bQr.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbdcb3ade2ba26cd4ff91f2ee5a839b663196e0a"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/rock-relief-C-vxZVyE.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a930a6ae7f4e7d928eacd5bf337682f321bfe19"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/scenery/CABIN_PLACEMENT_QA.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b17b639d77bde5e4663ceeb25989d8e83ff79fb5"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/scenery/CONVERSION_MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a36ab12538d8060bdb34ff6efab7574dc4147d0"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/scenery/RENDER_MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aaa5576e0b721cc5b5914822c52e75caa92b260d"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/scenery/SOURCE_MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "115b78558852f83704c28b8b530ff1770bc3ae68"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/scenery/red-cottage-webp.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48353df641792d34f5415a313575eefd41da0ebe"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/scenery/red-cottage.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7db517d31dc921a43810b6e27c96baa26e9ac53a"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/scenery/silver-birch-webp.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12c0f367594d1dcb4951611e3f9f6e1c87ad8a38"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/scenery/silver-birch.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec6fc6a03367dddc7e215ff8127b234d56d3c689"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/scenery/wooden-jetty-webp.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a2b48177a9a7605c3eb2436267800462c0e145c"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/scenery/wooden-jetty.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "361a8c9a55e2aebb6103eb8889903e4ecfbe546f"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/scenery/young-spruce-webp.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9419744be8cc7fc25b72a51dd1621560e9170ab3"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/scenery/young-spruce.glb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97018076efb634b9159f7046e25f60b9512cb61b"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/terrain-photo-materials-yF18Unj5.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "413e63c78b411091066d365c90b7b9cffecb2500"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/terrain-stream-uX3na18N.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c368ee3cdb5ff1dc234a0f265b31d703a048fc87"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/three.module.min-jUVdebAi.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "005ad802e6f1c5ea4c5be4933e32199736c689ee"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/turf-photo-uoFGJu9Q.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ffcb439c43d249fef32fab8ce3cb13545004a3e"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/visual-DMc7bsSy.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5688706c0bcc4474b18f432f26fb0367f6bde20"
+    },
+    {
+      "path": "aster-coast-autopilot-test/assets/world-frame-DKuUpC38.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e61906a6fbf52374d667f6337afd762d67b1c9c2"
+    },
+    {
+      "path": "aster-coast-autopilot-test/cinematics/REUNION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58da953a21926ffef8ce9be5502f5243b0f97a63"
+    },
+    {
+      "path": "aster-coast-autopilot-test/cinematics/day1-aa44d865.mp4",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79f87743b68cff47fe83913b4210c360500cab66"
+    },
+    {
+      "path": "aster-coast-autopilot-test/cinematics/reunion-holistic-2dd1f477.mp4",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4f50bcb184303b581228578ebc9a5999c7ae416"
+    },
+    {
+      "path": "aster-coast-autopilot-test/cinematics/reunion-holistic-2dd1f477.vtt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49100cb20e6b8fc52a731f2edf9b070ef5066e59"
+    },
+    {
+      "path": "aster-coast-autopilot-test/cinematics/reunion-licenses/LICENSE-CC0.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bd10747cbda82f57fc8838a06c1013025c70cdc"
+    },
+    {
+      "path": "aster-coast-autopilot-test/cinematics/reunion-licenses/LICENSE-CONVERSION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5c3b1ccca7bbe958d17644bde2ec1fc6f14c19d"
+    },
+    {
+      "path": "aster-coast-autopilot-test/cinematics/reunion-licenses/LICENSE-ROCKETBOX.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13"
+    },
+    {
+      "path": "aster-coast-autopilot-test/cinematics/reunion-licenses/MESHOPT_LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5c3b1ccca7bbe958d17644bde2ec1fc6f14c19d"
+    },
+    {
+      "path": "aster-coast-autopilot-test/cinematics/reunion-licenses/REUNION-HOLISTIC-PROVENANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d0bfe208c1fb60d9b83c7486d8501c881299766"
+    },
+    {
+      "path": "aster-coast-autopilot-test/cinematics/reunion-licenses/THREE-LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ada2a5f982916b0ba4b7a0aa7de347587e745d7"
+    },
+    {
+      "path": "aster-coast-autopilot-test/data/FULL_TERRAIN_PROVENANCE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8a07b5dcbda31caa8535c33a3aa9ca7e2bf5d55"
+    },
+    {
+      "path": "aster-coast-autopilot-test/data/full-terrain-errors.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "157ab98d750a1d8d2e3c48cbd8f1880cacdb17ce"
+    },
+    {
+      "path": "aster-coast-autopilot-test/data/full-terrain-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ddfc35bb368ef5b4b751bd99c0d999298a62ec1"
+    },
+    {
+      "path": "aster-coast-autopilot-test/data/ridge-residual-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f59ec64ea9fcb5595350955a0fb0047633f087a8"
+    },
+    {
+      "path": "aster-coast-autopilot-test/data/ridge-residual.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fea8f59012714ba7cfe0e28c03c1775f500c66d"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/Corresponding-Source.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60c5597f2e6e21e1cac1a269f767042de760b41c"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/NOTICE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7f0fca9977f2a9d9283f2f9ae7a30de23ca1e50"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/licenses/JSBSim-LGPL2.1.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3394995abc5463238286bc53ce7608839b5d0ba7"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/licenses/PROJ4-MIT.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1d91072a7c370d9605b18f8a1a62e841e2842e5"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/licenses/SDK-MIT.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7aa618f523e3d80c7f831af5103f626aa0dbb26"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/original-ac07/aircraft/ac07/ac07.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1825e9448e5ab50e6615fcbbfdec833eb3503d70"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/original-ac07/engine/ac07_engine.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69bd8d98f950961f58867c486ab8998aea54eaec"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/original-ac07/engine/ac07_prop.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a28bbf1a6394336c6cd130850953bb6199ac37d4"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/original-ac07/licenses/FlightCraft-LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f433b1a53f5b830a205fd2df78e2b34974656c7b"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/original-ac07/licenses/FlightCraft-NOTICE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c1562e796342506db1f21550059595f0f2d890a"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/original-ac07/licenses/Gokyuzu-LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/original-ac07/licenses/Gokyuzu-NOTICE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "191aa46cae1817360ada6e700dc6bbd68a72d075"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/original-ac07/licenses/PROVENANCE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9651c0b744205ddb1a4bd7fae4ff85e535f134b5"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/proj4.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "787a004ea0ed4a5a25d5a17d2470b4a2095b0ff5"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/sdk/index.d.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "affa97422efd59a7be12774c3ae28d31224efd11"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/sdk/index.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9427a85da1da49f9ca7eea84471d0350cc7580a8"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/sdk/index.js.map",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60de8bd201e8b2feec23c799eaed25a688eb8453"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/sdk/wasm/jsbsim_wasm.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc103f176018120fb9a1fc56a337040543aafd2c"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/sdk/wasm/jsbsim_wasm.wasm",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d33d2b0828f502007e4d3504397bc43b92a7c6b8"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/sdk/wasm.d.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1370a883d32492cd6a258de6a37e1f55ef8d2b20"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/sdk/wasm.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08b844ce52e698b5cdec962c8bc575d6e87fcf95"
+    },
+    {
+      "path": "aster-coast-autopilot-test/fdm/sdk/wasm.js.map",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ecec6fb736e9d5b30907d5b1cc7937816a69cfb"
+    },
+    {
+      "path": "aster-coast-autopilot-test/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a032c8bf1048195058f06c8ef9a13db7a702d607"
+    },
+    {
+      "path": "aster-coast-autopilot-test/loading-cinema-bridge.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0919002c096796b57be9bcb0ea35a1c6102b79a1"
+    },
+    {
+      "path": "aster-coast-autopilot-test/loading-relief-v38.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7aa334aeca957328310e3e137796d919dc8bc98"
+    },
+    {
+      "path": "aster-coast-autopilot-test/loading-v38.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d71a9f16fc74438a1b5ccb7a7630b12d6592b7a"
+    },
+    {
+      "path": "aster-coast-autopilot-test/lofoten10m.fdtpack",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac153b5932429e6342f20535a861f0829e7ff30e"
+    }
+  ]
+}

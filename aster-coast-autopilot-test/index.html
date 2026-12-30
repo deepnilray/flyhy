@@ -6,12 +6,12 @@
 <title>Aster Coast</title>
 <link rel="stylesheet" href="./loading-v38.css">
 <script defer src="./loading-cinema-bridge.js"></script>
-  <script type="module" crossorigin src="./assets/index-CNP_oFwY.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/instruments-YO2RFo2U.js">
-  <link rel="modulepreload" crossorigin href="./assets/render-terrain-binding-ANuvTvuB.js">
-  <link rel="modulepreload" crossorigin href="./assets/world-frame-B7WSkxxu.js">
-  <link rel="modulepreload" crossorigin href="./assets/three.module.min-BFWYPU13.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Dvx6FbfB.css">
+  <script type="module" crossorigin src="./assets/index-CelOmi56.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/instruments-DT6ZG-Cl.js">
+  <link rel="modulepreload" crossorigin href="./assets/render-terrain-binding-CHfv6bQr.js">
+  <link rel="modulepreload" crossorigin href="./assets/world-frame-DKuUpC38.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module.min-jUVdebAi.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DRDbFzeg.css">
 </head>
 <body>
 <canvas id="scene" aria-label="First person real-terrain cockpit"></canvas>
@@ -27,6 +27,7 @@
 <div id="warning" class="warning" role="status" hidden></div>
 <div id="pilot-cue" class="pilot-cue" hidden></div>
 <input type="checkbox" id="cockpit-controls-visible" class="control-toggle" aria-label="Show touch flight controls"><label for="cockpit-controls-visible" class="control-visibility" aria-hidden="true"></label>
+<div class="keyboard-power-status" aria-label="Throttle power"><small>POWER</small><output id="keyboard-power" aria-live="off">0%</output></div>
 <section class="input-bank left" aria-label="Primary flight controls">
  <div class="stick" data-joystick aria-label="Pitch and bank stick. Pull back to raise the nose. Push forward to lower it. Keyboard W S A D or arrow keys." role="group"><i></i></div>
  <div class="digital-flight" aria-label="Alternative keyboard controls">
@@ -67,7 +68,8 @@
    <label>Stick response<select id="stick-response"><option value="precise">Fine control</option><option selected value="linear">Linear</option><option value="quick">Quick</option></select></label>
    <label>Center dead zone<select id="stick-dead"><option value="0.05">5%</option><option selected value="0.1">10%</option><option value="0.15">15%</option><option value="0.2">20%</option></select></label>
   </div>
-  <p>Touch: main flight stick on the left; separate right throttle and rudder. Controller left stick: pitch and bank. Controller triggers: power. Bumpers: rudder. Bottom face button: brake.</p>
+  <p>Touch: main flight stick on the left; separate right throttle and rudder. Controller left stick: pitch and bank. Triggers: power. Bumpers: rudder. Bottom face button (A/Cross): brake. Right face (B/Circle): gear. Left face (X/Square): flaps. D-pad up/down: trim. Release all controller inputs to neutral before resuming from pause or reconnecting.</p>
+  <p>Keyboard: W / ↑ nose down; S / ↓ nose up; A / ← bank left; D / → bank right; Q / E rudder left/right; Shift / + power up; Ctrl / − power down; Space / B brake; F flaps; G gear (where available); [ / ] trim down/up.</p>
  </details>
  <button id="start" disabled>TAKE FLIGHT</button>
  <button id="fullscreen" type="button" hidden>FULLSCREEN</button>
