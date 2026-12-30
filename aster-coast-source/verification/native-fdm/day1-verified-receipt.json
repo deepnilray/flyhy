@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "day": 1,
+  "leg": 0,
+  "status": "day-complete",
+  "attempts": 1,
+  "attemptsThisLeg": 1,
+  "retries": 0,
+  "completed": [
+    {
+      "id": "letters-1",
+      "day": 1,
+      "leg": 0,
+      "from": "airport",
+      "to": "leknes",
+      "aircraft": "prop",
+      "time": 1596.9,
+      "distance": 64887.4,
+      "airborneTime": 1550,
+      "sinkRate": 1.79,
+      "mapScale": 1,
+      "optionalWaypoints": []
+    }
+  ],
+  "attempt": null,
+  "reason": "",
+  "resumeNotice": ""
+}

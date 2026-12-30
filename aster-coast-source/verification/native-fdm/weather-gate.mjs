@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';
+import {f,w,dep,createRuntime as createPatched} from './native-harness.mjs';
+import {createRuntime} from './ac07-runtime-baseline.qa.mjs';
+const fields=['x','y','z','ias','groundSpeed','beta','fdmYawRate','fdmRollRate','vertical','pitch'];
+async function run(runtime,weather,explicit=false){let s=f.spawn({aircraft:'prop',mode:'full',departure:'airport'});Object.assign(s,{x:0,z:2500,y:350,heading:0,phase:'airborne',physicsMode:'full',approachStart:true});let n=await runtime(s,w,dep);let trail=[];for(let i=0;i<120;i++){let cmd={pitch:.07,roll:0,rudder:0,flaps:0,throttleSet:.55,brake:0,weather};if(explicit){let t=s.time;cmd.wind={x:4+.8*Math.sin(.37*t+s.x*.0009),y:-.1+.2*Math.sin(.71*t+s.z*.0013),z:-2+.56*Math.sin(.53*t+s.z*.0006)};}n.step(s,cmd,1/60);trail.push(Object.fromEntries(fields.map(k=>[k,s[k]])));}n.dispose();return trail;}
+const clear=await run(createRuntime,'clear'),snow=await run(createRuntime,'snow'),newClear=await run(createPatched,'clear'),newSnow=await run(createPatched,'snow'),explicit=await run(createRuntime,'snow',true),maritime=await run(createRuntime,'maritime'),newMaritime=await run(createPatched,'maritime');
+assert.deepEqual(snow,clear);assert.deepEqual(newClear,clear);assert.deepEqual(newMaritime,maritime);const maxDiff=Math.max(...newSnow.flatMap((frame,i)=>fields.map(k=>Math.abs(frame[k]-explicit[i][k]))));assert(maxDiff<1e-10);assert.notDeepEqual(newSnow,clear);
+console.log(JSON.stringify({native:true,frames:120,untouchedSnowEqualsClear:true,patchedClearBitIdentical:true,patchedMaritimeBitIdentical:true,patchedSnowEqualsExplicitWind:true,maxDiff,clear:clear.at(-1),snow:newSnow.at(-1)},null,2));
