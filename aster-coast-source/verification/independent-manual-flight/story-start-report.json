@@ -1,0 +1,257 @@
+{
+  "tests": [
+    {
+      "name": "fresh isolated Day1 menu native Full manual and aid off",
+      "snapshot": {
+        "tick": 0,
+        "phase": "parked",
+        "fdm": "ac07-jsbsim",
+        "mode": "full",
+        "profile": "manual-fg",
+        "manualRunwayAid": false,
+        "assistActive": false,
+        "paused": true,
+        "running": false,
+        "frozen": true,
+        "frames": 0,
+        "callbacks": 0,
+        "mission": "letters-1",
+        "campaign": {
+          "version": 1,
+          "day": 1,
+          "leg": 0,
+          "status": "ready",
+          "attempts": 0,
+          "attemptsThisLeg": 0,
+          "retries": 0,
+          "completed": [],
+          "attempt": null,
+          "reason": "",
+          "resumeNotice": ""
+        },
+        "storyScene": {
+          "phase": "idle",
+          "mission": null,
+          "index": 0,
+          "choice": null,
+          "still": null,
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": true
+          },
+          "filmPending": null,
+          "history": {
+            "version": 1,
+            "choices": {},
+            "films": {},
+            "epilogue": "unseen"
+          }
+        },
+        "openingFilm": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "throttle": 0,
+        "controlPitch": 0,
+        "controlRoll": 0,
+        "controlRudder": 0,
+        "hover": false,
+        "x": -8.79509798323852e-11,
+        "z": 462.50000000068127,
+        "y": 10.02294593678713,
+        "near": 1.152170936783266,
+        "heading": 6.788971699742617e-8,
+        "pitch": 0.19024088846738182,
+        "roll": -1.766595126197601e-17,
+        "fdmPitchRate": 0,
+        "fdmYawRate": 0,
+        "ias": 0,
+        "time": 0,
+        "warning": "",
+        "brake": false,
+        "flap": 0,
+        "trim": 0,
+        "keyboardPower": "0%",
+        "power": "0%",
+        "pose": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.2800000103176057,
+            11.440018761974866,
+            462.6506804651942
+          ]
+        }
+      },
+      "storage": {
+        "access": [],
+        "sentinels": [
+          "PRODUCTION_SENTINEL_flyhy-island-link-campaign-v2-scale100",
+          "PRODUCTION_SENTINEL_flyhy-island-link-campaign-v2-scale060",
+          "PRODUCTION_SENTINEL_lofoten-pilot-journal-v2-scale100",
+          "PRODUCTION_SENTINEL_lofoten-pilot-journal-v2-scale060",
+          "PRODUCTION_SENTINEL_aster-coast-last-light-dialogue-v1"
+        ]
+      }
+    },
+    {
+      "name": "actual native Day1 film and flight",
+      "snapshot": {
+        "tick": 10,
+        "phase": "parked",
+        "fdm": "ac07-jsbsim",
+        "mode": "full",
+        "profile": "manual-fg",
+        "manualRunwayAid": false,
+        "assistActive": false,
+        "paused": false,
+        "running": true,
+        "frozen": false,
+        "frames": 4,
+        "callbacks": 5,
+        "mission": "letters-1",
+        "campaign": {
+          "version": 1,
+          "day": 1,
+          "leg": 0,
+          "status": "active",
+          "attempts": 1,
+          "attemptsThisLeg": 1,
+          "retries": 0,
+          "completed": [],
+          "attempt": {
+            "missionId": "letters-1",
+            "aircraft": "prop",
+            "initialized": true,
+            "departed": false,
+            "visited": [],
+            "last": {
+              "x": 0.003862347533669208,
+              "y": 9.938897169864179,
+              "z": 462.4715275081178,
+              "speed": 0.3547489499807574,
+              "time": 0.16666666666666666,
+              "dist": 0.029611346936683262,
+              "phase": "parked",
+              "landings": 0,
+              "crashes": 0
+            },
+            "startTime": 0,
+            "distance": 0,
+            "airborneTime": 0,
+            "touchdown": null,
+            "brakingSeen": false,
+            "baselineLandings": 0,
+            "baselineCrashes": 0
+          },
+          "reason": "",
+          "resumeNotice": ""
+        },
+        "storyScene": {
+          "phase": "idle",
+          "mission": null,
+          "index": 0,
+          "choice": null,
+          "still": null,
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": true
+          },
+          "filmPending": null,
+          "history": {
+            "version": 1,
+            "choices": {
+              "d1-father": "ask"
+            },
+            "films": {},
+            "epilogue": "unseen"
+          }
+        },
+        "openingFilm": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "throttle": 0,
+        "controlPitch": 0,
+        "controlRoll": 0,
+        "controlRudder": 0,
+        "hover": true,
+        "x": 0.003862347533669208,
+        "z": 462.4715275081178,
+        "y": 9.938897169864179,
+        "near": 1.0682836088931502,
+        "heading": -0.0001984922150946939,
+        "pitch": 0.19104472980470222,
+        "roll": -0.001175534743566316,
+        "fdmPitchRate": -0.03906107052775669,
+        "fdmYawRate": 0.004962760488895973,
+        "ias": 16.663875164634018,
+        "time": 0.16666666666666666,
+        "warning": "",
+        "brake": false,
+        "flap": 0,
+        "trim": 0,
+        "keyboardPower": "0%",
+        "power": "0%",
+        "pose": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.2769065849295002,
+            11.375909430397925,
+            462.6342382278467
+          ]
+        }
+      },
+      "storage": {
+        "access": [],
+        "sentinels": [
+          "PRODUCTION_SENTINEL_flyhy-island-link-campaign-v2-scale100",
+          "PRODUCTION_SENTINEL_flyhy-island-link-campaign-v2-scale060",
+          "PRODUCTION_SENTINEL_lofoten-pilot-journal-v2-scale100",
+          "PRODUCTION_SENTINEL_lofoten-pilot-journal-v2-scale060",
+          "PRODUCTION_SENTINEL_aster-coast-last-light-dialogue-v1"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "flightSamples": [],
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(Math.abs(held[axis])<1)\n\n    at /workspace/scratch/6f44971decdf/work/review-gate/manual-flight-real.cjs:25:372"
+}
