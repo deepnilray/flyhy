@@ -1,0 +1,355 @@
+{
+  "tier": "low",
+  "mode": "both",
+  "rep": 0,
+  "prune": "on",
+  "sparse": "on",
+  "errors": [],
+  "frames": [
+    {
+      "fixture": "helle-close-day",
+      "pose": {
+        "x": -0.3449045005068667,
+        "z": 0.8384067713753536,
+        "y": 124,
+        "east": 486288,
+        "north": 7569949,
+        "heading": -0.9,
+        "pitch": -0.12,
+        "light": "day"
+      },
+      "first": {
+        "ms": 648.1000000000931,
+        "backing": {
+          "attributes": 479,
+          "originalBytes": 28809596,
+          "packedBytes": 6823200,
+          "savedBytes": 21986396,
+          "expandedBytes": 0,
+          "peakExpandedBytes": 85040,
+          "expansions": 7,
+          "firstUploads": 7,
+          "failOpen": 0,
+          "decodeMs": 0.8000000002793968,
+          "maxDecodeMs": 0.5,
+          "packMs": 42.89999999944121
+        }
+      },
+      "initialUpload": {
+        "data": {
+          "34962": {
+            "calls": 228,
+            "bytes": 1651789
+          },
+          "34963": {
+            "calls": 68,
+            "bytes": 342138
+          }
+        },
+        "subData": {
+          "34962": {
+            "calls": 30,
+            "bytes": 390754
+          },
+          "34963": {
+            "calls": 2,
+            "bytes": 43392
+          }
+        }
+      },
+      "steady": {
+        "n": 8,
+        "p50": 8.899999999906868,
+        "p95": 11.099999999627471,
+        "max": 22.59999999962747
+      },
+      "backing": {
+        "attributes": 479,
+        "originalBytes": 28809596,
+        "packedBytes": 6823200,
+        "savedBytes": 21986396,
+        "expandedBytes": 0,
+        "peakExpandedBytes": 85040,
+        "expansions": 7,
+        "firstUploads": 7,
+        "failOpen": 0,
+        "decodeMs": 0.8000000002793968,
+        "maxDecodeMs": 0.5,
+        "packMs": 42.89999999944121
+      },
+      "steadyUploads": {
+        "data": {},
+        "subData": {}
+      },
+      "selfExact": false
+    }
+  ],
+  "captures": [
+    {
+      "camera": {
+        "matrix": [
+          0.5360088206078264,
+          -0.009189919486609244,
+          -0.8441623597451124,
+          0,
+          -0.27244579915110406,
+          0.944554717522134,
+          -0.1832748540624103,
+          0,
+          0.7990418204046164,
+          0.328225427087103,
+          0.503785905179934,
+          0,
+          10.891866775821164,
+          128.99166416030354,
+          7.585128952866919,
+          1
+        ],
+        "projection": [
+          1.2266791004732116,
+          0,
+          0,
+          0,
+          0,
+          2.654659386665104,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "pose": [
+        -0.3449045005068667,
+        124,
+        0.8384067713753536,
+        -0.9,
+        -0.12
+      ],
+      "detail": "low",
+      "light": "day",
+      "scenery": {
+        "visible": 24,
+        "triangles": 42004,
+        "backing": {
+          "attributes": 479,
+          "originalBytes": 28809596,
+          "packedBytes": 6823200,
+          "savedBytes": 21986396,
+          "expandedBytes": 0,
+          "peakExpandedBytes": 85040,
+          "expansions": 7,
+          "firstUploads": 7,
+          "failOpen": 0,
+          "decodeMs": 0.8000000002793968,
+          "maxDecodeMs": 0.5,
+          "packMs": 42.89999999944121
+        }
+      },
+      "render": {
+        "calls": 206,
+        "triangles": 265491
+      },
+      "memory": {
+        "geometries": 245,
+        "textures": 89
+      },
+      "terrain": {
+        "built": 17,
+        "morphed": 10,
+        "tiles": 16,
+        "pending": 0,
+        "job": false,
+        "morphs": 0
+      },
+      "size": [
+        607,
+        280
+      ],
+      "label": "helle-close-day",
+      "sha": "4fea4838d1bfb32ae8f14df546731d0fb96b56e32e8537d6598485f5e9334cf1"
+    },
+    {
+      "camera": {
+        "matrix": [
+          0.5360088206078264,
+          -0.009189919486609244,
+          -0.8441623597451124,
+          0,
+          -0.27244579915110406,
+          0.944554717522134,
+          -0.1832748540624103,
+          0,
+          0.7990418204046164,
+          0.328225427087103,
+          0.503785905179934,
+          0,
+          10.891866775821164,
+          128.99166416030354,
+          7.585128952866919,
+          1
+        ],
+        "projection": [
+          1.2266791004732116,
+          0,
+          0,
+          0,
+          0,
+          2.654659386665104,
+          0,
+          0,
+          0,
+          0,
+          -1.0000129231604264,
+          -1,
+          0,
+          0,
+          -0.8400054277273792,
+          0
+        ]
+      },
+      "pose": [
+        -0.3449045005068667,
+        124,
+        0.8384067713753536,
+        -0.9,
+        -0.12
+      ],
+      "detail": "low",
+      "light": "day",
+      "scenery": {
+        "visible": 24,
+        "triangles": 42004,
+        "backing": {
+          "attributes": 479,
+          "originalBytes": 28809596,
+          "packedBytes": 6823200,
+          "savedBytes": 21986396,
+          "expandedBytes": 0,
+          "peakExpandedBytes": 85040,
+          "expansions": 7,
+          "firstUploads": 7,
+          "failOpen": 0,
+          "decodeMs": 0.8000000002793968,
+          "maxDecodeMs": 0.5,
+          "packMs": 42.89999999944121
+        }
+      },
+      "render": {
+        "calls": 206,
+        "triangles": 265491
+      },
+      "memory": {
+        "geometries": 245,
+        "textures": 89
+      },
+      "terrain": {
+        "built": 17,
+        "morphed": 10,
+        "tiles": 16,
+        "pending": 0,
+        "job": false,
+        "morphs": 0
+      },
+      "size": [
+        607,
+        280
+      ],
+      "label": "helle-close-day-repeat",
+      "sha": "8dd75467945a37f76016726f2a52c5ca79de776ce9846518cb1a794a99fc6989"
+    }
+  ],
+  "context": null,
+  "menu": {
+    "label": "menu",
+    "heap": {
+      "usedSize": 77221404,
+      "totalSize": 79536128,
+      "embedderHeapUsedSize": 2717448,
+      "backingStorageSize": 244224498
+    },
+    "pss": {
+      "rows": [
+        {
+          "id": 126,
+          "type": "browser",
+          "pssKiB": 49611,
+          "rssKiB": 94124,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 164,
+          "type": "renderer",
+          "pssKiB": 494650,
+          "rssKiB": 537312,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 151,
+          "type": "GPU",
+          "pssKiB": 277647,
+          "rssKiB": 314704,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 153,
+          "type": "network.mojom.NetworkService",
+          "pssKiB": 26378,
+          "rssKiB": 62656,
+          "swapPssKiB": 0
+        }
+      ],
+      "allReadable": true,
+      "totalPssKiB": 848286
+    }
+  },
+  "settled": {
+    "label": "settled",
+    "heap": {
+      "usedSize": 79388496,
+      "totalSize": 80584704,
+      "embedderHeapUsedSize": 2517920,
+      "backingStorageSize": 249339536
+    },
+    "pss": {
+      "rows": [
+        {
+          "id": 126,
+          "type": "browser",
+          "pssKiB": 50069,
+          "rssKiB": 94592,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 164,
+          "type": "renderer",
+          "pssKiB": 507230,
+          "rssKiB": 551044,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 151,
+          "type": "GPU",
+          "pssKiB": 358345,
+          "rssKiB": 396548,
+          "swapPssKiB": 0
+        },
+        {
+          "id": 153,
+          "type": "network.mojom.NetworkService",
+          "pssKiB": 26378,
+          "rssKiB": 62656,
+          "swapPssKiB": 0
+        }
+      ],
+      "allReadable": true,
+      "totalPssKiB": 942022
+    }
+  },
+  "error": "page.evaluate: Error: webglcontextrestored timeout\n    at http://127.0.0.1:4187/assets/index-DDg8lhJA.js:4166:5640\n    at one (/workspace/scratch/6f44971decdf/work/geo-ab-repo/aster-coast-source/qa/geo-memory-browser.cjs:36:132)\n    at async /workspace/scratch/6f44971decdf/work/geo-ab-repo/aster-coast-source/qa/geo-memory-browser.cjs:41:244"
+}
