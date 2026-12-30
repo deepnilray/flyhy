@@ -1426,8 +1426,8 @@
   },
   {
     "path": "tests/chart-orientation.mjs",
-    "bytes": 3009,
-    "sha256": "cceea03b65b7f3d59d6a2cb80f27b5dc646f4f2328ac2dda6c934ad4f7d8481b"
+    "bytes": 3899,
+    "sha256": "4d7acbea10027b508f06e5405d7002c1997f078810825486aef225d9d05cfbde"
   },
   {
     "path": "tests/core-contracts.mjs",
