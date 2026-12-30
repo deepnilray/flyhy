@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {flightSoundFrame,createFlightSoundState} from '../source-v19/flight-audio.js';
+const run=patch=>flightSoundFrame(createFlightSoundState(),{aircraft:'prop',cam:'cockpit',phase:'airborne',rpm:2400,throttle:.8,speed:65,...patch},{active:true});
+assert.equal(run().propHz,80);assert.equal(run().cabinHz,40);
+assert.equal(run({rpm:0}).propGain,0);
+assert(run({throttle:.12}).propGain<run().propGain);
+assert(run({flaps:1,beta:.16}).buffetGain>run().buffetGain);
+for(const key of ['brakeGain','rollGain'])assert.equal(run({phase:'taxi',brake:true,groundSpeed:0})[key],0);
+assert(run({aircraft:'jet',engineSpool:.9}).jetFanHz>run({aircraft:'jet',engineSpool:.3}).jetFanHz);
+console.log('PASS blade passage, engine load, wheel motion, slip, flap wash and engine spool');
