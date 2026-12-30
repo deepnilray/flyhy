@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import * as T from '.../source-v19/vendor/three.module.min.js';
+import * as T from '../source-v19/vendor/three.module.min.js';
 import {makeFlightRelease} from '../src/adapters/flight-release.js';
 import {bindRenderTerrain} from '../src/data/render-terrain-binding.js';
 import {makeN50Shore} from '../source-v19/shore-overlay.js';
 import {clipOutsideAirportGuard,planarArea} from '../source-v19/shore-airport-guard-clip.js';
 const read=n=>fs.readFile(new URL('../public/'+n,import.meta.url));const f=makeFlightRelease();await f.prepare({manifest:JSON.parse(await read('data/full-terrain-manifest.json')),pack:new Blob([await read('lofoten10m.fdtpack')]),baseURL:'file:///unused/'});bindRenderTerrain({rawHeight:f.rawHeight,mappedSurface:f.mappedSurface,detailResolution:f.detailResolution});
-const {terrainHeight,terrainColor}=await import('.../source-v19/world.js');
+const {terrainHeight,terrainColor}=await import('../source-v19/world.js');
 const mat=new T.MeshBasicMaterial({vertexColors:true});globalThis.location={search:'?shoreGuardClip=off'};const baseline=makeN50Shore(T,mat,{height:terrainHeight,color:terrainColor});globalThis.location.search='?shoreGuardClip=on';const candidate=makeN50Shore(T,mat,{height:terrainHeight,color:terrainColor});
 assert.equal(baseline.children.length,candidate.children.length);
 const bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength),vertex=(p,id)=>({x:p.getX(id),z:p.getZ(id)});
