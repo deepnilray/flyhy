@@ -1,0 +1,26 @@
+[
+  {
+    "viewport": "1440x900",
+    "oldPixelsSHA256": "a8f21c4004178ac5d8d8d163635a20c654ba08bbe4e29b11a871365c62c4b294",
+    "newPixelsSHA256": "a8f21c4004178ac5d8d8d163635a20c654ba08bbe4e29b11a871365c62c4b294",
+    "pixelIdentical": true
+  },
+  {
+    "viewport": "844x390",
+    "oldPixelsSHA256": "68b3ecb67333b126eba189ff2b39b2d37c64e1140fc26dd0f0ecc6f93b5d5228",
+    "newPixelsSHA256": "68b3ecb67333b126eba189ff2b39b2d37c64e1140fc26dd0f0ecc6f93b5d5228",
+    "pixelIdentical": true
+  },
+  {
+    "viewport": "390x844",
+    "oldPixelsSHA256": "79755465250b3d1ad890bc49126c1e6dc55a73fb98a0334653d71160faef310c",
+    "newPixelsSHA256": "79755465250b3d1ad890bc49126c1e6dc55a73fb98a0334653d71160faef310c",
+    "pixelIdentical": true
+  },
+  {
+    "noControlTextOverflow": true,
+    "fontPayloadBytes": 53388,
+    "noB612FontFetchDuringLoading": true,
+    "notes": "Chromium CSS-only fixture; exact loaded Tektur original; game renderer omitted; actual menu DOM and Day1 data"
+  }
+]

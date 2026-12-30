@@ -43,18 +43,7 @@
         "status": "loaded"
       }
     ],
-    "digitWidths": [
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9
-    ],
+    "digitWidths": [],
     "menuFont": "system-ui, sans-serif",
     "titleFont": "Tektur, Arial, sans-serif",
     "digitsFont": "ui-monospace, monospace"
@@ -105,39 +94,23 @@
       {
         "family": "B612",
         "weight": "400",
-        "status": "loaded"
+        "status": "unloaded"
       },
       {
         "family": "B612",
         "weight": "700",
-        "status": "loaded"
-      },
-      {
-        "family": "B612 Mono",
-        "weight": "400",
         "status": "unloaded"
       },
       {
         "family": "B612 Mono",
         "weight": "700",
-        "status": "loaded"
+        "status": "unloaded"
       }
     ],
-    "digitWidths": [
-      12,
-      12,
-      12,
-      12,
-      12,
-      12,
-      12,
-      12,
-      12,
-      12
-    ],
-    "menuFont": "B612, system-ui, sans-serif",
-    "titleFont": "B612, system-ui, sans-serif",
-    "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
+    "digitWidths": [],
+    "menuFont": "system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
+    "digitsFont": "ui-monospace, monospace"
   },
   {
     "w": 1440,
@@ -254,11 +227,6 @@
       },
       {
         "family": "B612 Mono",
-        "weight": "400",
-        "status": "loaded"
-      },
-      {
-        "family": "B612 Mono",
         "weight": "700",
         "status": "loaded"
       }
@@ -276,7 +244,7 @@
       12
     ],
     "menuFont": "B612, system-ui, sans-serif",
-    "titleFont": "B612, system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
     "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
   },
   {
@@ -517,16 +485,11 @@
       {
         "family": "B612",
         "weight": "400",
-        "status": "loaded"
+        "status": "unloaded"
       },
       {
         "family": "B612",
         "weight": "700",
-        "status": "loaded"
-      },
-      {
-        "family": "B612 Mono",
-        "weight": "400",
         "status": "loaded"
       },
       {
@@ -548,7 +511,7 @@
       12
     ],
     "menuFont": "B612, system-ui, sans-serif",
-    "titleFont": "B612, system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
     "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
   },
   {
@@ -595,18 +558,7 @@
         "status": "loaded"
       }
     ],
-    "digitWidths": [
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9
-    ],
+    "digitWidths": [],
     "menuFont": "system-ui, sans-serif",
     "titleFont": "Tektur, Arial, sans-serif",
     "digitsFont": "ui-monospace, monospace"
@@ -657,39 +609,23 @@
       {
         "family": "B612",
         "weight": "400",
-        "status": "loaded"
+        "status": "unloaded"
       },
       {
         "family": "B612",
         "weight": "700",
-        "status": "loaded"
-      },
-      {
-        "family": "B612 Mono",
-        "weight": "400",
         "status": "unloaded"
       },
       {
         "family": "B612 Mono",
         "weight": "700",
-        "status": "loaded"
+        "status": "unloaded"
       }
     ],
-    "digitWidths": [
-      12,
-      12,
-      12,
-      12,
-      12,
-      12,
-      12,
-      12,
-      12,
-      12
-    ],
-    "menuFont": "B612, system-ui, sans-serif",
-    "titleFont": "B612, system-ui, sans-serif",
-    "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
+    "digitWidths": [],
+    "menuFont": "system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
+    "digitsFont": "ui-monospace, monospace"
   },
   {
     "w": 844,
@@ -806,11 +742,6 @@
       },
       {
         "family": "B612 Mono",
-        "weight": "400",
-        "status": "unloaded"
-      },
-      {
-        "family": "B612 Mono",
         "weight": "700",
         "status": "loaded"
       }
@@ -828,7 +759,7 @@
       12
     ],
     "menuFont": "B612, system-ui, sans-serif",
-    "titleFont": "B612, system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
     "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
   },
   {
@@ -1030,11 +961,6 @@
       },
       {
         "family": "B612 Mono",
-        "weight": "400",
-        "status": "unloaded"
-      },
-      {
-        "family": "B612 Mono",
         "weight": "700",
         "status": "loaded"
       }
@@ -1052,7 +978,7 @@
       12
     ],
     "menuFont": "B612, system-ui, sans-serif",
-    "titleFont": "B612, system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
     "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
   },
   {
@@ -1099,18 +1025,7 @@
         "status": "loaded"
       }
     ],
-    "digitWidths": [
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9,
-      9
-    ],
+    "digitWidths": [],
     "menuFont": "system-ui, sans-serif",
     "titleFont": "Tektur, Arial, sans-serif",
     "digitsFont": "ui-monospace, monospace"
@@ -1161,39 +1076,23 @@
       {
         "family": "B612",
         "weight": "400",
-        "status": "loaded"
+        "status": "unloaded"
       },
       {
         "family": "B612",
         "weight": "700",
-        "status": "loaded"
-      },
-      {
-        "family": "B612 Mono",
-        "weight": "400",
         "status": "unloaded"
       },
       {
         "family": "B612 Mono",
         "weight": "700",
-        "status": "loaded"
+        "status": "unloaded"
       }
     ],
-    "digitWidths": [
-      12,
-      12,
-      12,
-      12,
-      12,
-      12,
-      12,
-      12,
-      12,
-      12
-    ],
-    "menuFont": "B612, system-ui, sans-serif",
-    "titleFont": "B612, system-ui, sans-serif",
-    "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
+    "digitWidths": [],
+    "menuFont": "system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
+    "digitsFont": "ui-monospace, monospace"
   },
   {
     "w": 390,
@@ -1310,11 +1209,6 @@
       },
       {
         "family": "B612 Mono",
-        "weight": "400",
-        "status": "unloaded"
-      },
-      {
-        "family": "B612 Mono",
         "weight": "700",
         "status": "loaded"
       }
@@ -1332,7 +1226,7 @@
       12
     ],
     "menuFont": "B612, system-ui, sans-serif",
-    "titleFont": "B612, system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
     "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
   },
   {
@@ -1534,11 +1428,6 @@
       },
       {
         "family": "B612 Mono",
-        "weight": "400",
-        "status": "unloaded"
-      },
-      {
-        "family": "B612 Mono",
         "weight": "700",
         "status": "loaded"
       }
@@ -1556,7 +1445,7 @@
       12
     ],
     "menuFont": "B612, system-ui, sans-serif",
-    "titleFont": "B612, system-ui, sans-serif",
+    "titleFont": "Tektur, Arial, sans-serif",
     "digitsFont": "\"B612 Mono\", ui-monospace, monospace"
   }
 ]
