@@ -1,3 +1,4 @@
+import {installTraffic} from '../../source-v19/circuit-traffic.js';
 import {warmDepartureTerrain} from '../core/launch-readiness.js';
 import {prepareRendererInputs} from '../core/renderer-inputs.js';
 import {deviceQualityPolicy,createAdaptiveQuality,readLocalQualitySignals} from '../core/adaptive-render-quality.js';
@@ -30,6 +31,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  finally{releaseOsmSource();}
  const quality=auto?createAdaptiveQuality(deviceQualityPolicy({...signals,software:view.software})):null;
  let lastDrawTime=null;
+ const traffic=installTraffic(view.scene,terrain.airfields);
  const coast=installCoastalRenderContract(view,coastData,terrain);
  view.frame(state,0,true);
  if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
@@ -39,7 +41,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  return Object.freeze({
   name:'V19 editable Three.js renderer + V48 authoritative terrain binding',
   prepareAircraft:name=>view.ensureAircraft(name),
-  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
+  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();coast.updatePhoto?.(pose,view.detail);traffic.update(pose);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
    if(quality){if(dt<=0||document.hidden){quality.reset();lastDrawTime=null;}else{if(lastDrawTime!==null){const next=quality.observe(before-lastDrawTime,performance.now()-before);if(next)view.setQuality(next);}lastDrawTime=before;}}},
   warmDeparture:options=>warmDepartureTerrain({terrain:view.terrain,step:()=>view.warmTerrainIdle(.016),...options}),
   groundAnimated:!view.software,
@@ -51,6 +53,6 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
   obstacleTop:(x,z)=>view.coastalRoofHeight?.(x,z)??-Infinity,
   setEnvironment:environment=>view.applySettings({...view.settings,...environment}),
   resize,info:()=>({...view.info(),coastalRender:coast.info(),qualityPolicy:quality?.info()??{tier:view.detail,reason:'explicit quality'}}),
-  dispose(){window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);coast.dispose();view.cloudQuarter.dispose();view.renderer.dispose()}
+  dispose(){window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);traffic.dispose();coast.dispose();view.cloudQuarter.dispose();view.renderer.dispose()}
  });
 }

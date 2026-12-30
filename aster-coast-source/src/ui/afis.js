@@ -1,3 +1,4 @@
+import {trafficReport} from '../core/traffic.js';
 import {coastalWind} from '../core/coastal-weather.js';
 import {FRAME} from '../data/world-frame.js';
 import './afis.css';
@@ -45,17 +46,37 @@ export function createAFIS({flight,missionRoute,chartPanel=document.querySelecto
  const toggle=document.createElement('button');toggle.type='button';toggle.textContent='INFO';toggle.setAttribute('aria-label','Contact simulated aerodrome Information');toggle.setAttribute('aria-expanded','false');
  const panel=document.createElement('aside');panel.className='chart-body afis-panel';panel.hidden=true;panel.setAttribute('aria-label','Simulated aerodrome information');
  const title=document.createElement('strong'),pilot=document.createElement('p'),info=document.createElement('p'),request=document.createElement('button'),notice=document.createElement('small');
- title.textContent='AERODROME INFO';info.textContent='Request current information.';info.setAttribute('aria-live','polite');request.type='button';request.textContent='REQUEST';request.setAttribute('aria-label','Request updated aerodrome information');request.title='Requests are limited to one every five seconds';notice.textContent='SIMULATION · TRAFFIC NOT MODELED';
- panel.append(title,notice,request,pilot,info);chartPanel.insertBefore(toggle,mapToggle);chartPanel.append(panel);
+ title.textContent='AERODROME INFO';info.textContent='Request current information.';info.setAttribute('aria-live','polite');request.type='button';request.textContent='REQUEST';request.setAttribute('aria-label','Request updated aerodrome information');request.title='Requests are limited to one every five seconds';notice.textContent='SIMULATED RADIO';
+ const traffic=document.createElement('button'),reply=document.createElement('button');
+ traffic.type=reply.type='button';traffic.textContent='TRAFFIC';reply.textContent='REPORT IN SIGHT';reply.hidden=true;
+ let contact=null;
+ function acknowledge(){
+  if(!contact)return;
+  pilot.textContent='PILOT: '+contact.id+' in sight.';
+  info.textContent='COAST CONTROL: Aster Coast, roger. Report any change.';
+  reply.hidden=true;contact=null;
+ }
+ function advisory(){
+  if(!state)return;
+  // Use the nearest circuit even when the flight plan targets a distant airport.
+  const field=selectInformationAirport(state,flight.airfields,null);
+  if(!field)return;
+  const report=trafficReport(state,field);
+  title.textContent='COAST CONTROL';pilot.textContent='PILOT: Request local traffic.';
+  info.textContent=report.distance<11000?'CONTROL: '+report.text:'CONTROL: No simulated traffic within local coverage.';
+  contact=report.distance<11000?report.other:null;reply.hidden=!contact;
+ }
+ traffic.addEventListener('click',advisory);reply.addEventListener('click',acknowledge);
+ panel.append(title,notice,request,traffic,pilot,info,reply);chartPanel.insertBefore(toggle,mapToggle);chartPanel.append(panel);
  let state=null,environment=null,opened=false,last=-Infinity;
  function close(){opened=false;panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='INFO'}
  function transmit(){
   if(!state||performance.now()-last<5000)return;
   const r=informationReport(state,flight.airfields,missionRoute?.(),environment,flight.maritimeWeather?.bind(flight));
-  if(!r)return;last=performance.now();title.textContent=r.service;pilot.textContent='PILOT: '+r.pilot;info.textContent=r.response;
+  if(!r)return;contact=null;reply.hidden=true;last=performance.now();title.textContent=r.service;pilot.textContent='PILOT: '+r.pilot;info.textContent=r.response;
  }
  function clicked(){if(opened){close();return}if(mapToggle.getAttribute('aria-expanded')==='true')mapToggle.click();opened=true;panel.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.textContent='CLOSE';transmit()}
  function mapClicked(){if(mapToggle.getAttribute('aria-expanded')==='true')close()}
  toggle.addEventListener('click',clicked);request.addEventListener('click',transmit);mapToggle.addEventListener('click',mapClicked);
- return{update(next,ms,env){state=next;environment=env},reset(){close();state=null;environment=null;last=-Infinity;title.textContent='AERODROME INFO';pilot.textContent='';info.textContent='Request current information.'},dispose(){mapToggle.removeEventListener('click',mapClicked);toggle.remove();panel.remove()}};
+ return{update(next,ms,env){state=next;environment=env},reset(){close();contact=null;reply.hidden=true;state=null;environment=null;last=-Infinity;title.textContent='AERODROME INFO';pilot.textContent='';info.textContent='Request current information.'},dispose(){traffic.removeEventListener('click',advisory);reply.removeEventListener('click',acknowledge);mapToggle.removeEventListener('click',mapClicked);toggle.remove();panel.remove()}};
 }
