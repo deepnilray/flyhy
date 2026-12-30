@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1711,
-    "sha256": "cc39ad47d820391cb0fadbf163f6ff132bf3f7f399636f7340cbac6152055eff"
+    "bytes": 1747,
+    "sha256": "c4fa57d5514b10e6ad9673048e0613b4392f0bbe91d8695a692e3a96dd75b6f4"
   },
   {
     "path": "public/assets/README.md",
@@ -565,6 +565,11 @@
     "sha256": "4e93acbb1990fd54d287f43d386446c9487c257c0c94b66560a0707964196b7b"
   },
   {
+    "path": "source-v19/cockpit-camera-rig.js",
+    "bytes": 761,
+    "sha256": "aeb8679da86e15603e74c846db251213989202df1af7fc699d9a263e594972f5"
+  },
+  {
     "path": "source-v19/cockpit-view.js",
     "bytes": 2788,
     "sha256": "369119c1cd7f7eab3084ebd37837c43159adf5b3f83c453c04a0f4f7ebb8d2e0"
@@ -1036,8 +1041,8 @@
   },
   {
     "path": "source-v19/visual.js",
-    "bytes": 40575,
-    "sha256": "6f25a683854e855bc3a26b57988a712aa1fa3b0d1d50326d60de5b88aaface39"
+    "bytes": 40884,
+    "sha256": "6cb5a02a2d4edd11f92997a43ef42421f30d113c2a3a5e31ea5861845915ee40"
   },
   {
     "path": "source-v19/west-coast-distance-data.js",
@@ -1156,8 +1161,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 10068,
-    "sha256": "ba35fdd59c4e21f473e6e411b7516f8324aaa5b190259449ecf2c4e1fa33e577"
+    "bytes": 10097,
+    "sha256": "74be00e29ab802a61ca8b4e0d6ab89b31ed9a08333e9013a689dda0947fc9c56"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -1266,8 +1271,8 @@
   },
   {
     "path": "src/fdm/ac07-assist.js",
-    "bytes": 4147,
-    "sha256": "d72e3dba1558d1bb4f69db08895da3673aeb10b7217932df9751a657dc23437b"
+    "bytes": 4483,
+    "sha256": "ba99aa16b3d144ab3a99997b56b180de0590c03fe2b03a74808a5d4d6c767900"
   },
   {
     "path": "src/fdm/ac07-bridge.js",
@@ -1281,8 +1286,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 4600,
-    "sha256": "56f3db6203a02946e4630de574115fa7cd103b23fec0c0f6afe644c702fb527d"
+    "bytes": 4877,
+    "sha256": "417dc597082f019aa88dcafecedf0a6a0676f770cb5bfe14b5fd4492104bbca2"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -1331,13 +1336,23 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 15807,
-    "sha256": "3b620a9de5e734e1a47b6a6cf58eb50014798b43fe414942e28cc75d3f6136eb"
+    "bytes": 15998,
+    "sha256": "4aff28b458b88b577228e455283561f8bda57e1015f3a03edb6463ebaeb573e3"
   },
   {
     "path": "src/style.css",
     "bytes": 29063,
     "sha256": "f4ccc9b8d824a59c35a29a9f64e493b91cd20e40fa0e667250d47234daffaf41"
+  },
+  {
+    "path": "src/ui/afis.css",
+    "bytes": 698,
+    "sha256": "5802986aeddb6c8318a4a7c1835a1d78f8dbc11a5efd601763a78141022be03f"
+  },
+  {
+    "path": "src/ui/afis.js",
+    "bytes": 5716,
+    "sha256": "b4e8e38d24db9de21f97ae0d72a9f0c82b7671326aadf9c9637fe6ff292bac3d"
   },
   {
     "path": "src/ui/flight-chart.css",
