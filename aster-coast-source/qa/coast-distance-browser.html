@@ -3,6 +3,8 @@ import * as T from '../source-v19/vendor/three.module.min.js';
 import {Atmosphere} from '../source-v19/atmosphere.js';
 import {makeInlandWater} from '../source-v19/inland-water.js';
 import {prepareCoastalRenderContract,installCoastalRenderContract} from '../src/data/coastal-render-contract.js';
+import {releaseCoastalDistanceSources,restoreCoastalDistanceSources} from '../source-v19/coastal-water.js';
+const ownership={release:releaseCoastalDistanceSources,restore:restoreCoastalDistanceSources};
 const assert=(v,msg)=>{if(!v)throw Error(msg)},canvas=document.querySelector('#view'),renderer=new T.WebGLRenderer({canvas,antialias:false,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(640,360,false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
 const scene=new T.Scene(),atmo=new Atmosphere(scene);scene.background=new T.Color(0x172432);for(const child of scene.children)child.visible=false;
 const lakeMaterial=new T.ShaderMaterial({uniforms:{...atmo.u,uLakeSurface:{value:1}},vertexShader:atmo.water.material.vertexShader,fragmentShader:atmo.water.material.fragmentShader,side:T.DoubleSide}),lakes=makeInlandWater(T,lakeMaterial);scene.add(lakes);
@@ -16,7 +18,7 @@ function render(f){atmo.apply(f.light,f.weather,'lofoten');for(const child of sc
 try{
  const prep=()=>prepareCoastalRenderContract({quality:'low',position:{x:ctr.x,z:ctr.z}}),old=installCoastalRenderContract(view,await prep(),terrain,{releaseLegacyDistance:false});const base=[];
  for(const f of fixtures)base.push(render(f));old.dispose();
- const next=installCoastalRenderContract(view,await prep(),terrain,{releaseLegacyDistance:true});assert(next.info().legacyDistanceReleasedBytes===6589383,'Legacy source not retired');
+ const next=installCoastalRenderContract(view,await prep(),terrain,{releaseLegacyDistance:true,legacyDistanceOwnership:ownership});assert(next.info().legacyDistanceReleasedBytes===6589383,'Legacy source not retired');
  for(let i=0;i<fixtures.length;i++){const b=render(fixtures[i]),a=base[i];let diff=0,max=0;for(let j=0;j<a.p.length;j++){diff+=a.p[j]!==b.p[j];max=Math.max(max,Math.abs(a.p[j]-b.p[j]));}report.rows.push({fixture:fixtures[i],changedChannels:diff,max,baseline:await hash(a.p),candidate:await hash(b.p),baselineVisiblePixels:a.count,candidateVisiblePixels:b.count,baselineTextures:a.textures,candidateTextures:b.textures,calls:[a.calls,b.calls],triangles:[a.triangles,b.triangles]});assert(diff===0,'Actual inland pixel regression: '+diff);assert(a.calls===b.calls&&a.triangles===b.triangles,'Geometry/render counter change');}
  await next.dispose();const restored=render(fixtures[0]);assert(await hash(restored.p)===await hash(base[0].p),'Nonterminal source restoration changed lake pixels');
  report.restored=true;report.pass=true;report.state='pass';renderer.dispose();
