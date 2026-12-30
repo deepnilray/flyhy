@@ -131,7 +131,7 @@ export function createFlightAudioGraph(ctx,{destination=ctx.destination,seed=170
   const [a,b]=frequencies[action]??[390,305],now=ctx.currentTime;
   eventTone(a,.065,.035,now,b,'triangle',false,true);
  }
- return {context:ctx,apply,cue,update(f,o={}){let v=flightSoundFrame(audioState,f,o);apply(v);return v},silent(){set(master.gain,0,ctx.currentTime,.015)},info(){return{nodes:created,continuousSources:sources.length,oneshots:oneshots.size,maxOneshots:12,peakOneShots,state:ctx.state||'offline',last,disposed}},dispose(){if(disposed)return;disposed=true;for(const r of oneshots){try{r.o.stop();r.o.disconnect();r.g.disconnect();r.f?.disconnect()}catch{}}oneshots.clear();for(const n of sources)try{n.stop()}catch{}for(const n of nodes)try{n.disconnect()}catch{}},audioState};
+ return {context:ctx,apply,cue,update(f,o={},applyAudio=true){let v=flightSoundFrame(audioState,f,o);if(applyAudio)apply(v);else last=v;return v},silent(){set(master.gain,0,ctx.currentTime,.015)},info(){return{nodes:created,continuousSources:sources.length,oneshots:oneshots.size,maxOneshots:12,peakOneShots,state:ctx.state||'offline',last,disposed}},dispose(){if(disposed)return;disposed=true;for(const r of oneshots){try{r.o.stop();r.o.disconnect();r.g.disconnect();r.f?.disconnect()}catch{}}oneshots.clear();for(const n of sources)try{n.stop()}catch{}for(const n of nodes)try{n.disconnect()}catch{}},audioState};
 }
 // Lazy, shared runtime context for this one simulator instance. No audio before
 // click/key gesture. Suspend when paused/photo/menu/hidden; no accumulating timers.
@@ -146,7 +146,10 @@ export function createFlightAudio({enabled=true,volume=.65,AudioContextClass,onE
  function update(f,o={}){
   if(closed)return null;if(o.enabled!==undefined&&enabledValue(o.enabled)!==desired)setEnabled(o.enabled);if(o.volume!==undefined)level=volumeValue(o.volume);
   const run=desired&&o.active!==false&&!o.hidden&&!f?.pause;if(!unlocked||!graph){return null}
-  if(!run){if(active)pause(!!o.hidden);return graph.update(f,{...o,active:false,volume:0,enabled:false});}
+  if(!run){if(active)pause(!!o.hidden);// Keep the model current (spool, event counters and phase) while silent. A suspended
+   // context has no output or moving audio clock, so avoid replacing all its automation
+   // targets each RAF; resume applies the latest complete state synchronously.
+   return graph.update(f,{...o,active:false,volume:0,enabled:false},ctx.state!=='suspended');}
   if(!active){active=true;clearTimer();void resume();}else if(ctx.state==='suspended'){void resume();}
   return graph.update(f,{...o,active:true,volume:level,enabled:desired});
  }
