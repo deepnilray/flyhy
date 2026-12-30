@@ -191,7 +191,10 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
    const analog=stick??(pad?shapeStick(pad.axes?.[0],pad.axes?.[1],settings):null);
    const trigger=i=>{const v=button(pad,i);return v>.03?(v-.03)/.97:0};
    const targetValue=throttleTarget,nudge=Math.max(-.5,Math.min(.5,powerEdges.reduce((sum,e)=>sum+e.value,0)));throttleTarget=null;throttleOwner=null;powerEdges.length=0;if(!throttlePointers.size)for(const lever of levers)if(lever.style.getPropertyValue('--lever-request'))lever.style.removeProperty('--lever-request');
-   const trim=clamp(axis('trimUp','trimDown')+trimTap+Number(button(pad,12)>.5)-Number(button(pad,13)>.5));trimTap=0;unreadTrim.clear();
+   // Preserve more than one deliberate short tap between physics ticks.
+   const trimHeld=clamp(axis('trimUp','trimDown')+Number(button(pad,12)>.5)-Number(button(pad,13)>.5));
+   const trimPulse=trimHeld===0?Math.sign(trimTap):0;trimTap-=trimPulse;
+   const trim=trimHeld||trimPulse;unreadTrim.clear();
    return {...(targetValue!==null?{throttleSet:targetValue}:nudge?{powerNudge:nudge}:{}),pitch:clamp(axis('pitchUp','pitchDown')+(analog?.pitch||0)),roll:clamp(axis('rollRight','rollLeft')+(analog?.roll||0)),
     rudder:clamp(axis('rudderRight','rudderLeft')+button(pad,5)-button(pad,4)+rudderValue()),throttle:clamp(Number(heldKeys.has('powerUp'))-Number(heldKeys.has('powerDown'))+(targetValue===null&&!throttlePointers.size?trigger(7)-trigger(6):0)),
     trim,brake:active('brake')||button(pad,0)>.5,gearToggle:gearIndex>=0||padGear,flapsToggle:flapsIndex>=0||padFlaps};
