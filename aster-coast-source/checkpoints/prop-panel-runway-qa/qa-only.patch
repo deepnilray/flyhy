@@ -1,0 +1,50 @@
+diff --git a/aster-coast-source/source-v19/cockpit-view.js b/aster-coast-source/source-v19/cockpit-view.js
+index cc8677b..8906244 100644
+--- a/aster-coast-source/source-v19/cockpit-view.js
++++ b/aster-coast-source/source-v19/cockpit-view.js
+@@ -1,7 +1,8 @@
++import {cockpitComposition as oldComposition} from './cockpit-view-baseline.js';
+ // First-person camera composition: never changes state, flight physics, or the
+ // measured world. Three sightlines share the same aircraft-local eye point.
+ export const COCKPIT_VIEWS=Object.freeze(['wide','clear','panel']);
+-export function cockpitComposition({profile='prop',sourced=false,eye,aspect=1.8,view='wide',agl,phase,runwayDistance}={}){
++function candidateComposition({profile='prop',sourced=false,eye,aspect=1.8,view='wide',agl,phase,runwayDistance}={}){
+  const selected=COCKPIT_VIEWS.includes(view)?view:'wide',portrait=aspect<.8;
+  const original=eye??(profile==='jet'?[-.26,.65,-3.10]:[0,1.16,.20]);
+  const pos=original.slice();
+@@ -58,3 +59,5 @@ export function cockpitComposition({profile='prop',sourced=false,eye,aspect=1.8,
+  }
+  return {eye:pos,look:[pos[0],pos[1]+elevation,pos[2]-distance],fov,near,interior:selected!=='clear',view:selected};
+ }
++
++export function cockpitComposition(args){return globalThis.__qaPanelEnabled===false?oldComposition(args):candidateComposition(args)}
+diff --git a/aster-coast-source/src/adapters/renderer-v19.js b/aster-coast-source/src/adapters/renderer-v19.js
+index 3508303..257f3a5 100644
+--- a/aster-coast-source/src/adapters/renderer-v19.js
++++ b/aster-coast-source/src/adapters/renderer-v19.js
+@@ -31,6 +31,16 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
+  const quality=auto?createAdaptiveQuality(deviceQualityPolicy({...signals,software:view.software})):null;
+  let lastDrawTime=null;
+  const coast=installCoastalRenderContract(view,coastData,terrain);
++ // QA-only toggle of exact baseline/candidate CAMERA composition, no geometry changes.
++ let qaLast=null;const qaPanel=new URLSearchParams(location.search).get('qaPanel')==='1';
++ if(qaPanel)globalThis.__qaPanel={
++ ready(){return !!(qaLast&&qaLast.fdmModel==='ac07-jsbsim'&&qaLast.instrumentReadout)},
++ sample(){return qaLast?{fdmModel:qaLast.fdmModel,phase:qaLast.phase,time:qaLast.time,x:qaLast.x,y:qaLast.y,z:qaLast.z,pitch:qaLast.pitch,roll:qaLast.roll,heading:qaLast.heading,metrics:qaLast.instrumentReadout}:null;},
++ capture(enabled,viewName='panel'){if(!qaLast)throw Error('No actual renderer frame');globalThis.__qaPanelEnabled=enabled;
++ view.frame({...qaLast,cam:'cockpit',cockpitView:viewName},0,true);const gl=view.renderer.getContext();gl.finish();
++ return {image:canvas.toDataURL('image/png'),sample:this.sample(),camera:{matrix:view.camera.matrixWorld.toArray(),projection:view.camera.projectionMatrix.toArray()},render:{calls:view.renderer.info.render.calls,triangles:view.renderer.info.render.triangles},memory:{textures:view.renderer.info.memory.textures,geometries:view.renderer.info.memory.geometries},glError:gl.getError(),context:gl.getParameter(gl.VERSION)};
++ }};
++
+  view.frame(state,0,true);
+  if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
+  const lost=e=>{e.preventDefault();onLost(Error('WebGL context was lost. Retry the engine startup.'));};
+@@ -39,7 +49,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
+  return Object.freeze({
+   name:'V19 editable Three.js renderer + V48 authoritative terrain binding',
+   prepareAircraft:name=>view.ensureAircraft(name),
+-  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
++  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();coast.updatePhoto?.(pose,view.detail);const frameState={...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})};if(qaPanel)qaLast=frameState;view.frame(frameState,dt,force);
+    if(quality){if(dt<=0||document.hidden){quality.reset();lastDrawTime=null;}else{if(lastDrawTime!==null){const next=quality.observe(before-lastDrawTime,performance.now()-before);if(next)view.setQuality(next);}lastDrawTime=before;}}},
+   warmDeparture:options=>warmDepartureTerrain({terrain:view.terrain,step:()=>view.warmTerrainIdle(.016),...options}),
+   groundAnimated:!view.software,
