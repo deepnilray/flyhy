@@ -44,6 +44,9 @@ export async function createRuntime(s,world,providedDeps=null){
   if(s.y+dy<Math.max(surfaceHeight(x,z),obstacle(cmd,x,z))-.08){crash('AIRFRAME CONTACT');return s;}}
  if(roof>floor+1&&s.y-.2<roof){crash('OBSTACLE CONTACT');return s;}
  if(s.wow&&(floor<.05||!world.inAirfield(s.x,s.z,0))){crash(floor<.05?'WATER CONTACT':'OFF-RUNWAY CONTACT');return s;}
+ // A bounce breaks the consecutive wheel-contact interval.
+ // Validate the next rising edge and never credit a stale touchdown.
+ if(q.phase==='airborne'&&!s.wow)contact=null;
  if(s.departed&&s.wow&&!previousWow&&!contact){
   const sink=Math.max(0,-previousVertical);
   if(!world.onRunway(s.x,s.z,0)||sink>7.6||Math.abs(s.roll)>15*D||rg.headingError>22*D||rg.trackError>22*D){crash('UNSAFE RUNWAY CONTACT');return s;}

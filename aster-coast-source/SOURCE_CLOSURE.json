@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1088,
-    "sha256": "00ce58b9086ff171394f7a0f7974cf84fc5b7f21f81b493abb336be66b09a759"
+    "bytes": 1129,
+    "sha256": "c71a071800362dbaf41cfe059a74157c7d2ad28fcb7a6091562f2df90e5db1a4"
   },
   {
     "path": "public/assets/README.md",
@@ -361,8 +361,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 5074,
-    "sha256": "c7185c33ad8dc9c3b71a29f9138b8ae6884167a3250e929320738551f8a01a0d"
+    "bytes": 5109,
+    "sha256": "a30d7f87a86bdbebc5a3e1939e5cd7b2b35f624e56b83446670e3af0395369e6"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1241,8 +1241,8 @@
   },
   {
     "path": "src/fdm/ac07-runtime.js",
-    "bytes": 8415,
-    "sha256": "2471c989ae58dcc18234c9b93d4b48702dc78cc5ca26ade323e0d2e67bacf2c7"
+    "bytes": 8592,
+    "sha256": "afe37b5d1495100a8cbdedb31d16955f108d7fb8c0a4325274d56b0cf75d03bd"
   },
   {
     "path": "src/main.js",
@@ -1418,6 +1418,11 @@
     "path": "tests/mobile-terrain-compat.mjs",
     "bytes": 2171,
     "sha256": "8481414fc777fe890e7f73b13fde1018ab4cadecd442c0d4b71ca7b238f93dfb"
+  },
+  {
+    "path": "tests/native-landing-contact.mjs",
+    "bytes": 3370,
+    "sha256": "2154ca31c816af7603e5e265cece0b9ca152a1e7cebb4e883642c3be84d77e0f"
   },
   {
     "path": "tests/offline-film-browser.cjs",
