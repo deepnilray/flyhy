@@ -1,6 +1,7 @@
 // Inferred roadside lighting along actual mapped urban roads. Location estimates,
 // not OSM streetlamp records. Shared instancing and bounded visible effects.
 import * as T from './vendor/three.module.min.js';
+import {createNearbyLampIndex} from './nearby-lamp-index.js';
 export function makeTownLighting(sectors,height){
  const root=new T.Group(),d=new T.Object3D(),phase={value:0},wet={value:0};
  const poleMat=new T.MeshStandardMaterial({color:0x6b7378,roughness:.6,metalness:.72});
@@ -21,12 +22,13 @@ export function makeTownLighting(sectors,height){
   // Billboard geometry extends outside the instance bounds; conservative radius.
   glow.boundingSphere.radius+=12;pool.boundingSphere.radius+=10;total+=points.length;batches.push({pole,head,glow,pool,bound:pole.boundingSphere});
  }
- root.userData.stats={inferredLamps:total,visible:0,activeRealLights:0};
+ const lampGridEnabled=new URLSearchParams(globalThis.location?.search||'').get('lampGrid')!=='off',lampIndex=lampGridEnabled?createNearbyLampIndex(allLights):null,nearest={};
+ root.userData.stats={inferredLamps:total,visible:0,activeRealLights:0,nearbyCandidateChecks:0};
  root.userData.update=(camera,detail,light,wetness,bounce)=>{phase.value=light==='night'||light==='polar'?1:light==='dusk'?.52:0;wet.value=wetness;bulbMat.emissiveIntensity=phase.value*2.4;let n=0;
  for(const b of batches){const dist=Math.max(0,camera.position.distanceTo(b.bound.center)-b.bound.radius),close=dist<(detail==='high'?1500:650),far=dist<(detail==='high'?3200:1300);b.pole.visible=b.head.visible=close;b.glow.visible=far&&phase.value>0;b.pool.visible=close&&phase.value>0;if(b.glow.visible)n++;}root.userData.stats.visible=n;
  // Keep light count constant to avoid shader recompiles. Limit real lighting to two
  // lamps within 90 m of the camera; the rest use the mapped surfacing/pool decals.
- let a=null,b=null,da=90*90,db=da; if(phase.value>0)for(const p of allLights){let dx=p.x-camera.position.x,dy=p.y+6-camera.position.y,dz=p.z-camera.position.z,q=dx*dx+dy*dy+dz*dz;if(q<da){b=a;db=da;a=p;da=q;}else if(q<db){b=p;db=q;}}
+ let a=null,b=null,da=90*90,db=da,checked=0;if(phase.value>0){if(lampIndex){lampIndex.query(camera.position,nearest);a=nearest.a;b=nearest.b;checked=nearest.checked;}else for(const p of allLights){checked++;let dx=p.x-camera.position.x,dy=p.y+6-camera.position.y,dz=p.z-camera.position.z,q=dx*dx+dy*dy+dz*dz;if(q<da){b=a;db=da;a=p;da=q;}else if(q<db){b=p;db=q;}}}root.userData.stats.nearbyCandidateChecks=checked;
  let count=0;for(let i=0;i<2;i++){const p=i===0?a:b,l=activeLights[i];if(p){l.position.set(p.x,p.y+6,p.z);l.intensity=phase.value*150;count++;}else l.intensity=0;}if(bounce?.intensity>0){const l=activeLights[1];if(l.intensity<=0)count++;l.position.copy(bounce.position);l.intensity=bounce.intensity;l.distance=18;l.color.set(0xffdfaf);}else{activeLights[1].distance=36;activeLights[1].color.set(0xffdfb8);}root.userData.stats.activeRealLights=count;};
  return root;
 }
