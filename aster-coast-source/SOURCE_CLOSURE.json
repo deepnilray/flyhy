@@ -1346,8 +1346,8 @@
   },
   {
     "path": "src/ui/flight-chart.js",
-    "bytes": 6187,
-    "sha256": "90b2caa0975c1f80051ac72a155f62215faf17a717434ea69cfbd182df8fd868"
+    "bytes": 8262,
+    "sha256": "fb45608f089c331c70e1213da5915a0348db30674db9c9dcca25f328c177beea"
   },
   {
     "path": "src/ui/hud.js",

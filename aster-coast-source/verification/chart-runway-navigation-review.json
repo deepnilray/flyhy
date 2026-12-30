@@ -1,0 +1,108 @@
+{
+  "candidate": "68e27647241318ba7efeca79b8fd54a8e9c5789f",
+  "sourceBlob": "06fd18e586de4416d9934aa7ad5cf3c534ae1b08",
+  "scope": "Chart only, no world overlays, no physics or GPU passes.",
+  "desktopAndMobile": "Actual Chromium 2D browser fixture using exact coastline asset verified SHA256, production chart code and previous chart CSS, actual modeled Leknes geometry, approach scenario ownship x=-42000,z=21500, heading=.6828744976507919. This is a fixed fixture, not a flown mission.",
+  "layouts": [
+    {
+      "width": 1280,
+      "height": 720,
+      "body": [
+        1079,
+        51,
+        192,
+        268
+      ],
+      "buttonWidths": [
+        88,
+        88
+      ],
+      "buttonHeight": 44
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "body": [
+        532,
+        52,
+        145,
+        221
+      ],
+      "buttonWidths": [
+        64.5,
+        64.5
+      ],
+      "buttonHeight": 44
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "body": [
+        390,
+        80,
+        110,
+        206
+      ],
+      "buttonWidths": [
+        47,
+        47
+      ],
+      "buttonHeight": 44
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "body": [
+        231,
+        107,
+        150,
+        226
+      ],
+      "buttonWidths": [
+        67,
+        67
+      ],
+      "buttonHeight": 44
+    }
+  ],
+  "all": {
+    "controlsOverlap": 0,
+    "pageErrors": 0,
+    "navigationCaption": "ENLK · 036° · 1.6 NM",
+    "coastSamples": 9216,
+    "northAndHeadingSamples": 27712,
+    "hiddenNoRedraw": true,
+    "orientationPersistence": true
+  },
+  "cpu": {
+    "cases": 72,
+    "thresholdWorldCoordinateParity": true,
+    "actualAirfieldGeometry": true,
+    "angleWrap": true,
+    "rotationInvariant": true,
+    "nauticalMileDistance": true,
+    "exactPhysicalRunwayEndpoints": true,
+    "exactProjectedPhysicalRunwayLength": true,
+    "canvasCssWidths": [
+      192,
+      180,
+      133,
+      98,
+      138
+    ],
+    "rotations": [
+      0,
+      90,
+      180,
+      -90,
+      179.994,
+      -179.994
+    ]
+  },
+  "limitations": [
+    "Daylight runway rendering remains difficult at far range; chart gives correct navigation data, not a visibility guarantee.",
+    "No physical phone tested; emulated browser layouts.",
+    "Bearing uses relative world direction and true heading if native supplied (non-native inherited heading correction); suitable for game, not official real-world flight nav."
+  ],
+  "correction": "Independent review rejected previous doubled runway line. This candidate draws exact modeled endpoints directly; no proportional threshold-derived axis scaling. Re-ran all four layouts on final candidate with nav duplicate-text guard. Old image superseded; corrected screenshots captured, Library collage pending reconnect."
+}

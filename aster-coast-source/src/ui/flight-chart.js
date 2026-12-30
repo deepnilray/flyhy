@@ -1,4 +1,4 @@
-import {toWorld,toProjected,projectionHeading} from '../data/world-frame.js';
+import {toWorld,toProjected,projectionHeading,FRAME} from '../data/world-frame.js';
 import './flight-chart.css';
 const COLORS={0:[36,49,57],32:[53,78,76],64:[44,85,114],128:[69,96,68],255:[30,61,83]};
 const css='#d4e9ef';
@@ -10,10 +10,25 @@ export function chartPoint(frame,east,north,width,rotation=0){
  const c=Math.cos(rotation),s=Math.sin(rotation);
  return [width/2+x*c+y*s,width/2-x*s+y*c];
 }
+function runwayEndsAt(a,t){
+ const h=Number(a.heading)||0,s=Math.sin(h),c=Math.cos(h);
+ return [{x:a.x-s*t,z:a.z+c*t},{x:a.x+s*t,z:a.z-c*t}];
+}
+export function runwayThresholds(a){return runwayEndsAt(a,Number(a.threshold)||Number(a.runwayLength)/2)}
+export function runwayEndpoints(a){return runwayEndsAt(a,Number(a.runwayLength)/2)}
+export function airportNavigation(state,a){
+ const dx=a.x-state.x,dz=a.z-state.z,distanceNm=Math.hypot(dx,dz)/1852;
+ const wrap=x=>((x%360)+360)%360;
+ const worldCourse=Math.atan2(dx,-dz)*180/Math.PI,worldHeading=state.heading*180/Math.PI;
+ const relative=((worldCourse-worldHeading+540)%360)-180;
+ const heading=Number.isFinite(state.trueHeadingDeg)?state.trueHeadingDeg:wrap(worldHeading+FRAME.headingCorrectionDeg);
+ const course=wrap(heading+relative);
+ return {course,relative,distanceNm};
+}
 export function createFlightChart({view,flight,route=()=>null}){
  if(typeof view.coastCode!=='function')throw Error('Chart needs shared coastline classification');
- const panel=create('aside',{class:'flight-chart','aria-label':'Flight chart'}),toggle=create('button',{type:'button','aria-expanded':'false','aria-label':'Open flight chart'}),body=create('div',{class:'chart-body'}),scaleButton=create('button',{type:'button','aria-label':'Change map range'}),orientationButton=create('button',{type:'button','aria-label':'Toggle heading-up chart','aria-pressed':'false'}),canvas=create('canvas',{width:192,height:192,role:'img','aria-label':'North-up chart showing aircraft, actual terrain and airports'}),caption=create('output',{class:'chart-scale'});
- toggle.textContent='MAP';scaleButton.textContent='REGION';body.hidden=true;body.append(scaleButton,orientationButton,canvas,caption);panel.append(toggle,body);document.body.append(panel);
+ const panel=create('aside',{class:'flight-chart','aria-label':'Flight chart'}),toggle=create('button',{type:'button','aria-expanded':'false','aria-label':'Open flight chart'}),body=create('div',{class:'chart-body'}),scaleButton=create('button',{type:'button','aria-label':'Change map range'}),orientationButton=create('button',{type:'button','aria-label':'Toggle heading-up chart','aria-pressed':'false'}),canvas=create('canvas',{width:192,height:192,role:'img','aria-label':'North-up chart showing aircraft, actual terrain and airports'}),caption=create('output',{class:'chart-scale'}),nav=create('output',{class:'chart-scale chart-navigation','aria-label':'Airport bearing and distance'});
+ toggle.textContent='MAP';scaleButton.textContent='REGION';body.hidden=true;body.append(scaleButton,orientationButton,canvas,caption,nav);panel.append(toggle,body);document.body.append(panel);
  const ctx=canvas.getContext('2d',{alpha:false}),base=document.createElement('canvas');base.width=base.height=96;const bc=base.getContext('2d',{alpha:false}),W=canvas.width;let opened=false,local=true,dirty=true,last=-Infinity,frame=null,state=null,headingUp=false;
  try{headingUp=localStorage.getItem('aster-coast-chart-heading-up')==='true'}catch{}
  const updateOrientation=()=>{orientationButton.textContent=headingUp?'N UP':'HDG UP';orientationButton.setAttribute('aria-pressed',String(headingUp));orientationButton.setAttribute('aria-label',headingUp?'Switch map to north-up':'Switch map to heading-up');canvas.setAttribute('aria-label',(headingUp?'Heading-up':'North-up')+' chart showing aircraft, actual terrain and airports')};updateOrientation();
@@ -32,7 +47,20 @@ export function createFlightChart({view,flight,route=()=>null}){
   ctx.fillStyle=css;ctx.fillText('N',7,9);ctx.save();ctx.translate(14,27);ctx.rotate(-rotation);ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(4,3);ctx.lineTo(-4,3);ctx.closePath();ctx.fill();ctx.restore();
   const [ax,ay]=project(state,rotation),target=route();
   if(target&&Number.isFinite(target.x)&&Number.isFinite(target.z)){const [tx,ty]=project(target,rotation);ctx.strokeStyle='#f2d68b';ctx.lineWidth=1.2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(tx,ty);ctx.stroke();ctx.setLineDash([])}
-  for(const a of flight.airfields){const [x,y]=project(a,rotation);if(x<2||y<2||x>W-2||y>W-2)continue;ctx.strokeStyle='#edce84';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-4,y);ctx.lineTo(x+4,y);ctx.moveTo(x,y-4);ctx.lineTo(x,y+4);ctx.stroke();ctx.fillStyle='#f5dfad';ctx.fillText(a.id==='airport'?'ENSH':'ENLK',Math.min(W-27,x+7),Math.max(7,y-8));}
+  const selected=target?.destination?flight.airfields.find(a=>a.id===target.destination):!target?flight.airfields.reduce((best,a)=>!best||Math.hypot(a.x-state.x,a.z-state.z)<Math.hypot(best.x-state.x,best.z-state.z)?a:best,null):null;
+  for(const a of flight.airfields){const [x,y]=project(a,rotation);if(x<2||y<2||x>W-2||y>W-2)continue;ctx.strokeStyle=a===selected?'#fff4cf':'#edce84';ctx.lineWidth=2;
+   if(local&&Number.isFinite(a.runwayLength)&&a.runwayLength>0){
+    const [p,q]=runwayThresholds(a).map(t=>project(t,rotation)),dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);
+    const u=dx/l,v=dy/l;
+    const ends=runwayEndpoints(a).map(t=>project(t,rotation));
+    ctx.beginPath();ctx.moveTo(...ends[0]);ctx.lineTo(...ends[1]);ctx.stroke();
+    ctx.lineWidth=1.3;ctx.beginPath();for(const [tx,ty] of [p,q]){ctx.moveTo(tx-v*3,ty+u*3);ctx.lineTo(tx+v*3,ty-u*3)}ctx.stroke();
+   }else{ctx.beginPath();ctx.moveTo(x-4,y);ctx.lineTo(x+4,y);ctx.moveTo(x,y-4);ctx.lineTo(x,y+4);ctx.stroke();}
+   ctx.fillStyle='#f5dfad';ctx.fillText(a.id==='airport'?'ENSH':'ENLK',Math.min(W-27,x+7),Math.max(7,y-8));}
+  const navData=selected&&Number.isFinite(state.heading)?airportNavigation(state,selected):null;
+  if(nav.hidden!==!navData)nav.hidden=!navData;
+  const navText=navData?(selected.id==='airport'?'ENSH':'ENLK')+' · '+(Math.round(navData.course)%360).toString().padStart(3,'0')+'° · '+navData.distanceNm.toFixed(1)+' NM':'';
+  if(nav.textContent!==navText)nav.textContent=navText;
   const angle=azimuth-rotation;
   ctx.save();ctx.translate(ax,ay);ctx.rotate(angle);ctx.fillStyle='#fff';ctx.strokeStyle='#1b3039';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(4,5);ctx.lineTo(0,3);ctx.lineTo(-4,5);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
   const km=local?2:20,w=km*1000*W/frame.range;ctx.strokeStyle='#e0f1f5';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(7,W-9);ctx.lineTo(7+w,W-9);ctx.moveTo(7,W-12);ctx.lineTo(7,W-6);ctx.moveTo(7+w,W-12);ctx.lineTo(7+w,W-6);ctx.stroke();ctx.fillStyle=css;ctx.fillText(km+' km',7,W-18);caption.textContent=(local?'LOCAL · 10 KM':'REGION · 85 KM')+' · '+(headingUp?'HDG':'N');
