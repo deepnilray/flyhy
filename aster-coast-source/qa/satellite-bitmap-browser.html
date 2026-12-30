@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>Exact satellite bitmap ownership QA</title><canvas id="view"></canvas><script type="module">
+import * as T from '../source-v19/vendor/three.module.min.js';
+import {LOFOTEN_RGB} from '../source-v19/lofoten-imagery.js';
+import {REGION_RGB} from '../source-v19/lofoten-region-imagery.js';
+import {createSatelliteTextureResidency} from '../source-v19/satellite-texture-residency.js';
+const canvas=document.querySelector('#view'),renderer=new T.WebGLRenderer({canvas,antialias:false,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(640,360,false);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NoToneMapping;
+const scene=new T.Scene();scene.background=new T.Color(0x223344);const camera=new T.PerspectiveCamera(45,640/360,.1,20);camera.position.set(0,0,3);const material=new T.MeshBasicMaterial({color:0xffffff,toneMapped:false,side:T.DoubleSide}),plane=new T.Mesh(new T.PlaneGeometry(2,2),material);scene.add(plane);
+const assert=(v,msg)=>{if(!v)throw Error(msg)},rows=[],errors=[];window.__satelliteBitmapQA={state:'running',rows,errors};
+const event=(type,timeout=15000)=>new Promise((resolve,reject)=>{let id=setTimeout(()=>{canvas.removeEventListener(type,fn);reject(Error('Missing '+type))},timeout);function fn(e){clearTimeout(id);resolve(e)}canvas.addEventListener(type,fn,{once:true})});
+function makeTexture(image,n){const t=new T.Texture(image);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=n;t.needsUpdate=true;return t;}
+async function pixels(texture,pose){material.map=texture;material.needsUpdate=true;plane.rotation.set(pose==='oblique'?.98:0,pose==='oblique'?.24:0,0);plane.scale.setScalar(pose==='oblique'?2.4:1);camera.position.set(0,0,pose==='oblique'?4.9:3);camera.lookAt(0,0,0);renderer.render(scene,camera);const gl=renderer.getContext();gl.finish();const out=new Uint8Array(640*360*4);gl.readPixels(0,0,640,360,gl.RGBA,gl.UNSIGNED_BYTE,out);const error=gl.getError();assert(error===gl.NO_ERROR,'GL error '+error);return out;}
+const hash=async a=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',a))].map(v=>v.toString(16).padStart(2,'0')).join('');
+async function compare(label,reference,candidate,controller,pose){const a=await pixels(reference,pose),b=await pixels(candidate,pose),c=await pixels(candidate,pose);let diff=0,max=0;for(let i=0;i<a.length;i++){diff+=a[i]!==b[i];max=Math.max(max,Math.abs(a[i]-b[i]));assert(b[i]===c[i],'retired repeat frame changed')}const result={label,pose,changedChannels:diff,max,baseline:await hash(a),candidate:await hash(b),residency:controller.info()};rows.push(result);assert(diff===0,'Actual image parity mismatch '+label+' '+pose+': '+diff+' channels');assert(controller.info().released,'Bitmap not retired after actual GL upload');assert(candidate.source.dataReady===false,'Released source may upload');return result;}
+try{
+ const max=renderer.capabilities.getMaxAnisotropy(),tiers=[2,8,4,16,2,2].map(x=>Math.min(max||1,x));
+ for(const [name,url,w,h] of [['east',LOFOTEN_RGB,2036,1806],['region',REGION_RGB,2760,2000]]){
+  const reference=await new T.TextureLoader().loadAsync(url);reference.flipY=false;reference.colorSpace=T.SRGBColorSpace;const placeholder=new T.DataTexture(new Uint8Array([127,127,127,255]),1,1,T.RGBAFormat);placeholder.needsUpdate=true;
+  let active=null,blob=null,decodeCount=0;
+  const controller=createSatelliteTextureResidency({placeholder,async decode(){if(!blob)blob=await(await fetch(url)).blob();const image=await createImageBitmap(blob,{imageOrientation:'none',premultiplyAlpha:'none',colorSpaceConversion:'none'});assert(image.width===w&&image.height===h,'Image dimensions');decodeCount++;return {image,bitmap:true};},makeTexture,onSwap(t){active=t;}});
+  controller.setAnisotropy(tiers[0]);await controller.wait();
+  for(let n of tiers){
+   const oldCount=decodeCount,old=active,oldAniso=active?.anisotropy;
+   reference.anisotropy=n;reference.needsUpdate=true;controller.setAnisotropy(n);await controller.wait();
+   if(oldAniso===n)assert(decodeCount===oldCount&&active===old,'Redundant decode at unchanged anisotropy');else assert(active!==old&&active.anisotropy===n,'Missing exact sampler replacement');
+   for(const pose of ['flat','oblique'])await compare(name+'-'+n,reference,active,controller,pose);
+   assert(controller.info().releasedActiveRGBABytes===w*h*4,'Retired size estimate');
+  }
+  // Actual WebGL loss and restore, then require a new live source upload.
+  const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_lose_context');assert(ext,'WEBGL_lose_context unavailable');canvas.addEventListener('webglcontextlost',e=>e.preventDefault(),{once:true});
+  const lost=event('webglcontextlost');ext.loseContext();await lost;await new Promise(r=>setTimeout(r,100));
+  const restored=event('webglcontextrestored');canvas.addEventListener('webglcontextrestored',()=>controller.restore(),{once:true});ext.restoreContext();await restored;await controller.wait();reference.needsUpdate=true;
+  await compare(name+'-context-restored',reference,active,controller,'oblique');controller.dispose();reference.dispose();material.map=null;
+ }
+ plane.geometry.dispose();material.dispose();renderer.dispose();window.__satelliteBitmapQA={state:'pass',rows,errors,pass:true};
+}catch(e){errors.push(String(e.stack||e));window.__satelliteBitmapQA={state:'failed',rows,errors,pass:false};}
+</script>
