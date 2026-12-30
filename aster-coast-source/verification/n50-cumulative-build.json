@@ -1,0 +1,57 @@
+{
+  "base": "41c0f399c94ca6ebe3832df5cbce8c9d71c1419b",
+  "source": "bfb9a86adee1876c80bab5970a3b517b1517e7a1",
+  "independentSource": "e74dba8306850d8951ae3a1617e77a055dadde4f",
+  "defaultTestsPassed": 35,
+  "targetedTests": [
+    "N50 full exact 6937254 cells",
+    "shared terrain 12000/2400 exact"
+  ],
+  "n50": {
+    "cells": 6937254,
+    "sourceBytes": 20811762,
+    "storageBytes": 8044286,
+    "saved": 12767476,
+    "forcedGCNodeArrayBuffers": {
+      "baseline": 56612240,
+      "candidate": 43844764
+    },
+    "singlePairPSS": {
+      "baseline": 130851840,
+      "candidate": 134142976,
+      "interpretation": "no demonstrated process PSS gain this pair; allocator variability"
+    }
+  },
+  "buildSeconds": 3.73,
+  "distFiles": 94,
+  "byteIdentical": 89,
+  "changed": [
+    {
+      "path": "assets/index-gsZ8gwpy.js",
+      "sha256": "75303bbabde97f86472785523737d9bad781dc9fbabd93523f1d29dd133a4228",
+      "size": 1222719
+    },
+    {
+      "path": "assets/render-terrain-binding-B3okD4h2.js",
+      "sha256": "5ed4a95cc93fbabbe048ccc7967140503a1b7bd1db81ea70236352f2afcc24ce",
+      "size": 4088752
+    },
+    {
+      "path": "assets/terrain-stream-CiMsRaFe.js",
+      "sha256": "16c470a1308be613f379e509dfd8eadcf11b7bae2dae21760ca4524315e1663d",
+      "size": 3489321
+    },
+    {
+      "path": "assets/visual-D-Exz_ko.js",
+      "sha256": "1ede330698b5092d7ee9d4824ab6ff7d439c69b46d08a855ff5f5709c124729b",
+      "size": 4739652
+    },
+    {
+      "path": "index.html",
+      "sha256": "6ceb45d8a0fe5387cfd108dfb29f5244bbebe1971ddaa0fb8f35a2f882a3d5c7",
+      "size": 10565
+    }
+  ],
+  "preservedOldHashedFiles": true,
+  "scope": "Exact N50 representation; no aircraft ownership or Helle visual modifications; actual final browser gate pending."
+}
