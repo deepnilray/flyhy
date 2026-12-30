@@ -1,5 +1,5 @@
 {
-  "source": "20cf4df986b88039fb5561e70f29953ecd208480",
+  "source": "e7caadda19dd945d3ec62a763c89215db5dc2f55",
   "baseline": "3e0b6b9592374345f1307abf8da460398201957d",
   "scope": "Read-only optional simulated AFIS information. No real frequencies, vectoring, instructions, clearance, traffic assertions, voice or external communications. No flight/control physics changes.",
   "currentLegs": [
@@ -28,7 +28,9 @@
     "maritimeCallbackUsesSelectedAirportCoordinates": true,
     "weatherUnknownOmitsWind": true,
     "clearNativeCalm": true,
-    "trafficClearanceAbsent": true
+    "trafficClearanceAbsent": true,
+    "requiredCheckpointActualMissionDestination": true,
+    "diversionPhysicalAirport": true
   },
   "browserTest": {
     "actualChromium": true,
@@ -71,9 +73,12 @@
     "noOpenMapCoastSamples": true,
     "pageErrors": 0,
     "controlsOverlap": 0,
-    "minimumButtonSize": 44
+    "minimumButtonSize": 44,
+    "requiredCheckpointNoDestination": true,
+    "requiredCheckpointNearHelleRealMissionLeknes": "23.6 NM, all four layouts"
   },
   "wind": "Maritime uses actual flight.maritimeWeather at selected airport position, native and Full weather presets source-verified; unsupported custom Accessible nonmaritime wind omitted instead of falsely claiming measured data. Browser fixture mocked maritime callback; not a real-world radio.",
   "image": "libfile_bcf1b0d088a88191a718e840e5b39c39",
-  "limits": "No actual production WebGL flight or physical mobile test; independent unified integration review still required. Model runway lengths only, no unverified runway numbers/end selection."
+  "limits": "No actual production WebGL flight or physical mobile test; independent unified integration review still required. Model runway lengths only, no unverified runway numbers/end selection.",
+  "correction": "Independent review found required checkpoint navigation target lacks destination. AFIS now receives separate frozen current mission departure/destination directly from play-controller, not chart navigation target. Browser required-checkpoint fixture near Helle and real mission destination Leknes gives Leknes information 23.6 NM away in all four layouts. Diverted ground arrival resolves actual physical airport rather than intended destination."
 }
