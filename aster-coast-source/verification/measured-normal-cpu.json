@@ -1,0 +1,81 @@
+{
+  "results": [
+    {
+      "name": "Helle",
+      "bounds": {
+        "minE": 485760,
+        "maxN": 7571840,
+        "key": "487040,7570560"
+      },
+      "samples": 201,
+      "validPixels": 3065,
+      "coverage": 0.0467681884765625,
+      "quantizationMaxDegrees": 0.31578820126972595,
+      "meanDegrees": 0.16663621632005415,
+      "coarse8MeanDegrees": 9.865684405567603,
+      "coarse64MeanDegrees": 3.1073337852325413,
+      "improvedOverN64": 0.9900497512437811,
+      "steps": 134,
+      "maxOps": 1024,
+      "totalCpuMs": 47.90948699999808
+    },
+    {
+      "name": "Reine",
+      "bounds": {
+        "minE": 421120,
+        "maxN": 7540480,
+        "key": "422400,7539200"
+      },
+      "samples": 1311,
+      "validPixels": 20605,
+      "coverage": 0.3144073486328125,
+      "quantizationMaxDegrees": 0.34565374080257805,
+      "meanDegrees": 0.1709071149107021,
+      "coarse8MeanDegrees": 23.44906301811516,
+      "coarse64MeanDegrees": 5.023811748859385,
+      "improvedOverN64": 0.9992372234935164,
+      "steps": 136,
+      "maxOps": 1024,
+      "totalCpuMs": 47.11496099999954
+    },
+    {
+      "name": "Ridge",
+      "bounds": {
+        "minE": 489600,
+        "maxN": 7583360,
+        "key": "490880,7582080"
+      },
+      "samples": 3687,
+      "validPixels": 59425,
+      "coverage": 0.9067535400390625,
+      "quantizationMaxDegrees": 0.3580759940559392,
+      "meanDegrees": 0.17108625761663157,
+      "coarse8MeanDegrees": 17.680301740835677,
+      "coarse64MeanDegrees": 5.445986886095305,
+      "improvedOverN64": 0.9905071874152428,
+      "steps": 135,
+      "maxOps": 1024,
+      "totalCpuMs": 68.30890599999748
+    }
+  ],
+  "total": 5199,
+  "high": {
+    "active": true,
+    "size": [
+      256,
+      256
+    ],
+    "bytes": 262144,
+    "stagingBytes": 0,
+    "sampler": 1,
+    "builds": 1,
+    "worked": 132100,
+    "maxStepMs": 2.4676069999998163,
+    "bounds": {
+      "minE": 490240,
+      "maxN": 7584000,
+      "key": "491520,7582720"
+    }
+  },
+  "pass": true
+}
