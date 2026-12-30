@@ -1,0 +1,69 @@
+{
+  "source": "e084f9f2bdd1560c9aba2817f407d1efc54b23e3",
+  "baseline": {
+    "restored": true,
+    "preSha": "8dd75467945a37f76016726f2a52c5ca79de776ce9846518cb1a794a99fc6989",
+    "postSha": "09005e2cda867e070afbc472d126805e4e743d2eed5f1e03e494cb6f2f9b2c68",
+    "settledPssKiB": 951043,
+    "backingStorageBytes": 285057115,
+    "contextUploads": {
+      "calls": 791,
+      "bytes": 8361170
+    },
+    "morphHistory": 10
+  },
+  "candidate": {
+    "restored": true,
+    "preSha": "8dd75467945a37f76016726f2a52c5ca79de776ce9846518cb1a794a99fc6989",
+    "postSha": "923509518e324cbea606e7081cc6953c0fadd6e140f8827d6db447e1d8eb9ac4",
+    "settledPssKiB": 950198,
+    "backingStorageBytes": 249339608,
+    "contextUploads": {
+      "calls": 753,
+      "bytes": 8066665
+    },
+    "morphHistory": 9,
+    "sparseBefore": {
+      "attributes": 479,
+      "originalBytes": 28809596,
+      "packedBytes": 6823200,
+      "savedBytes": 21986396,
+      "expandedBytes": 0,
+      "peakExpandedBytes": 85040,
+      "expansions": 7,
+      "firstUploads": 7,
+      "failOpen": 0,
+      "decodeMs": 1.2999999999301508,
+      "maxDecodeMs": 0.5,
+      "packMs": 56.70000000006985
+    },
+    "sparseAfter": {
+      "attributes": 479,
+      "originalBytes": 28809596,
+      "packedBytes": 6823200,
+      "savedBytes": 21986396,
+      "expandedBytes": 0,
+      "peakExpandedBytes": 85040,
+      "expansions": 14,
+      "firstUploads": 14,
+      "failOpen": 0,
+      "decodeMs": 1.900000000023283,
+      "maxDecodeMs": 0.5,
+      "packMs": 56.70000000006985
+    }
+  },
+  "comparison": {
+    "preChangedPixels": 0,
+    "postChangedPixels": 1,
+    "postMAE": 0.00014562249941162627,
+    "postMaxChannelDelta": 37,
+    "postDraws": 209,
+    "postTriangles": 269811,
+    "postIndexUploadBytes": 1629066,
+    "postArrayBufferUploadDeltaCalls": -38,
+    "postArrayBufferUploadDeltaBytes": -294505,
+    "processPssDeltaKiB": -845,
+    "backingStorageDeltaBytes": -35717507
+  },
+  "scope": "One exact matched QA Low Helle context cycle; both restore events success with 1s delay (prior immediate restore timeout was QA timing). Both pre/post render counters differ as baseline preexisting. Match candidate to baseline restored state, 1 localized pixel residual and different terrain morph history; HOLD strict post-restoration raster parity until replicated equal settled history. Browser process PSS observed repeat differs from earlier 31MiB sample; deterministic backing store savings consistently35.7MB; no total-PSS guarantee."
+}
