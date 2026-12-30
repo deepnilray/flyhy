@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {createFlightInk,parseInk,INK_KEY,POINT_LIMIT,LOG_LIMIT} from '../src/story/flight-ink.js';
+const db=new Map([['existing-campaign','untouched']]);let writes=0,id=0;
+const storage={getItem:k=>db.get(k)??null,setItem:(k,v)=>{writes++;db.set(k,v)}};
+const ink=createFlightInk({storage,newId:()=>`00000000-0000-4000-8000-${String(++id).padStart(12,'0')}`,now:()=>1000+id});
+const pose=(time,x=time*10,z=-time,y=100+time/10)=>({time,x,z,y});
+ink.start(pose(0),{mission:'letters-1',mode:'story',aircraft:'prop',plan:[{x:0,z:0,name:'Helle'},{x:100,z:50,name:'Leknes'}]});
+for(let i=1;i<=120000;i++)ink.observe(pose(i/10));
+assert.equal(writes,0);assert.ok(ink.current().samples<=POINT_LIMIT);assert.ok(ink.current().interval>1);
+const actual=pose(12000.037,99111,77888,654.321);
+const r=ink.finalize(actual,'delivered',{accepted:{id:'letters-1',day:1,leg:0,time:12000.037,distance:55000,airborneTime:11999,sinkRate:0.8,mapScale:1,from:'airport',to:'leknes',aircraft:'prop'}});
+assert.equal(writes,1);assert.equal(r.outcome,'delivered');assert.deepEqual(r.points.at(-1),[actual.time,actual.x,actual.z,actual.y]);assert.deepEqual(r.points[0],[0,0,-0,100]);assert.ok(r.points.length<=POINT_LIMIT);assert.equal(r.plan.length,2);assert.equal(r.receipt.id,'letters-1');assert.equal(db.get('existing-campaign'),'untouched');
+assert.equal(ink.finalize(actual,'delivered'),null);assert.equal(writes,1);
+ink.start(pose(0),{mode:'story',mission:'other'});assert.equal(ink.finalize(pose(5),'delivered').outcome,'failed');
+ink.start(pose(0),{mode:'free'});assert.equal(ink.finalize(pose(5),'landed').receipt,null);
+ink.start(pose(0),{mode:'story'});assert.equal(ink.finalize(pose(5),'interrupted').outcome,'interrupted');
+for(let i=0;i<12;i++){ink.start(pose(0));ink.observe(pose(1));ink.finalize(pose(1.25),'crashed')}
+assert.equal(ink.snapshot().length,LOG_LIMIT);assert.equal(new Set(ink.snapshot().map(r=>r.id)).size,LOG_LIMIT);assert.equal(parseInk(db.get(INK_KEY)).length,LOG_LIMIT);
+assert.equal(parseInk('broken').length,0);assert.equal(parseInk([{...r,points:[[1,0,0,0],[0,0,0,0]]}]).length,0);
+const snapshot=ink.snapshot();snapshot[0].points[0][1]=10;assert.equal(ink.snapshot()[0].points[0][1],0);
+const unavailable=createFlightInk({storage:{getItem:()=>null,setItem:()=>{throw Error('quota')}},newId:()=> '12345678-1234-4234-9234-123456789abc'});unavailable.start(pose(0));unavailable.finalize(pose(2),'interrupted');unavailable.load();assert.equal(unavailable.snapshot().length,1);
+console.log('Flight Ink: committed timing, adaptive cap, exact endpoint, receipt, outcome, isolated bounded persistence and quota fallback PASS');
