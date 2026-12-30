@@ -1,4 +1,5 @@
 import {terrainPhotos} from './terrain-photo-materials.js';
+import {createSatelliteTextureResidency} from './satellite-texture-residency.js';
 import {HORIZON_REGION_0,HORIZON_REGION_1,HORIZON_REGION_META} from './lofoten-horizons-region-blended.js';
 import {COAST_DISTANCE_GLSL,makeCoastalWaterUniforms} from './coastal-water.js';
 import {LOFOTEN_RGB} from './lofoten-imagery.js';
@@ -119,10 +120,28 @@ export function makeTerrainMaterial(atmo,shadowQuality,shadowPower){
  const turfSampler={value:terrainPhotos.turf??photoFallback},moorSampler={value:terrainPhotos.moor??photoFallback},photoReady={value:new T.Vector2(terrainPhotos.turf?1:0,terrainPhotos.moor?1:0)};
  // The diagnostic comparison can switch the same real terrain draw between the previous shader and scans.
  mat.userData.setPhotoMaterials=enabled=>{photoStrength.value=enabled?1:0;rockSampler.value=enabled&&terrainPhotos.rock?terrainPhotos.rock:fractureAtlas();};
- let aniso=4;mat.userData.setAnisotropy=n=>{aniso=Math.max(1,Math.min(16,Math.floor(n||1)));for(const t of[terrainAtlas(),rockSampler.value,organicGroundAtlas(),...(portable?[]:[canopyReliefAtlas(),forestMaskTextures().near.texture,forestMaskTextures().wide.texture]),sat.value,satRegion.value,turfSampler.value,...(portable?[]:[moorSampler.value])])if((t.generateMipmaps||t.mipmaps?.length)&&t.anisotropy!==aniso){t.anisotropy=aniso;t.needsUpdate=true;}};
+ const useBitmapRelease=new URLSearchParams(globalThis.location?.search||'').get('satelliteBitmapRelease')==='on'&&typeof globalThis.createImageBitmap==='function'&&typeof globalThis.fetch==='function',satelliteResidencies=[];
+ let aniso=4;mat.userData.setAnisotropy=n=>{aniso=Math.max(1,Math.min(16,Math.floor(n||1)));for(const t of[terrainAtlas(),rockSampler.value,organicGroundAtlas(),...(portable?[]:[canopyReliefAtlas(),forestMaskTextures().near.texture,forestMaskTextures().wide.texture]),...(useBitmapRelease?[]:[sat.value,satRegion.value]),turfSampler.value,...(portable?[]:[moorSampler.value])])if((t.generateMipmaps||t.mipmaps?.length)&&t.anisotropy!==aniso){t.anisotropy=aniso;t.needsUpdate=true;}for(const r of satelliteResidencies)r.setAnisotropy(aniso);};
  mat.userData.terrainMaterials={source:'real Sentinel-2 RGB + scanned CC0 turf/moor/mineral relief, single-shader 4-biome splat',profile:portable?'portable':'full',photoTextures:{grass:!!terrainPhotos.turf,moor:!portable&&!!terrainPhotos.moor,rock:!!terrainPhotos.rock},slopeRock:[.55,.78],wetCliffNormalY:.62,mappedCanopyHandoff:[2150,2500],forestMask:'N50 exact projected raster',fractureAtlas:256,organicGroundAtlas:256,filteredNormalTilt:true,wetSpecular:'dielectric wet film',measuredDEMUnchanged:true};
+ if(useBitmapRelease){
+  for(const [url,uniform,ready,placeholder] of [[LOFOTEN_RGB,sat,satReady,pixel],[REGION_RGB,satRegion,satRegionReady,widePixel]]){
+   let blob=null;
+   const r=createSatelliteTextureResidency({placeholder,
+    async decode(){try{if(!blob){const response=await fetch(url);if(!response.ok)throw Error('Satellite JPEG unavailable');blob=await response.blob();}
+      const image=await createImageBitmap(blob,{imageOrientation:'none',premultiplyAlpha:'none',colorSpaceConversion:'none'});return {image,bitmap:true};
+     }catch{const image=await new T.ImageLoader().loadAsync(url);return {image,bitmap:false};}},
+    makeTexture(image,n){const t=new T.Texture(image);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=n;t.needsUpdate=true;return t;},
+    onSwap(t){uniform.value=t;ready.value=1;}
+   });
+   satelliteResidencies.push(r);r.start();
+  }
+  mat.userData.satelliteResidencyInfo=()=>satelliteResidencies.map(r=>r.info());
+  mat.userData.restoreSatelliteSources=()=>{for(const r of satelliteResidencies)r.restore();};
+  mat.userData.disposeSatelliteSources=()=>{for(const r of satelliteResidencies)r.dispose();};
+ }else{
  new T.TextureLoader().load(LOFOTEN_RGB,t=>{t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;t.needsUpdate=true;sat.value=t;satReady.value=1;pixel.dispose();});
  new T.TextureLoader().load(REGION_RGB,t=>{t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;t.needsUpdate=true;satRegion.value=t;satRegionReady.value=1;widePixel.dispose();});
+ }
 
  const horizonTex=(b,w=256,h=288)=>{const t=new T.DataTexture(b,w,h,T.RGBAFormat);t.colorSpace=T.NoColorSpace;t.flipY=false;t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;return t;};
  const horizon0=horizonTex(HORIZON_REGION_0,HORIZON_REGION_META.width,HORIZON_REGION_META.height),horizon1=horizonTex(HORIZON_REGION_1,HORIZON_REGION_META.width,HORIZON_REGION_META.height),coast=makeCoastalWaterUniforms().uniforms,forestMap=portable?null:forestMaskTextures();
