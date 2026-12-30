@@ -1,0 +1,51 @@
+import json, pathlib, threading, http.server, sys, os
+from functools import partial
+from playwright.sync_api import sync_playwright
+root=pathlib.Path(__file__).resolve().parents[1];out=root/'qa/traditional-input-browser';out.mkdir(parents=True,exist_ok=True)
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*args): pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root/'dist')))
+threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{server.server_port}/'
+binary=root.parent/'chromium-coarse/root/usr/lib/chromium/chromium-headless-shell'
+args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--enable-precise-memory-info']
+def s(p):
+ v=p.evaluate('engineRebuildStatus()');a=v['state']
+ return dict(tick=v['clock']['tick'],phase=a.get('phase'),power=a.get('throttle'),model=a.get('fdmModel','standard'),pitch=a.get('controlPitch'),roll=a.get('controlRoll'),rudder=a.get('controlRudder'),paused=v['paused'],failed=v['failed'],position=[a.get('x'),a.get('y'),a.get('z')])
+def screen(p,name):p.screenshot(path=str(out/(name+'.png')),animations='disabled',timeout=90000);print('SCREEN',name,flush=True)
+width=sys.argv[1] if len(sys.argv)>1 else 'desktop';mobile=width=='mobile';model='standard' if mobile else 'jsbsim';viewport={'width':568,'height':320} if mobile else {'width':1280,'height':720}
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path=str(binary),headless=True,args=args,env={**os.environ,'LD_LIBRARY_PATH':str(binary.parent)})
+ try:
+  ctx=browser.new_context(viewport=viewport,device_scale_factor=1,has_touch=mobile,is_mobile=mobile,reduced_motion='reduce');p=ctx.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+  q=f'?play=free&departure=airport&aircraft=prop&mode=full&fdm={model}&quality=low&flightInput=traditional&controlSettings=1&weather=clear&light=day'
+  p.goto(base+q,wait_until='domcontentloaded',timeout=120000)
+  p.wait_for_function("typeof engineRebuildStatus==='function' && !document.querySelector('#start').disabled",timeout=240000);print('READY',width,s(p),flush=True)
+  p.locator('.stick-settings summary').click();screen(p,width+'-setup');p.locator('.stick-settings summary').click()
+  p.locator('#start').click(timeout=120000);p.wait_for_function("engineRebuildStatus().running && !engineRebuildStatus().failed",timeout=240000);print('RUNNING',width,s(p),flush=True)
+  p.locator('#pause').click();p.wait_for_function("engineRebuildStatus().paused")
+  if not mobile:p.locator('label.control-visibility').click()
+  p.wait_for_timeout(100);screen(p,width+'-standard');before=s(p)
+  p.locator('.flight-secondary summary').click();p.locator('#open-control-settings').click();p.wait_for_function("document.body.dataset.controlSettingsOpen==='true'")
+  screen(p,width+'-settings')
+  sizes=p.locator('.stick-settings').evaluate('(e)=>({width:e.clientWidth,height:e.clientHeight,scrollHeight:e.scrollHeight,rect:e.getBoundingClientRect().toJSON()})')
+  assert sizes['rect']['left']>=0 and sizes['rect']['top']>=-1 and sizes['rect']['right']<=viewport['width']+1 and sizes['rect']['bottom']<=viewport['height']+1,sizes
+  p.locator('#control-background').select_option('quiet');p.locator('#close-control-settings').click();screen(p,width+'-quiet');after=s(p)
+  assert before['position']==after['position'] and before['tick']==after['tick'],(before,after)
+  p.locator('.flight-secondary summary').click();p.locator('#open-control-settings').click();p.locator('#control-background').select_option('strong');p.locator('#close-control-settings').click();screen(p,width+'-strong')
+  p.locator('#pause').click();p.wait_for_function("!engineRebuildStatus().paused")
+  p.keyboard.down('s')
+  try:
+   t=s(p)['tick'];p.wait_for_function(f"engineRebuildStatus().clock.tick>={t+8}",timeout=90000);held=s(p)
+  finally:p.keyboard.up('s')
+  t=s(p)['tick'];p.wait_for_function(f"engineRebuildStatus().clock.tick>={t+18}",timeout=90000);released=s(p)
+  p.keyboard.down('x')
+  try:
+   t=s(p)['tick'];p.wait_for_function(f"engineRebuildStatus().clock.tick>={t+15}",timeout=90000);powered=s(p)
+  finally:p.keyboard.up('x')
+  p.locator('#pause').click();p.wait_for_function("engineRebuildStatus().paused");screen(p,width+'-live-keyboard')
+  report={'width':width,'engine':model,'initial':before,'samePausedPose':before['position']==after['position'],'settingsRect':sizes,'held':held,'released':released,'powered':powered,'errors':errors}
+  (out/(width+'-report.json')).write_text(json.dumps(report,indent=2));print('RESULT',json.dumps(report),flush=True)
+  assert held['pitch'] is not None and held['pitch']>0,(width,held)
+  assert released['pitch'] is not None and abs(released['pitch'])<1e-6,(width,released)
+  assert powered['power']>released['power'] and not powered['failed'] and not errors
+ finally:browser.close();server.shutdown()
