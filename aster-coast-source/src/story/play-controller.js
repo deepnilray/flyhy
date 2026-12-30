@@ -197,7 +197,17 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const defaultStory=query.get('play')==='story'||(!query.has('play')&&!query.has('departure')&&!query.has('aircraft')&&!query.has('mode'));
  ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{scenePlayed=null;resetDay1Briefing();restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
  if(pendingNotice)ui.notice(pendingNotice);else ui.notice('');
- const changed=()=>{if(!active){store.reload();ui.updateMenu();preview()}else if(ui.story&&!store.check()){stop();store.relinquish();ui.updateMenu()}};
+ const changed=()=>{
+  // Web Locks covers cooperative clients. A manual or older client can
+  // still overwrite localStorage; never leave an owned modal showing
+  // stale narrative/film after the canonical ledger has changed.
+  if(store.owned&&!store.check()){
+   try{if(active&&ui.story)stop();if(scenes.active)scenes.close();if(film?.active)film.close()}
+   finally{if(store.owned)store.relinquish();scenePlayed=null;resetDay1Briefing();ui.updateMenu();void preview()}
+   return;
+  }
+  if(!active&&!store.owned){store.reload();ui.updateMenu();void preview()}
+ };
  globalThis.addEventListener('storage',e=>{if(e.key===null||e.key==='flyhy-island-link-campaign-v2-scale100'||e.key==='flyhy-island-link-campaign-v2-scale060')changed()});
  globalThis.addEventListener('pagehide',()=>{
   pageHiding=true;
