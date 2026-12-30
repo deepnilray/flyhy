@@ -10,7 +10,7 @@ import {createStoryUI} from '../ui/story-ui.js';
 export function createPlayController({flight,root=document,query=new URLSearchParams(location.search),onStart=()=>{}}){
  const engine=createCampaignEngine(flight.campaignWorld());
  let scenePlayed=null;
- let ui,session,current=null,active=false,restartArmed=false,busy=false,pendingNotice='';
+ let ui,session,current=null,active=false,restartArmed=false,busy=false,pageHiding=false,pendingNotice='';
  const notice=m=>{pendingNotice=m;ui?.notice(m)};
  const local=(()=>{try{return globalThis.localStorage}catch{return null}})();
  const store=createCampaignStore({engine,storage:local,onNotice:notice});
@@ -69,7 +69,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   stop();resetDay1Briefing();if(store.owned)store.relinquish();ui.updateMenu();void preview();
  }
  async function start(){
-  if(!session||active||busy||scenes.active||film?.active)return;
+  if(!session||active||busy||pageHiding||scenes.active||film?.active)return;
   // Unlock aircraft audio only on the actual flight-launch gesture, not
   // title/story/film/next-day/epilogue clicks. Keep the gesture synchronous
   // before Web Locks; the approved film has its own native video audio.
@@ -96,7 +96,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    // Every opening choice, resumed handover and epilogue uses the same
    // exclusive campaign lease as receipt acceptance.
    if(!await store.acquire()){ui.updateMenu();return}
-   if(!ui.story||!store.check()){store.relinquish();retryPreview=true;return}
+   if(pageHiding||!ui.story||!store.check()){store.relinquish();retryPreview=true;return}
    const handover=store.pendingArrival?.();
    if(handover){
     if(!freeze())throw Error('Unable to suspend live world presentation for the handover');
@@ -199,12 +199,14 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const changed=()=>{if(!active){store.reload();ui.updateMenu();preview()}else if(ui.story&&!store.check()){stop();store.relinquish();ui.updateMenu()}};
  globalThis.addEventListener('storage',e=>{if(e.key===null||e.key==='flyhy-island-link-campaign-v2-scale100'||e.key==='flyhy-island-link-campaign-v2-scale060')changed()});
  globalThis.addEventListener('pagehide',()=>{
+  pageHiding=true;
   if(active&&current)journal.finalize(current);
   // A cached/restored page must never keep a film open after releasing
   // the exclusive campaign lease. Closing is a resumable menu exit.
   try{if(scenes.active)scenes.close();if(film?.active)film.close()}finally{if(store.owned)store.relinquish()}
  });
  globalThis.addEventListener('pageshow',e=>{
+  pageHiding=false;
   if(!e.persisted)return;
   if(active){stop();store.reload();resetDay1Briefing();ui.updateMenu();notice('Previous sortie was paused when this page was closed. Start it again to continue safely.')}
   else{store.reload();resetDay1Briefing();ui.updateMenu();void preview()}
@@ -224,6 +226,6 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   observe,
   navigation:()=>ui.story&&current?engine.navigationTarget(store.state,current):null,
   informationRoute(){const mission=ui.story&&active?engine.currentMission(store.state):null;return mission?Object.freeze({departure:mission.departure,destination:mission.destination}):null},
-  snapshot:()=>({playMode:ui.story?'story':'free',active,mission:engine.currentMission(store.state),campaign:structuredClone(store.state),journal:journal.snapshot(),storyLock:store.owned,storyScene:scenes.snapshot(),storyHistory:history.snapshot(),openingFilm:film?.snapshot()??null,storyPresentation:'offline'})
+  snapshot:()=>({playMode:ui.story?'story':'free',active,mission:engine.currentMission(store.state),campaign:structuredClone(store.state),journal:journal.snapshot(),storyLock:store.owned,pendingHandover:store.pendingArrival?.()??null,storyScene:scenes.snapshot(),storyHistory:history.snapshot(),openingFilm:film?.snapshot()??null,storyPresentation:'offline'})
  });
 }
