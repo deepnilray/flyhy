@@ -4,6 +4,7 @@
 import * as T from './vendor/three.module.min.js';
 import {GLTFLoader} from './vendor/gltf/loaders/GLTFLoader.js';
 import {clone as cloneSkeleton} from './vendor/gltf/utils/SkeletonUtils.js';
+import {buildEmbeddedImageArchives,createAircraftImageArchive} from './aircraft-image-archive.js';
 const MAGIC=0x46546c67, JSON_CHUNK=0x4e4f534a;
 function bufferFrom(v){
  if(typeof v==='string'){
@@ -45,7 +46,7 @@ function transformMatrix(v){
 export class AssetRegistry{
  constructor({manifest={},baseURL,fetcher=globalThis.fetch?.bind(globalThis)}={}){
   // Inline standalone bundles may replace import.meta.url with undefined; browser location is retained.
-  this.baseURL=new URL('.',baseURL||import.meta.url||globalThis.location?.href);this.fetcher=fetcher;this.manifest=new Map();this.sources=new Map();this.entries=new Map();this.releasedSources=new Set();
+  this.baseURL=new URL('.',baseURL||import.meta.url||globalThis.location?.href);this.fetcher=fetcher;this.manifest=new Map();this.sources=new Map();this.entries=new Map();this.releasedSources=new Set();this.imageArchive=createAircraftImageArchive();
   const records=Array.isArray(manifest)?manifest.map(x=>[x.id,x]):Object.entries(manifest);
   for(const [id,asset] of records){
    if(typeof id!=='string'||!id||this.manifest.has(id))throw Error('Missing or duplicate asset ID');
@@ -69,7 +70,7 @@ export class AssetRegistry{
     let b;
     if(rec.url){if(typeof this.fetcher!=='function')throw Error('No local fetch available');const r=await this.fetcher(rec.url);if(!r.ok)throw Error('Asset fetch '+r.status+' '+id);b=await r.arrayBuffer();}
     else b=bufferFrom(rec.embedded);
-    source.bytes=b.byteLength;assertSelfContained(b);
+    source.bytes=b.byteLength;const json=assertSelfContained(b);
     // A shared source only needs a compact digest after parsing. Keeping the
     // complete GLB in the resolved promise doubles large portions of CPU memory.
     const needHash=[...this.manifest.values()].some(a=>(a.url??a.embedded)===key&&a.sha256);
@@ -85,14 +86,15 @@ export class AssetRegistry{
     // Runtime consumers use the finalized public scenes, cameras, animations,
     // asset and userData. Do not hold the parser's private binary/cache graph.
     // Do not dispose any shared scene-owned geometry, textures or ImageBitmaps.
+    const archives=rec.archiveDecodedImages?buildEmbeddedImageArchives(gltf,b,json):[];
     delete gltf.parser;
-    return {gltf,sha256};
+    return {gltf,sha256,archives};
    })().then(result=>{source.state='ready';return result},error=>{source.state='failed';throw error});
    this.sources.set(key,source);
   }
   entry.promise=source.promise.then(async result=>{
    if(rec.sha256&&result.sha256!==rec.sha256.toLowerCase())throw Error('GLB SHA-256 mismatch: '+id);
-   entry.state='ready';entry.result=result.gltf;return result.gltf;
+   this.imageArchive.register(result.archives);entry.state='ready';entry.result=result.gltf;return result.gltf;
   }).catch(error=>{entry.state='failed';entry.error=String(error?.message||error);throw error});
   return entry.promise;
  }
@@ -116,7 +118,7 @@ export class AssetRegistry{
   for(const m of materials)for(const v of Object.values(m))if(v?.isTexture)textures.add(v);
   for(const t of textures){if(t.image?.close)images.add(t.image);t.dispose()}
   for(const m of materials)m.dispose();for(const g of geometry)g.dispose();for(const image of images)image.close();
-  this.entries.clear();this.sources.clear();this.releasedSources.clear();
+  this.entries.clear();this.sources.clear();this.releasedSources.clear();this.imageArchive.clear();
  }
  retryFailed(id){const rec=this.manifest.get(id),entry=this.entries.get(id);if(rec&&entry?.state==='failed'){this.entries.delete(id);const key=rec.url??rec.embedded,source=this.sources.get(key);const trusted=[...this.entries].some(([other,e])=>{const a=this.manifest.get(other);return e.state==='ready'&&(a.url??a.embedded)===key;});if(source?.state==='failed'||(!trusted&&entry.error?.includes('GLB SHA-256 mismatch')))this.sources.delete(key);}return this.load(id)}
  async preload(ids=[...this.manifest.keys()]){await Promise.all(ids.map(id=>this.load(id)));return this.info();}

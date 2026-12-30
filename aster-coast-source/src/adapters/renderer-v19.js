@@ -51,7 +51,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
   prepareSafety:(state,dt,force=false)=>view.terrain.prepareSafety(state,dt,force),
   obstacleTop:(x,z)=>view.coastalRoofHeight?.(x,z)??-Infinity,
   setEnvironment:environment=>view.applySettings({...view.settings,...environment}),
-  resize,info:()=>({...view.info(),aircraftGPURelease:view.aircraftGPUReleaseStats??null,coastalRender:coast.info(),qualityPolicy:quality?.info()??{tier:view.detail,reason:'explicit quality'}}),
+  resize,info:()=>({...view.info(),aircraftGPURelease:view.aircraftGPUReleaseStats??null,aircraftImageArchive:view.assetRegistry?.imageArchive.info()??null,coastalRender:coast.info(),qualityPolicy:quality?.info()??{tier:view.detail,reason:'explicit quality'}}),
   dispose(){window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);coast.dispose();view.cloudQuarter.dispose();view.renderer.dispose()}
  });
 }

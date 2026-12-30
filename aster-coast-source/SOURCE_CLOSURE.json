@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1863,
-    "sha256": "54c35b5a5b7a3ad2df49d9c7ae9c1fb94f23fac4473c8fb1f43b83e760046c6c"
+    "bytes": 1904,
+    "sha256": "a208bf90d50ed4654848f469c79c601e16d875e9dcac0bdb8425b7bcebae9baa"
   },
   {
     "path": "public/assets/README.md",
@@ -435,6 +435,11 @@
     "sha256": "04702eae95f50b6b25f9d38e6accaca1e76ede38e945bdb8249ee7f874b51285"
   },
   {
+    "path": "source-v19/aircraft-image-archive.js",
+    "bytes": 5462,
+    "sha256": "07da83221997a158359c5431c91fdee352fc8717211a98f9848a8149fa6d31bb"
+  },
+  {
     "path": "source-v19/aircraft.js",
     "bytes": 37831,
     "sha256": "6ed76eefe0e1384edf015816c009a4279e57e0cbd1dc59b6127284f1c5128562"
@@ -461,8 +466,8 @@
   },
   {
     "path": "source-v19/asset-registry.js",
-    "bytes": 12076,
-    "sha256": "8ef3418aae28d84200f98f0fc95d6502d7a0ab4bd9bb45d93400d6026ce3a15f"
+    "bytes": 12400,
+    "sha256": "1a426e8dff4d51b2f3600dd003080d1e683ee0e4033eb0feb370f76a4d45d85b"
   },
   {
     "path": "source-v19/assets/materials/PROVENANCE.json",
@@ -671,8 +676,8 @@
   },
   {
     "path": "source-v19/flyhy-assets.js",
-    "bytes": 16329,
-    "sha256": "e28bf361241719bade7a3c67dc33d07c77cb0f9fc583565bd6042b92b8c55224"
+    "bytes": 16460,
+    "sha256": "8bbdda12307395b84b09b5c2818f1ad45240619356a71fef948819ddb2d656e3"
   },
   {
     "path": "source-v19/forest-foliage-atlas.js",
@@ -1071,8 +1076,8 @@
   },
   {
     "path": "source-v19/visual.js",
-    "bytes": 41739,
-    "sha256": "7bbb42d5f5bc50479ca2c62660ea05ed7ecd8d37f2415323d0d0a32d92458470"
+    "bytes": 42027,
+    "sha256": "4ca30c53c2a8df0905c888f14749fb23bbd1ab42b5e40e388f7a95992511a28f"
   },
   {
     "path": "source-v19/west-coast-distance-data.js",
@@ -1136,8 +1141,8 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 5611,
-    "sha256": "e926a18bfb80085bc7960d0103be27fb57b5b430e2236dc2aea749319a6cffa5"
+    "bytes": 5678,
+    "sha256": "a5e4c0713b3023c3e1533ea5673ac9ba56a033b66e3458f373c00e88659f167d"
   },
   {
     "path": "src/core/accessible-command.js",
