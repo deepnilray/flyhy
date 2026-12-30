@@ -1,0 +1,79 @@
+{
+  "source": "20cf4df986b88039fb5561e70f29953ecd208480",
+  "baseline": "3e0b6b9592374345f1307abf8da460398201957d",
+  "scope": "Read-only optional simulated AFIS information. No real frequencies, vectoring, instructions, clearance, traffic assertions, voice or external communications. No flight/control physics changes.",
+  "currentLegs": [
+    "letters-1",
+    "cooler-1",
+    "classroom-1",
+    "catch-1",
+    "ferry-1",
+    "repair-1",
+    "harbour-1",
+    "harbour-2"
+  ],
+  "sourceTest": {
+    "cases": 40,
+    "phases": [
+      "parked",
+      "taxi",
+      "takeoff",
+      "airborne",
+      "landed"
+    ],
+    "departureOrigin": true,
+    "airborneMissionDestination": true,
+    "landingNearest": true,
+    "freeFlightNearest": true,
+    "maritimeCallbackUsesSelectedAirportCoordinates": true,
+    "weatherUnknownOmitsWind": true,
+    "clearNativeCalm": true,
+    "trafficClearanceAbsent": true
+  },
+  "browserTest": {
+    "actualChromium": true,
+    "noWebGL": true,
+    "fixtureUsesMaritimeCallbackMock": true,
+    "phaseFixture": "airborne Leknes approach; modeled geometry and 1.6 NM distance",
+    "layouts": [
+      [
+        "desktop",
+        1280,
+        720,
+        192,
+        201.1875
+      ],
+      [
+        "mobile",
+        844,
+        390,
+        145,
+        243.1875
+      ],
+      [
+        "narrow",
+        667,
+        375,
+        110,
+        220
+      ],
+      [
+        "portrait",
+        390,
+        844,
+        150,
+        229.1875
+      ]
+    ],
+    "mapInfoMutualExclusion": true,
+    "requestRateLimitImmediateRepeat": true,
+    "resetCloses": true,
+    "noOpenMapCoastSamples": true,
+    "pageErrors": 0,
+    "controlsOverlap": 0,
+    "minimumButtonSize": 44
+  },
+  "wind": "Maritime uses actual flight.maritimeWeather at selected airport position, native and Full weather presets source-verified; unsupported custom Accessible nonmaritime wind omitted instead of falsely claiming measured data. Browser fixture mocked maritime callback; not a real-world radio.",
+  "image": "libfile_bcf1b0d088a88191a718e840e5b39c39",
+  "limits": "No actual production WebGL flight or physical mobile test; independent unified integration review still required. Model runway lengths only, no unverified runway numbers/end selection."
+}
