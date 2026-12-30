@@ -2,6 +2,7 @@
 // One source classification, used by both terrain and sea materials; no
 // duplicate renderer, no replacement mesh, no DEM or physics mutation.
 import * as T from '../../source-v19/vendor/three.module.min.js';
+import {releaseCoastalDistanceSources,restoreCoastalDistanceSources} from '../../source-v19/coastal-water.js';
 import {FRAME,toProjected} from './world-frame.js';
 const G=Object.freeze({width:2760,height:2000,minE:415200,maxN:7588200,step:30,size:5520000});
 const L=Object.freeze({width:2280,height:2300,minE:439000,maxN:7558100,step:5,size:5244000});
@@ -129,14 +130,30 @@ function packDistanceShader(shader){
  return shader.slice(0,start)+DIST+shader.slice(end+2);
 }
 function replaceChecked(text,hook,replacement){if(!text.includes(hook))throw Error('Coastal shader integration hook absent: '+hook);return text.replace(hook,replacement)}
-export function installCoastalRenderContract(view,prepared,terrain,{enabled=true}={}){
+// Inland lake surface is always 1. Its original marine-distance lookup
+// occurs solely in the unreachable lake<.5 branch. No geographic or
+// shading operation in the actual inland path is replaced.
+export function specializeInlandLakeDistance(shader){
+ const decl='uniform sampler2D uCoastDistance,uWestCoastDistance;uniform vec4 uCoastBounds,uWestCoastBounds;uniform vec2 uCoastCS;';
+ const start=shader.indexOf('float coastDistanceMeters(vec2 p){'),end=shader.indexOf('\n}',start);
+ const branch=shader.indexOf('if(dist<10500.&&lake<.5){'),call=shader.indexOf('float actualCoast=uGeoWater>.5?coastDistanceMeters(p):72.;'),next=shader.indexOf('float ndv=',branch);
+ if(start<0||end<0||branch<0||call<branch||next<call||shader.split(decl).length!==2)throw Error('Inland water coast-distance contract changed');
+ let out=shader.slice(0,start)+shader.slice(end+2);
+ out=replaceChecked(out,decl,'');
+ out=replaceChecked(out,'float actualCoast=uGeoWater>.5?coastDistanceMeters(p):72.;','float actualCoast=72.;');
+ if(/\buCoastDistance\b|\buWestCoastDistance\b|\bcoastDistanceMeters\b/.test(out))throw Error('Unexpected inland coast sampler use');
+ return out;
+}
+export function installCoastalRenderContract(view,prepared,terrain,{enabled=true,releaseLegacyDistance=new URLSearchParams(globalThis.location?.search||'').get('coastDistanceRelease')==='on'}={}){
  const max=view.renderer.capabilities.maxTextureSize;
  // One R8 texture places both original distance maps into separate
  // rectangles, then packs confidence nibbles in the remaining rows.
  // The distance coordinates clamp to texel centers at each rectangle
  // edge, so original hardware LINEAR filtering cannot bleed. Mask lookups
  // hit exact texel centers and round to byte. No additional sampler slots.
- const east=view.atmo.water.material.uniforms.uCoastDistance.value.image,west=view.atmo.water.material.uniforms.uWestCoastDistance.value.image;
+ let eastTexture=view.atmo.water.material.uniforms.uCoastDistance.value,westTexture=view.atmo.water.material.uniforms.uWestCoastDistance.value;
+ let east=eastTexture.image,west=westTexture.image;
+ const distanceBytes=east.data.length+west.data.length;
  if(east.data.length!==east.width*east.height||west.data.length!==west.width*west.height)throw Error('Measured distance raster dimensions invalid');
  const width=Math.min(4096,max),westX=east.width,maskY=Math.max(east.height,west.height),maskStart=maskY*width,height=maskY+Math.ceil(MASK_BYTES/width);
  if(width<east.width+west.width||height>max||width*height>=16777216){
@@ -207,6 +224,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
 
  const land=view.terrain.mat,sea=view.atmo.water.material;
  const originalHook=land.onBeforeCompile,originalKey=land.customProgramCacheKey,originalSea=sea.fragmentShader;
+ let releasedDistanceBytes=0,disposed=false,lakeRestores=[];
  if(enabled){
   land.onBeforeCompile=function(s,r){
    originalHook.call(this,s,r);
@@ -304,6 +322,22 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
   sea.fragmentShader=replaceChecked(sea.fragmentShader,'vec3 foamTint=vec3(.70,.79,.83)*surfaceDiffuse;',`whitewater*=mix(1.,.16,reineDistanceGate(p)*(1.-smoothstep(.12,.60,uWetness+uRainRate*.25))*(1.-lake));
   vec3 foamTint=vec3(.70,.79,.83)*surfaceDiffuse;`);
   sea.needsUpdate=true;
+  if(releaseLegacyDistance&&view.lakes?.traverse){
+   // No other shaders in the current atmo/terrain integration use the
+   // legacy coast samplers. Inland materials share one immutable lake
+   // uniform; retain originals on any unrecognized source configuration.
+   try{
+    const materials=new Set();view.lakes.traverse(o=>{if(o.isMesh){for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);}});
+    const plans=[...materials].map(m=>{if(m?.uniforms?.uLakeSurface?.value!==1||typeof m.fragmentShader!=='string')throw Error('Inland lake surface not immutable');return{m,original:m.fragmentShader,shader:specializeInlandLakeDistance(m.fragmentShader)};});
+    if(plans.length){
+     releasedDistanceBytes=releaseCoastalDistanceSources(eastTexture,westTexture);
+     if(releasedDistanceBytes===distanceBytes){
+      for(const plan of plans){plan.m.fragmentShader=plan.shader;plan.m.needsUpdate=true;}
+      lakeRestores=plans;east=west=eastTexture=westTexture=null;
+     }
+    }
+   }catch(error){console.warn('Legacy coast distance retirement skipped: '+String(error?.message||error));}
+  }
  }
  let collisionCorrections=0,sourceConflicts=0;
  const sampleCode=(x,z)=>{const {east,north}=toProjected(x,z);let i=index(east,north,L);
@@ -323,7 +357,15 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
    if(old>0.001)collisionCorrections++;
    return Math.max(0,view.coastalRoofHeight?.(x,z)??-Infinity);
   },
-  info:()=>({model:'guarded N50 shared signed coastline',enabled,texture:[width,height],atlasBytes:packed.byteLength,localReineDistance:reineDistanceReady?{step:10,atlasBytesAdded:0,source:'Kartverket N50 Kystkontur'}:null,photoRegion:photoKey,photoSwitches,photoTierSwitches,photoLoading:!!photoPending,photoNative:[currentSpec().native,currentSpec().native],photoTier:[photoSize,photoSize],photoAnisotropy:photo.anisotropy,photoGPUEstimatedBytes:Math.ceil(photoSize*photoSize*4*4/3),netSamplerChange:{terrain:0,sea:-1},packedDistanceBytes:east.data.length+west.data.length,signedNibbleBytes:MASK_BYTES,gpuMaxFragmentSamplers:view.renderer.capabilities.maxTextures,collisionCorrections,sourceConflicts}),
-  dispose(){land.onBeforeCompile=originalHook;land.customProgramCacheKey=originalKey;land.needsUpdate=true;sea.fragmentShader=originalSea;for(const key of Object.keys(uniform))delete sea.uniforms[key];sea.needsUpdate=true;mask.dispose();photoDisposed=true;photo.dispose();photoBitmap.close();photoBlob=photoRetryBlob=null;}
+  info:()=>({model:'guarded N50 shared signed coastline',enabled,texture:[width,height],atlasBytes:packed.byteLength,localReineDistance:reineDistanceReady?{step:10,atlasBytesAdded:0,source:'Kartverket N50 Kystkontur'}:null,photoRegion:photoKey,photoSwitches,photoTierSwitches,photoLoading:!!photoPending,photoNative:[currentSpec().native,currentSpec().native],photoTier:[photoSize,photoSize],photoAnisotropy:photo.anisotropy,photoGPUEstimatedBytes:Math.ceil(photoSize*photoSize*4*4/3),netSamplerChange:{terrain:0,sea:-1,lake:releasedDistanceBytes?-2:0},packedDistanceBytes:distanceBytes,legacyDistanceReleasedBytes:releasedDistanceBytes,signedNibbleBytes:MASK_BYTES,gpuMaxFragmentSamplers:view.renderer.capabilities.maxTextures,collisionCorrections,sourceConflicts}),
+  dispose({terminal=false}={}){
+   if(disposed)return;disposed=true;photoDisposed=true;
+   const finish=()=>{land.onBeforeCompile=originalHook;land.customProgramCacheKey=originalKey;land.needsUpdate=true;sea.fragmentShader=originalSea;for(const key of Object.keys(uniform))delete sea.uniforms[key];sea.needsUpdate=true;for(const plan of lakeRestores){plan.m.fragmentShader=plan.original;plan.m.needsUpdate=true;}lakeRestores=[];mask.dispose();photo.dispose();photoBitmap.close();photoBlob=photoRetryBlob=null;};
+   // A terminal renderer teardown does not need dead source textures.
+   // For the optional nonterminal restoration, rehydrate exact source
+   // bytes first, then restore original shaders; await the returned promise.
+   if(releasedDistanceBytes&&!terminal)return restoreCoastalDistanceSources().then(finish);
+   finish();
+  }
  });
 }
