@@ -151,15 +151,20 @@ const worldVert=`varying vec3 vWorld;void main(){vWorld=(modelMatrix*vec4(positi
 
 // A low-resolution local field, updated incrementally only while visible water/clouds could use it.
 // Height encodes at 11.8m/byte; separate water depth channel encodes at 0.7m/byte.
+// Local terrain is a finite normalized 96x96 byte atlas. Every caller
+// multiplies or mixes its height/depth by the returned gate, so exactly zero
+// means no contribution; never issue a texture fetch for that case.
+const skipZeroLocalSample=new URLSearchParams(globalThis.location?.search||'').get('localSampleSkip')!=='off';
 const TERRAIN_SAMPLE=`
 uniform sampler2D uLocalTerrain;uniform vec4 uLocalInfo;
 vec3 localTerrainAt(vec2 p){
  vec2 uv=(p-uLocalInfo.xy)/uLocalInfo.z;
  float gate=smoothstep(0.,.055,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)))*uLocalInfo.w;
+ ${skipZeroLocalSample?'if(gate==0.)return vec3(0.);':''}
  vec2 t=texture2D(uLocalTerrain,(clamp(uv,0.,1.)*95.+.5)/96.).rg;
  return vec3(t.r*3000.-180.,t.g*180.,gate);
 }
-float localCoastAt(vec2 p){vec2 uv=(p-uLocalInfo.xy)/uLocalInfo.z;float gate=smoothstep(0.,.055,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)))*uLocalInfo.w;return texture2D(uLocalTerrain,(clamp(uv,0.,1.)*95.+.5)/96.).b*gate;}
+float localCoastAt(vec2 p){vec2 uv=(p-uLocalInfo.xy)/uLocalInfo.z;float gate=smoothstep(0.,.055,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)))*uLocalInfo.w;${skipZeroLocalSample?'if(gate==0.)return 0.;':''}return texture2D(uLocalTerrain,(clamp(uv,0.,1.)*95.+.5)/96.).b*gate;}
 `;
 const waterFrag=`
 varying vec3 vWorld;uniform vec3 uSun,uHorizon,uWater,uZenith,uCloud,uShadow,uSurfaceSky,uSurfaceSunColor;uniform float uSurfaceSunPower,uTime,uWaterDetail,uHazeDensity,uScatter,uCloudCoverBias,uWetness,uRainRate,uGeoWater,uLakeSurface; ${glslNoise}
@@ -222,7 +227,7 @@ void main(){
    whitewater=max(whitewater,crest*smoothstep(.56,.87,swellPatch)*smoothstep(.52,.83,foamGrain)*waveBlend*windStrength*.25*mix(1.,.12,lake));
  }
  if(dist<10500.&&lake<.5){
-   vec3 terrain=localTerrainAt(p);float fade=1.-smoothstep(6000.,10500.,dist);
+   vec3 terrain=${skipZeroLocalSample?'uGeoWater>.5?vec3(0.):localTerrainAt(p)':'localTerrainAt(p)'};float fade=1.-smoothstep(6000.,10500.,dist);
    // Norway's DEM/N50 identifies land and sea, not the seabed. The blue local-map
    // channel stores proximity to dry mapped land instead of fictitious bathymetry.
    // Higher lakes have unknown bathymetry and never share this sea tint or foam.
