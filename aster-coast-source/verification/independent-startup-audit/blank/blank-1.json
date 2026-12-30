@@ -1,0 +1,54 @@
+{
+  "kind": "blank",
+  "rep": 1,
+  "url": null,
+  "stages": {
+    "blank": {
+      "heap": {
+        "usedSize": 715376,
+        "totalSize": 1310720,
+        "embedderHeapUsedSize": 823128,
+        "backingStorageSize": 0
+      },
+      "process": {
+        "allReadable": true,
+        "rows": [
+          {
+            "id": 194,
+            "type": "browser",
+            "pssKiB": 46951,
+            "privateKiB": 28888,
+            "rssKiB": 88636,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 231,
+            "type": "renderer",
+            "pssKiB": 60937,
+            "privateKiB": 45912,
+            "rssKiB": 88376,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 219,
+            "type": "GPU",
+            "pssKiB": 33849,
+            "privateKiB": 21624,
+            "rssKiB": 59032,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 221,
+            "type": "network.mojom.NetworkService",
+            "pssKiB": 24420,
+            "privateKiB": 12920,
+            "rssKiB": 57172,
+            "swapPssKiB": 0
+          }
+        ],
+        "pssKiB": 166157
+      }
+    }
+  },
+  "errors": []
+}

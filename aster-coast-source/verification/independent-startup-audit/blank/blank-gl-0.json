@@ -1,0 +1,67 @@
+{
+  "kind": "blank-gl",
+  "rep": 0,
+  "url": null,
+  "stages": {
+    "blank-gl": {
+      "heap": {
+        "usedSize": 787648,
+        "totalSize": 1572864,
+        "embedderHeapUsedSize": 305064,
+        "backingStorageSize": 27
+      },
+      "process": {
+        "allReadable": true,
+        "rows": [
+          {
+            "id": 107,
+            "type": "browser",
+            "pssKiB": 46951,
+            "privateKiB": 28664,
+            "rssKiB": 88764,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 136,
+            "type": "renderer",
+            "pssKiB": 64329,
+            "privateKiB": 48720,
+            "rssKiB": 92476,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 133,
+            "type": "GPU",
+            "pssKiB": 43702,
+            "privateKiB": 31420,
+            "rssKiB": 68836,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 135,
+            "type": "network.mojom.NetworkService",
+            "pssKiB": 24370,
+            "privateKiB": 12812,
+            "rssKiB": 57220,
+            "swapPssKiB": 0
+          }
+        ],
+        "pssKiB": 179352
+      }
+    }
+  },
+  "errors": [],
+  "webgl": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "size": [
+      607,
+      280
+    ]
+  },
+  "trace": {
+    "success": true,
+    "dumpGuid": "0x1",
+    "eventCount": 4728,
+    "scope": "Raw allocator dump; allocator tree children/owners overlap, NEVER sum raw size across ownership edges."
+  }
+}

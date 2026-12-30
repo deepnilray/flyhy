@@ -1,0 +1,60 @@
+{
+  "kind": "blank",
+  "rep": 0,
+  "url": null,
+  "stages": {
+    "blank": {
+      "heap": {
+        "usedSize": 715376,
+        "totalSize": 1310720,
+        "embedderHeapUsedSize": 298112,
+        "backingStorageSize": 0
+      },
+      "process": {
+        "allReadable": true,
+        "rows": [
+          {
+            "id": 20,
+            "type": "browser",
+            "pssKiB": 47950,
+            "privateKiB": 29728,
+            "rssKiB": 89360,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 60,
+            "type": "renderer",
+            "pssKiB": 61020,
+            "privateKiB": 45616,
+            "rssKiB": 88792,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 46,
+            "type": "GPU",
+            "pssKiB": 34638,
+            "privateKiB": 22464,
+            "rssKiB": 59420,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 48,
+            "type": "network.mojom.NetworkService",
+            "pssKiB": 23327,
+            "privateKiB": 11812,
+            "rssKiB": 56696,
+            "swapPssKiB": 0
+          }
+        ],
+        "pssKiB": 166935
+      }
+    }
+  },
+  "errors": [],
+  "trace": {
+    "success": true,
+    "dumpGuid": "0x1",
+    "eventCount": 4495,
+    "scope": "Raw allocator dump; allocator tree children/owners overlap, NEVER sum raw size across ownership edges."
+  }
+}

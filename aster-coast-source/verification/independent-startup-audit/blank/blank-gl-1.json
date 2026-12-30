@@ -1,0 +1,61 @@
+{
+  "kind": "blank-gl",
+  "rep": 1,
+  "url": null,
+  "stages": {
+    "blank-gl": {
+      "heap": {
+        "usedSize": 787648,
+        "totalSize": 1572864,
+        "embedderHeapUsedSize": 307800,
+        "backingStorageSize": 27
+      },
+      "process": {
+        "allReadable": true,
+        "rows": [
+          {
+            "id": 267,
+            "type": "browser",
+            "pssKiB": 47140,
+            "privateKiB": 28612,
+            "rssKiB": 89248,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 305,
+            "type": "renderer",
+            "pssKiB": 65434,
+            "privateKiB": 49980,
+            "rssKiB": 93136,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 291,
+            "type": "GPU",
+            "pssKiB": 47579,
+            "privateKiB": 35012,
+            "rssKiB": 73124,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 293,
+            "type": "network.mojom.NetworkService",
+            "pssKiB": 23902,
+            "privateKiB": 12344,
+            "rssKiB": 56816,
+            "swapPssKiB": 0
+          }
+        ],
+        "pssKiB": 184055
+      }
+    }
+  },
+  "errors": [],
+  "webgl": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "size": [
+      607,
+      280
+    ]
+  }
+}
