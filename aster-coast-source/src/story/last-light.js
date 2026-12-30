@@ -4,7 +4,7 @@ export const options=Object.freeze({'d1-father':['ask','carry'],'d2-seats':['ask
 export function normalizeLastLightHistory(old){
  const next={version:1,choices:{},films:{},epilogue:'unseen'};
  if(old?.version!==1)return next;
- for(const [id,v]of Object.entries(old.choices||{}))if(options[id]?.includes(v))next.choices[id]=v;
+ for(const [id,v]of Object.entries(old.choices||{}))if(Object.hasOwn(options,id)&&options[id].includes(v))next.choices[id]=v;
  for(const [id,v]of Object.entries(old.films||{}))if(id==='epilogue'&&['finished','skip','error'].includes(v))next.films[id]=v;
  if(['pending','complete'].includes(old.epilogue))next.epilogue=old.epilogue;
  return next;
@@ -25,7 +25,7 @@ export function createLastLightHistory(storage=null,transaction=null){
  refresh();
  return Object.freeze({
   get:id=>{refresh();return state.choices[id]},
-  choose(id,v){refresh();if(!options[id]?.includes(v))return false;if(state.choices[id])return state.choices[id]===v;state.choices[id]=v;return save()},
+  choose(id,v){refresh();if(!Object.hasOwn(options,id)||!options[id].includes(v))return false;if(state.choices[id])return state.choices[id]===v;state.choices[id]=v;return save()},
   film:id=>{refresh();return state.films[id]},
   recordFilm(id,result){refresh();if(id!=='epilogue'||!['finished','skip','error'].includes(result))return false;if(state.films[id])return state.films[id]===result;state.films[id]=result;return save()},
   epilogueStatus(){refresh();return state.epilogue},
