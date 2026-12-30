@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "before": {
+    "running": true,
+    "paused": false,
+    "time": 0.7833333333333341,
+    "groundSpeed": 1.397428543752487,
+    "throttle": 0,
+    "pilot": {
+      "enabled": false,
+      "phase": "takeoff",
+      "used": false
+    },
+    "localKeys": []
+  },
+  "active": {
+    "running": true,
+    "paused": false,
+    "time": 4.4499999999999895,
+    "groundSpeed": 2.714197529442639,
+    "throttle": 1,
+    "pilot": {
+      "enabled": true,
+      "phase": "takeoff",
+      "used": true
+    },
+    "localKeys": []
+  },
+  "off": {
+    "running": true,
+    "paused": false,
+    "time": 9.650000000000059,
+    "groundSpeed": 13.454229075368376,
+    "throttle": 1,
+    "pilot": {
+      "enabled": false,
+      "phase": "takeoff",
+      "used": true
+    },
+    "localKeys": []
+  },
+  "pageErrors": []
+}
