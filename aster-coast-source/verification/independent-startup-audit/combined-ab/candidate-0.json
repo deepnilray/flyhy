@@ -1,0 +1,2241 @@
+{
+  "kind": "candidate",
+  "run": 0,
+  "url": "http://127.0.0.1:4262/",
+  "errors": [],
+  "stage": {
+    "menu": {
+      "time": 11498.79999999993,
+      "snapshot": {
+        "tick": 0,
+        "paused": true,
+        "running": false,
+        "frozen": true,
+        "frames": 0,
+        "callbacks": 0,
+        "fdm": "ac07-jsbsim",
+        "mission": "letters-1",
+        "runtime": {
+          "nativeCreated": 1,
+          "nativeDisposed": 1,
+          "nativeLive": 0
+        },
+        "phase": "parked",
+        "pose": [
+          -8.79509798323852e-11,
+          10.02294593678713,
+          462.50000000068127,
+          6.788971699742617e-8,
+          0.19024088846738182,
+          -1.766595126197601e-17,
+          0
+        ],
+        "camera": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.2800000103176057,
+            11.440018761974866,
+            462.6506804651942
+          ]
+        },
+        "renderer": {
+          "detail": "low",
+          "stream": 0,
+          "terrain": {
+            "domainTiles": 3564,
+            "landTiles": 954,
+            "sectors": 140,
+            "baseLOD": 8,
+            "adaptiveIslandTiles": 374,
+            "surveyTiles": 954,
+            "recovered": 0,
+            "missingKnown": 0,
+            "coarseSharedAttributeBytes": 13715730,
+            "buildMs": 1260,
+            "coarseIndex": {
+              "dirtySectors": 9,
+              "legacyBytes": 240384,
+              "requestedRangeBytes": 89088,
+              "copiedElements": 44544,
+              "drawRangeOnly": 4
+            },
+            "baseVisible": 31,
+            "baseTriangles": 156416,
+            "masked": 9,
+            "activeVisible": 6,
+            "activeTriangles": 10496,
+            "liveDetail": 9,
+            "pending": 0,
+            "cache": 0,
+            "cacheBytes": 0,
+            "cacheBudgetBytes": 4194304,
+            "cacheEvictions": 0,
+            "lod": {
+              "mode": "projected-dem-error",
+              "targetPx": 5.6,
+              "peakSelectedErrorPx": 5.7,
+              "visibleAboveTarget": 0,
+              "recentKept": 0,
+              "enhanced128Tiles": 0,
+              "pixelScale": 264,
+              "visibleCandidates": 34,
+              "refinedVisible": 2,
+              "peakBaseErrorPx": 6.9,
+              "baseKept": 18,
+              "expandedDetail": 0,
+              "requestedTriangles": 17408,
+              "triangleBudget": 44000,
+              "candidates": 2
+            },
+            "built": 9,
+            "reused": 0,
+            "morphs": 2,
+            "morphCount": 2,
+            "preemptions": 0,
+            "safety": {
+              "built": 0,
+              "evicted": 0,
+              "probes": 24,
+              "maxGap": 3.445672442314212,
+              "visibleGap": 0,
+              "ms": 0.2,
+              "active": 0,
+              "revision": 0
+            }
+          },
+          "skyline": {
+            "active": false,
+            "reason": "baking",
+            "alpha": 0,
+            "panoramas": 0,
+            "storedPixels": 0,
+            "terrainSamples": 0,
+            "resolution": [
+              960,
+              192
+            ],
+            "distances": [
+              [
+                14500,
+                24000
+              ],
+              [
+                24000,
+                36500
+              ],
+              [
+                36500,
+                58000
+              ]
+            ],
+            "eligibleSectors": 0,
+            "built": 0,
+            "progress": 5,
+            "bakeMs": 0,
+            "elapsedMs": 0,
+            "workMs": 1.3,
+            "curvature": false,
+            "curvatureDrop40km": 125.5688110178093,
+            "collisionUnchanged": true
+          },
+          "coastal": {
+            "model": "guarded N50 shared signed coastline",
+            "enabled": true,
+            "texture": [
+              4096,
+              3295
+            ],
+            "atlasBytes": 13496320,
+            "localReineDistance": {
+              "step": 10,
+              "atlasBytesAdded": 0,
+              "source": "Kartverket N50 Kystkontur"
+            },
+            "photoRegion": "leknes",
+            "photoSwitches": 0,
+            "photoTierSwitches": 0,
+            "photoLoading": false,
+            "photoNative": [
+              2400,
+              2400
+            ],
+            "photoTier": [
+              800,
+              800
+            ],
+            "photoAnisotropy": 1,
+            "photoGPUEstimatedBytes": 3413334,
+            "netSamplerChange": {
+              "terrain": 0,
+              "sea": -1
+            },
+            "packedDistanceBytes": 6589383,
+            "signedNibbleBytes": 5382000,
+            "gpuMaxFragmentSamplers": 16,
+            "collisionCorrections": 0,
+            "sourceConflicts": 0
+          },
+          "gpu": {
+            "geometries": 131,
+            "textures": 63,
+            "programs": 32
+          },
+          "calls": 135,
+          "triangles": 193557
+        },
+        "openingFilm": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "story": {
+          "phase": "idle",
+          "mission": null,
+          "index": 0,
+          "choice": null,
+          "still": null,
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": true
+          },
+          "filmPending": null,
+          "history": {
+            "version": 1,
+            "choices": {},
+            "films": {},
+            "epilogue": "unseen"
+          }
+        }
+      },
+      "sha": "276632cb804d920c1402bcefcdd2b7ca8edd08c368590a7f8d60ffa2eb0d97e9",
+      "net": [
+        {
+          "path": "/loading-v38.css",
+          "initiator": "link",
+          "start": 15.399999999906868,
+          "end": 23.79999999993015,
+          "duration": 8.400000000023283,
+          "transfer": 7132,
+          "encoded": 6832,
+          "decoded": 6832
+        },
+        {
+          "path": "/loading-cinema-bridge.js",
+          "initiator": "script",
+          "start": 15.699999999953434,
+          "end": 28.699999999953434,
+          "duration": 13,
+          "transfer": 2738,
+          "encoded": 2438,
+          "decoded": 2438
+        },
+        {
+          "path": "/assets/instruments-DT6ZG-Cl.js",
+          "initiator": "other",
+          "start": 15.79999999993015,
+          "end": 25.099999999976717,
+          "duration": 9.300000000046566,
+          "transfer": 1356,
+          "encoded": 1056,
+          "decoded": 1056
+        },
+        {
+          "path": "/assets/index-DXKDxftq.js",
+          "initiator": "script",
+          "start": 15.79999999993015,
+          "end": 34.199999999953434,
+          "duration": 18.400000000023283,
+          "transfer": 1222356,
+          "encoded": 1222056,
+          "decoded": 1222056
+        },
+        {
+          "path": "/assets/index-Bu5lQChE.css",
+          "initiator": "link",
+          "start": 15.899999999906868,
+          "end": 24.5,
+          "duration": 8.600000000093132,
+          "transfer": 34729,
+          "encoded": 34429,
+          "decoded": 34429
+        },
+        {
+          "path": "/assets/world-frame-DKuUpC38.js",
+          "initiator": "other",
+          "start": 15.899999999906868,
+          "end": 26.79999999993015,
+          "duration": 10.900000000023283,
+          "transfer": 687,
+          "encoded": 387,
+          "decoded": 387
+        },
+        {
+          "path": "/assets/three.module.min-jUVdebAi.js",
+          "initiator": "other",
+          "start": 15.899999999906868,
+          "end": 32.699999999953434,
+          "duration": 16.800000000046566,
+          "transfer": 597269,
+          "encoded": 596969,
+          "decoded": 596969
+        },
+        {
+          "path": "/assets/render-terrain-binding-CHfv6bQr.js",
+          "initiator": "other",
+          "start": 15.899999999906868,
+          "end": 50.59999999997672,
+          "duration": 34.70000000006985,
+          "transfer": 4088029,
+          "encoded": 4087729,
+          "decoded": 4087729
+        },
+        {
+          "path": "/loading-relief-v38.webp",
+          "initiator": "image",
+          "start": 16,
+          "end": 29.5,
+          "duration": 13.5,
+          "transfer": 99050,
+          "encoded": 98750,
+          "decoded": 98750
+        },
+        {
+          "path": "/assets/fonts/Tektur-variable.woff",
+          "initiator": "css",
+          "start": 34.79999999993015,
+          "end": 86,
+          "duration": 51.20000000006985,
+          "transfer": 78552,
+          "encoded": 78252,
+          "decoded": 78252
+        },
+        {
+          "path": "/data/full-terrain-manifest.json",
+          "initiator": "fetch",
+          "start": 289,
+          "end": 292,
+          "duration": 3,
+          "transfer": 47645,
+          "encoded": 47345,
+          "decoded": 47345
+        },
+        {
+          "path": "/lofoten10m.fdtpack",
+          "initiator": "fetch",
+          "start": 294.79999999993015,
+          "end": 321.19999999995343,
+          "duration": 26.400000000023283,
+          "transfer": 7543843,
+          "encoded": 7543543,
+          "decoded": 7543543
+        },
+        {
+          "path": "/assets/ac07-runtime-DmxIYFRG.js",
+          "initiator": "script",
+          "start": 944.3999999999069,
+          "end": 951,
+          "duration": 6.600000000093132,
+          "transfer": 15205,
+          "encoded": 14905,
+          "decoded": 14905
+        },
+        {
+          "path": "/fdm/sdk/index.js",
+          "initiator": "script",
+          "start": 956.5999999999767,
+          "end": 958.1999999999534,
+          "duration": 1.599999999976717,
+          "transfer": 27344,
+          "encoded": 27044,
+          "decoded": 27044
+        },
+        {
+          "path": "/fdm/proj4.js",
+          "initiator": "script",
+          "start": 956.7999999999302,
+          "end": 958.7999999999302,
+          "duration": 2,
+          "transfer": 136563,
+          "encoded": 136263,
+          "decoded": 136263
+        },
+        {
+          "path": "/fdm/original-ac07/aircraft/ac07/ac07.xml",
+          "initiator": "fetch",
+          "start": 967.8999999999069,
+          "end": 969.7999999999302,
+          "duration": 1.900000000023283,
+          "transfer": 18972,
+          "encoded": 18672,
+          "decoded": 18672
+        },
+        {
+          "path": "/fdm/original-ac07/engine/ac07_engine.xml",
+          "initiator": "fetch",
+          "start": 968,
+          "end": 970.6999999999534,
+          "duration": 2.699999999953434,
+          "transfer": 727,
+          "encoded": 427,
+          "decoded": 427
+        },
+        {
+          "path": "/fdm/original-ac07/engine/ac07_prop.xml",
+          "initiator": "fetch",
+          "start": 968.0999999999767,
+          "end": 970.5,
+          "duration": 2.400000000023283,
+          "transfer": 819,
+          "encoded": 519,
+          "decoded": 519
+        },
+        {
+          "path": "/fdm/sdk/wasm/jsbsim_wasm.mjs",
+          "initiator": "script",
+          "start": 971.6999999999534,
+          "end": 977.5,
+          "duration": 5.800000000046566,
+          "transfer": 122771,
+          "encoded": 122471,
+          "decoded": 122471
+        },
+        {
+          "path": "/fdm/sdk/wasm/jsbsim_wasm.wasm",
+          "initiator": "fetch",
+          "start": 988.5,
+          "end": 995.5999999999767,
+          "duration": 7.099999999976717,
+          "transfer": 1588536,
+          "encoded": 1588236,
+          "decoded": 1588236
+        },
+        {
+          "path": "/assets/terrain-stream-AVXv7-Xc.js",
+          "initiator": "script",
+          "start": 1074.0999999999767,
+          "end": 1099.3999999999069,
+          "duration": 25.29999999993015,
+          "transfer": 3488534,
+          "encoded": 3488234,
+          "decoded": 3488234
+        },
+        {
+          "path": "/assets/terrain-photo-materials-BrCzXt7O.js",
+          "initiator": "script",
+          "start": 1074.3999999999069,
+          "end": 1081.1999999999534,
+          "duration": 6.800000000046566,
+          "transfer": 1086,
+          "encoded": 786,
+          "decoded": 786
+        },
+        {
+          "path": "/data/full-terrain-errors.json",
+          "initiator": "fetch",
+          "start": 1074.7999999999302,
+          "end": 1081.5999999999767,
+          "duration": 6.800000000046566,
+          "transfer": 34037,
+          "encoded": 33737,
+          "decoded": 33737
+        },
+        {
+          "path": "/assets/visual-DP_7TvAg.js",
+          "initiator": "script",
+          "start": 1075,
+          "end": 1107.5999999999767,
+          "duration": 32.59999999997672,
+          "transfer": 4739952,
+          "encoded": 4739652,
+          "decoded": 4739652
+        },
+        {
+          "path": "/assets/BufferGeometryUtils-CfNAqoAS.js",
+          "initiator": "script",
+          "start": 1075.0999999999767,
+          "end": 1081.6999999999534,
+          "duration": 6.599999999976717,
+          "transfer": 5165,
+          "encoded": 4865,
+          "decoded": 4865
+        },
+        {
+          "path": "/assets/flyhy-assets-DEE9mw-U.js",
+          "initiator": "script",
+          "start": 1075.5,
+          "end": 1087.8999999999069,
+          "duration": 12.399999999906868,
+          "transfer": 66853,
+          "encoded": 66553,
+          "decoded": 66553
+        },
+        {
+          "path": "/assets/coast-global-guarded-fHL--3ha.gz",
+          "initiator": "fetch",
+          "start": 1076.0999999999767,
+          "end": 1089.1999999999534,
+          "duration": 13.099999999976717,
+          "transfer": 79795,
+          "encoded": 79495,
+          "decoded": 79495
+        },
+        {
+          "path": "/assets/coast-local-5m-gjpn93UH.gz",
+          "initiator": "fetch",
+          "start": 1076.3999999999069,
+          "end": 1088.3999999999069,
+          "duration": 12,
+          "transfer": 65361,
+          "encoded": 65061,
+          "decoded": 65061
+        },
+        {
+          "path": "/assets/leknes-sentinel2-10m-BUjl3FvE.jpg",
+          "initiator": "fetch",
+          "start": 1076.7999999999302,
+          "end": 1092.3999999999069,
+          "duration": 15.599999999976717,
+          "transfer": 1183034,
+          "encoded": 1182734,
+          "decoded": 1182734
+        },
+        {
+          "path": "/assets/reine-coast-distance-10m-QAxiEXg9.gz",
+          "initiator": "fetch",
+          "start": 1077,
+          "end": 1092.0999999999767,
+          "duration": 15.099999999976717,
+          "transfer": 91286,
+          "encoded": 90986,
+          "decoded": 90986
+        },
+        {
+          "path": "/assets/turf-photo-uoFGJu9Q.webp",
+          "initiator": "img",
+          "start": 1322.7999999999302,
+          "end": 1325.2999999999302,
+          "duration": 2.5,
+          "transfer": 79186,
+          "encoded": 78886,
+          "decoded": 78886
+        },
+        {
+          "path": "/assets/moor-photo-CDcwjBpG.webp",
+          "initiator": "img",
+          "start": 1322.8999999999069,
+          "end": 1325.8999999999069,
+          "duration": 3,
+          "transfer": 121182,
+          "encoded": 120882,
+          "decoded": 120882
+        },
+        {
+          "path": "/assets/rock-relief-C-vxZVyE.png",
+          "initiator": "img",
+          "start": 1323,
+          "end": 1326.0999999999767,
+          "duration": 3.099999999976717,
+          "transfer": 191004,
+          "encoded": 190704,
+          "decoded": 190704
+        },
+        {
+          "path": "/assets/scenery/red-cottage-webp.glb",
+          "initiator": "fetch",
+          "start": 1331.0999999999767,
+          "end": 1333.7999999999302,
+          "duration": 2.699999999953434,
+          "transfer": 111884,
+          "encoded": 111584,
+          "decoded": 111584
+        },
+        {
+          "path": "/assets/scenery/young-spruce-webp.glb",
+          "initiator": "fetch",
+          "start": 1331.2999999999302,
+          "end": 1333.6999999999534,
+          "duration": 2.400000000023283,
+          "transfer": 128196,
+          "encoded": 127896,
+          "decoded": 127896
+        },
+        {
+          "path": "/assets/scenery/silver-birch-webp.glb",
+          "initiator": "fetch",
+          "start": 1331.5,
+          "end": 1334.8999999999069,
+          "duration": 3.3999999999068677,
+          "transfer": 709856,
+          "encoded": 709556,
+          "decoded": 709556
+        },
+        {
+          "path": "/assets/scenery/wooden-jetty-webp.glb",
+          "initiator": "fetch",
+          "start": 1331.5999999999767,
+          "end": 1334.5999999999767,
+          "duration": 3,
+          "transfer": 104068,
+          "encoded": 103768,
+          "decoded": 103768
+        }
+      ],
+      "memory": {
+        "beforeGC": {
+          "usedSize": 625939024,
+          "totalSize": 684507136,
+          "embedderHeapUsedSize": 3125824,
+          "backingStorageSize": 406015785
+        },
+        "heap": {
+          "usedSize": 77853272,
+          "totalSize": 80322560,
+          "embedderHeapUsedSize": 2346512,
+          "backingStorageSize": 325865535
+        },
+        "process": {
+          "allReadable": true,
+          "rows": [
+            {
+              "id": 141,
+              "type": "browser",
+              "pssKiB": 51393,
+              "privateKiB": 31672
+            },
+            {
+              "id": 168,
+              "type": "renderer",
+              "pssKiB": 575470,
+              "privateKiB": 548152
+            },
+            {
+              "id": 165,
+              "type": "GPU",
+              "pssKiB": 257366,
+              "privateKiB": 235068
+            },
+            {
+              "id": 167,
+              "type": "network.mojom.NetworkService",
+              "pssKiB": 26614,
+              "privateKiB": 13672
+            }
+          ],
+          "pssKiB": 910843,
+          "privateKiB": 828564
+        }
+      },
+      "long": [
+        {
+          "start": 25.199999999953434,
+          "duration": 52
+        },
+        {
+          "start": 999.0999999999767,
+          "duration": 78
+        },
+        {
+          "start": 1663.5,
+          "duration": 9790
+        }
+      ]
+    },
+    "film": {
+      "time": 13646.399999999907,
+      "durationFromClick": 418.89999999990687,
+      "snapshot": {
+        "tick": 0,
+        "paused": true,
+        "running": false,
+        "frozen": true,
+        "frames": 0,
+        "callbacks": 0,
+        "fdm": "ac07-jsbsim",
+        "mission": "letters-1",
+        "runtime": {
+          "nativeCreated": 1,
+          "nativeDisposed": 1,
+          "nativeLive": 0
+        },
+        "phase": "parked",
+        "pose": [
+          -8.79509798323852e-11,
+          10.02294593678713,
+          462.50000000068127,
+          6.788971699742617e-8,
+          0.19024088846738182,
+          -1.766595126197601e-17,
+          0
+        ],
+        "camera": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.2800000103176057,
+            11.440018761974866,
+            462.6506804651942
+          ]
+        },
+        "renderer": {
+          "detail": "low",
+          "stream": 0,
+          "terrain": {
+            "domainTiles": 3564,
+            "landTiles": 954,
+            "sectors": 140,
+            "baseLOD": 8,
+            "adaptiveIslandTiles": 374,
+            "surveyTiles": 954,
+            "recovered": 0,
+            "missingKnown": 0,
+            "coarseSharedAttributeBytes": 13715730,
+            "buildMs": 1260,
+            "coarseIndex": {
+              "dirtySectors": 9,
+              "legacyBytes": 240384,
+              "requestedRangeBytes": 89088,
+              "copiedElements": 44544,
+              "drawRangeOnly": 4
+            },
+            "baseVisible": 31,
+            "baseTriangles": 156416,
+            "masked": 9,
+            "activeVisible": 6,
+            "activeTriangles": 10496,
+            "liveDetail": 9,
+            "pending": 0,
+            "cache": 0,
+            "cacheBytes": 0,
+            "cacheBudgetBytes": 4194304,
+            "cacheEvictions": 0,
+            "lod": {
+              "mode": "projected-dem-error",
+              "targetPx": 5.6,
+              "peakSelectedErrorPx": 5.7,
+              "visibleAboveTarget": 0,
+              "recentKept": 0,
+              "enhanced128Tiles": 0,
+              "pixelScale": 264,
+              "visibleCandidates": 34,
+              "refinedVisible": 2,
+              "peakBaseErrorPx": 6.9,
+              "baseKept": 18,
+              "expandedDetail": 0,
+              "requestedTriangles": 17408,
+              "triangleBudget": 44000,
+              "candidates": 2
+            },
+            "built": 9,
+            "reused": 0,
+            "morphs": 2,
+            "morphCount": 2,
+            "preemptions": 0,
+            "safety": {
+              "built": 0,
+              "evicted": 0,
+              "probes": 24,
+              "maxGap": 3.445672442314212,
+              "visibleGap": 0,
+              "ms": 0.2,
+              "active": 0,
+              "revision": 0
+            }
+          },
+          "skyline": {
+            "active": false,
+            "reason": "baking",
+            "alpha": 0,
+            "panoramas": 0,
+            "storedPixels": 0,
+            "terrainSamples": 0,
+            "resolution": [
+              960,
+              192
+            ],
+            "distances": [
+              [
+                14500,
+                24000
+              ],
+              [
+                24000,
+                36500
+              ],
+              [
+                36500,
+                58000
+              ]
+            ],
+            "eligibleSectors": 0,
+            "built": 0,
+            "progress": 5,
+            "bakeMs": 0,
+            "elapsedMs": 0,
+            "workMs": 1.3,
+            "curvature": false,
+            "curvatureDrop40km": 125.5688110178093,
+            "collisionUnchanged": true
+          },
+          "coastal": {
+            "model": "guarded N50 shared signed coastline",
+            "enabled": true,
+            "texture": [
+              4096,
+              3295
+            ],
+            "atlasBytes": 13496320,
+            "localReineDistance": {
+              "step": 10,
+              "atlasBytesAdded": 0,
+              "source": "Kartverket N50 Kystkontur"
+            },
+            "photoRegion": "leknes",
+            "photoSwitches": 0,
+            "photoTierSwitches": 0,
+            "photoLoading": false,
+            "photoNative": [
+              2400,
+              2400
+            ],
+            "photoTier": [
+              800,
+              800
+            ],
+            "photoAnisotropy": 1,
+            "photoGPUEstimatedBytes": 3413334,
+            "netSamplerChange": {
+              "terrain": 0,
+              "sea": -1
+            },
+            "packedDistanceBytes": 6589383,
+            "signedNibbleBytes": 5382000,
+            "gpuMaxFragmentSamplers": 16,
+            "collisionCorrections": 0,
+            "sourceConflicts": 0
+          },
+          "gpu": {
+            "geometries": 131,
+            "textures": 63,
+            "programs": 32
+          },
+          "calls": 135,
+          "triangles": 193557
+        },
+        "openingFilm": {
+          "active": true,
+          "failed": false,
+          "paused": false,
+          "muted": false,
+          "volume": 1,
+          "time": 0.119469,
+          "duration": 20,
+          "readyState": 4,
+          "source": "http://127.0.0.1:4262/cinematics/day1-aa44d865.mp4",
+          "captions": false
+        },
+        "story": {
+          "phase": "idle",
+          "mission": null,
+          "index": 0,
+          "choice": null,
+          "still": null,
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": true
+          },
+          "filmPending": null,
+          "history": {
+            "version": 1,
+            "choices": {},
+            "films": {},
+            "epilogue": "unseen"
+          }
+        }
+      },
+      "memory": {
+        "beforeGC": {
+          "usedSize": 79361468,
+          "totalSize": 82477056,
+          "embedderHeapUsedSize": 3197792,
+          "backingStorageSize": 325866124
+        },
+        "heap": {
+          "usedSize": 78536416,
+          "totalSize": 79855616,
+          "embedderHeapUsedSize": 2745160,
+          "backingStorageSize": 325865894
+        },
+        "process": {
+          "allReadable": true,
+          "rows": [
+            {
+              "id": 141,
+              "type": "browser",
+              "pssKiB": 49937,
+              "privateKiB": 31196
+            },
+            {
+              "id": 168,
+              "type": "renderer",
+              "pssKiB": 609303,
+              "privateKiB": 577876
+            },
+            {
+              "id": 165,
+              "type": "GPU",
+              "pssKiB": 272592,
+              "privateKiB": 246840
+            },
+            {
+              "id": 167,
+              "type": "network.mojom.NetworkService",
+              "pssKiB": 24907,
+              "privateKiB": 13452
+            },
+            {
+              "id": 227,
+              "type": "audio.mojom.AudioService",
+              "pssKiB": 17456,
+              "privateKiB": 9720
+            }
+          ],
+          "pssKiB": 974195,
+          "privateKiB": 879084
+        }
+      },
+      "net": [
+        {
+          "path": "/loading-v38.css",
+          "initiator": "link",
+          "start": 15.399999999906868,
+          "end": 23.79999999993015,
+          "duration": 8.400000000023283,
+          "transfer": 7132,
+          "encoded": 6832,
+          "decoded": 6832
+        },
+        {
+          "path": "/loading-cinema-bridge.js",
+          "initiator": "script",
+          "start": 15.699999999953434,
+          "end": 28.699999999953434,
+          "duration": 13,
+          "transfer": 2738,
+          "encoded": 2438,
+          "decoded": 2438
+        },
+        {
+          "path": "/assets/instruments-DT6ZG-Cl.js",
+          "initiator": "other",
+          "start": 15.79999999993015,
+          "end": 25.099999999976717,
+          "duration": 9.300000000046566,
+          "transfer": 1356,
+          "encoded": 1056,
+          "decoded": 1056
+        },
+        {
+          "path": "/assets/index-DXKDxftq.js",
+          "initiator": "script",
+          "start": 15.79999999993015,
+          "end": 34.199999999953434,
+          "duration": 18.400000000023283,
+          "transfer": 1222356,
+          "encoded": 1222056,
+          "decoded": 1222056
+        },
+        {
+          "path": "/assets/index-Bu5lQChE.css",
+          "initiator": "link",
+          "start": 15.899999999906868,
+          "end": 24.5,
+          "duration": 8.600000000093132,
+          "transfer": 34729,
+          "encoded": 34429,
+          "decoded": 34429
+        },
+        {
+          "path": "/assets/world-frame-DKuUpC38.js",
+          "initiator": "other",
+          "start": 15.899999999906868,
+          "end": 26.79999999993015,
+          "duration": 10.900000000023283,
+          "transfer": 687,
+          "encoded": 387,
+          "decoded": 387
+        },
+        {
+          "path": "/assets/three.module.min-jUVdebAi.js",
+          "initiator": "other",
+          "start": 15.899999999906868,
+          "end": 32.699999999953434,
+          "duration": 16.800000000046566,
+          "transfer": 597269,
+          "encoded": 596969,
+          "decoded": 596969
+        },
+        {
+          "path": "/assets/render-terrain-binding-CHfv6bQr.js",
+          "initiator": "other",
+          "start": 15.899999999906868,
+          "end": 50.59999999997672,
+          "duration": 34.70000000006985,
+          "transfer": 4088029,
+          "encoded": 4087729,
+          "decoded": 4087729
+        },
+        {
+          "path": "/loading-relief-v38.webp",
+          "initiator": "image",
+          "start": 16,
+          "end": 29.5,
+          "duration": 13.5,
+          "transfer": 99050,
+          "encoded": 98750,
+          "decoded": 98750
+        },
+        {
+          "path": "/assets/fonts/Tektur-variable.woff",
+          "initiator": "css",
+          "start": 34.79999999993015,
+          "end": 86,
+          "duration": 51.20000000006985,
+          "transfer": 78552,
+          "encoded": 78252,
+          "decoded": 78252
+        },
+        {
+          "path": "/data/full-terrain-manifest.json",
+          "initiator": "fetch",
+          "start": 289,
+          "end": 292,
+          "duration": 3,
+          "transfer": 47645,
+          "encoded": 47345,
+          "decoded": 47345
+        },
+        {
+          "path": "/lofoten10m.fdtpack",
+          "initiator": "fetch",
+          "start": 294.79999999993015,
+          "end": 321.19999999995343,
+          "duration": 26.400000000023283,
+          "transfer": 7543843,
+          "encoded": 7543543,
+          "decoded": 7543543
+        },
+        {
+          "path": "/assets/ac07-runtime-DmxIYFRG.js",
+          "initiator": "script",
+          "start": 944.3999999999069,
+          "end": 951,
+          "duration": 6.600000000093132,
+          "transfer": 15205,
+          "encoded": 14905,
+          "decoded": 14905
+        },
+        {
+          "path": "/fdm/sdk/index.js",
+          "initiator": "script",
+          "start": 956.5999999999767,
+          "end": 958.1999999999534,
+          "duration": 1.599999999976717,
+          "transfer": 27344,
+          "encoded": 27044,
+          "decoded": 27044
+        },
+        {
+          "path": "/fdm/proj4.js",
+          "initiator": "script",
+          "start": 956.7999999999302,
+          "end": 958.7999999999302,
+          "duration": 2,
+          "transfer": 136563,
+          "encoded": 136263,
+          "decoded": 136263
+        },
+        {
+          "path": "/fdm/original-ac07/aircraft/ac07/ac07.xml",
+          "initiator": "fetch",
+          "start": 967.8999999999069,
+          "end": 969.7999999999302,
+          "duration": 1.900000000023283,
+          "transfer": 18972,
+          "encoded": 18672,
+          "decoded": 18672
+        },
+        {
+          "path": "/fdm/original-ac07/engine/ac07_engine.xml",
+          "initiator": "fetch",
+          "start": 968,
+          "end": 970.6999999999534,
+          "duration": 2.699999999953434,
+          "transfer": 727,
+          "encoded": 427,
+          "decoded": 427
+        },
+        {
+          "path": "/fdm/original-ac07/engine/ac07_prop.xml",
+          "initiator": "fetch",
+          "start": 968.0999999999767,
+          "end": 970.5,
+          "duration": 2.400000000023283,
+          "transfer": 819,
+          "encoded": 519,
+          "decoded": 519
+        },
+        {
+          "path": "/fdm/sdk/wasm/jsbsim_wasm.mjs",
+          "initiator": "script",
+          "start": 971.6999999999534,
+          "end": 977.5,
+          "duration": 5.800000000046566,
+          "transfer": 122771,
+          "encoded": 122471,
+          "decoded": 122471
+        },
+        {
+          "path": "/fdm/sdk/wasm/jsbsim_wasm.wasm",
+          "initiator": "fetch",
+          "start": 988.5,
+          "end": 995.5999999999767,
+          "duration": 7.099999999976717,
+          "transfer": 1588536,
+          "encoded": 1588236,
+          "decoded": 1588236
+        },
+        {
+          "path": "/assets/terrain-stream-AVXv7-Xc.js",
+          "initiator": "script",
+          "start": 1074.0999999999767,
+          "end": 1099.3999999999069,
+          "duration": 25.29999999993015,
+          "transfer": 3488534,
+          "encoded": 3488234,
+          "decoded": 3488234
+        },
+        {
+          "path": "/assets/terrain-photo-materials-BrCzXt7O.js",
+          "initiator": "script",
+          "start": 1074.3999999999069,
+          "end": 1081.1999999999534,
+          "duration": 6.800000000046566,
+          "transfer": 1086,
+          "encoded": 786,
+          "decoded": 786
+        },
+        {
+          "path": "/data/full-terrain-errors.json",
+          "initiator": "fetch",
+          "start": 1074.7999999999302,
+          "end": 1081.5999999999767,
+          "duration": 6.800000000046566,
+          "transfer": 34037,
+          "encoded": 33737,
+          "decoded": 33737
+        },
+        {
+          "path": "/assets/visual-DP_7TvAg.js",
+          "initiator": "script",
+          "start": 1075,
+          "end": 1107.5999999999767,
+          "duration": 32.59999999997672,
+          "transfer": 4739952,
+          "encoded": 4739652,
+          "decoded": 4739652
+        },
+        {
+          "path": "/assets/BufferGeometryUtils-CfNAqoAS.js",
+          "initiator": "script",
+          "start": 1075.0999999999767,
+          "end": 1081.6999999999534,
+          "duration": 6.599999999976717,
+          "transfer": 5165,
+          "encoded": 4865,
+          "decoded": 4865
+        },
+        {
+          "path": "/assets/flyhy-assets-DEE9mw-U.js",
+          "initiator": "script",
+          "start": 1075.5,
+          "end": 1087.8999999999069,
+          "duration": 12.399999999906868,
+          "transfer": 66853,
+          "encoded": 66553,
+          "decoded": 66553
+        },
+        {
+          "path": "/assets/coast-global-guarded-fHL--3ha.gz",
+          "initiator": "fetch",
+          "start": 1076.0999999999767,
+          "end": 1089.1999999999534,
+          "duration": 13.099999999976717,
+          "transfer": 79795,
+          "encoded": 79495,
+          "decoded": 79495
+        },
+        {
+          "path": "/assets/coast-local-5m-gjpn93UH.gz",
+          "initiator": "fetch",
+          "start": 1076.3999999999069,
+          "end": 1088.3999999999069,
+          "duration": 12,
+          "transfer": 65361,
+          "encoded": 65061,
+          "decoded": 65061
+        },
+        {
+          "path": "/assets/leknes-sentinel2-10m-BUjl3FvE.jpg",
+          "initiator": "fetch",
+          "start": 1076.7999999999302,
+          "end": 1092.3999999999069,
+          "duration": 15.599999999976717,
+          "transfer": 1183034,
+          "encoded": 1182734,
+          "decoded": 1182734
+        },
+        {
+          "path": "/assets/reine-coast-distance-10m-QAxiEXg9.gz",
+          "initiator": "fetch",
+          "start": 1077,
+          "end": 1092.0999999999767,
+          "duration": 15.099999999976717,
+          "transfer": 91286,
+          "encoded": 90986,
+          "decoded": 90986
+        },
+        {
+          "path": "/assets/turf-photo-uoFGJu9Q.webp",
+          "initiator": "img",
+          "start": 1322.7999999999302,
+          "end": 1325.2999999999302,
+          "duration": 2.5,
+          "transfer": 79186,
+          "encoded": 78886,
+          "decoded": 78886
+        },
+        {
+          "path": "/assets/moor-photo-CDcwjBpG.webp",
+          "initiator": "img",
+          "start": 1322.8999999999069,
+          "end": 1325.8999999999069,
+          "duration": 3,
+          "transfer": 121182,
+          "encoded": 120882,
+          "decoded": 120882
+        },
+        {
+          "path": "/assets/rock-relief-C-vxZVyE.png",
+          "initiator": "img",
+          "start": 1323,
+          "end": 1326.0999999999767,
+          "duration": 3.099999999976717,
+          "transfer": 191004,
+          "encoded": 190704,
+          "decoded": 190704
+        },
+        {
+          "path": "/assets/scenery/red-cottage-webp.glb",
+          "initiator": "fetch",
+          "start": 1331.0999999999767,
+          "end": 1333.7999999999302,
+          "duration": 2.699999999953434,
+          "transfer": 111884,
+          "encoded": 111584,
+          "decoded": 111584
+        },
+        {
+          "path": "/assets/scenery/young-spruce-webp.glb",
+          "initiator": "fetch",
+          "start": 1331.2999999999302,
+          "end": 1333.6999999999534,
+          "duration": 2.400000000023283,
+          "transfer": 128196,
+          "encoded": 127896,
+          "decoded": 127896
+        },
+        {
+          "path": "/assets/scenery/silver-birch-webp.glb",
+          "initiator": "fetch",
+          "start": 1331.5,
+          "end": 1334.8999999999069,
+          "duration": 3.3999999999068677,
+          "transfer": 709856,
+          "encoded": 709556,
+          "decoded": 709556
+        },
+        {
+          "path": "/assets/scenery/wooden-jetty-webp.glb",
+          "initiator": "fetch",
+          "start": 1331.5999999999767,
+          "end": 1334.5999999999767,
+          "duration": 3,
+          "transfer": 104068,
+          "encoded": 103768,
+          "decoded": 103768
+        }
+      ]
+    },
+    "flight": {
+      "time": 14586.79999999993,
+      "durationFromLastBriefingTap": 487,
+      "snapshot": {
+        "tick": 14,
+        "paused": false,
+        "running": true,
+        "frozen": false,
+        "frames": 4,
+        "callbacks": 4,
+        "fdm": "ac07-jsbsim",
+        "mission": "letters-1",
+        "runtime": {
+          "nativeCreated": 2,
+          "nativeDisposed": 1,
+          "nativeLive": 1
+        },
+        "phase": "parked",
+        "pose": [
+          0.006197751781428451,
+          9.904445518666506,
+          462.44339748615823,
+          0.00005488178232791984,
+          0.18877683908588058,
+          -0.003159909385446685,
+          0.2333333333333333
+        ],
+        "camera": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.2704936368827749,
+            11.330149500358578,
+            462.60069415885
+          ]
+        },
+        "renderer": {
+          "detail": "low",
+          "stream": 2,
+          "terrain": {
+            "domainTiles": 3564,
+            "landTiles": 954,
+            "sectors": 140,
+            "baseLOD": 8,
+            "adaptiveIslandTiles": 374,
+            "surveyTiles": 954,
+            "recovered": 0,
+            "missingKnown": 0,
+            "coarseSharedAttributeBytes": 13715730,
+            "buildMs": 1260,
+            "coarseIndex": {
+              "dirtySectors": 9,
+              "legacyBytes": 240384,
+              "requestedRangeBytes": 89088,
+              "copiedElements": 44544,
+              "drawRangeOnly": 4
+            },
+            "baseVisible": 31,
+            "baseTriangles": 156416,
+            "masked": 9,
+            "activeVisible": 6,
+            "activeTriangles": 10496,
+            "liveDetail": 9,
+            "pending": 1,
+            "cache": 0,
+            "cacheBytes": 0,
+            "cacheBudgetBytes": 4194304,
+            "cacheEvictions": 0,
+            "lod": {
+              "mode": "projected-dem-error",
+              "targetPx": 5.6,
+              "peakSelectedErrorPx": 9.8,
+              "visibleAboveTarget": 1,
+              "recentKept": 0,
+              "enhanced128Tiles": 0,
+              "pixelScale": 264,
+              "visibleCandidates": 34,
+              "refinedVisible": 2,
+              "peakBaseErrorPx": 9.8,
+              "baseKept": 17,
+              "expandedDetail": 1,
+              "requestedTriangles": 19712,
+              "triangleBudget": 44000,
+              "candidates": 3
+            },
+            "built": 9,
+            "reused": 0,
+            "morphs": 3,
+            "morphCount": 3,
+            "preemptions": 0,
+            "safety": {
+              "built": 0,
+              "evicted": 0,
+              "probes": 24,
+              "maxGap": 3.4456724515985044,
+              "visibleGap": 0,
+              "ms": 0,
+              "active": 0,
+              "revision": 0
+            }
+          },
+          "skyline": {
+            "active": false,
+            "reason": "baking",
+            "alpha": 0,
+            "panoramas": 0,
+            "storedPixels": 0,
+            "terrainSamples": 0,
+            "resolution": [
+              960,
+              192
+            ],
+            "distances": [
+              [
+                14500,
+                24000
+              ],
+              [
+                24000,
+                36500
+              ],
+              [
+                36500,
+                58000
+              ]
+            ],
+            "eligibleSectors": 0,
+            "built": 0,
+            "progress": 15,
+            "bakeMs": 0,
+            "elapsedMs": 0,
+            "workMs": 1.4,
+            "curvature": false,
+            "curvatureDrop40km": 125.5688110178093,
+            "collisionUnchanged": true
+          },
+          "coastal": {
+            "model": "guarded N50 shared signed coastline",
+            "enabled": true,
+            "texture": [
+              4096,
+              3295
+            ],
+            "atlasBytes": 13496320,
+            "localReineDistance": {
+              "step": 10,
+              "atlasBytesAdded": 0,
+              "source": "Kartverket N50 Kystkontur"
+            },
+            "photoRegion": "leknes",
+            "photoSwitches": 0,
+            "photoTierSwitches": 0,
+            "photoLoading": false,
+            "photoNative": [
+              2400,
+              2400
+            ],
+            "photoTier": [
+              800,
+              800
+            ],
+            "photoAnisotropy": 1,
+            "photoGPUEstimatedBytes": 3413334,
+            "netSamplerChange": {
+              "terrain": 0,
+              "sea": -1
+            },
+            "packedDistanceBytes": 6589383,
+            "signedNibbleBytes": 5382000,
+            "gpuMaxFragmentSamplers": 16,
+            "collisionCorrections": 0,
+            "sourceConflicts": 0
+          },
+          "gpu": {
+            "geometries": 131,
+            "textures": 65,
+            "programs": 32
+          },
+          "calls": 135,
+          "triangles": 193557
+        },
+        "openingFilm": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "story": {
+          "phase": "idle",
+          "mission": null,
+          "index": 0,
+          "choice": null,
+          "still": null,
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": true
+          },
+          "filmPending": null,
+          "history": {
+            "version": 1,
+            "choices": {
+              "d1-father": "ask"
+            },
+            "films": {},
+            "epilogue": "unseen"
+          }
+        }
+      },
+      "memory": {
+        "beforeGC": {
+          "usedSize": 82780732,
+          "totalSize": 86671360,
+          "embedderHeapUsedSize": 4388304,
+          "backingStorageSize": 326659769
+        },
+        "heap": {
+          "usedSize": 80970604,
+          "totalSize": 83263488,
+          "embedderHeapUsedSize": 2930176,
+          "backingStorageSize": 326594907
+        },
+        "process": {
+          "allReadable": true,
+          "rows": [
+            {
+              "id": 141,
+              "type": "browser",
+              "pssKiB": 49980,
+              "privateKiB": 31012
+            },
+            {
+              "id": 168,
+              "type": "renderer",
+              "pssKiB": 605924,
+              "privateKiB": 576952
+            },
+            {
+              "id": 165,
+              "type": "GPU",
+              "pssKiB": 349159,
+              "privateKiB": 326268
+            },
+            {
+              "id": 167,
+              "type": "network.mojom.NetworkService",
+              "pssKiB": 24832,
+              "privateKiB": 13416
+            },
+            {
+              "id": 227,
+              "type": "audio.mojom.AudioService",
+              "pssKiB": 17563,
+              "privateKiB": 9772
+            }
+          ],
+          "pssKiB": 1047458,
+          "privateKiB": 957420
+        }
+      },
+      "net": [
+        {
+          "path": "/loading-v38.css",
+          "initiator": "link",
+          "start": 15.399999999906868,
+          "end": 23.79999999993015,
+          "duration": 8.400000000023283,
+          "transfer": 7132,
+          "encoded": 6832,
+          "decoded": 6832
+        },
+        {
+          "path": "/loading-cinema-bridge.js",
+          "initiator": "script",
+          "start": 15.699999999953434,
+          "end": 28.699999999953434,
+          "duration": 13,
+          "transfer": 2738,
+          "encoded": 2438,
+          "decoded": 2438
+        },
+        {
+          "path": "/assets/instruments-DT6ZG-Cl.js",
+          "initiator": "other",
+          "start": 15.79999999993015,
+          "end": 25.099999999976717,
+          "duration": 9.300000000046566,
+          "transfer": 1356,
+          "encoded": 1056,
+          "decoded": 1056
+        },
+        {
+          "path": "/assets/index-DXKDxftq.js",
+          "initiator": "script",
+          "start": 15.79999999993015,
+          "end": 34.199999999953434,
+          "duration": 18.400000000023283,
+          "transfer": 1222356,
+          "encoded": 1222056,
+          "decoded": 1222056
+        },
+        {
+          "path": "/assets/index-Bu5lQChE.css",
+          "initiator": "link",
+          "start": 15.899999999906868,
+          "end": 24.5,
+          "duration": 8.600000000093132,
+          "transfer": 34729,
+          "encoded": 34429,
+          "decoded": 34429
+        },
+        {
+          "path": "/assets/world-frame-DKuUpC38.js",
+          "initiator": "other",
+          "start": 15.899999999906868,
+          "end": 26.79999999993015,
+          "duration": 10.900000000023283,
+          "transfer": 687,
+          "encoded": 387,
+          "decoded": 387
+        },
+        {
+          "path": "/assets/three.module.min-jUVdebAi.js",
+          "initiator": "other",
+          "start": 15.899999999906868,
+          "end": 32.699999999953434,
+          "duration": 16.800000000046566,
+          "transfer": 597269,
+          "encoded": 596969,
+          "decoded": 596969
+        },
+        {
+          "path": "/assets/render-terrain-binding-CHfv6bQr.js",
+          "initiator": "other",
+          "start": 15.899999999906868,
+          "end": 50.59999999997672,
+          "duration": 34.70000000006985,
+          "transfer": 4088029,
+          "encoded": 4087729,
+          "decoded": 4087729
+        },
+        {
+          "path": "/loading-relief-v38.webp",
+          "initiator": "image",
+          "start": 16,
+          "end": 29.5,
+          "duration": 13.5,
+          "transfer": 99050,
+          "encoded": 98750,
+          "decoded": 98750
+        },
+        {
+          "path": "/assets/fonts/Tektur-variable.woff",
+          "initiator": "css",
+          "start": 34.79999999993015,
+          "end": 86,
+          "duration": 51.20000000006985,
+          "transfer": 78552,
+          "encoded": 78252,
+          "decoded": 78252
+        },
+        {
+          "path": "/data/full-terrain-manifest.json",
+          "initiator": "fetch",
+          "start": 289,
+          "end": 292,
+          "duration": 3,
+          "transfer": 47645,
+          "encoded": 47345,
+          "decoded": 47345
+        },
+        {
+          "path": "/lofoten10m.fdtpack",
+          "initiator": "fetch",
+          "start": 294.79999999993015,
+          "end": 321.19999999995343,
+          "duration": 26.400000000023283,
+          "transfer": 7543843,
+          "encoded": 7543543,
+          "decoded": 7543543
+        },
+        {
+          "path": "/assets/ac07-runtime-DmxIYFRG.js",
+          "initiator": "script",
+          "start": 944.3999999999069,
+          "end": 951,
+          "duration": 6.600000000093132,
+          "transfer": 15205,
+          "encoded": 14905,
+          "decoded": 14905
+        },
+        {
+          "path": "/fdm/sdk/index.js",
+          "initiator": "script",
+          "start": 956.5999999999767,
+          "end": 958.1999999999534,
+          "duration": 1.599999999976717,
+          "transfer": 27344,
+          "encoded": 27044,
+          "decoded": 27044
+        },
+        {
+          "path": "/fdm/proj4.js",
+          "initiator": "script",
+          "start": 956.7999999999302,
+          "end": 958.7999999999302,
+          "duration": 2,
+          "transfer": 136563,
+          "encoded": 136263,
+          "decoded": 136263
+        },
+        {
+          "path": "/fdm/original-ac07/aircraft/ac07/ac07.xml",
+          "initiator": "fetch",
+          "start": 967.8999999999069,
+          "end": 969.7999999999302,
+          "duration": 1.900000000023283,
+          "transfer": 18972,
+          "encoded": 18672,
+          "decoded": 18672
+        },
+        {
+          "path": "/fdm/original-ac07/engine/ac07_engine.xml",
+          "initiator": "fetch",
+          "start": 968,
+          "end": 970.6999999999534,
+          "duration": 2.699999999953434,
+          "transfer": 727,
+          "encoded": 427,
+          "decoded": 427
+        },
+        {
+          "path": "/fdm/original-ac07/engine/ac07_prop.xml",
+          "initiator": "fetch",
+          "start": 968.0999999999767,
+          "end": 970.5,
+          "duration": 2.400000000023283,
+          "transfer": 819,
+          "encoded": 519,
+          "decoded": 519
+        },
+        {
+          "path": "/fdm/sdk/wasm/jsbsim_wasm.mjs",
+          "initiator": "script",
+          "start": 971.6999999999534,
+          "end": 977.5,
+          "duration": 5.800000000046566,
+          "transfer": 122771,
+          "encoded": 122471,
+          "decoded": 122471
+        },
+        {
+          "path": "/fdm/sdk/wasm/jsbsim_wasm.wasm",
+          "initiator": "fetch",
+          "start": 988.5,
+          "end": 995.5999999999767,
+          "duration": 7.099999999976717,
+          "transfer": 1588536,
+          "encoded": 1588236,
+          "decoded": 1588236
+        },
+        {
+          "path": "/assets/terrain-stream-AVXv7-Xc.js",
+          "initiator": "script",
+          "start": 1074.0999999999767,
+          "end": 1099.3999999999069,
+          "duration": 25.29999999993015,
+          "transfer": 3488534,
+          "encoded": 3488234,
+          "decoded": 3488234
+        },
+        {
+          "path": "/assets/terrain-photo-materials-BrCzXt7O.js",
+          "initiator": "script",
+          "start": 1074.3999999999069,
+          "end": 1081.1999999999534,
+          "duration": 6.800000000046566,
+          "transfer": 1086,
+          "encoded": 786,
+          "decoded": 786
+        },
+        {
+          "path": "/data/full-terrain-errors.json",
+          "initiator": "fetch",
+          "start": 1074.7999999999302,
+          "end": 1081.5999999999767,
+          "duration": 6.800000000046566,
+          "transfer": 34037,
+          "encoded": 33737,
+          "decoded": 33737
+        },
+        {
+          "path": "/assets/visual-DP_7TvAg.js",
+          "initiator": "script",
+          "start": 1075,
+          "end": 1107.5999999999767,
+          "duration": 32.59999999997672,
+          "transfer": 4739952,
+          "encoded": 4739652,
+          "decoded": 4739652
+        },
+        {
+          "path": "/assets/BufferGeometryUtils-CfNAqoAS.js",
+          "initiator": "script",
+          "start": 1075.0999999999767,
+          "end": 1081.6999999999534,
+          "duration": 6.599999999976717,
+          "transfer": 5165,
+          "encoded": 4865,
+          "decoded": 4865
+        },
+        {
+          "path": "/assets/flyhy-assets-DEE9mw-U.js",
+          "initiator": "script",
+          "start": 1075.5,
+          "end": 1087.8999999999069,
+          "duration": 12.399999999906868,
+          "transfer": 66853,
+          "encoded": 66553,
+          "decoded": 66553
+        },
+        {
+          "path": "/assets/coast-global-guarded-fHL--3ha.gz",
+          "initiator": "fetch",
+          "start": 1076.0999999999767,
+          "end": 1089.1999999999534,
+          "duration": 13.099999999976717,
+          "transfer": 79795,
+          "encoded": 79495,
+          "decoded": 79495
+        },
+        {
+          "path": "/assets/coast-local-5m-gjpn93UH.gz",
+          "initiator": "fetch",
+          "start": 1076.3999999999069,
+          "end": 1088.3999999999069,
+          "duration": 12,
+          "transfer": 65361,
+          "encoded": 65061,
+          "decoded": 65061
+        },
+        {
+          "path": "/assets/leknes-sentinel2-10m-BUjl3FvE.jpg",
+          "initiator": "fetch",
+          "start": 1076.7999999999302,
+          "end": 1092.3999999999069,
+          "duration": 15.599999999976717,
+          "transfer": 1183034,
+          "encoded": 1182734,
+          "decoded": 1182734
+        },
+        {
+          "path": "/assets/reine-coast-distance-10m-QAxiEXg9.gz",
+          "initiator": "fetch",
+          "start": 1077,
+          "end": 1092.0999999999767,
+          "duration": 15.099999999976717,
+          "transfer": 91286,
+          "encoded": 90986,
+          "decoded": 90986
+        },
+        {
+          "path": "/assets/turf-photo-uoFGJu9Q.webp",
+          "initiator": "img",
+          "start": 1322.7999999999302,
+          "end": 1325.2999999999302,
+          "duration": 2.5,
+          "transfer": 79186,
+          "encoded": 78886,
+          "decoded": 78886
+        },
+        {
+          "path": "/assets/moor-photo-CDcwjBpG.webp",
+          "initiator": "img",
+          "start": 1322.8999999999069,
+          "end": 1325.8999999999069,
+          "duration": 3,
+          "transfer": 121182,
+          "encoded": 120882,
+          "decoded": 120882
+        },
+        {
+          "path": "/assets/rock-relief-C-vxZVyE.png",
+          "initiator": "img",
+          "start": 1323,
+          "end": 1326.0999999999767,
+          "duration": 3.099999999976717,
+          "transfer": 191004,
+          "encoded": 190704,
+          "decoded": 190704
+        },
+        {
+          "path": "/assets/scenery/red-cottage-webp.glb",
+          "initiator": "fetch",
+          "start": 1331.0999999999767,
+          "end": 1333.7999999999302,
+          "duration": 2.699999999953434,
+          "transfer": 111884,
+          "encoded": 111584,
+          "decoded": 111584
+        },
+        {
+          "path": "/assets/scenery/young-spruce-webp.glb",
+          "initiator": "fetch",
+          "start": 1331.2999999999302,
+          "end": 1333.6999999999534,
+          "duration": 2.400000000023283,
+          "transfer": 128196,
+          "encoded": 127896,
+          "decoded": 127896
+        },
+        {
+          "path": "/assets/scenery/silver-birch-webp.glb",
+          "initiator": "fetch",
+          "start": 1331.5,
+          "end": 1334.8999999999069,
+          "duration": 3.3999999999068677,
+          "transfer": 709856,
+          "encoded": 709556,
+          "decoded": 709556
+        },
+        {
+          "path": "/assets/scenery/wooden-jetty-webp.glb",
+          "initiator": "fetch",
+          "start": 1331.5999999999767,
+          "end": 1334.5999999999767,
+          "duration": 3,
+          "transfer": 104068,
+          "encoded": 103768,
+          "decoded": 103768
+        },
+        {
+          "path": "/cinematics/day1-aa44d865.mp4",
+          "initiator": "video",
+          "start": 13350.5,
+          "end": 13996,
+          "duration": 645.5,
+          "transfer": 300,
+          "encoded": 0,
+          "decoded": 0
+        }
+      ]
+    },
+    "return": {
+      "snapshot": {
+        "tick": 19,
+        "paused": true,
+        "running": false,
+        "frozen": true,
+        "frames": 7,
+        "callbacks": 17,
+        "fdm": "ac07-jsbsim",
+        "mission": "letters-1",
+        "runtime": {
+          "nativeCreated": 2,
+          "nativeDisposed": 2,
+          "nativeLive": 0
+        },
+        "phase": "parked",
+        "pose": [
+          0.00981306895349121,
+          9.874704900088906,
+          462.39567324230995,
+          0.0004017731877588669,
+          0.18805918203697722,
+          -0.00611712679893599,
+          0.31666666666666665
+        ],
+        "camera": {
+          "mode": "cockpit",
+          "cockpitView": "wide",
+          "interior": true,
+          "verticalFov": 73,
+          "position": [
+            -0.26155482834245186,
+            11.293759580498241,
+            462.54346795914904
+          ]
+        },
+        "renderer": {
+          "detail": "low",
+          "stream": 1,
+          "terrain": {
+            "domainTiles": 3564,
+            "landTiles": 954,
+            "sectors": 140,
+            "baseLOD": 8,
+            "adaptiveIslandTiles": 374,
+            "surveyTiles": 954,
+            "recovered": 0,
+            "missingKnown": 0,
+            "coarseSharedAttributeBytes": 13715730,
+            "buildMs": 1260,
+            "coarseIndex": {
+              "dirtySectors": 10,
+              "legacyBytes": 291456,
+              "requestedRangeBytes": 110208,
+              "copiedElements": 55104,
+              "drawRangeOnly": 4
+            },
+            "baseVisible": 31,
+            "baseTriangles": 156224,
+            "masked": 10,
+            "activeVisible": 6,
+            "activeTriangles": 10496,
+            "liveDetail": 10,
+            "pending": 0,
+            "cache": 0,
+            "cacheBytes": 0,
+            "cacheBudgetBytes": 4194304,
+            "cacheEvictions": 0,
+            "lod": {
+              "mode": "projected-dem-error",
+              "targetPx": 5.6,
+              "peakSelectedErrorPx": 9.8,
+              "visibleAboveTarget": 1,
+              "recentKept": 0,
+              "enhanced128Tiles": 0,
+              "pixelScale": 264,
+              "visibleCandidates": 34,
+              "refinedVisible": 2,
+              "peakBaseErrorPx": 9.8,
+              "baseKept": 17,
+              "expandedDetail": 1,
+              "requestedTriangles": 19712,
+              "triangleBudget": 44000,
+              "candidates": 3
+            },
+            "built": 10,
+            "reused": 0,
+            "morphs": 4,
+            "morphCount": 4,
+            "preemptions": 0,
+            "safety": {
+              "built": 0,
+              "evicted": 0,
+              "probes": 24,
+              "maxGap": 3.4456724515985044,
+              "visibleGap": 0,
+              "ms": 0,
+              "active": 0,
+              "revision": 0
+            }
+          },
+          "skyline": {
+            "active": false,
+            "reason": "baking",
+            "alpha": 0,
+            "panoramas": 0,
+            "storedPixels": 0,
+            "terrainSamples": 0,
+            "resolution": [
+              960,
+              192
+            ],
+            "distances": [
+              [
+                14500,
+                24000
+              ],
+              [
+                24000,
+                36500
+              ],
+              [
+                36500,
+                58000
+              ]
+            ],
+            "eligibleSectors": 0,
+            "built": 0,
+            "progress": 23,
+            "bakeMs": 0,
+            "elapsedMs": 0,
+            "workMs": 0.9,
+            "curvature": false,
+            "curvatureDrop40km": 125.5688110178093,
+            "collisionUnchanged": true
+          },
+          "coastal": {
+            "model": "guarded N50 shared signed coastline",
+            "enabled": true,
+            "texture": [
+              4096,
+              3295
+            ],
+            "atlasBytes": 13496320,
+            "localReineDistance": {
+              "step": 10,
+              "atlasBytesAdded": 0,
+              "source": "Kartverket N50 Kystkontur"
+            },
+            "photoRegion": "leknes",
+            "photoSwitches": 0,
+            "photoTierSwitches": 0,
+            "photoLoading": false,
+            "photoNative": [
+              2400,
+              2400
+            ],
+            "photoTier": [
+              800,
+              800
+            ],
+            "photoAnisotropy": 1,
+            "photoGPUEstimatedBytes": 3413334,
+            "netSamplerChange": {
+              "terrain": 0,
+              "sea": -1
+            },
+            "packedDistanceBytes": 6589383,
+            "signedNibbleBytes": 5382000,
+            "gpuMaxFragmentSamplers": 16,
+            "collisionCorrections": 0,
+            "sourceConflicts": 0
+          },
+          "gpu": {
+            "geometries": 131,
+            "textures": 65,
+            "programs": 32
+          },
+          "calls": 135,
+          "triangles": 193365
+        },
+        "openingFilm": {
+          "active": false,
+          "failed": false,
+          "paused": true,
+          "muted": false,
+          "volume": 1,
+          "time": 0,
+          "duration": null,
+          "readyState": 0,
+          "source": null,
+          "captions": false
+        },
+        "story": {
+          "phase": "idle",
+          "mission": null,
+          "index": 0,
+          "choice": null,
+          "still": null,
+          "film": {
+            "active": false,
+            "failed": false,
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "time": 0,
+            "duration": null,
+            "readyState": 0,
+            "source": null,
+            "captions": true
+          },
+          "filmPending": null,
+          "history": {
+            "version": 1,
+            "choices": {
+              "d1-father": "ask"
+            },
+            "films": {},
+            "epilogue": "unseen"
+          }
+        }
+      },
+      "memory": {
+        "beforeGC": {
+          "usedSize": 80830952,
+          "totalSize": 83263488,
+          "embedderHeapUsedSize": 3194264,
+          "backingStorageSize": 326598025
+        },
+        "heap": {
+          "usedSize": 80023656,
+          "totalSize": 80904192,
+          "embedderHeapUsedSize": 2741920,
+          "backingStorageSize": 326594664
+        },
+        "process": {
+          "allReadable": true,
+          "rows": [
+            {
+              "id": 141,
+              "type": "browser",
+              "pssKiB": 49984,
+              "privateKiB": 31016
+            },
+            {
+              "id": 168,
+              "type": "renderer",
+              "pssKiB": 604068,
+              "privateKiB": 575096
+            },
+            {
+              "id": 165,
+              "type": "GPU",
+              "pssKiB": 349667,
+              "privateKiB": 326776
+            },
+            {
+              "id": 167,
+              "type": "network.mojom.NetworkService",
+              "pssKiB": 24832,
+              "privateKiB": 13416
+            },
+            {
+              "id": 227,
+              "type": "audio.mojom.AudioService",
+              "pssKiB": 17563,
+              "privateKiB": 9772
+            }
+          ],
+          "pssKiB": 1046114,
+          "privateKiB": 956076
+        }
+      }
+    }
+  },
+  "pass": true
+}
