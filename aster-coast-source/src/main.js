@@ -36,10 +36,28 @@ async function boot(){
  const map=createFlightChart({view,flight,route:()=>play.navigation()});
  const afis=createAFIS({flight,missionRoute:()=>play.informationRoute()});
  const chart={update(state,ms,environment){map.update(state,ms);afis.update(state,ms,environment)},reset(){afis.reset()},dispose(){afis.dispose();map.dispose()}};
- const input=createInput(document,{profile:query.get('flightInput')==='traditional'?'traditional':'instant',onAction:action=>audio.cue(action)});
+ const initialInputProfile=query.get('flightInput')==='traditional'?'traditional':'instant';
+ const input=createInput(document,{profile:initialInputProfile,onAction:action=>audio.cue(action)});
  session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:play.observe,audio,chart});
  window.engineRebuildStatus=()=>({...session.snapshot(),...play.snapshot()});
  play.attachSession(session);
+ if(query.get('controlSettings')==='1'){
+  const panel=document.querySelector('.stick-settings'),open=document.querySelector('#open-control-settings'),close=document.querySelector('#close-control-settings'),response=document.querySelector('#keyboard-steering'),background=document.querySelector('#control-background');
+  for(const e of document.querySelectorAll('.control-settings-trial'))e.hidden=false;
+  open.hidden=false;close.hidden=true;response.value=initialInputProfile;
+  const updateBackground=()=>{document.body.dataset.controlsOverlay=background.value;};
+  response.addEventListener('change',()=>input.setProfile(response.value));
+  background.addEventListener('change',updateBackground);updateBackground();
+  open.addEventListener('click',()=>{if(!session.snapshot().paused)session.togglePause();input.releaseAll();open.closest('details').open=false;panel.open=true;close.hidden=false;document.body.dataset.controlSettingsOpen='true';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Flight controls');response.focus()});
+  const hidePanel=()=>{delete document.body.dataset.controlSettingsOpen;panel.open=false;close.hidden=true;input.releaseAll();panel.removeAttribute('role');panel.removeAttribute('aria-modal');panel.removeAttribute('aria-label');open.closest('details').querySelector('summary').focus()};
+  close.addEventListener('click',hidePanel);
+  panel.querySelector('summary').addEventListener('click',e=>{if(document.body.dataset.controlSettingsOpen)e.preventDefault()});
+  panel.addEventListener('keydown',e=>{
+   if(!document.body.dataset.controlSettingsOpen)return;
+   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();hidePanel();return}
+   if(e.key==='Tab'){const items=[...panel.querySelectorAll('select,button')].filter(n=>!n.hidden&&n.getClientRects().length),first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+  });
+ }
  const look=document.querySelector('#look-view');
  const setLook=current=>{look.textContent=({wide:'WIDE',clear:'CLEAR',panel:'PANEL'})[current];look.setAttribute('aria-label',({wide:'Wide cockpit. Switch to clear forward view',clear:'Clear forward view. Switch to instrument panel',panel:'Instrument panel. Switch to wide cockpit'})[current]);};
  setLook(session.snapshot().state.cockpitView);look.addEventListener('click',()=>setLook(session.cycleCockpitView()));

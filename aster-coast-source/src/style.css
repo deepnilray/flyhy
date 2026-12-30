@@ -278,3 +278,18 @@ body[data-ground-story=true] .attitude-status{display:none!important}
  .keyboard-power-status small{display:inline;font-size:10px;letter-spacing:.08em}
  .keyboard-power-status output{font:600 15px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#f0f6fa}
 }
+
+/* Optional reviewed controls settings. Text, handles and 44px touch targets
+   stay opaque; only backing translucency changes. No HUD geometry change. */
+body[data-controls-overlay=quiet] .input-bank button:not([data-held]):not([data-engaged=true]),
+body[data-controls-overlay=quiet] .input-bank.right .throttle-lever,
+body[data-controls-overlay=quiet] .input-bank.right .rudder-slider{background-color:#0a1b232c}
+body[data-controls-overlay=quiet] .input-bank.left .stick{background:radial-gradient(circle at 50% 50%,#0b1d271c 0 28%,#112b3834 29% 72%,#10263140 73%)}
+body[data-controls-overlay=strong] .input-bank button:not([data-held]):not([data-engaged=true]),
+body[data-controls-overlay=strong] .input-bank.right .throttle-lever,
+body[data-controls-overlay=strong] .input-bank.right .rudder-slider{background-color:#0a1b23cc;border-color:#d8edf5dd}
+body[data-controls-overlay=strong] .input-bank.left .stick{background:radial-gradient(circle at 50% 50%,#0b1d2790 0 28%,#112b38bc 29% 72%,#102631cc 73%);border-color:#e3edf1df}
+body[data-running=true][data-control-settings-open=true] .launch .stick-settings{display:block;position:fixed;left:50vw;top:50vh;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 30px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:14px;background:#102431f6;border:1px solid #aac8d0;border-radius:10px;box-shadow:0 10px 36px #000a;z-index:15}
+body[data-running=true][data-control-settings-open=true] .launch .flight-actions{visibility:hidden}
+body[data-running=true][data-control-settings-open=true] .launch{position:static;transform:none}
+#close-control-settings{min-height:44px;min-width:90px}
