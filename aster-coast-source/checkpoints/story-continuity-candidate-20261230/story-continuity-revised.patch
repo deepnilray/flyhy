@@ -1,0 +1,185 @@
+--- a/aster-coast-source/src/story/last-light.js
++++ b/aster-coast-source/src/story/last-light.js
+@@ -28,13 +28,13 @@
+ const l=(speaker,text)=>({speaker,text}),o=(id,text,speaker,reply)=>({id,text,reply:l(speaker,reply)}),c=(id,speaker,text,...opts)=>({id,speaker,text,options:opts});
+ const cb=(h,id,v,a,b)=>h.get(id)===v?a:b;
+ export function opening(m,h,{brief=false}={}){switch(m.id){
+-case 'letters-1':return [...(brief?[l('Ingrid','The envelope is on the apron. Check the tags before you go.')]:[l('Ingrid','Four years, Trygve. Seven days is all the charter has to demonstrate that we need it.'),l('Ingrid','Eight parcels. Marta left a sealed envelope for Anders. He is in Leknes.'),l('Trygve','…')]),c('d1-father','Ingrid','She waits for you to ask about your father.',o('ask','Is he still in Leknes?','Ingrid','Looking for workshop equipment. He didn’t ask about you.'),o('carry','I’ll take the letter.','Ingrid','It is addressed to your father, Trygve. Not just a delivery.')),l('Manifest','Eight parcels; an unstamped letter addressed to Anders. Confirm the sealed envelope.'),l('Eirik','Ceiling has lifted. Operations released the flight. Nobody needs you proving anything in the air.'),l('Trygve','The letter is still sealed.')];
+-case 'cooler-1':return [l('Asta','Routine clinic supplies. The seal must reach Helle intact. We have an alternative if the weather prevents the journey.'),l('Asta','I remember what happened four years ago.'),l('Trygve','I know.'),l('Asta','Then leave the seal alone.')];
+-case 'classroom-1':return [l('Ingrid','Leif can accompany Nora to her appointment in Gravdal. Liv has the school visit list.'),l('Leif','Henrik offered a cheaper connection. People here can’t pay more just to keep you flying.'),l('Trygve','Keep it. As an option.'),l('Manifest','Check passenger list and their onward arrangements. No extra promises.')];
++case 'letters-1':return [...(brief?[l('Ingrid','The envelope is on the apron. Check the tags before you go.')]:[l('Earlier · Anders’s kitchen','Trygve sets his travel bag beside a chair.'),l('Anders','What if somebody had died? Did you think about that?'),l('Trygve','I brought them home, Dad.'),l('Anders','Then why did you leave?'),l('Trygve','I didn’t like it anymore.'),l('Later · Helle airport','The next morning, Trygve meets the charter team.'),l('Ingrid','Our regular pilot is away. I can offer you a week’s flying. The paperwork is ready.'),l('Henrik','I was expecting to lead this service. Do we know what happened to the medical shipment?'),l('Ingrid','The eligibility check is complete. We can discuss the review privately.')]),c('d1-father','Ingrid','She waits for your answer.',o('ask','Did Marta say what he needs?','Ingrid','He is looking for workshop equipment. The envelope is for him.'),o('carry','I’ll take the letter and the parts.','Ingrid','It is addressed to your father, Trygve. Not just a delivery.')),l('Manifest','Workshop spares and post. Confirm the sealed envelope. Eirik can travel if seating and load permit; Henrik evaluates from operations.'),l('Eirik','The islands split the weather. If one side disappears, the other may be clear. Check the actual reports.'),l('Trygve','The letter is still sealed.')];
++case 'cooler-1':return [l('Asta','Routine clinic supplies. The seal must reach Helle intact. We have an alternative if the weather prevents the journey.'),l('Asta','People still talk about the late preventive medicine shipment.'),l('Trygve','I know.'),l('Asta','Tell us what you can do today. Leave the seal alone.')];
++case 'classroom-1':return [l('Ingrid','Leif can accompany Nora to her appointment in Gravdal. Liv has the onward arrangements.'),l('Leif','Henrik offered a cheaper connection. People here can’t pay more just to keep you flying.'),l('Trygve','Keep it. As an option.'),l('Manifest','Check passenger list and their onward arrangements. No extra promises.')];
+ case 'catch-1':return [l('Signe','Snow. The buyer is waiting for these fishery samples. Leif’s order is in the same shipment.'),l('Henrik · dispatch','The delay is exactly what our proposal would remove.'),c('d4-delay','Signe','Can you promise they will arrive on time?',o('honest','I can’t promise that.','Signe','Then say so in the record. I need the real figures.'),o('call','I’ll call when it’s safe.','Signe','All right. But I need the real figures, not a promise.')),l('Operations','The departure was held. Conditions have now been assessed for release.')];
+-case 'ferry-1':return [l('Ingrid','Rain disrupted the ferry. Henrik is travelling with the passengers to observe the service.'),l('Ingrid','His figures matter. So do delays he can’t buy his way out of.'),l('Manifest','Transfer passengers and essentials. Record the actual departure, not the scheduled time.'),l('Passenger','A former air-force pilot ought to handle a little rain.'),l('Trygve','…'),l('Eirik','A watch isn’t a forecast. Operations released this flight after the wait.')];
++case 'ferry-1':return [l('Ingrid','Rain disrupted the ferry. Henrik is assessing the service from operations.'),l('Ingrid','His operational assessment and the old review are separate.'),l('Manifest','Transfer passengers and essentials. Record the actual departure, not the scheduled time.'),l('Passenger','A former air-force pilot ought to handle a little rain.'),l('Trygve','…'),l('Eirik','A watch isn’t a forecast. Operations released this flight after the wait.')];
+ case 'repair-1':return [l('Anders · phone','Forty-seven. Not forty-seven B. I found it in Leknes.'),l('Marta · phone','I added the replacement bulb for the hall. It’s in the small box.'),l('Trygve','I’ll check the labels.'),l('Anders','That’s all I’m asking.')];
+-case 'harbour-1':return [l('Ingrid','Skrova has no runway. Authorities and rescue crews bring people ashore by sea when conditions allow. The medical team is in charge of the patients.'),l('Henrik · dispatch','My mother is one of them.'),c('d7-crew','Ingrid','We are waiting for the authorized transfer.',o('help','If they choose someone else, I’ll help load.','Ingrid','Good. This is about the patients.'),o('alternatives','Keep the other transport options ready.','Ingrid','The coordinators are doing that. We wait.')),l('Operations','Medical staff and response coordinators account for patients and equipment. The transfer is now assessed and authorized. Alternatives remain available.')];
++case 'harbour-1':return [l('Ingrid','Skrova has no runway. Authorities and rescue crews bring people ashore by sea when conditions allow. The medical team is in charge of the patients.'),l('Henrik · dispatch','There are several people waiting, including members of my family.'),c('d7-crew','Ingrid','We are waiting for the authorized transfer.',o('help','If they choose someone else, I’ll help load.','Ingrid','Good. This is about the patients.'),o('alternatives','Keep the other transport options ready.','Ingrid','The coordinators are doing that. We wait.')),l('Eirik','Remember how the clouds can behave on either side of the islands? Check the current reports.'),l('Operations','Medical staff and response coordinators account for patients and equipment. The transfer is now assessed and authorized. Alternatives remain available.')];
+ case 'harbour-2':return [l('Operations','The medical team has taken the patients onward under their care. Replacement supplies and a support team need to return to Helle.'),l('Elias · flight crew','Whatever happens, we report exactly what happened.'),l('Trygve','Exactly.')];
+ default:return [l(m.dispatcher||'Dispatch',m.dispatch||'Check your manifest.'),l('Manifest',m.cargo||'Confirm load.')];}}
+ export function arrival(m,h){switch(m.id){
+@@ -42,9 +42,9 @@
+ case 'cooler-1':return [l('Eirik','The yellow seal is unbroken. Coffee?'),l('Asta · radio','Received.'),l('Eirik','She checked for herself. That’s a good thing.'),l('Signe · phone','Leif has to escort Nora to Gravdal. Henrik’s cheaper route may not make their appointment.'),c('d2-seats','Signe','Can we keep a place for them?',o('ask','How many seats do they need?','Signe','Two. Let Ingrid confirm.'),o('alternatives','Check both connections first.','Signe','I will. We won’t promise what we can’t provide.'))];
+ case 'classroom-1':return [l('Leif','Nora made her onward appointment. I’ll keep my options open, rather than sign Henrik’s agreement today.'),l('Liv','We can justify the charter without preventing families from using cheaper alternatives.'),l('Nora','I drew you something.'),l('Trygve','Blue islands. Yellow wings. You fold the drawing into your flight notes.')];
+ case 'catch-1':return [l('Signe','The buyer turned away part of our samples. We lost the order. I won’t write that it was delivered as planned.'),l('Trygve',cb(h,'d4-delay','honest','Write the delay and loss.','I called, but it was still late. Write that.')),l('Eirik','You kept the crew safe. It still cost Signe money.'),l('Anders · phone','You have been flying past the harbour all week. Why haven’t you come home?'),c('d4-home','Anders','The answer does not come easily.',o('work','There’s work.','Anders','There was work here, too.'),o('struggle','I don’t know how to…','Anders','You could have tried.'))];
+-case 'ferry-1':return [l('Dispatch','The passengers made their connections. That night, the old investigation finding is circulated. A parent cancels a booking.'),l('Later · Leknes meeting','Anders is linked by video from Skrova. Ingrid asks the whole finding be considered.'),l('Elias','I made the original cargo mistake. He brought the aircraft down. A passenger was injured and clinic supplies were damaged.'),l('Elias','He concealed what happened to protect me. I told the investigators the truth months later.'),l('Henrik','Was Trygve’s report true?'),l('Elias','No.'),c('d5-account','Elias','The room turns to Trygve.',o('signed','The report was mine. I signed it.','Ingrid','And that is the report we have to answer for.'),o('protected','I thought I could protect him. I lied.','Ingrid','Loyalty didn’t excuse the false report.')),l('Trygve','I was responsible for it.'),l('Anders · video','I defended you. Then you were gone.'),l('Trygve',cb(h,'d4-home','struggle','I… left you to answer for me. I’m sorry.','I let you believe the wrong thing. Then I disappeared.')),l('Anders · video','Four years, Trygve.'),l('Ingrid','The operator will review your eligibility independently. I won’t go around that decision.'),l('Later · operations','The independent review confirms Trygve remains eligible. Trust is still to be earned.')];
+-case 'repair-1':return [l('Eirik','Pump component delivered. The small bulb is marked for the hall.'),l('Anders · phone','Your mother didn’t hope people would admire you. She hoped they could trust you.'),l('Trygve','…'),c('d6-hall','Anders','The line stays open.',o('come','I’ll come to the hall.','Anders','All right.'),o('silence','Stay on the line.','Anders','I’m here.'))];
+-case 'harbour-1':return [l('Response coordinator','Medical staff received the patients at Leknes for onward care at Gravdal. Anders and Henrik’s mother are among those transferred.'),l('Trygve','The ambulances leave.'),l('Operations','Replacement supplies and a support team are ready for Helle. The regional response continues.')];
+-case 'harbour-2':return [l('Ingrid','The record states the waits, alternatives, decisions and actual times. Sign it.'),l('Trygve','You sign it.'),l('Elias','No missing pages.'),l('Henrik · phone','I still believe our service has advantages. There has to be an alternative when a connection goes down. I will revise the proposal.'),l('Ingrid','A limited trial. Alongside road and ferry. The bookings and the figures still have to work.')];
++case 'ferry-1':return [l('Dispatch','The passengers arrived. Ingrid convenes a review.'),l('Later · Leknes meeting','Anders is linked by video from Skrova. Ingrid asks that the complete account be considered.'),l('Elias','The conditions deteriorated. Trygve made the decision to bring us back. We were all alive.'),l('Henrik','And the shipment was late. My child had lasting complications in the outbreak that followed.'),l('Henrik','There were other families too.'),l('Elias','No inquiry established that the delay caused your child’s illness or the outbreak. The decision was within his authority. The officer challenged it anyway.'),l('Elias','I heard the pressure to leave. I should have spoken up sooner.'),c('d5-account','Elias','The room turns to Trygve.',o('signed','It was my decision. I stand by it.','Ingrid','The complete record must reflect that.'),o('protected','I had a duty to bring the crew home.','Ingrid','And a duty to give the whole account. Both belong in the record.')),l('Anders · video','Why didn’t you tell me?'),l('Trygve',cb(h,'d4-home','struggle','I… didn’t know how to explain.','I thought leaving would make it easier.')),l('Henrik','People had to live with what happened.'),l('Ingrid','Yes. The existing eligibility review stands. We will judge the service by its record.')];
++case 'repair-1':return [l('Eirik','Pump component delivered. The small bulb is marked for the hall.'),l('Anders · home','I kept going when they pressed me to. Two people didn’t come home from my flight…'),l('Trygve','Dad…'),l('Anders','I remember their names. Some nights I can still hear them.'),l('Trygve','Let me finish the work here.'),l('Anders','I can manage.'),l('Trygve','Your hands are shaking.'),c('d6-hall','Anders','The silence stays between them.',o('come','I’ll come to the hall.','Anders','All right.'),o('silence','I’ll stay a while.','Anders','I’m here.'))];
++case 'harbour-1':return [l('Response coordinator','Medical staff received the patients at Leknes for onward care at Gravdal.'),l('Trygve','The ambulances leave.'),l('Operations','Replacement supplies and a support team are ready for Helle. The regional response continues.')];
++case 'harbour-2':return [l('Ingrid','The record states the waits, alternatives, decisions and actual times. Sign it.'),l('Trygve','You sign it.'),l('Elias','No missing pages.'),l('Henrik · phone','I still believe our service has advantages. There has to be an alternative when a connection goes down. I will revise the proposal.'),l('Ingrid','A limited trial. Alongside road and ferry. The bookings and the figures still have to work.'),l('Marta · phone','Trygve, come home when you can. Your father is more unwell than he has let on.')];
+ default:return [l(m.handoverWho||'Dispatch',m.handoverLine||'Handover received.')];}}
+-export function epilogue(h){return [l('Several weeks later','Skrova residents return after safety checks and repairs. Anders is recovering. Henrik’s mother has returned home.'),l('The harbour hall','The repaired lamp above the door is shining. Nora’s yellow-winged aeroplane hangs beside the post list.'),l('Ingrid · message','Next week’s roster. Your name is in ink.'),l('Anders',cb(h,'d6-hall','come','You came. I saved you a seat.','There’s a seat, Trygve.')),c('epilogue-seat','Anders','He leaves a seat for you.',o('sit','Take the saved seat.','Anders','Coffee?'),o('speak','I… should have come sooner.','Anders','Yes. Sit down.')),{film:'epilogue',speaker:'The reunion',text:'The conversation continues.',fallback:[l('Anders',"You don't have to explain it tonight."),l('Trygve','I never knew how.'),l('Anders','I know.'),l('Anders',"Your coffee's getting cold.")]},l('Marta','The lamp is on.'),l('Trygve','You sit with your father.')];}
++export function epilogue(h){return [l('Several weeks later','Skrova residents return after safety checks and repairs. Anders is receiving care. The hall is open again.'),l('The harbour hall','The repaired lamp above the door is shining. Nora’s yellow-winged aeroplane hangs beside the post list.'),l('Ingrid · message','Next week’s roster. Your name is in ink.'),l('Anders',cb(h,'d6-hall','come','You came. I saved you a seat.','There’s a seat, Trygve.')),l('Trygve','I loved flying. I was good at it. I couldn’t keep doing it that way.'),l('Anders','I’m listening.'),c('epilogue-seat','Anders','He leaves a seat for you.',o('sit','Take the saved seat.','Anders','Coffee?'),o('speak','I… should have come sooner.','Anders','Yes. Sit down.')),{film:'epilogue',speaker:'The reunion',text:'The conversation continues.',fallback:[l('Anders',"You don't have to explain it tonight."),l('Trygve','I never knew how.'),l('Anders','I know.'),l('Anders',"Your coffee's getting cold.")]},l('Marta','The lamp is on.'),l('Trygve','You sit with your father.')];}
+--- a/aster-coast-source/src/story/campaign-engine.js
++++ b/aster-coast-source/src/story/campaign-engine.js
+@@ -46,7 +46,7 @@
+       }),
+       eirik: Object.freeze({
+         name: "Eirik",
+-        role: "Airport rescue and firefighting crew member",
++        role: "Airport mechanic and rescue team member",
+         description:
+           "A quiet, practical professional at Helle. Trust comes from good judgment, not spectacle.",
+       }),
+@@ -69,7 +69,7 @@
+       }),
+       anders: Object.freeze({
+         name: "Anders",
+-        role: "Harbour mechanic",
++        role: "Retired pilot and harbour mechanic",
+         description: "Can mend nearly anything, if the right parts reach his workbench.",
+       }),
+     }),
+@@ -105,13 +105,13 @@
+         "letters",
+         "A letter with no stamp",
+         "Ingrid \xB7 operations manager",
+-        "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid checks the manifest and leaves tomorrow\u2019s line blank.",
+-        "Marta calls from the quay. Anders got his letter. Ingrid puts your name in pencil on tomorrow\u2019s roster.",
++        "Trygve Solheim returns home on an authorized military transfer before his resignation takes effect. A disputed flight and a late medical shipment have left rumours behind him. At Helle, Ingrid offers temporary work flying workshop spares and post.",
++        "Marta calls from the quay. The spares arrived and Anders got his letter. Ingrid puts your name in pencil on tomorrow\u2019s roster.",
+         [
+           legDefinition(
+             "airport",
+             "leknes",
+-            "Island post and small parcels",
++            "Workshop spares and island post",
+             "prop",
+             "maritime",
+             "golden",
+@@ -120,7 +120,7 @@
+             {
+               dispatcher: "Ingrid",
+               dispatch:
+-                "\u201CEight parcels. One letter. One aircraft. I expect all three back in the records.\u201D",
++                "\u201CSpare parts and post. Eirik has checked the load. I need the actual arrival recorded.\u201D",
+               decision:
+                 "Direct to Leknes, or log the optional Kabelv\xE5g checkpoint if visibility allows. Both count.",
+               via: "Kabelv\xE5g is in the log. Marta wants to know if the church still looks as large from above.",
+@@ -162,13 +162,13 @@
+         "classroom",
+         "A map drawn in blue",
+         "Liv \xB7 schoolteacher",
+-        "Liv\u2019s two pupils have drawn the islands as a chain of sausages. One asks whether Henningsv\xE6r really looks like a hook. The lesson is in Leknes; the route is your decision.",
++        "Leif accompanies Nora to a hospital appointment in Gravdal. Liv has checked their onward connection; the route is your decision.",
+         "Liv folds a drawing into your hand: blue water, yellow wings, a plane much too large for its islands. There is a tiny figure in the cockpit. You tuck it into the flight notes.",
+         [
+           legDefinition(
+             "airport",
+             "leknes",
+-            "School visit passengers",
++            "Hospital appointment passengers",
+             "jet",
+             "maritime",
+             "day",
+@@ -177,10 +177,10 @@
+             {
+               dispatcher: "Liv",
+               dispatch:
+-                "\u201COne has brought a ruler. The other has brought twelve questions. You can answer the easy ones.\u201D",
++                "\u201CNora has her drawing. Leif has the appointments. Confirm their onward connection.\u201D",
+               decision:
+-                "Fly directly or log Henningsv\xE6r if conditions permit a safe view. The school visit comes first.",
+-              via: "The pupils draw a hook where Henningsv\xE6r belongs. They still get the scale spectacularly wrong.",
++                "Fly directly or log Henningsv\xE6r if conditions permit a safe view. The hospital connection comes first.",
++              via: "Nora draws a hook where Henningsv\xE6r belongs. They still get the scale spectacularly wrong.",
+               direct: "No Henningsv\xE6r on the route. The drawing has yellow wings anyway.",
+             },
+           ),
+@@ -275,13 +275,13 @@
+         "harbour",
+         "The light at the quay",
+         "The Skrova community",
+-        "The hall is nearly ready. An extension cable and the celebration boxes are still in Leknes. Make the outward collection, then bring the visiting friends and last boxes back to Helle.",
++        "A storm has disrupted connections. Rescue and medical teams coordinate the authorized transfer; then replacement supplies and a response team must return to Helle.",
+         "The last ferry ties up at Skrova. The pump hums. In the hall, someone has pinned a yellow-winged aeroplane beside the post list. Ingrid sends a photograph of next week\u2019s roster. This time your name is in ink.",
+         [
+           legDefinition(
+             "airport",
+             "leknes",
+-            "Harbour-hall equipment collection",
++            "Authorized medical transfer",
+             "prop",
+             "maritime",
+             "day",
+@@ -290,20 +290,20 @@
+             {
+               dispatcher: "Ingrid",
+               story:
+-                "Ingrid has drawn a line through every item except two: cable, boxes. The drawing with the yellow wings is still beside your flight notes. The last outward collection is ready.",
++                "Medical staff have assessed the transfer. Operations have confirmed conditions and release. The drawing with the yellow wings is still beside your flight notes.",
+               arrival:
+-                "Cable and boxes checked. Ingrid has the return passengers ready. One more empty line in the log.",
++                "Medical staff received the patients. Replacement supplies and the response team are ready. One more empty line in the log.",
+               dispatch:
+-                "\u201CCable. Boxes. Then back here. Your list is shorter than mine.\u201D",
+-              decision: "Henningsv\xE6r is optional; the pickup takes priority.",
+-              via: "Henningsv\xE6r logged. Ingrid\u2019s first two boxes are crossed out.",
+-              direct: "Cable and boxes collected. Two lines crossed out; one left.",
++                "\u201CThe transfer is authorized. Check actual conditions and record the arrival.\u201D",
++              decision: "Henningsv\xE6r is optional; the medical transfer takes priority.",
++              via: "Henningsv\xE6r logged. The medical team has signed for the transfer.",
++              direct: "Direct arrival. Medical transfer signed for; one line remains.",
+             },
+           ),
+           legDefinition(
+             "leknes",
+             "airport",
+-            "Visiting friends and the final harbour boxes",
++            "Replacement supplies and response team",
+             "jet",
+             "clear",
+             "golden",
+@@ -312,7 +312,7 @@
+             {
+               dispatcher: "Marta",
+               story:
+-                "Marta calls from Skrova. The lamp works, the coffee is boiling, and the ferry crew is ready at Helle. Liv and the visiting friends have taken their seats. Eirik has the last receipt.",
++                "Marta calls from Skrova. The lamp works, the coffee is boiling, and the ferry crew is ready at Helle. The response team is ready with the replacement supplies. Eirik has the last receipt.",
+               dispatch:
+                 "\u201CI put your cup out. It\u2019ll still be there when you come.\u201D",
+               decision:
+@@ -532,7 +532,7 @@
+         ],
+         "harbour-1": [
+           "Ingrid",
+-          "Cable, boxes, checked. I\u2019ve one line left on the entire sheet.",
++          "Medical transfer signed for. One line remains on the sheet.",
+         ],
+         "harbour-2": ["Eirik", "There you are. Eight receipts. You can put your pen down."],
+       },
+--- a/aster-coast-source/tests/last-light-contracts.mjs
++++ b/aster-coast-source/tests/last-light-contracts.mjs
+@@ -2,7 +2,7 @@
+ const memory=new Map(),storage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)},h=createLastLightHistory(storage);const ids=['letters-1','cooler-1','classroom-1','catch-1','ferry-1','repair-1','harbour-1','harbour-2'],choices=[];
+ for(const id of ids){const m={id};for(const scene of [opening(m,h),arrival(m,h)]){assert(scene.length>1);for(const e of scene)if(e.options){choices.push(e.id);assert(h.choose(e.id,e.options[0].id));assert(!h.choose(e.id,e.options[1].id));}}}
+ for(const e of epilogue(h))if(e.options){choices.push(e.id);assert(h.choose(e.id,e.options[0].id))}
+-assert.deepEqual(new Set(choices),new Set(Object.keys(options)));const reload=createLastLightHistory(storage);assert.deepEqual(reload.snapshot(),h.snapshot());assert(!reload.choose('unknown','x'));assert(arrival({id:'ferry-1'},reload).some(x=>x.text.includes('injured')));assert(epilogue(reload).some(x=>x.text.includes('ink')));assert(arrival({id:'letters-1'},reload).some(x=>x.text.includes('asked whether you knew')));assert(!JSON.stringify(h.snapshot()).includes('score'));reload.reset();assert.deepEqual(createLastLightHistory(storage).snapshot().choices,{});console.log('PASS 8 story legs, 8 persistent immutable choices, callbacks, responsibility, reconciliation, reset');
++assert.deepEqual(new Set(choices),new Set(Object.keys(options)));const reload=createLastLightHistory(storage);assert.deepEqual(reload.snapshot(),h.snapshot());assert(!reload.choose('unknown','x'));assert(arrival({id:'ferry-1'},reload).some(x=>x.text.includes('within his authority')));assert(epilogue(reload).some(x=>x.text.includes('ink')));assert(arrival({id:'letters-1'},reload).some(x=>x.text.includes('asked whether you knew')));assert(!JSON.stringify(h.snapshot()).includes('score'));reload.reset();assert.deepEqual(createLastLightHistory(storage).snapshot().choices,{});console.log('PASS 8 story legs, 8 persistent immutable choices, callbacks, responsibility, reconciliation, reset');
+ 
+ assert.equal(reload.epilogueStatus(),'unseen');assert(reload.beginEpilogue());assert.equal(reload.epilogueStatus(),'pending');assert(reload.recordFilm('epilogue','finished'));assert(!reload.recordFilm('epilogue','skip'));const again=createLastLightHistory(storage);assert.equal(again.film('epilogue'),'finished');assert.equal(again.epilogueStatus(),'pending');again.completeEpilogue();assert.equal(createLastLightHistory(storage).epilogueStatus(),'complete');assert(!again.beginEpilogue());again.reset();assert.equal(createLastLightHistory(storage).epilogueStatus(),'unseen');assert(!again.film('epilogue'));console.log('PASS one-shot film state, resumable epilogue, old-save recovery and restart reset');
+ 

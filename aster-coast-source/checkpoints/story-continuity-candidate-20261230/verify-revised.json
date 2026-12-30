@@ -1,0 +1,15 @@
+{
+  "histories": 256,
+  "sceneEntries": 23040,
+  "ids": [
+    "letters-1",
+    "cooler-1",
+    "classroom-1",
+    "catch-1",
+    "ferry-1",
+    "repair-1",
+    "harbour-1",
+    "harbour-2"
+  ],
+  "epilogueMediaFallback": "exact"
+}

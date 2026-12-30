@@ -1,0 +1,1 @@
+PASS all eight mission contracts: 23 fields and bidirectional save parsing; existing mechanics source functions byte-identical by diff.

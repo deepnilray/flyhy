@@ -1,0 +1,4 @@
+PASS 8 story legs, 8 persistent immutable choices, callbacks, responsibility, reconciliation, reset
+PASS one-shot film state, resumable epilogue, old-save recovery and restart reset
+PASS validated legacy completed campaign → one-time pending epilogue without replay; completed film unchanged
+PASS blocked storage retains in-memory immutable choices and film state
