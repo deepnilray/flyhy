@@ -62,3 +62,22 @@ for(const profile of ['instant','traditional']){
  r.releaseAll();assert.equal(r.read().trim,0);r.dispose();
 }
 console.log('Trim taps retained across physics ticks, cancellation and release verified');
+
+for(const profile of ['instant','traditional']){
+ const t=inputRig(profile),r=t.i;
+ // Same browser pointer ID can be recycled before a physics tick. The first
+ // deliberate command's unique source record must survive cancellation.
+ ptr(t.lever,'pointerdown',1,60,96);ptr(t.lever,'pointerup',1);
+ ptr(t.lever,'pointerdown',1,60,24);ptr(t.lever,'pointercancel',1);
+ assert.equal(r.read().throttleSet,.2);assert.equal(r.read().throttleSet,undefined);
+ event(t.lever,'keydown',{key:'End'});
+ ptr(t.lever,'pointerdown',2,60,96);ptr(t.target,'pointercancel',2);
+ assert.equal(r.read().throttleSet,1);assert.equal(r.read().throttleSet,undefined);
+ ptr(t.lever,'pointerdown',3,60,96);ptr(t.lever,'pointerup',3);
+ ptr(t.lever,'pointerdown',4,60,24);ptr(t.lever,'pointerup',4);
+ assert.equal(r.read().throttleSet,.8);assert.equal(r.read().throttleSet,undefined);
+ ptr(t.lever,'pointerdown',5,60,24);ptr(t.lever,'pointermove',5,60,60);
+ assert.equal(r.read().throttleSet,.5);ptr(t.lever,'pointercancel',5);
+ assert.equal(r.read().throttleSet,undefined);r.dispose();
+}
+console.log('Absolute throttle source identity, cancellation restoration and last valid ownership PASS');
