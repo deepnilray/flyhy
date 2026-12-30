@@ -1,0 +1,17 @@
+{
+  "tested": "Local published build checkout, Chromium software WebGL, actual UI selection+click",
+  "state": "MENU {\"selected\":{\"departure\":[\"coast\",true],\"aircraft\":[\"concorde\",false],\"flight-mode\":[\"accessible\",true],\"fdm-engine\":[\"standard\",true],\"weather-select\":[\"clear\",false],\"light-select\":[\"night\",false],\"stick-response\":[\"linear\",false],\"stick-dead\":[\"0.1\",false]},\"running\":false,\"paused\":true,\"clock\":{\"tick\":0,\"time\":0,\"alpha\":0,\"totalDroppedSeconds\":0,\"paused\":true,\"steps\":0,\"simulated\":0,\"dropped\":0,\"lagged\":false},\"state\":{\"aircraft\":\"jet\",\"phase\":\"airborne\",\"cam\":\"cockpit\",\"x\":-1100,\"y\":360,\"z\":3000,\"speed\":106,\"warning\":\"\"},\"renderer\":{\"aircraft\":\"jet\",\"activeAircraft\":\"jet\",\"aircraftReady\":[\"prop\",\"jet\"],\"concordeCockpit\":false,\"camera\":{\"mode\":\"cockpit\",\"cockpitView\":\"wide\",\"interior\":true,\"verticalFov\":64,\"position\":[-1104.2325813679286,360.02447630052313,2998.4173139156583]},\"concordeStatus\":\"pending\",\"cockpitStatus\":\"pending\"},\"start\":{\"disabled\":false,\"text\":\"TAKE FLIGHT\"}}\nRUN {\"selected\":{\"departure\":[\"coast\",true],\"aircraft\":[\"concorde\",false],\"flight-mode\":[\"accessible\",true],\"fdm-engine\":[\"standard\",true],\"weather-select\":[\"clear\",false],\"light-select\":[\"night\",false],\"stick-response\":[\"linear\",false],\"stick-dead\":[\"0.1\",false]},\"running\":true,\"paused\":false,\"clock\":{\"tick\":32,\"time\":0.5333333333333333,\"alpha\":0.1120000000111783,\"totalDroppedSeconds\":0,\"paused\":false,\"steps\":1,\"simulated\":0.016666666666666666,\"dropped\":0,\"lagged\":false},\"state\":{\"aircraft\":\"concorde\",\"phase\":\"airborne\",\"cam\":\"cockpit\",\"x\":-1198.0881067801965,\"y\":1800,\"z\":2958.0893678638095,\"speed\":200,\"warning\":\"\"},\"renderer\":{\"aircraft\":\"prop\",\"activeAircraft\":\"concorde\",\"aircraftReady\":[\"prop\",\"jet\",\"concorde\"],\"concordeAsset\":\"concorde\",\"concordeCockpit\":true,\"camera\":{\"mode\":\"cockpit\",\"cockpitView\":\"wide\",\"interior\":true,\"verticalFov\":68,\"position\":[-1213.88203537351,1802.3565462141596,2951.8325420561546]},\"concordeStatus\":\"ready\",\"cockpitStatus\":\"ready\"},\"start\":{\"disabled\":false,\"text\":\"TAKE FLIGHT\"}}\n",
+  "firstRunRequests": [
+    [
+      "concorde.glb",
+      200
+    ],
+    [
+      "concorde-cockpit.glb",
+      200
+    ]
+  ],
+  "firstRunErrors": [],
+  "firstRunFailedRequests": [],
+  "note": "Second post-launch screenshot timed out under software renderer; no claim of visual final screenshot. Menu screenshot file exists in test environment. Menu preview held jet state before launch; actual runtime switched correctly."
+}
