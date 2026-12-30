@@ -25,22 +25,25 @@ export function createMeasuredNormalWindow({material,provider,enabled=true}){
  let texture=null,work=null,activeBounds=null,rejectedKey=null,builds=0,maxStepMs=0,worked=0;
  const uniforms={uMeasuredSlope:{value:null},uMeasuredBounds:{value:new T.Vector3()}};
  const active=()=>texture!==null;
- function release(){work=null;rejectedKey=null;if(texture){texture.dispose();texture=null;activeBounds=null;uniforms.uMeasuredSlope.value=null;material.needsUpdate=true;}}
+ function dropTexture(){if(texture){texture.dispose();texture=null;activeBounds=null;uniforms.uMeasuredSlope.value=null;material.needsUpdate=true;}}
+ function release(){work=null;rejectedKey=null;dropTexture();}
+ const within=(b,p,range=800)=>b&&Math.abs(p.east-(b.minE+NORMAL_SPAN/2))<=range&&Math.abs(p.north-(b.maxN-NORMAL_SPAN/2))<=range;
  function update(camera,quality){
   if(!enabled||quality!=='high'||!provider||material.userData.emergencyTerrain){release();return;}
   const pos=camera.position,dir=camera.matrixWorld.elements,p=toProjected(pos.x-dir[8]*420,pos.z-dir[10]*420);
   // A 640m snapped window avoids rebuilding while the aircraft remains near its center.
   const bounds=normalWindowBounds(p.east,p.north);
-  if(work&&work.bounds.key!==bounds.key)work=null;
-  if(!work&&activeBounds?.key!==bounds.key&&rejectedKey!==bounds.key){
+  if(rejectedKey===bounds.key&&!within(activeBounds,p,1100))dropTexture();
+  if(work&&!within(work.bounds,p))work=null;
+  if(!work&&!within(activeBounds,p)&&rejectedKey!==bounds.key){
    // Do not allocate or scan empty ocean/untouched low-resolution regions.
    let possible=false;for(const x of [.17,.5,.83])for(const z of [.17,.5,.83]){const q=toWorld(bounds.minE+x*NORMAL_SPAN,bounds.maxN-z*NORMAL_SPAN);if(provider.detailResolution(q.x,q.z)<=10&&provider.rawHeight(q.x,q.z)>2)possible=true;}
-   if(!possible){rejectedKey=bounds.key;return;}
+   if(!possible){if(!within(activeBounds,p,1100))dropTexture();rejectedKey=bounds.key;return;}
    work=createNormalWork(bounds);
   }
   if(!work)return;
   const step=advanceNormalWork(work,provider);maxStepMs=Math.max(maxStepMs,step.ms);worked+=step.ops;if(!step.done)return;
-  if(work.validPixels<64){rejectedKey=work.bounds.key;work=null;return;}
+  if(work.validPixels<64){rejectedKey=work.bounds.key;work=null;if(!within(activeBounds,p,1100))dropTexture();return;}
   const t=new T.DataTexture(work.pixels,NORMAL_SIZE,NORMAL_SIZE,T.RGBAFormat,T.UnsignedByteType);t.colorSpace=T.NoColorSpace;t.flipY=false;t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.unpackAlignment=1;t.needsUpdate=true;
   const was=active();if(texture)texture.dispose();texture=t;activeBounds=work.bounds;uniforms.uMeasuredSlope.value=t;uniforms.uMeasuredBounds.value.set(activeBounds.minE-FRAME.east,activeBounds.maxN-FRAME.north,NORMAL_SPAN);work=null;builds++;if(!was)material.needsUpdate=true;
  }
