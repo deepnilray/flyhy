@@ -1,0 +1,308 @@
+{
+  "baseCommit": "a73b04c133c6dc871b5c479817786682a6debb9b",
+  "priorCommit": "62ff50efb6cdad8504da9fa8813de68ee3c688fb",
+  "coreCandidate": "6ff03383ba5af603f6aee40380c6def729742ca3",
+  "retain": [
+    "aster-coast/assets/BufferGeometryUtils-DVhQKoKh.js",
+    "aster-coast/assets/ac07-runtime-Da6nbNE3.js",
+    "aster-coast/assets/flyhy-assets-TvvLDZOF.js",
+    "aster-coast/assets/index-7CfbH4GW.css",
+    "aster-coast/assets/index-BEKeMVSE.js",
+    "aster-coast/assets/index-BR3TF1NK.js",
+    "aster-coast/assets/index-BxX-EG-d.js",
+    "aster-coast/assets/index-eNC-sJlT.js",
+    "aster-coast/assets/instruments-YO2RFo2U.js",
+    "aster-coast/assets/render-terrain-binding-ANuvTvuB.js",
+    "aster-coast/assets/terrain-photo-materials-CWIKrKAy.js",
+    "aster-coast/assets/terrain-stream-QqnOl0-J.js",
+    "aster-coast/assets/three.module.min-BFWYPU13.js",
+    "aster-coast/assets/visual-C6Aw7l_y.js",
+    "aster-coast/assets/world-frame-B7WSkxxu.js"
+  ],
+  "remove": [
+    {
+      "path": "aster-coast/assets/BufferGeometryUtils-BL7jqNl_.js",
+      "size": 4922,
+      "sha": "8c45cda48d5fd689c22aa57278570645bc000e21"
+    },
+    {
+      "path": "aster-coast/assets/BufferGeometryUtils-C6U4IXat.js",
+      "size": 4922,
+      "sha": "5345a7d6385791004fa25be0908fa87f7da8086d"
+    },
+    {
+      "path": "aster-coast/assets/ac07-runtime-BynDpYIa.js",
+      "size": 8950,
+      "sha": "75aa4fdc1cc00d08d60b8df61e7c4d5e61638c88"
+    },
+    {
+      "path": "aster-coast/assets/ac07-runtime-DtC5pnUQ.js",
+      "size": 14500,
+      "sha": "8457f7a06851e1b100a98beb568275bda4f8b311"
+    },
+    {
+      "path": "aster-coast/assets/flyhy-assets-C4SuVIBY.js",
+      "size": 65145,
+      "sha": "c7ef4097fe30504706fe8b86a99346c02fa69696"
+    },
+    {
+      "path": "aster-coast/assets/flyhy-assets-CuPYUIeM.js",
+      "size": 65065,
+      "sha": "f4efde99bc7b9ebc465c38d854e9a2c0ffb2b3e9"
+    },
+    {
+      "path": "aster-coast/assets/flyhy-assets-DdEVAIra.js",
+      "size": 65828,
+      "sha": "a8aa483db51de8a3fcaebc08278cc94c79cc8fa3"
+    },
+    {
+      "path": "aster-coast/assets/flyhy-assets-HgfUVQdU.js",
+      "size": 65827,
+      "sha": "69a96afadeb2804327b1c1f1a0d6865917230c61"
+    },
+    {
+      "path": "aster-coast/assets/index-1mUcPjwz.css",
+      "size": 25649,
+      "sha": "e0f54eb9aa5098cc4e31e2f15ec9f6bdf40e56bd"
+    },
+    {
+      "path": "aster-coast/assets/index-7IIFcY4Y.js",
+      "size": 5250797,
+      "sha": "fa7c65ae45b1de9fa4d89a2f1d20715d56803c28"
+    },
+    {
+      "path": "aster-coast/assets/index-B7Hjqr6S.js",
+      "size": 1168281,
+      "sha": "f1ab157279719b7d812b7efd39d5947bda408361"
+    },
+    {
+      "path": "aster-coast/assets/index-B7Nt8H2o.js",
+      "size": 5247005,
+      "sha": "7c75ac1c9775cec048995c20684dada4523990a5"
+    },
+    {
+      "path": "aster-coast/assets/index-BFOSvNsI.js",
+      "size": 5247005,
+      "sha": "e39c4b9bb594af07acd2439dfcb4a54574eb1804"
+    },
+    {
+      "path": "aster-coast/assets/index-Bc_FJe9r.css",
+      "size": 31722,
+      "sha": "2c99adbd8e24626c6fcfb6379893e632dbf2b503"
+    },
+    {
+      "path": "aster-coast/assets/index-BxX-EG-d.js.map",
+      "size": 2357611,
+      "sha": "00d53ca6cd134a4d9d4943b515cbb78082f01b8d"
+    },
+    {
+      "path": "aster-coast/assets/index-C-1UeoE1.js",
+      "size": 1180753,
+      "sha": "3edf9a0a249c89ff3c6d4c1ae95901baf1dca85c"
+    },
+    {
+      "path": "aster-coast/assets/index-CLGDz0D7.css",
+      "size": 29674,
+      "sha": "0a5eee7a5049541c7065620dc562f57c750abd4c"
+    },
+    {
+      "path": "aster-coast/assets/index-Cc_fR4uw.js",
+      "size": 1180718,
+      "sha": "2dbc0a2bb1178f4e5b3306daff303906ab0c0638"
+    },
+    {
+      "path": "aster-coast/assets/index-Ckgp_3WI.js",
+      "size": 1203530,
+      "sha": "c44f46841758e64187f68034ab8d11a302259a1b"
+    },
+    {
+      "path": "aster-coast/assets/index-CoM9lq3v.js",
+      "size": 1168281,
+      "sha": "51c53caa0f91dad2919e9672945bcf3b91e8165b"
+    },
+    {
+      "path": "aster-coast/assets/index-CuaYOU64.js",
+      "size": 1180718,
+      "sha": "10939ee6bf5ce8fdeeaf2861b0ee44ef90729dc6"
+    },
+    {
+      "path": "aster-coast/assets/index-CypwkpXj.js",
+      "size": 5248943,
+      "sha": "f63fdd56b7427bba267bc1b96397a745cab34e81"
+    },
+    {
+      "path": "aster-coast/assets/index-DKnLQALo.js",
+      "size": 1203787,
+      "sha": "2ec0843000934b798573165d717bdc52b54a8483"
+    },
+    {
+      "path": "aster-coast/assets/index-DjHJ7zsX.js",
+      "size": 1195456,
+      "sha": "abf2c9440cee504b13ed4d96bf31d3c2b202f8c0"
+    },
+    {
+      "path": "aster-coast/assets/index-DtM2nD8E.js",
+      "size": 1169474,
+      "sha": "dad02fc14e50c9c409070c5394924e183beb8cb5"
+    },
+    {
+      "path": "aster-coast/assets/index-DznTPfEg.js",
+      "size": 5248971,
+      "sha": "c028ded789b66606afe0f2f6013e38f1944d882d"
+    },
+    {
+      "path": "aster-coast/assets/index-EfLZOLdh.js",
+      "size": 5250797,
+      "sha": "bb0e2394216b8fac188cc0f3a582c22cb368c3e9"
+    },
+    {
+      "path": "aster-coast/assets/index-IE4HcOE4.css",
+      "size": 25978,
+      "sha": "a8969c3c5ad7bcd30e7ef9387cdf9edc174793b0"
+    },
+    {
+      "path": "aster-coast/assets/index-Nyk-qsCx.css",
+      "size": 28312,
+      "sha": "914205d23f9a1f69a8771e177953a82f0cbd9b11"
+    },
+    {
+      "path": "aster-coast/assets/index-O2aQuYqy.css",
+      "size": 14265,
+      "sha": "1a89ecb2fbda460ec0dc0dfc04d71a71c2017b59"
+    },
+    {
+      "path": "aster-coast/assets/index-RW3y_IZt.js",
+      "size": 1195456,
+      "sha": "55de131a5571aead8405caddd515275f4fdfb181"
+    },
+    {
+      "path": "aster-coast/assets/index-eNC-sJlT.js.map",
+      "size": 2355533,
+      "sha": "87d48cb9ea14aab1acf8a927daa7c19ac1ce42a0"
+    },
+    {
+      "path": "aster-coast/assets/index-ljcwVF2G.js",
+      "size": 1202746,
+      "sha": "08c1057117c84e5268da3c555c715b58e0b8933e"
+    },
+    {
+      "path": "aster-coast/assets/index-wVKrZNX8.js",
+      "size": 1168482,
+      "sha": "68a5ddf1912c4ec44c336b200d5be5d33f7bb95a"
+    },
+    {
+      "path": "aster-coast/assets/render-terrain-binding-DJVN99nt.js",
+      "size": 337,
+      "sha": "2a8074c3fea439a93183ff2298476e3236fda362"
+    },
+    {
+      "path": "aster-coast/assets/terrain-photo-materials-DHyrAb2Q.js",
+      "size": 728,
+      "sha": "04e5db799eb0c644da84bc3c7df16aaa5655b3f0"
+    },
+    {
+      "path": "aster-coast/assets/terrain-stream-BAooP04a.js",
+      "size": 3483521,
+      "sha": "b743881f721feb40ea77e6cf51e35dc45fa13c27"
+    },
+    {
+      "path": "aster-coast/assets/terrain-stream-BT0EqMkX.js",
+      "size": 3483318,
+      "sha": "1275a326f2981738234d5bb3703883a2b81bc8ad"
+    },
+    {
+      "path": "aster-coast/assets/terrain-stream-CMLinAg7.js",
+      "size": 3480742,
+      "sha": "47c4afb5c976106df95dd895bb8bf59e1cd03072"
+    },
+    {
+      "path": "aster-coast/assets/terrain-stream-DJ08IL3w.js",
+      "size": 3483318,
+      "sha": "10f5f3488d84c1546ca4b4c54f5041cbfd650973"
+    },
+    {
+      "path": "aster-coast/assets/terrain-stream-DS4H87b3.js",
+      "size": 3482818,
+      "sha": "b24b37d318105a838943c1cadc72fa4838929681"
+    },
+    {
+      "path": "aster-coast/assets/terrain-stream-HZjKa1o1.js",
+      "size": 7565650,
+      "sha": "2f4d4fc828eb49c24d8e695cdbe3a24e7c77369b"
+    },
+    {
+      "path": "aster-coast/assets/three.module.min-BC-_4f2t.js",
+      "size": 597023,
+      "sha": "1aca5148f1b0a86b4949c0da6627d90f0648d868"
+    },
+    {
+      "path": "aster-coast/assets/three.module.min-DBX_eKxL.js",
+      "size": 597023,
+      "sha": "1addd0e4a68698207117711dd00b45451bb0e970"
+    },
+    {
+      "path": "aster-coast/assets/visual-BEyipNeD.js",
+      "size": 4736624,
+      "sha": "f060128d570ccfb42e0069006a79b2299dd4b87b"
+    },
+    {
+      "path": "aster-coast/assets/visual-BfgrddpD.js",
+      "size": 4731830,
+      "sha": "203a74d92b6b6877dc209c56ed7d4bf459cbaeb4"
+    },
+    {
+      "path": "aster-coast/assets/visual-BgsaPO2R.js",
+      "size": 4617104,
+      "sha": "cf88fcd05a28743eb21df84b3f202377ad6f6eaa"
+    },
+    {
+      "path": "aster-coast/assets/visual-CD1XuR5-.js",
+      "size": 4614348,
+      "sha": "6a55184cdd6dd85ff2fea24d1526cf36cbb7b77f"
+    },
+    {
+      "path": "aster-coast/assets/visual-CDhNKIDQ.js",
+      "size": 4617060,
+      "sha": "6927822832a5f90ebd28a03d7765a19763877080"
+    },
+    {
+      "path": "aster-coast/assets/visual-CJVDcI-6.js",
+      "size": 4731826,
+      "sha": "47a4486942c5f3db6f47454f9ce46c0dcafa3038"
+    },
+    {
+      "path": "aster-coast/assets/visual-CR6vtuy8.js",
+      "size": 4721884,
+      "sha": "7aa46c56d92c3811cc0e1300404628a0d3000a02"
+    },
+    {
+      "path": "aster-coast/assets/visual-DCCHyLWa.js",
+      "size": 4618025,
+      "sha": "ee191200939b65d2f6d5782fc8145e9f7e864eda"
+    },
+    {
+      "path": "aster-coast/assets/visual-DRTjj7Hm.js",
+      "size": 4626880,
+      "sha": "6df28c0dfa5ca19ff5cb25dd637326965e0b8e6b"
+    },
+    {
+      "path": "aster-coast/assets/visual-DXnD3Zyp.js",
+      "size": 4715700,
+      "sha": "127cbce1a23cff2c6df7517f04763919ebb056e5"
+    },
+    {
+      "path": "aster-coast/assets/visual-DcSuoUqP.js",
+      "size": 4725693,
+      "sha": "c94cd3631153f1923c0c29bde7d6050f95c52ec6"
+    },
+    {
+      "path": "aster-coast/assets/visual-Dxq4pm2I.js",
+      "size": 4617132,
+      "sha": "7068ea3821610b25a8a048221e5ab79a9f647886"
+    }
+  ],
+  "beforeBytes": 211072265,
+  "afterBytes": 77948578,
+  "savingsBytes": 133123687,
+  "notes": "Includes current, prior, earlier published briefing entry, and core candidate import closure. Re-evaluate actual latest entry plus cached predecessor before any deletion; approved historical release paths, GLBs, cinemas, public source archives untouched. No main changes."
+}
