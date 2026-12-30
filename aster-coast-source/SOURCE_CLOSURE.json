@@ -751,8 +751,8 @@
   },
   {
     "path": "source-v19/lofoten-data.js",
-    "bytes": 813,
-    "sha256": "cd4834cf70da782db278d1cc4d6e16d28af79de4c4436701eceabd96a3c3489a"
+    "bytes": 905,
+    "sha256": "4a30ae5a5121849aa9c37b71cc098b0553abee8c6de71446f048fe75ca9d7284"
   },
   {
     "path": "source-v19/lofoten-forest.js",
@@ -776,8 +776,8 @@
   },
   {
     "path": "source-v19/lofoten-region-data.js",
-    "bytes": 524,
-    "sha256": "8e7d20dfb38ac425d12a92c1e5f63fea50a439dca723c70df0ffb58b19b62ada"
+    "bytes": 548,
+    "sha256": "36316abbf1debf35e4e44630e16bb78ae2a367242eb4bffe1c981c82a8b0d90f"
   },
   {
     "path": "source-v19/lofoten-region-imagery.js",
@@ -791,8 +791,8 @@
   },
   {
     "path": "source-v19/lofoten-terrain.js",
-    "bytes": 4356,
-    "sha256": "9a8b3666e05b723b8413c63e340672e7c3c6c1fc5e2617cadca4355ac6e4f026"
+    "bytes": 4266,
+    "sha256": "04e008080b94478bc5668196a13ac3f7fb30c297f1b24416b4b952843d97c215"
   },
   {
     "path": "source-v19/n50-lakes.js",
@@ -1096,8 +1096,8 @@
   },
   {
     "path": "src/adapters/release-physics/chunk-Z7LI7W3I.js",
-    "bytes": 331176,
-    "sha256": "1001c7a517fdd4812e2b996292e83d6e9f9c624e62f553da9775fdf04ac57cb7"
+    "bytes": 331264,
+    "sha256": "1d7f2d6b44b24f07cd62ec39e6f59834ae9191de14551ae3282305f571dc86ad"
   },
   {
     "path": "src/adapters/release-physics/licenses/FlightCraft-LICENSE.txt",
@@ -1286,8 +1286,8 @@
   },
   {
     "path": "src/data/shared-terrain-decode.js",
-    "bytes": 1452,
-    "sha256": "91c2d4892389fa0cccddd6072bfca9f7f44d8efd0ac4e076cef8775f966a1b88"
+    "bytes": 3466,
+    "sha256": "bb6bfa3f3396e700efcebcc91ed647027dbe58952217c8c47937f8ada8938955"
   },
   {
     "path": "src/data/terrain-safety.js",
@@ -1636,8 +1636,8 @@
   },
   {
     "path": "tests/shared-terrain-decode.mjs",
-    "bytes": 4079,
-    "sha256": "84cd3365566244466a27ca67f861a3624fae4d01b2cd128f59b24b8f96def4b3"
+    "bytes": 4236,
+    "sha256": "e933df0c2e264bd0b3621e61d1dbb0cf36919aec92ffb6f71e0b4a1759d8f67e"
   },
   {
     "path": "tests/solar-height-contracts.mjs",

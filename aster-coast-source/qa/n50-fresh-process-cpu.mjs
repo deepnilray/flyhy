@@ -1,0 +1,6 @@
+import fs from 'node:fs/promises';import {pathToFileURL} from 'node:url';import {resolve} from 'node:path';const root=resolve(process.argv[2]);const {makeFlightRelease}=await import(pathToFileURL(root+'/src/adapters/flight-release.js')),{toWorld}=await import(pathToFileURL(root+'/src/data/world-frame.js'));
+const p=root+'/public/',m=JSON.parse(await fs.readFile(p+'data/full-terrain-manifest.json')),pack=new Blob([await fs.readFile(p+'lofoten10m.fdtpack')]),f=makeFlightRelease();await f.prepare({manifest:m,pack,baseURL:'file:///unused/'});
+let seed=923456;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),a=new Float64Array(1200000);for(let i=0;i<a.length;i+=2){let e=415200+82800*rnd(),n=7528200+60000*rnd();if(i%6===0){e=478000+16000*rnd();n=7562000+16000*rnd()}const p=toWorld(e,n);a[i]=p.x;a[i+1]=p.z}
+let sink=0;function run(k){let s=0,t=process.cpuUsage();for(let i=0;i<a.length;i+=2){let v=f[k](a[i],a[i+1]);s+=k==='mappedSurface'?v.kind+(v.lake||0):v}sink+=s;let d=process.cpuUsage(t);return (d.user+d.system)/1000}
+const stats={};for(const k of ['surfaceHeight','rawHeight','mappedSurface']){for(let i=0;i<5;i++)run(k);const vals=[];for(let i=0;i<9;i++)vals.push(run(k));stats[k]={vals,median:vals.slice().sort((a,b)=>a-b)[4]}}
+console.log(JSON.stringify({root,stats,sink}));
