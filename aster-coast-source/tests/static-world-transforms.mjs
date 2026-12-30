@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import * as T from '../source-v19/vendor/three.module.min.js';
 import {freezeStaticWorldMeshes} from '../source-v19/static-world-transforms.js';
 import {makeGeographicScenery} from '../source-v19/lofoten-scenery.js';
+import {prepareOsmSource} from '../source-v19/lofoten-osm-data.js';
+await prepareOsmSource();
 const root=makeGeographicScenery(),scene=new T.Scene();scene.add(root);scene.updateMatrixWorld(true);
 const meshes=[],lights=[];root.traverse(o=>{if(o.isMesh)meshes.push(o);if(o.isLight)lights.push(o)});
 const before=meshes.map(o=>({local:o.matrix.toArray(),world:o.matrixWorld.toArray(),g:o.geometry,m:o.material,index:o.geometry.index,visible:o.visible}));

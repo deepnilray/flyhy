@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1788,
-    "sha256": "3f8a62e49bc9285c4713160f60732d35d5221b384022052ea37390816c96ef51"
+    "bytes": 1822,
+    "sha256": "eb15adfd7c45b5eba34b7da114b7a36d838487d3bf0475b5912253cbcf9a8184"
   },
   {
     "path": "public/assets/README.md",
@@ -456,8 +456,8 @@
   },
   {
     "path": "source-v19/asset-registry.js",
-    "bytes": 10239,
-    "sha256": "f84020cecef932f8a4a2b76cdd792e5e43eb9ca958a33ee0d8d75d82ba4cd5aa"
+    "bytes": 11112,
+    "sha256": "86ca18bd0b9226391712701470dad8d8827178dd9a6ce931ec620308e0439809"
   },
   {
     "path": "source-v19/assets/materials/PROVENANCE.json",
@@ -656,8 +656,8 @@
   },
   {
     "path": "source-v19/flyhy-assets.js",
-    "bytes": 16026,
-    "sha256": "87a1826811bba5af0838cbfcb03c4857c47277d33a7c7129403127eb3146a55a"
+    "bytes": 16169,
+    "sha256": "7fb231313f97e3771ea9bac26d82baec971c8868f59a58cfe13a4b836cad2aa8"
   },
   {
     "path": "source-v19/forest-foliage-atlas.js",
@@ -761,8 +761,8 @@
   },
   {
     "path": "source-v19/lofoten-osm-data.js",
-    "bytes": 1858753,
-    "sha256": "14515cf628270ef175671b298b9c7298490529dddb9338cfcad95c0bd7987c4d"
+    "bytes": 1858790,
+    "sha256": "648fb5f3a99a0b22b5627e4d9316a980998251f7e10004b243be31b0a43de361"
   },
   {
     "path": "source-v19/lofoten-region-data.js",
@@ -911,8 +911,8 @@
   },
   {
     "path": "source-v19/terrain-photo-materials.js",
-    "bytes": 956,
-    "sha256": "e5cc8abdd7b3ac8747ab74b35034579e5d81a78d50e515163aa80de8ac0381c5"
+    "bytes": 1200,
+    "sha256": "721b2dab3a2bb1ad2bb686a10aa7ee3491a1d056472bc25b3ab9a5473334b9be"
   },
   {
     "path": "source-v19/terrain-shading.js",
@@ -1116,8 +1116,8 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 5037,
-    "sha256": "3721c9c1aa1e4df4c4a3108b09f107c58dce09a6067d4279e2a9619b4cb877d1"
+    "bytes": 5444,
+    "sha256": "298c8b4849070dd0656b6c2d4b53f6b3012cf30d9b2081ec967a663f7f0e68dc"
   },
   {
     "path": "src/core/accessible-command.js",
@@ -1168,6 +1168,11 @@
     "path": "src/core/pilot-command.js",
     "bytes": 325,
     "sha256": "cf7b00e4634cb0a338c2b31e262b810335737ffa5d306435f862852b93c9da78"
+  },
+  {
+    "path": "src/core/renderer-inputs.js",
+    "bytes": 772,
+    "sha256": "b9312b4340004539bd3ad5b0804f8d62277a9712b79a385939a131423f71b0e4"
   },
   {
     "path": "src/core/session.js",
@@ -1246,8 +1251,8 @@
   },
   {
     "path": "src/data/coastal-render-contract.js",
-    "bytes": 26257,
-    "sha256": "776209af91d19596f9dd5436647ce1767774e19d12a6b925f989a27d135eaf30"
+    "bytes": 26460,
+    "sha256": "60254e30ee4bce4d7d3f5c78afd60c4fbf4fa197fb6832cc7931f94b069e6697"
   },
   {
     "path": "src/data/fdt2.js",
@@ -1481,8 +1486,8 @@
   },
   {
     "path": "tests/exact-city-attributes.mjs",
-    "bytes": 1881,
-    "sha256": "122fa20fc3d24533d594dfbe9ec7fd1439a1972e4417fed85f49807d757b247b"
+    "bytes": 1975,
+    "sha256": "295663b78cada566a17f386af4cd7e02ad9d70245eae8879a35954178117e123"
   },
   {
     "path": "tests/forward-terrain-cull.mjs",
@@ -1571,8 +1576,8 @@
   },
   {
     "path": "tests/osm-source-lifecycle.mjs",
-    "bytes": 1793,
-    "sha256": "48adb3984abf79c9228a7c1cfd6cf72a877140b92295dd520bf7f1385a69eac0"
+    "bytes": 1857,
+    "sha256": "061a7dbb46db8cedd4b36d88ae75e6175b5ae15993b30f7fc1788fea8ee48b5c"
   },
   {
     "path": "tests/parallel-sun-contracts.mjs",
@@ -1631,8 +1636,8 @@
   },
   {
     "path": "tests/static-world-transforms.mjs",
-    "bytes": 3076,
-    "sha256": "a90ca1fe76e12be3acbdb4b8ecc42b9a5a263a62ea89d80b01db1b0ad9c3c950"
+    "bytes": 3170,
+    "sha256": "3d9ed351a9fecfd2ab6534914bec1529bd2b5ba23a1ae70b1e572e5f9095877f"
   },
   {
     "path": "tests/stick-settings.mjs",

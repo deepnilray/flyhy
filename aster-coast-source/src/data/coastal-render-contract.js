@@ -56,7 +56,9 @@ async function loadLocalPhoto(key,quality,source=null){
  return {bitmap,size,photoKey:key,photoBlob:blob};
 }
 export async function prepareCoastalRenderContract({quality='low',position=null}={}){
- const key=chooseLocalPhoto(position),[g,l,photo,reineDistance]=await Promise.all([maskData('global',G.size),maskData('local',L.size),loadLocalPhoto(key,quality).catch(error=>{if(key==='leknes')throw error;return loadLocalPhoto('leknes',quality)}),maskData('reineDistance',1000000).catch(()=>null)]);
+ const key=chooseLocalPhoto(position),results=await Promise.allSettled([maskData('global',G.size),maskData('local',L.size),loadLocalPhoto(key,quality).catch(error=>{if(key==='leknes')throw error;return loadLocalPhoto('leknes',quality)}),maskData('reineDistance',1000000).catch(()=>null)]);
+ const failure=results.find(x=>x.status==='rejected');if(failure){if(results[2].status==='fulfilled')results[2].value.bitmap.close();throw failure.reason;}
+ const [g,l,photo,reineDistance]=results.map(x=>x.value);
  return {g,l,...photo,reineDistance};
 }
 const DECL=`

@@ -7,6 +7,7 @@ import {makeGrassRoadGuard} from '../source-v19/grass-cards.js';
 import {makeMappedApron} from '../source-v19/airport_cast.js';
 import {forestCandidates} from '../source-v19/lofoten-forest.js';
 const digest=obj=>crypto.createHash('sha256').update(JSON.stringify(obj)).digest('hex');
+assert.equal(osm.LofotenOSM,null);await osm.prepareOsmSource();
 const sourceHash=digest(osm.LofotenOSM);
 const scene=makeGeographicScenery({height:()=>4,land:()=>true,roadShoreFloor:()=>-Infinity});
 const roads=makeGrassRoadGuard(),apron=makeMappedApron(()=>4);

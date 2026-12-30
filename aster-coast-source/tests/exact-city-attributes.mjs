@@ -3,6 +3,8 @@ import crypto from 'node:crypto';
 import * as T from '../source-v19/vendor/three.module.min.js';
 import {exactStaticFloatAttribute as pack} from '../source-v19/exact-static-float-attribute.js';
 import {makeGeographicScenery} from '../source-v19/lofoten-scenery.js';
+import {prepareOsmSource} from '../source-v19/lofoten-osm-data.js';
+await prepareOsmSource();
 for(const [values,Ctor] of [[[0,10,255],Uint8Array],[[-128,0,127],Int8Array],[[0,256,65535],Uint16Array],[[-32768,32767],Int16Array],[[1,0.125],Float32Array],[[-0,1],Float32Array],[[70000,0],Float32Array]]){
  const a=pack(values,1);assert(a.array instanceof Ctor);assert.equal(a.normalized,false);assert.equal(a.gpuType,T.FloatType);assert.deepEqual([...new Float32Array(a.array)],[...new Float32Array(values)]);
 }

@@ -17,6 +17,7 @@ export async function loadFlyhyAssets(initialAircraft='jet'){
    const failed=results.find(x=>x.status==='rejected');if(failed)throw failed.reason;ready.add(name);
   }).finally(()=>pending.delete(name));pending.set(name,task);return task;
  }
- await Promise.all([registry.load('red-cottage'),Promise.allSettled(Object.keys(environmentAssetManifest).map(id=>registry.load(id))),loadAircraft(initialAircraft)]);
+ const results=await Promise.allSettled([registry.load('red-cottage'),Promise.allSettled(Object.keys(environmentAssetManifest).map(id=>registry.load(id))),loadAircraft(initialAircraft)]);
+ const failed=results.find(x=>x.status==='rejected');if(failed){await registry.discardUnpublished();throw failed.reason;}
  return {registry,jet:jetManifest,concorde:concordeManifest,ready,loadAircraft};
 }

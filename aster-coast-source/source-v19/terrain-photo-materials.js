@@ -13,3 +13,6 @@ export function prepareTerrainPhotoMaterials(){
  }));
  return pending;
 }
+
+// Failed unpublished boot only; all texture-load promises already settled.
+export function discardUnpublishedTerrainPhotos(){for(const name of Object.keys(terrainPhotos)){terrainPhotos[name]?.dispose();terrainPhotos[name]=null}pending=null;}

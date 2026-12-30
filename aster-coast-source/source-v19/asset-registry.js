@@ -96,6 +96,15 @@ export class AssetRegistry{
   }).catch(error=>{entry.state='failed';entry.error=String(error?.message||error);throw error});
   return entry.promise;
  }
+ // Only a boot registry that was never attached to a scene may be discarded.
+ async discardUnpublished(){
+  const results=await Promise.allSettled([...this.sources.values()].map(s=>s.promise)),geometry=new Set(),materials=new Set(),textures=new Set(),images=new Set();
+  for(const r of results){if(r.status!=='fulfilled')continue;for(const root of r.value.gltf.scenes||[r.value.gltf.scene])root?.traverse(o=>{if(o.geometry)geometry.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])if(m)materials.add(m)})}
+  for(const m of materials)for(const v of Object.values(m))if(v?.isTexture)textures.add(v);
+  for(const t of textures){if(t.image?.close)images.add(t.image);t.dispose()}
+  for(const m of materials)m.dispose();for(const g of geometry)g.dispose();for(const image of images)image.close();
+  this.entries.clear();this.sources.clear();
+ }
  retryFailed(id){const rec=this.manifest.get(id),entry=this.entries.get(id);if(rec&&entry?.state==='failed'){this.entries.delete(id);const key=rec.url??rec.embedded,source=this.sources.get(key);const trusted=[...this.entries].some(([other,e])=>{const a=this.manifest.get(other);return e.state==='ready'&&(a.url??a.embedded)===key;});if(source?.state==='failed'||(!trusted&&entry.error?.includes('GLB SHA-256 mismatch')))this.sources.delete(key);}return this.load(id)}
  async preload(ids=[...this.manifest.keys()]){await Promise.all(ids.map(id=>this.load(id)));return this.info();}
  _ready(id){const e=this.entries.get(id);if(e?.state!=='ready')throw Error('Asset not ready: '+id+' (await registry.preload first)');return e.result;}

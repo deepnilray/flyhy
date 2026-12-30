@@ -16,4 +16,4 @@ export function releaseOsmSource(){
  if(pending)throw Error('OSM decode still pending');
  LofotenOSM=null;
 }
-await prepareOsmSource();
+// Hydration is explicit at the renderer construction barrier.
