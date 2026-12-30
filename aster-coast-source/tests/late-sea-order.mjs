@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';import * as T from '../source-v19/vendor/three.module.min.js';import {withLateOpaqueSea} from '../source-v19/late-sea-order.js';
+const sea=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial());assert.equal(sea.material.depthFunc,T.LessEqualDepth);assert(!sea.material.transparent&&sea.material.depthWrite&&sea.material.depthTest);assert.equal(sea.renderOrder,0);
+const body=()=>{assert.equal(sea.renderOrder,9);assert.equal(sea.material.depthFunc,T.LessDepth);return 55;};assert.equal(withLateOpaqueSea(sea,body),55);assert.equal(sea.renderOrder,0);assert.equal(sea.material.depthFunc,T.LessEqualDepth);
+assert.throws(()=>withLateOpaqueSea(sea,()=>{body();throw Error('draw failure');}),/draw failure/);assert.equal(sea.renderOrder,0);assert.equal(sea.material.depthFunc,T.LessEqualDepth);
+const unchanged=()=>{assert.equal(sea.renderOrder,0);};withLateOpaqueSea(sea,unchanged,false);for(const [o,key,val]of[[sea,'visible',false],[sea,'castShadow',true],[sea.material,'transparent',true],[sea.material,'depthWrite',false],[sea.material,'depthTest',false],[sea.material,'depthFunc',T.AlwaysDepth]]){const old=o[key];o[key]=val;withLateOpaqueSea(sea,unchanged);assert.equal(o[key],val);o[key]=old;}
+// A depth-buffer sample model for any original later opaque layers. Exact ties
+// including coastline, lake, overlapping terrain, and quantized far fragments
+// retain the last original later solid layer; a nearer sea still wins.
+const pixel=(fragments)=>{let depth=Infinity,color='sky';for(const f of fragments){if(f.discard)continue;if(f.less?f.z<depth:f.z<=depth){depth=f.z;color=f.color;}}return [depth,color];};let checks=0;
+for(const waterZ of [0,1,2,3])for(const landZ of [0,1,2,3])for(const lakeZ of [0,1,2,3])for(const landDiscard of [true,false])for(const seaDiscard of [true,false]){const w={z:waterZ,color:'sea',discard:seaDiscard},l={z:landZ,color:'land',discard:landDiscard},k={z:lakeZ,color:'lake'};assert.deepEqual(pixel([w,k,l]),pixel([k,l,{...w,less:true}]));checks++;}
+console.log(JSON.stringify({checks,exactDepthTiePriority:true,restoresOnError:true,opaqueGuard:true,scope:'CPU contract only; actual renderer framebuffer and timing required'}));

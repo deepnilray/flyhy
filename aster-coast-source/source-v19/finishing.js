@@ -1,6 +1,7 @@
 // Optional selective HDR finishing, original code for Flyhy.
 // A high-end pass only: direct rendering retained on low/mobile/software and any
 // unsupported or over-budget device.  All samples are linear until final ACES & sRGB.
+import {withLateOpaqueSea} from './late-sea-order.js';
 import * as T from './vendor/three.module.min.js';
 import {createContactAO,AO_COMPOSITE_GLSL} from './contact-ao.js';
 import {createSceneSSR,SSR_COMPOSITE_GLSL} from './scene-ssr.js';
@@ -299,7 +300,7 @@ const getFlags=()=>{
   const q=new URLSearchParams(globalThis.location?.search||'');
   return {off:q.get('finishing')==='off',force:q.get('finishing')==='force'||q.get('ultra')==='1',ultra:q.get('ultra')==='1',oil:q.get('oil')==='1'};
 };
-export function installFinishing(renderer,{scene,getState,advanced=null}){
+export function installFinishing(renderer,{scene,getState,advanced=null,sea=null}){
   const baseRender=renderer.render.bind(renderer),gl=renderer.getContext(),flags=getFlags(),ssr=createSceneSSR(renderer,scene),smaa=createSMAAAlternative(renderer),contactAO=createContactAO(renderer),visibilityHints=createVisibilityHints(renderer,scene);
   const screenQuery=new URLSearchParams(globalThis.location?.search||'');
   const skinPost=createCastSkinPost(renderer),skinFlag=new URLSearchParams(location.search).get('skinScatter');
@@ -362,13 +363,15 @@ export function installFinishing(renderer,{scene,getState,advanced=null}){
   // Stable original sector buffers remain authoritative on all devices.
   // Index-buffer swapping is experimental and must be explicitly enabled.
   const forwardCullEnabled=new URLSearchParams(location.search).get('forwardCull')==='on';
+  const lateSeaEnabled=screenQuery.get('lateSea')!=='off';
   function direct(sc,cam,reason,s){
     enabled=false;lastReason=reason;stats.active=false;stats.reason=reason;stats.passes=stats.drawOverhead=stats.samples=stats.pixels=0;
     // Release GPU attachments upon leaving the high-quality effect path.
     if(resources)cleanup();ssr.disable('direct/low path');contactAO.disable(reason);smaa.disable();visibilityHints.disable();skinPost.disable(reason);stats.skinScatter=skinPost.info();advanced?.disable();fogPost?.disable();mist?.setPostActive(false);havePose=false;stats.ultra=false;stats.depth=false;stats.effects=[];
     // Direct Low only; offscreen calls bypass this wrapper. Reflections/GI and
     // all shadow casters retain original visibility. No view-quality change.
-    forwardCull.run(cam,()=>baseRender(sc,cam),forwardCullEnabled&&s.detail==='low'&&s.mode==='cockpit'&&!s.photo);
+    const lateSea=lateSeaEnabled&&s.detail==='low'&&s.mode==='cockpit'&&!s.photo;
+    forwardCull.run(cam,()=>withLateOpaqueSea(sea,()=>{stats.lateSea={active:lateSea&&sea?.renderOrder===9,order:sea?.renderOrder??null};return baseRender(sc,cam);},lateSea),forwardCullEnabled&&s.detail==='low'&&s.mode==='cockpit'&&!s.photo);
     stats.forwardCull=forwardCull.info();
     stats.sceneDraws=renderer.info.render.calls;stats.sceneTriangles=renderer.info.render.triangles;
   }
