@@ -39,6 +39,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  return Object.freeze({
   name:'V19 editable Three.js renderer + V48 authoritative terrain binding',
   prepareAircraft:name=>view.ensureAircraft(name),
+  releaseInactiveAircraftGPU:name=>view.releaseInactiveAircraftGPU(name),
   draw:(pose,dt,force=false,metrics)=>{const before=performance.now();coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
    if(quality){if(dt<=0||document.hidden){quality.reset();lastDrawTime=null;}else{if(lastDrawTime!==null){const next=quality.observe(before-lastDrawTime,performance.now()-before);if(next)view.setQuality(next);}lastDrawTime=before;}}},
   warmDeparture:options=>warmDepartureTerrain({terrain:view.terrain,step:()=>view.warmTerrainIdle(.016),...options}),
@@ -50,7 +51,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
   prepareSafety:(state,dt,force=false)=>view.terrain.prepareSafety(state,dt,force),
   obstacleTop:(x,z)=>view.coastalRoofHeight?.(x,z)??-Infinity,
   setEnvironment:environment=>view.applySettings({...view.settings,...environment}),
-  resize,info:()=>({...view.info(),coastalRender:coast.info(),qualityPolicy:quality?.info()??{tier:view.detail,reason:'explicit quality'}}),
+  resize,info:()=>({...view.info(),aircraftGPURelease:view.aircraftGPUReleaseStats??null,coastalRender:coast.info(),qualityPolicy:quality?.info()??{tier:view.detail,reason:'explicit quality'}}),
   dispose(){window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);coast.dispose();view.cloudQuarter.dispose();view.renderer.dispose()}
  });
 }

@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1822,
-    "sha256": "eb15adfd7c45b5eba34b7da114b7a36d838487d3bf0475b5912253cbcf9a8184"
+    "bytes": 1863,
+    "sha256": "54c35b5a5b7a3ad2df49d9c7ae9c1fb94f23fac4473c8fb1f43b83e760046c6c"
   },
   {
     "path": "public/assets/README.md",
@@ -428,6 +428,11 @@
     "path": "source-v19/aircraft-effects.js",
     "bytes": 11799,
     "sha256": "d99e3b48bb5318bd8cc10c80ddeb79f71fd134aa2fbacb3ab957d8d442441bbe"
+  },
+  {
+    "path": "source-v19/aircraft-gpu-residency.js",
+    "bytes": 1879,
+    "sha256": "04702eae95f50b6b25f9d38e6accaca1e76ede38e945bdb8249ee7f874b51285"
   },
   {
     "path": "source-v19/aircraft.js",
@@ -1066,8 +1071,8 @@
   },
   {
     "path": "source-v19/visual.js",
-    "bytes": 41060,
-    "sha256": "b820886e27f445efcf2cbe47ab6bb66bac3e0f06b930f744477984aaf2bcdbde"
+    "bytes": 41739,
+    "sha256": "7bbb42d5f5bc50479ca2c62660ea05ed7ecd8d37f2415323d0d0a32d92458470"
   },
   {
     "path": "source-v19/west-coast-distance-data.js",
@@ -1131,8 +1136,8 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 5483,
-    "sha256": "4623083241c68c52e29c35e5896b0a3f53ab10849e6371f7c42002be7ff21f08"
+    "bytes": 5611,
+    "sha256": "e926a18bfb80085bc7960d0103be27fb57b5b430e2236dc2aea749319a6cffa5"
   },
   {
     "path": "src/core/accessible-command.js",
@@ -1191,8 +1196,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 10260,
-    "sha256": "519b8795e355b5197ed6f54ec3ceb9a163b45254fff3ddcebd89ba650ebfdf85"
+    "bytes": 10410,
+    "sha256": "d2b7056ab8ad11e8b3ab89f26e71fbe113587654b3fe5ae7cd964923c87b690b"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",

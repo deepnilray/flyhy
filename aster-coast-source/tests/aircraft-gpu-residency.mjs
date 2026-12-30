@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import * as T from '../source-v19/vendor/three.module.min.js';
+import {releaseInactiveAircraftGPU} from '../source-v19/aircraft-gpu-residency.js';
+const scene=new T.Scene(),old=new T.Group(),next=new T.Group(),world=new T.Group();scene.add(old,next,world);
+const t=()=>new T.Texture({width:4,height:4}),oldTex=t(),shared=t(),alias=shared.clone(),target=t();target.isRenderTargetTexture=true;
+const oldGeom=new T.BoxGeometry(),sharedGeom=new T.BoxGeometry(),attrGeom=new T.BufferGeometry();attrGeom.setAttribute('position',sharedGeom.attributes.position);
+const mat=(map)=>new T.MeshStandardMaterial({map});
+old.add(new T.Mesh(oldGeom,mat(oldTex)),new T.Mesh(sharedGeom,mat(shared)),new T.Mesh(attrGeom,mat(alias)),new T.Mesh(oldGeom,mat(target)));
+next.add(new T.Mesh(sharedGeom,mat(shared)));world.add(new T.Mesh(new T.BoxGeometry(),mat(alias)));
+let g=0,x=0,c=0;oldGeom.addEventListener('dispose',()=>g++);oldTex.addEventListener('dispose',()=>x++);for(const v of [sharedGeom,attrGeom,shared,alias,target])v.addEventListener('dispose',()=>c++);
+const before=oldGeom.attributes.position.array.slice(),image=oldTex.image;const result=releaseInactiveAircraftGPU(scene,[old]);assert.deepEqual(result,{geometries:1,textures:1});assert.equal(g,1);assert.equal(x,1);assert.equal(c,0);assert.deepEqual(oldGeom.attributes.position.array,before);assert.strictEqual(oldTex.image,image);assert.strictEqual(old.parent,scene);assert.equal(old.children.length,4);
+console.log('PASS exact inactive aircraft GPU handle disposal; active shared geometry/attributes/textures/source and render targets protected, CPU payload retained');

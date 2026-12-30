@@ -11,6 +11,7 @@ import {rigidCockpitOffsets,orientRigidCockpit} from './cockpit-camera-rig.js';
 import {installConcordeLights} from './concorde-lights.js';
 import {makeTouchdownSmoke} from './touchdown-smoke.js';
 import {installTextureQuality} from './texture-quality.js';
+import {releaseInactiveAircraftGPU} from './aircraft-gpu-residency.js';
 import {installSkylineImpostor} from './skyline-impostor.js';
 import {installTerrainParallax} from './terrain-parallax.js';
 import {makeApronCloth} from './apron-cloth.js';
@@ -135,7 +136,12 @@ installAircraft(name){
  this.textureQuality?.update(this.settings.quality==='ultra'?'ultra':this.detail,this.settings.postQuality||'auto',true);
 }
 releaseInstalledAircraftSources(){for(const name of this.aircraftReady)this.aircraftAssets?.releaseAircraftSources?.(name)}
-async ensureAircraft(name){if(this.aircraftReady.has(name))return;await this.aircraftAssets?.loadAircraft?.(name);this.installAircraft(name);this.aircraftAssets?.releaseAircraftSources?.(name)}
+releaseInactiveAircraftGPU(active){
+ const released=this.aircraftGPUReleased??=new Set(),stats=this.aircraftGPUReleaseStats??={geometries:0,textures:0,switches:0};
+ const roots={prop:[this.prop.plane,this.propCockpit.group],jet:[this.jet.plane,this.jetCockpit.group],concorde:[this.concorde.plane,this.concordeCockpit.group]};
+ for(const name of this.aircraftReady){if(name===active||released.has(name))continue;const n=releaseInactiveAircraftGPU(this.scene,roots[name]);stats.geometries+=n.geometries;stats.textures+=n.textures;stats.switches++;released.add(name)}
+}
+async ensureAircraft(name){this.aircraftGPUReleased?.delete(name);if(this.aircraftReady.has(name))return;await this.aircraftAssets?.loadAircraft?.(name);this.installAircraft(name);this.aircraftAssets?.releaseAircraftSources?.(name)}
 canAutoHigh(){const coarse=globalThis.matchMedia?.('(pointer: coarse)').matches||navigator.maxTouchPoints>1;return !this.software&&!(navigator.deviceMemory&&navigator.deviceMemory<=4)&&!(coarse&&Math.min(innerWidth,innerHeight)<740)}
 applySettings(s){s=effectMaxSettings(s);if(this.terrainProfile.mode==='portable')s={...s,giMode:'off',shadowMode:'pcf',postQuality:'low',renderPath:'forward',ssrMode:'off'};const old=this.settings.quality;this.settings={...s};this.renderer.toneMapping=s.toneCurve==='agx'?T.AgXToneMapping:T.ACESFilmicToneMapping;this.atmo.apply(s.light,s.weather||'clear','lofoten');this.celestial?.setGuides(s.skyGuides==='on');if(s.quality!=='auto')this.detail=s.quality==='ultra'?'high':s.quality;else if(old!=='auto')this.detail=this.software?'low':s.initialDetail||'medium';if(s.quality!==old){this.renderScale=1;this.farScale=1;this.terrain.farScale=1;this.terrain.cx=NaN;}this.resize()}
 setPostBudget(tier){if(this.settings.quality!=='auto'||(this.settings.postQuality&&this.settings.postQuality!=='auto')||!['low','medium','high'].includes(tier)||this.adaptivePost===tier)return false;this.adaptivePost=tier;return true;}
