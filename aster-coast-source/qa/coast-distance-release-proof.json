@@ -1,10 +1,10 @@
 {
   "base": "b11aabf4cacbc412eb64446fdf41596446a1219c",
-  "sourceHead": "2b13edc3f2a804bb25895202e0a8f40257638655",
+  "sourceHead": "50b41b854f580628d160c6680b8525462845cb5e",
   "sourceBlobs": {
     "water": "5463fbd766303c569ca627d6c8573932859e39f3",
-    "contract": "4a7932ed2c7b3f4644ce1fed8c846030c4cc1d58",
-    "renderer": "fc4682d9a3855866a1de3afa7aa19cabd8265273"
+    "contract": "e7e4f06029dcaf2e68856ee1f6d19b1d64723891",
+    "renderer": "3b9b30f70dd6d8451c75c2efdf2499ca945f4aac"
   },
   "actualRaster": [
     {
@@ -32,7 +32,8 @@
     "exactRestoreBytes": true,
     "invalidLakeUniformHoldsOriginal": true,
     "smallAtlasFallbackHoldsOriginal": true,
-    "originalShaderRestoration": true
+    "originalShaderRestoration": true,
+    "lazyInitializationPreserved": true
   },
   "initialHeldMemory": {
     "retainedBytes": 2621440,
@@ -61,6 +62,13 @@
       "restored": 7328297,
       "pssBefore": 72621056,
       "pssAfter": 66017280
+    },
+    {
+      "before": 7328297,
+      "after": 738914,
+      "restored": 7328297,
+      "pssBefore": 89938944,
+      "pssAfter": 83401728
     }
   ],
   "retainedCpuSavings": 6589383,
