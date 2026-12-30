@@ -148,11 +148,11 @@ index efe4f18..657447e 100644
 +.story-mode-selector,.launch .setup{display:none!important}
 +#test-pilot{font-weight:800;color:#f2d89b!important}
 +#test-pilot[aria-pressed=true]{background:#f2d89b!important;color:#102a36!important}
-diff --git a/src/core/test-pilot.js b/src/core/test-pilot.js
+diff --git a/aster-coast-source/src/core/test-pilot.js b/aster-coast-source/src/core/test-pilot.js
 new file mode 100644
 index 0000000..9b3031b
 --- /dev/null
-+++ b/src/core/test-pilot.js
++++ b/aster-coast-source/src/core/test-pilot.js
 @@ -0,0 +1,37 @@
 +// DISPOSABLE civilian gameplay test; extracted from the verified one-mission
 +// AC-07 native simulation audit. Not production code.
@@ -191,11 +191,11 @@ index 0000000..9b3031b
 +return {pitch,roll:-roll,rudder,flaps,throttleSet,brake};
 +}};
 +}
-diff --git a/verification/native-fdm/test-pilot-audit.mjs b/verification/native-fdm/test-pilot-audit.mjs
+diff --git a/aster-coast-source/verification/native-fdm/test-pilot-audit.mjs b/aster-coast-source/verification/native-fdm/test-pilot-audit.mjs
 new file mode 100644
 index 0000000..81cd025
 --- /dev/null
-+++ b/verification/native-fdm/test-pilot-audit.mjs
++++ b/aster-coast-source/verification/native-fdm/test-pilot-audit.mjs
 @@ -0,0 +1,7 @@
 +import assert from 'node:assert/strict';import {f,w,campaign as eng,dep,createRuntime} from './native-harness.mjs';import {createTestPilot} from '../../src/core/test-pilot.js';
 +const s=f.spawn({aircraft:'prop',mode:'full',departure:'airport'});const n=await createRuntime(Object.assign(s,{physicsMode:'full'}),w,dep);const campaign=eng.newCampaign();eng.startSortie(campaign,{aircraft:'prop'});eng.updateSortie(campaign,s);
