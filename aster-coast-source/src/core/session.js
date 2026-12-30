@@ -6,7 +6,7 @@ import {departureAdvisory} from './departure-advisory.js';
 export function createSession({flight,view,input,hud,initialState,onError=()=>{},onStep=()=>{},audio=null,chart=null}){
  let groundScene=null,groundUpdate=null,groundChanged=false,presentationSuspended=false,presentationFrames=0,frameCallbacks=0;
  const reduceGroundMotion=view.groundAnimated===false||(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
- let state=initialState,running=false,paused=true,raf=0,lastFrame=0,lastDraw=-Infinity,dirty=true,failed=false,hudDirty=true;
+ let state=initialState,running=false,paused=true,raf=0,lastFrame=0,lastDraw=-Infinity,nextDraw=-Infinity,lastCadence=30,dirty=true,failed=false,hudDirty=true;
  const views=['wide','clear','panel'];let cockpitView='wide';
  try{const saved=globalThis.localStorage?.getItem('aster-coast-cockpit-view');if(views.includes(saved))cockpitView=saved}catch{}
  let environment={weather:'clear',light:'day'};state.cockpitView=cockpitView;
@@ -35,10 +35,14 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
    clock.advance(ms);
    if(!document.hidden)groundUpdate?.(Math.min(.25,elapsed));
    const groundDraw=groundScene&&!document.hidden&&(groundChanged||!reduceGroundMotion),groundCadence=groundScene&&!groundScene.walking?18:30;
-   const draw=dirty||(!paused||groundDraw)&&ms-lastDraw>=1000/groundCadence,updateHud=!paused||dirty||hudDirty;
+   // Keep the cadence anchored to deadlines instead of the preceding RAF. Reset
+   // after a stall or forced draw; never render missed frames to catch up.
+   const period=1000/groundCadence,epsilon=1e-6;
+   if(lastCadence!==groundCadence){nextDraw=lastDraw+period;lastCadence=groundCadence}
+   const draw=dirty||(!paused||groundDraw)&&ms+epsilon>=nextDraw,updateHud=!paused||dirty||hudDirty;
    if(draw||updateHud){
     const metrics=flight.instruments(state);
-    if(draw){presentationFrames++;view.draw({...clock.renderPose(),groundScene},paused&&!groundScene?0:frameDt,dirty,metrics);lastDraw=ms;dirty=false;groundChanged=false}
+    if(draw){presentationFrames++;view.draw({...clock.renderPose(),groundScene},paused&&!groundScene?0:frameDt,dirty,metrics);lastDraw=ms;nextDraw=dirty||!Number.isFinite(nextDraw)||ms-nextDraw>=period?ms+period:nextDraw+period;dirty=false;groundChanged=false}
     if(updateHud){hud.update(state,metrics,clock.telemetry(),{departureAdvisory:departureAdvisory(state,view,departedAt)});hudDirty=false}
    }
    audio?.update(state,{dt:frameDt,active:running&&!paused||!!groundScene,storyGround:groundScene,hidden:document.hidden,weather:environment.weather,rainStrength:environment.weather==='maritime'?flight.maritimeWeather?.(state)?.rain:undefined,gear:state.physicsMode==="full"?state.gear:null});
