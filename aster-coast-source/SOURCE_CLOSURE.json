@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1437,
-    "sha256": "1a7ba058d35349ea0870fcfe8411e59407a6f524f4f971761ab3f7d56ba38b12"
+    "bytes": 1515,
+    "sha256": "26e5fd2facb1f96d4e6b79f2482966f834e755f11f95a10e492a272bac4cfb4d"
   },
   {
     "path": "public/assets/README.md",
@@ -371,8 +371,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 5550,
-    "sha256": "12a075776aa5d7c6a3965235e7d0405a28e98804ccfbe8d859e2e502d22672ee"
+    "bytes": 5665,
+    "sha256": "9198719f7fd75879b87f76af8d65b4d1914b24aaeb450979259abf1175589b89"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -601,8 +601,8 @@
   },
   {
     "path": "source-v19/decode-geodata.js",
-    "bytes": 211,
-    "sha256": "fc2669aff30c533443a11804a83ce88f81c5e782855405fa43d3748fd877e92a"
+    "bytes": 447,
+    "sha256": "4e5cc996cb50116bc99900cf9dde7d8a5b317a66003de8fc81c7b9714841e559"
   },
   {
     "path": "source-v19/dtm-detail-data.js",
@@ -756,8 +756,8 @@
   },
   {
     "path": "source-v19/lofoten-osm-data.js",
-    "bytes": 1858147,
-    "sha256": "e9d888bea40b11167d85bacc60680b25b194c60895ec1f40c77a69e0b52d7a8f"
+    "bytes": 1858753,
+    "sha256": "14515cf628270ef175671b298b9c7298490529dddb9338cfcad95c0bd7987c4d"
   },
   {
     "path": "source-v19/lofoten-region-data.js",
@@ -1036,8 +1036,8 @@
   },
   {
     "path": "source-v19/visual.js",
-    "bytes": 40374,
-    "sha256": "1a31a9ea77a6d7c61c1a2ddbeb2f1b2d0153fdfeda285dc05120fff8668b4922"
+    "bytes": 40447,
+    "sha256": "723f75d381fa3bfa2443b9eeb63160421e9abc7ca4d543b2e3cc724ca22b82b7"
   },
   {
     "path": "source-v19/west-coast-distance-data.js",
@@ -1101,8 +1101,8 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 4856,
-    "sha256": "0a9ca59d6c3c559f64ce41dd4610b4021cbd9d5c98ef4dbb8109af3fff0ad7d8"
+    "bytes": 5037,
+    "sha256": "3721c9c1aa1e4df4c4a3108b09f107c58dce09a6067d4279e2a9619b4cb877d1"
   },
   {
     "path": "src/core/accessible-command.js",
@@ -1331,13 +1331,13 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 16081,
-    "sha256": "4c763c70fdb98a6a6185fceca11b5f42f8898ff192a58c963eb9b7628ea2103a"
+    "bytes": 15807,
+    "sha256": "3b620a9de5e734e1a47b6a6cf58eb50014798b43fe414942e28cc75d3f6136eb"
   },
   {
     "path": "src/style.css",
-    "bytes": 29028,
-    "sha256": "6c04ec2d40a1a35e3cd5256ed16a3808911746de794a47c6f334ed09bd25991c"
+    "bytes": 28350,
+    "sha256": "5611b8d7827ddb17b48a55b51ccd4e2314d13f9f673964db2f078f783b1ebd87"
   },
   {
     "path": "src/ui/flight-chart.css",
@@ -1455,6 +1455,11 @@
     "sha256": "68e3f41ed73c286d50923e8c4cf671cbe01f54dcdbd95040884dc36294ef0536"
   },
   {
+    "path": "tests/geojson-decode-exact.mjs",
+    "bytes": 1419,
+    "sha256": "68df7e0bbe282f114307f2b172ad51a4ac321756a0c215a1b1440e28ccb9e66d"
+  },
+  {
     "path": "tests/ground-story-contract.mjs",
     "bytes": 2079,
     "sha256": "d97aa12dfc0ccd49b3fec0cfbaf4763be6257ed6a40432002fa251aebea5c025"
@@ -1468,6 +1473,11 @@
     "path": "tests/last-light-contracts.mjs",
     "bytes": 4051,
     "sha256": "4c26bb6e4fea2dc7acbc1062f54921739732dd9c96926aee2f9dccb948679278"
+  },
+  {
+    "path": "tests/launch-readiness-browser.cjs",
+    "bytes": 5812,
+    "sha256": "db277887dd38ce551705f3d3f9faebe028790a822289555462c463fa470a5aed"
   },
   {
     "path": "tests/launch-readiness.mjs",
@@ -1513,6 +1523,11 @@
     "path": "tests/offline-story-ui-fixture.html",
     "bytes": 980,
     "sha256": "1580f9f3afef7a76c9cc1283577e4fbdb81db0f0348c6a751150bcbb423ec3a7"
+  },
+  {
+    "path": "tests/osm-source-lifecycle.mjs",
+    "bytes": 1793,
+    "sha256": "48adb3984abf79c9228a7c1cfd6cf72a877140b92295dd520bf7f1385a69eac0"
   },
   {
     "path": "tests/parallel-sun-contracts.mjs",
