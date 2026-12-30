@@ -57,7 +57,7 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
   if(identity!==padIdentity){resetPad();padIdentity=identity;}
   if(!padArmed){
    const a=shapeStick(pad.axes?.[0],pad.axes?.[1],settings);
-   const neutral=!a.roll&&!a.pitch&&[4,5,6,7].every(i=>button(pad,i)<=.03)&&[0,1,2,12,13].every(i=>button(pad,i)<=.5);
+   const neutral=!a.roll&&!a.pitch&&button(pad,5)===button(pad,4)&&[4,5,6,7].every(i=>button(pad,i)<=.03)&&[0,1,2,12,13].every(i=>button(pad,i)<=.5);
    if(!neutral)return null;
    padArmed=true;
   }
@@ -147,7 +147,7 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
  // Queue latest target even if the touch begins and ends before a physics tick.
  for(const el of levers){
   const clamp=v=>Math.max(0,Math.min(1,v));
-  const set=(v,owner=null)=>{throttleTarget=clamp(v);throttleOwner=owner;powerEdges.length=0;el.style.setProperty('--lever-request',String(throttleTarget));};
+  const set=(v,owner=null)=>{throttleTarget=clamp(v);throttleOwner=owner;el.style.setProperty('--lever-request',String(throttleTarget));};
   const value=e=>{const b=el.getBoundingClientRect();return (b.bottom-e.clientY)/Math.max(1,b.height)};
   on(el,'pointerdown',e=>{
    if(e.button!==0||throttlePointers.size)return;e.preventDefault();
