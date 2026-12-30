@@ -29,6 +29,23 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  const quality=auto?createAdaptiveQuality(deviceQualityPolicy({...signals,software:view.software})):null;
  let lastDrawTime=null;
  const coast=installCoastalRenderContract(view,coastData,terrain);
+ // QA branch ONLY: fixed renderer pose for photo-tier isolation. Never merge this hook.
+ if(new URLSearchParams(location.search).get('qaPhotoTier')==='1'){
+  let qaPose={...state};
+  globalThis.__qaPhotoTier={
+   fixedPose({east,north,altitude=700,heading=0,pitch=-.10}){
+    const c=Math.cos(.22313345317671715),s=Math.sin(.22313345317671715),e=east-486288.521882,n=north-7569949.741299;
+    const x=c*e-s*n,z=-s*e-c*n;
+    qaPose={...state,x,z,y:terrain.rawHeight(x,z)+altitude,heading,pitch,roll:0,cam:'chase',zoom:1,phase:'airborne',groundScene:null,photoMode:false};
+    return {x,z,y:qaPose.y,east,north,heading,pitch};
+   },
+   setRenderTier(tier){view.applySettings({...view.settings,quality:tier});},
+   setPhotoTier(tier){coast.updatePhoto(qaPose,tier);},
+   draw(){const before=performance.now();view.frame(qaPose,0,true);return {ms:performance.now()-before,frame:canvas.toDataURL('image/png')};},
+   warm(count=8){for(let i=0;i<count;i++){view.frame(qaPose,.016,true,false);view.warmTerrainIdle(.05);}return {pending:view.terrain.pending.length,job:!!view.terrain.job,morphs:view.terrain.morphs.size};},
+   info(){return {photo:coast.info(),renderTier:view.detail,view:view.info().cameraView,camera:{matrix:view.camera.matrixWorld.toArray(),projection:view.camera.projectionMatrix.toArray()},memory:{textures:view.renderer.info.memory.textures,geometries:view.renderer.info.memory.geometries,heap:performance.memory?.usedJSHeapSize??null},render:{calls:view.renderer.info.render.calls,triangles:view.renderer.info.render.triangles},terrain:{built:view.terrain.built,morphed:view.terrain.morphed,tiles:view.terrain.map.size,pending:view.terrain.pending.length,morphs:view.terrain.morphs.size}};}
+  };
+ }
  view.frame(state,0,true);
  if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
  const lost=e=>{e.preventDefault();onLost(Error('WebGL context was lost. Retry the engine startup.'));};
