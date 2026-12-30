@@ -278,3 +278,13 @@ body[data-ground-story=true] .attitude-status{display:none!important}
  .keyboard-power-status small{display:inline;font-size:10px;letter-spacing:.08em}
  .keyboard-power-status output{font:600 15px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#f0f6fa}
 }
+
+/* Portrait phones: telemetry and flight actions must clear Sound / Info / Map.
+   Keep the expanded chart below the Menu button even at 320 CSS pixels. */
+@media(pointer:coarse) and (orientation:portrait) and (max-width:480px){
+ body[data-running=true] .attitude-status{left:10px;transform:none}
+ body[data-running=true] .phase{top:calc(max(8px,env(safe-area-inset-top)) + 72px)}
+ body[data-running=true] .flight-chart{top:calc(max(8px,env(safe-area-inset-top)) + 55px)}
+ body[data-running=true][data-play-mode] .launch{top:calc(max(8px,env(safe-area-inset-top)) + 105px)}
+ body[data-running=true] .flight-chart .chart-body{top:98px}
+}

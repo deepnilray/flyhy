@@ -20,3 +20,9 @@ body:has(.flight-chart [aria-expanded=true]) .story-cue{display:none}
    left:10px;transform:none;max-width:calc(100vw - 300px)
  }
 }
+/* Keep both 44px range targets legible on a 110px landscape chart. */
+body[data-running=true] .flight-chart .chart-body button{padding-inline:1px;font-size:10px}
+@media(max-width:720px) and (orientation:landscape){
+ body[data-running=true] .flight-chart .chart-body button{font-size:9px}
+ .chart-body .chart-scale{font-size:9px;line-height:1.15}
+}
