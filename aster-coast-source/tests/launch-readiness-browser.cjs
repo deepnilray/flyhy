@@ -12,7 +12,7 @@ const url=process.argv[2],out=process.argv[3];fs.mkdirSync(out,{recursive:true})
  const wait=(f,t=120000)=>p.waitForFunction(f,null,{timeout:t});
  const stat=()=>p.evaluate(()=>{const s=engineRebuildStatus();return{time:performance.now(),running:s.running,paused:s.paused,tick:s.clock.tick,frames:s.presentationFrames,callbacks:s.frameCallbacks,frozen:s.presentationSuspended,native:s.state.fdmModel,film:s.openingFilm?.active,story:s.storyScene?.phase,mode:s.playMode,aircraft:s.state.aircraft}});
  async function monitor(){
-  await p.evaluate(()=>{window.__readinessEvents=[];let prev='';const observe=()=>{const el=document.querySelector('.sortie-readiness');const s=engineRebuildStatus();const row={at:performance.now(),visible:!!el&&!el.hidden,text:el?.querySelector('p')?.textContent??'',tick:s.clock.tick,running:s.running,film:s.openingFilm?.active??false,story:s.storyScene?.phase,callbacks:s.frameCallbacks,frozen:s.presentationSuspended};const key=JSON.stringify([row.visible,row.text,row.running]);if(key!==prev){window.__readinessEvents.push(row);prev=key}};new MutationObserver(observe).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','data-running'],characterData:true});observe()});
+  await p.evaluate(()=>{window.__readinessEvents=[];let prev='';const observe=()=>{const el=document.querySelector('#loading');const s=engineRebuildStatus();const row={at:performance.now(),visible:!!el&&!el.hidden&&el.dataset.sortieReadiness==='true',text:el?.querySelector('#loading-text')?.textContent??'',tick:s.clock.tick,running:s.running,film:s.openingFilm?.active??false,story:s.storyScene?.phase,callbacks:s.frameCallbacks,frozen:s.presentationSuspended};const key=JSON.stringify([row.visible,row.text,row.running]);if(key!==prev){window.__readinessEvents.push(row);prev=key}};new MutationObserver(observe).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','data-running','data-sortie-readiness'],characterData:true});observe()});
  }
  async function takeResult(label){
   await wait(()=>engineRebuildStatus().running&&engineRebuildStatus().clock.tick>0);
@@ -20,7 +20,7 @@ const url=process.argv[2],out=process.argv[3];fs.mkdirSync(out,{recursive:true})
   assert(visible.length>0,'readiness overlay never shown');
   assert(visible.every(x=>x.tick===0&&!x.running&&!x.film&&x.story==='idle'&&x.frozen),'readiness overlapped video, simulation or normal RAF');
   assert(visible.every(x=>x.callbacks===visible[0].callbacks),'normal RAF ran during preparation');
-  assert(!await p.locator('.sortie-readiness').isVisible(),'overlay not released after launch');
+  assert(!await p.locator('#loading[data-sortie-readiness=true]').count(),'overlay not released after launch');
   report.stages.push({label,rows,live});
  }
  await boot('play=story');await monitor();await p.locator('#start').tap({timeout:60000});
@@ -38,7 +38,7 @@ const url=process.argv[2],out=process.argv[3];fs.mkdirSync(out,{recursive:true})
  // Real assets still load; QA adds delay only to model network responses.
  await p.route('**/*-webp.glb',async r=>{await new Promise(res=>setTimeout(res,500));await r.continue()});
  await p.locator('#aircraft').selectOption('concorde');await p.locator('#start').tap({timeout:60000});
- await wait(()=>document.querySelector('.sortie-readiness:not([hidden])'),60000);
+ await wait(()=>document.querySelector('#loading[data-sortie-readiness=true]:not([hidden])'),60000);
  await p.screenshot({path:path.join(out,'actual-readiness-overlay.png'),timeout:120000});
  await takeResult('Free flight model change');assert.equal((await stat()).aircraft,'concorde');
  report.checks.push('Actual aircraft load with readiness status; overlay removed and selected aircraft starts');
