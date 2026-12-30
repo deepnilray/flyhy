@@ -1,3 +1,4 @@
+import {morphIndices,captureSurface,blendSurface} from './terrain-morph.js';
 import {createTerrainSafety} from '../src/data/terrain-safety.js';
 import {shareCoarseAttribute,detachSharedCoarseAttributes} from './coarse-terrain-attribute-views.js';
 import {compactCoarseSectorRanges} from './coarse-sector-index-updates.js';
@@ -211,6 +212,7 @@ cacheTile(k,entry){
 takeCached(k,n){const id=k+'|'+n,e=this.cache.get(id);if(e){this.evictCache();if(this.cache.has(id)){this.cache.delete(id);this.cacheBytes=Math.max(0,this.cacheBytes-(e.bytes??meshBytes(e.mesh)));this.reused++;return e;}}}
 cancelMorph(k){
  const a=this.morphs.get(k);if(!a)return;
+ blendSurface(a,1);
  // A down-morph still uses the old mesh. Restore its rest shape before rescheduling.
  if(a.kind==='down'){
   const p=a.mesh.geometry.attributes.position;for(let i=0;i<a.ids.length;i++)p.array[a.ids[i]*3+1]=a.from[i];p.needsUpdate=true;
@@ -230,13 +232,18 @@ morph(mesh,reference,kind,k,entry){
   ids.push(id);from.push(kind==='up'?h:y);to.push(kind==='up'?y:h);if(kind==='up')p.array[id*3+1]=h;
  }
  if(!ids.length)return false;
- p.needsUpdate=true;this.morphs.set(k,{mesh,kind,entry,ids:Uint16Array.from(ids),from:Float32Array.from(from),to:Float32Array.from(to),age:0,duration:.36});this.morphed++;
+ const affected=morphIndices(n,ids);
+ const motion={mesh,kind,entry,ids:affected,from:Float32Array.from(from),to:Float32Array.from(to),
+  surface:captureSurface(mesh,reference,affected),age:0,duration:.36};
+ if(kind==='up')blendSurface(motion,0);
+ p.needsUpdate=true;this.morphs.set(k,motion);this.morphed++;
  return true;
 }
 advanceMorphs(dt){
  const d=dt>0?Math.min(dt,.1):.036;
  for(const[k,a]of this.morphs){a.age+=d;let u=Math.min(1,a.age/a.duration);u=u*u*(3-2*u);const p=a.mesh.geometry.attributes.position;
   for(let i=0;i<a.ids.length;i++)p.array[a.ids[i]*3+1]=a.from[i]+(a.to[i]-a.from[i])*u;p.needsUpdate=true;
+  blendSurface(a,a.kind==='up'||a.age>=a.duration?u:1-u);
   if(a.age>=a.duration){this.morphs.delete(k);if(a.kind==='down'){// cache original fine geometry, not its temporary coarse morph
     for(let i=0;i<a.ids.length;i++)p.array[a.ids[i]*3+1]=a.from[i];p.needsUpdate=true;
     if(a.entry)this.replaceTile(k,a.entry,false);else this.removeTile(k,false);

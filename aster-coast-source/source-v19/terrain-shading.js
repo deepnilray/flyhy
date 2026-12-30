@@ -361,6 +361,10 @@ vec4 triplanarRock(vec3 p,vec3 n,float invScale,vec3 pdx,vec3 pdy){
 #endif
  float nearPhotoFade=uPhotoStrength*uPhotoReady.x*photoGrassMask*(1.-smoothstep(40.,280.,dist))*(1.-smoothstep(.10,.62,pixelFoot));
  vec2 moorUV=mat2(.946,-.324,.324,.946)*xy/90.,turfUV=mat2(.86,.51,-.51,.86)*xy/1.4;
+ // Bend the repeat grid with continuous world-space variation. Compute
+ // derivatives afterwards so mip choice remains continuous during flyovers.
+ moorUV+=vec2(macroA.g-.5,macroB.r-.5)*.69;
+ turfUV+=vec2(sin(xy.y*.29+xy.x*.08),sin(xy.x*.33-xy.y*.06))*.24;
  vec2 moorDx=dFdx(moorUV),moorDy=dFdy(moorUV),turfDx=dFdx(turfUV),turfDy=dFdy(turfUV);
  #if ASTER_TERRAIN_PORTABLE == 0
  if(macroPhotoFade>.004){
