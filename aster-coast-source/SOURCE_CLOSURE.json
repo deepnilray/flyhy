@@ -6,8 +6,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 11078,
-    "sha256": "b2c023aa76bd5053121fdb351f744c597bf4f013797d69fa3cf664cbc0409cfb"
+    "bytes": 11062,
+    "sha256": "92dabc2d9b036876d384aea2991e83604470f21407c9c2271fd789efbd51c4a5"
   },
   {
     "path": "package-lock.json",
@@ -1296,8 +1296,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 7067,
-    "sha256": "c429d5a9d24413eaf450781076574e2ee6e2440b073921b7e3fa869dd42dbc40"
+    "bytes": 7856,
+    "sha256": "cd7a0146f206f2d286af79c2abf28c8c44affd0e9b11b1b6ead9c4be58b0fd97"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -1351,8 +1351,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 30758,
-    "sha256": "fde37f76460a573d45477646a31cce3e618a5aaea6e92f0800159f617286ac1b"
+    "bytes": 31247,
+    "sha256": "acfcc5e3830f4560ae9bca42fc34e001e45fe6260c9625d2f5ce4cc0601b4c37"
   },
   {
     "path": "src/ui/afis.css",

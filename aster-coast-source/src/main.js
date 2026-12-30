@@ -44,18 +44,22 @@ async function boot(){
  if(query.get('controlSettings')==='1'){
   const panel=document.querySelector('.stick-settings'),open=document.querySelector('#open-control-settings'),close=document.querySelector('#close-control-settings'),response=document.querySelector('#keyboard-steering'),background=document.querySelector('#control-background');
   for(const e of document.querySelectorAll('.control-settings-trial'))e.hidden=false;
+  // Keep essentials visible even on a 320px landscape display; the longer
+  // control reference is available on demand instead of consuming runway view.
+  const help=document.createElement('details'),helpTitle=document.createElement('summary');help.className='control-reference';helpTitle.textContent='Control shortcuts';help.append(helpTitle,...panel.querySelectorAll(':scope > p'));panel.insertBefore(help,close);
+  const backdrop=document.createElement('button');backdrop.id='control-settings-backdrop';backdrop.type='button';backdrop.tabIndex=-1;backdrop.hidden=true;backdrop.setAttribute('aria-hidden','true');document.body.append(backdrop);
   open.hidden=false;close.hidden=true;response.value=initialInputProfile;
   const updateBackground=()=>{document.body.dataset.controlsOverlay=background.value;};
   response.addEventListener('change',()=>input.setProfile(response.value));
   background.addEventListener('change',updateBackground);updateBackground();
-  open.addEventListener('click',()=>{if(!session.snapshot().paused)session.togglePause();input.releaseAll();open.closest('details').open=false;panel.open=true;close.hidden=false;document.body.dataset.controlSettingsOpen='true';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Flight controls');response.focus()});
-  const hidePanel=()=>{delete document.body.dataset.controlSettingsOpen;panel.open=false;close.hidden=true;input.releaseAll();panel.removeAttribute('role');panel.removeAttribute('aria-modal');panel.removeAttribute('aria-label');open.closest('details').querySelector('summary').focus()};
-  close.addEventListener('click',hidePanel);
-  panel.querySelector('summary').addEventListener('click',e=>{if(document.body.dataset.controlSettingsOpen)e.preventDefault()});
+  open.addEventListener('click',()=>{if(!session.snapshot().paused)session.togglePause();input.releaseAll();open.closest('details').open=false;panel.open=true;help.open=false;close.hidden=false;backdrop.hidden=false;document.body.dataset.controlSettingsOpen='true';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Flight controls');response.focus()});
+  const hidePanel=()=>{delete document.body.dataset.controlSettingsOpen;panel.open=false;close.hidden=true;backdrop.hidden=true;input.releaseAll();panel.removeAttribute('role');panel.removeAttribute('aria-modal');panel.removeAttribute('aria-label');open.closest('details').querySelector('summary').focus()};
+  close.addEventListener('click',hidePanel);backdrop.addEventListener('click',hidePanel);
+  panel.querySelector(':scope > summary').addEventListener('click',e=>{if(document.body.dataset.controlSettingsOpen)e.preventDefault()});
   panel.addEventListener('keydown',e=>{
    if(!document.body.dataset.controlSettingsOpen)return;
    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();hidePanel();return}
-   if(e.key==='Tab'){const items=[...panel.querySelectorAll('select,button')].filter(n=>!n.hidden&&n.getClientRects().length),first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+   if(e.key==='Tab'){const items=[...panel.querySelectorAll('select,button,.control-reference summary')].filter(n=>!n.hidden&&n.getClientRects().length),first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
   });
  }
  const look=document.querySelector('#look-view');

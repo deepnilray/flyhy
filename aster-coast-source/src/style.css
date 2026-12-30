@@ -289,7 +289,13 @@ body[data-controls-overlay=strong] .input-bank button:not([data-held]):not([data
 body[data-controls-overlay=strong] .input-bank.right .throttle-lever,
 body[data-controls-overlay=strong] .input-bank.right .rudder-slider{background-color:#0a1b23cc;border-color:#d8edf5dd}
 body[data-controls-overlay=strong] .input-bank.left .stick{background:radial-gradient(circle at 50% 50%,#0b1d2790 0 28%,#112b38bc 29% 72%,#102631cc 73%);border-color:#e3edf1df}
-body[data-running=true][data-control-settings-open=true] .launch .stick-settings{display:block;position:fixed;left:50vw;top:50vh;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 30px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:14px;background:#102431f6;border:1px solid #aac8d0;border-radius:10px;box-shadow:0 10px 36px #000a;z-index:15}
+body[data-running=true][data-control-settings-open=true] .launch .stick-settings{display:block;position:fixed;left:50vw;top:50vh;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 30px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:14px;background:#102431f6;border:1px solid #aac8d0;border-radius:10px;box-shadow:0 10px 36px #000a;z-index:15;pointer-events:auto}
 body[data-running=true][data-control-settings-open=true] .launch .flight-actions{visibility:hidden}
 body[data-running=true][data-control-settings-open=true] .launch{position:static;transform:none}
 #close-control-settings{min-height:44px;min-width:90px}
+
+#control-settings-backdrop{position:fixed;inset:0;z-index:14;width:100%;height:100%;padding:0;border:0;border-radius:0;background:#06131d33;touch-action:manipulation}
+#control-settings-backdrop[hidden]{display:none}
+.control-reference{margin:12px 0 8px;border-top:1px solid #91b5bd54;border-bottom:1px solid #91b5bd54}
+.control-reference summary{padding:8px 0;color:#d4e3e7}
+body[data-running=true][data-control-settings-open=true] .launch .stick-settings{z-index:16}
