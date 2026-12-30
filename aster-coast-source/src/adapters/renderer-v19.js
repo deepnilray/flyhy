@@ -48,7 +48,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
   prepareSafety:(state,dt,force=false)=>view.terrain.prepareSafety(state,dt,force),
   obstacleTop:(x,z)=>view.coastalRoofHeight?.(x,z)??-Infinity,
   setEnvironment:environment=>view.applySettings({...view.settings,...environment}),
-  resize,info:()=>({...view.info(),coastalRender:coast.info(),qualityPolicy:quality?.info()??{tier:view.detail,reason:'explicit quality'}}),
-  dispose(){window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);coast.dispose();view.cloudQuarter.dispose();view.renderer.dispose()}
+  resize,info:()=>({...view.info(),coastalRender:coast.info(),measuredNormal:view.terrain.mat.userData.measuredNormalInfo?.(),qualityPolicy:quality?.info()??{tier:view.detail,reason:'explicit quality'}}),
+  dispose(){window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);coast.dispose();view.terrain.mat.userData.disposeMeasuredNormal?.();view.cloudQuarter.dispose();view.renderer.dispose()}
  });
 }
