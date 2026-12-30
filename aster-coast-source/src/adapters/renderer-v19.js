@@ -25,6 +25,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
  const quality=auto?createAdaptiveQuality(deviceQualityPolicy({...signals,software:view.software})):null;
  let lastDrawTime=null;
  const coast=installCoastalRenderContract(view,coastData,terrain);
+ view.terrain.hillOpacity=coast.opaqueRect;
  view.frame(state,0,true);
  if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
  const lost=e=>{e.preventDefault();onLost(Error('WebGL context was lost. Retry the engine startup.'));};

@@ -286,8 +286,21 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
   if(i>=0)i+=G.size;else i=index(east,north,G);if(i<0)return CODES.UNKNOWN;
   const q=packed[maskStart+Math.floor(i/2)],n=i%2?q%16:Math.floor(q/16);return COAST_CODES[n];
  };
+ // Conservative mask rectangle guard for the optional current-camera terrain
+ // occlusion proof. Check every potentially sampled pixel in BOTH masks,
+ // including one-cell precision/filter padding. Never assume a coastal DEM
+ // mountain is opaque simply from its height. Out-of-domain fails open; valid
+ // unknown/uncertain mask pixels remain opaque under the actual shader.
+ function opaqueRect(minX,minZ,maxX,maxZ){
+  if(!enabled)return false;const pts=[toProjected(minX,minZ),toProjected(maxX,minZ),toProjected(minX,maxZ),toProjected(maxX,maxZ)],minE=Math.min(...pts.map(q=>q.east)),maxE=Math.max(...pts.map(q=>q.east)),minN=Math.min(...pts.map(q=>q.north)),maxN=Math.max(...pts.map(q=>q.north));
+  const check=(m,offset,strict)=>{const x0=Math.floor((minE-m.minE)/m.step)-1,x1=Math.floor((maxE-m.minE)/m.step)+1,y0=Math.floor((m.maxN-maxN)/m.step)-1,y1=Math.floor((m.maxN-minN)/m.step)+1;
+   if(strict&&(x0<0||y0<0||x1>=m.width||y1>=m.height))return false;
+   for(let y=Math.max(0,y0);y<=Math.min(m.height-1,y1);y++)for(let x=Math.max(0,x0);x<=Math.min(m.width-1,x1);x++){const i=offset+y*m.width+x,b=packed[maskStart+Math.floor(i/2)],code=i%2?b%16:Math.floor(b/16);if(code>3)return false;}
+   return true;};
+  return check(G,0,true)&&check(L,G.size,false);
+ }
  return Object.freeze({
-  sampleCode,
+  sampleCode,opaqueRect,
   updatePhoto(position,quality){lastPhotoPosition=position&&{x:position.x,z:position.z};updatePhoto(lastPhotoPosition,quality);},
   surfaceHeight(x,z){
    const old=view.surfaceHeight(x,z);
