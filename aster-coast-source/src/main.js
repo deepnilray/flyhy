@@ -7,6 +7,7 @@ import {createSession} from './core/session.js';
 import {createPlayController} from './story/play-controller.js';
 import {createFlightAudio} from '../source-v19/flight-audio.js';
 import {createFlightChart} from './ui/flight-chart.js';
+import {createAFIS} from './ui/afis.js';
 const hud=createHUD();
 const flight=makeFlightRelease();
 const query=new URLSearchParams(location.search);
@@ -32,7 +33,9 @@ async function boot(){
  hud.status('Initializing editable Three.js scene and licensed assets…');
  const view=await createRenderer({canvas:document.querySelector('#scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:allowed(query.get('quality'),['auto','low','medium','high'],'auto'),...play.initialEnvironment()}});
  flight.setCampaignSurface(view.surfaceHeight);
- const chart=createFlightChart({view,flight,route:()=>play.navigation()});
+ const map=createFlightChart({view,flight,route:()=>play.navigation()});
+ const afis=createAFIS({flight,route:()=>play.navigation()});
+ const chart={update(state,ms,environment){map.update(state,ms);afis.update(state,ms,environment)},reset(){afis.reset()},dispose(){afis.dispose();map.dispose()}};
  const input=createInput(document,{onAction:action=>audio.cue(action)});
  session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:play.observe,audio,chart});
  window.engineRebuildStatus=()=>({...session.snapshot(),...play.snapshot()});
