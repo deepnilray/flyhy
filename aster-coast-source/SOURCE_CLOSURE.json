@@ -11,13 +11,13 @@
   },
   {
     "path": "package-lock.json",
-    "bytes": 35335,
-    "sha256": "4f8ed4eb015a3178dfc94bcfbfce9614c43b2d22256cf81d921d8354230dd35a"
+    "bytes": 35266,
+    "sha256": "43600ac1e0a8646640aa3f71c2318bafecc30f3f72c02fb060a35c56ea9d4fce"
   },
   {
     "path": "package.json",
-    "bytes": 2385,
-    "sha256": "7d8e11820fe4b25bdb1c60f31977128a9699b031992df2fdebca08de9259c1ac"
+    "bytes": 2384,
+    "sha256": "b81ee451ac63b7418fc01a31a6835aa5e74ae2bf376b512ec00a630c6f1c9620"
   },
   {
     "path": "public/assets/README.md",
@@ -1726,8 +1726,8 @@
   },
   {
     "path": "tests/shared-terrain-decode.mjs",
-    "bytes": 4236,
-    "sha256": "e933df0c2e264bd0b3621e61d1dbb0cf36919aec92ffb6f71e0b4a1759d8f67e"
+    "bytes": 4770,
+    "sha256": "517405e41b1461432cd3a5550b7b9c443ce95e97be66b89705b001b95bca1c54"
   },
   {
     "path": "tests/solar-height-contracts.mjs",

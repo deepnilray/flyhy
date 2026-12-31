@@ -40,8 +40,12 @@ await b.prepare({manifest,pack:new Blob([pack]),baseURL:'file:///unused/'});
 let random=39;const rand=()=>((random=(Math.imul(random,1664525)+1013904223)>>>0)/4294967296),terrain=crypto.createHash('sha256');
 for(let i=0;i<12000;i++){const pos=toWorld(415215+82770*rand(),7528215+59970*rand());terrain.update(JSON.stringify([b.rawHeight(pos.x,pos.z),b.mappedSurface(pos.x,pos.z),b.detailResolution(pos.x,pos.z)]));renderer.baseLofotenHeight(pos.x,pos.z)}
 const terrainHash=terrain.digest('hex');assert.equal(terrainHash,'016cf1aea376798030f3c85690b3c186eb01161d311b03bf88ae9b0d270d8c8b');
-const s=b.spawn({departure:'coast',aircraft:'prop',mode:'full'}),trace=crypto.createHash('sha256');
-for(let i=0;i<2400;i++){b.step(s,{...b.environmentCommand(s,{weather:'maritime'}),pitch:0.05*Math.sin(i/150),roll:0.08*Math.sin(i/300),throttleSet:.65,brake:false,surfaceHeight:b.surfaceHeight},1/60);trace.update(JSON.stringify([s.x,s.y,s.z,s.heading,s.pitch,s.speed,s.vertical,s.phase,s.warning]))}
-const flightHash=trace.digest('hex');assert.equal(flightHash,'7ca6bcf38f41604f6f5d4aa0fcb5cb74099e4268b82600fad5a9385360c31b1c');assert.equal(s.phase,'airborne');
+// V8 versions can differ in the final bits of trigonometric results.
+// Compare every numeric flight sample at 1e-8 absolute resolution; keep
+// exact phase/warning strings and the terrain/buffer hashes above.
+const traceBin=n=>{assert(Number.isFinite(n));const q=Math.round(n*1e8);assert(Number.isSafeInteger(q));return q};
+const s=b.spawn({departure:'coast',aircraft:'prop',mode:'full'}),trace=crypto.createHash('sha256'),numericTrace=crypto.createHash('sha256');
+for(let i=0;i<2400;i++){b.step(s,{...b.environmentCommand(s,{weather:'maritime'}),pitch:0.05*Math.sin(i/150),roll:0.08*Math.sin(i/300),throttleSet:.65,brake:false,surfaceHeight:b.surfaceHeight},1/60);const row=[s.x,s.y,s.z,s.heading,s.pitch,s.speed,s.vertical];trace.update(JSON.stringify([...row,s.phase,s.warning]));numericTrace.update(JSON.stringify([...row.map(traceBin),s.phase,s.warning]))}
+const flightHash=trace.digest('hex'),numericFlightHash=numericTrace.digest('hex');assert.equal(numericFlightHash,'85462cafb11f6ecf602cb11a82f5085e5064d480852133f44f30f025b52cec0d');assert.equal(s.phase,'airborne');
 for(const {key,buf,sha} of refs)assert.equal(hash(Buffer.from(buf)),sha,key+' mutated or detached');
-console.log(JSON.stringify({physicsStats,rendererStats,sharedSourceBytes:bytes,terrainHash,flightHash,phase:s.phase,allSharedBuffersUnchanged:true}));
+console.log(JSON.stringify({physicsStats,rendererStats,sharedSourceBytes:bytes,terrainHash,flightHash,numericFlightHash,phase:s.phase,allSharedBuffersUnchanged:true}));
