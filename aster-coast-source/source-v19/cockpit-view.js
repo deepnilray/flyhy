@@ -21,21 +21,31 @@ export function cockpitComposition({profile='prop',sourced=false,eye,aspect=1.8,
   else {pos[1]+=.025;pos[2]-=.08;}
   elevation=profile==='jet'&&sourced?-10.5:-5.6;
   fov=portrait?83:profile==='concorde'?68:sourced?64:66;
-  // AC-07's physical anti-glare brow and long taildragger nose hide the
-  // runway at positive ground pitch from the old low eye point. A pilot can
-  // sit taller and lean slightly left into the protected windshield envelope on takeoff
-  // and landing. Blend out gradually with height (no teleport or attitude
-  // compensation); the original cruise seat and Panel view remain intact.
+  // AC-07 uses a fixed pilot position. The earlier raised runway seat
+  // moved down and aft as AGL/runway distance increased, which made the
+  // dashboard move toward the middle of the screen without pilot input.
+  // Hold the established interior eye and composition for this selected view.
   if(profile==='prop'){
    const runway=['parked','taxi','takeoff','landed'].includes(phase),t=Number.isFinite(agl)?Math.max(0,Math.min(1,(agl-50)/130)):1;
    const distanceWeight=Number.isFinite(runwayDistance)?Math.max(0,Math.min(1,(runwayDistance-1800)/1400)):1;
-   const weight=runway?1:(1-t*t*(3-2*t))*(1-distanceWeight*distanceWeight*(3-2*distanceWeight));
+   // CLEAR has no interior, so retain its original accessibility framing.
+   const weight=selected==='wide'&&!portrait?1:runway?1:(1-t*t*(3-2*t))*(1-distanceWeight*distanceWeight*(3-2*distanceWeight));
    pos[0]-=.28*weight;pos[1]+=.225*weight;pos[2]-=.22*weight;
    elevation-=13.6*weight;if(!portrait)fov+=7*weight;
-   // The raised eye is still behind the windshield arch. Keep its real
-   // near structure visible at the slightly closer first-person seat.
    if(weight>.001)near=.24;
+   if(selected==='wide'&&!portrait){
+    // A modestly wider/downward lens keeps the complete digital strip in
+    // view. Portrait preserves the existing sightline and runway visibility.
+    fov=81;elevation-=6;
+   }
   }
+ }
+ // PANEL has a separate fixed, taller interior sightline retaining the
+ // gauges. Never move the pilot's eye because of altitude, distance or phase.
+ if(selected==='panel'&&profile==='prop'){
+  pos[0]-=.14;pos[1]+=.30;pos[2]-=.08;
+  elevation-=11;if(!portrait)fov+=19;
+  near-=.18;
  }
  if(selected==='clear'){
   // Accessibility sightline: same eye and body attitude, no interior mesh.

@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 2343,
-    "sha256": "c0518cc6291fabcd8f1990a22b8b5932b30059611a51d6ef790462f9555df46b"
+    "bytes": 2385,
+    "sha256": "7d8e11820fe4b25bdb1c60f31977128a9699b031992df2fdebca08de9259c1ac"
   },
   {
     "path": "public/assets/README.md",
@@ -325,6 +325,16 @@
     "sha256": "6bf91e2e43a2e718470fae93980a980fc0261df1057d761ecb0ae5a74227f74d"
   },
   {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
+    "bytes": 122471,
+    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
+    "bytes": 1588236,
+    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
+  },
+  {
     "path": "public/fdm/sdk/wasm.d.ts",
     "bytes": 487,
     "sha256": "b7bbbab6f5e6b0b297dfeff117351e53d4d8598fecde7e805ea9aee7b2923353"
@@ -338,16 +348,6 @@
     "path": "public/fdm/sdk/wasm.js.map",
     "bytes": 751,
     "sha256": "d75a89efd5b3cf07ebfbe70d321f55c01bd8cdde1be50a15d1dcfad21a7ca763"
-  },
-  {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
-    "bytes": 122471,
-    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
-  },
-  {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
-    "bytes": 1588236,
-    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
   },
   {
     "path": "public/loading-cinema-bridge.js",
@@ -391,8 +391,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 6592,
-    "sha256": "4f85ed1a2237f2b147557eb22d350567a9e84f541c157b5605c56268a9c45d2f"
+    "bytes": 6628,
+    "sha256": "b0381cfa6a03369482804f67b8d475c9a5ab0974b330afdd127d4ef54badd7c9"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -601,8 +601,8 @@
   },
   {
     "path": "source-v19/cockpit-view.js",
-    "bytes": 2788,
-    "sha256": "369119c1cd7f7eab3084ebd37837c43159adf5b3f83c453c04a0f4f7ebb8d2e0"
+    "bytes": 3164,
+    "sha256": "af8aa4c67d5ea587b8b7451e93a74a632e05b38f0bb67cc13d03365e24f436d7"
   },
   {
     "path": "source-v19/compact-attributes.js",
@@ -1490,14 +1490,19 @@
     "sha256": "b0bdbc6dbad46ac664abdd02265508c47db0c8d8f76c740c5a0455c3a1b72f53"
   },
   {
+    "path": "tests/camera-composition-reference.mjs",
+    "bytes": 2788,
+    "sha256": "369119c1cd7f7eab3084ebd37837c43159adf5b3f83c453c04a0f4f7ebb8d2e0"
+  },
+  {
     "path": "tests/camera-contracts.mjs",
     "bytes": 2103,
     "sha256": "7ad8e4fc97184ea6917b5f17088cb1bb1dfb3e1ae73f615a60d36c407c13eeae"
   },
   {
     "path": "tests/camera-visibility.mjs",
-    "bytes": 1219,
-    "sha256": "39b37200a522f4de0487b13f70c3df752e2e44d6483c0e1276bc7c4d726ce884"
+    "bytes": 1601,
+    "sha256": "baf69515d47d335c13f8a3ad513f094ead70f759683e22921c1c3315ed957097"
   },
   {
     "path": "tests/campaign-handover-browser.cjs",
@@ -1665,6 +1670,11 @@
     "sha256": "061a7dbb46db8cedd4b36d88ae75e6175b5ae15993b30f7fc1788fea8ee48b5c"
   },
   {
+    "path": "tests/panel-runway-visibility.mjs",
+    "bytes": 6266,
+    "sha256": "cba3ca6fa5137f2fcd1c68a336c88412894ab398b4ca4e5ac506b180cb303607"
+  },
+  {
     "path": "tests/parallel-sun-contracts.mjs",
     "bytes": 2962,
     "sha256": "634046be3d534befbbfb78c97f5b6a352b5498bd7f6de2b122b5a1c9d592f399"
@@ -1691,8 +1701,8 @@
   },
   {
     "path": "tests/runway-view-contract.mjs",
-    "bytes": 6052,
-    "sha256": "6e655956c6db0aa3e85f8388daeea3e1688561711d2f8b1850654a195de18e35"
+    "bytes": 6073,
+    "sha256": "ddec0b680542c7561fb3f616f717eb130c6c4131953918210c0387b7a3130740"
   },
   {
     "path": "tests/session-cadence.mjs",
