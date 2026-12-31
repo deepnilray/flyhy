@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "same-tick canceled absolute and flap preserve deliberate +5%": {
+        "before": {
+          "tick": 22,
+          "throttle": 0.8241190679186629,
+          "flaps": 0
+        },
+        "after": {
+          "tick": 46,
+          "throttle": 0.8741190679186629,
+          "flaps": 0,
+          "paused": false,
+          "phase": "airborne",
+          "model": "ac07-jsbsim",
+          "failed": false
+        }
+      }
+    },
+    {
+      "pause frozen and explicit resume": {
+        "before": {
+          "tick": 59,
+          "throttle": 0.8741190679186629,
+          "flaps": 0,
+          "paused": true,
+          "phase": "airborne",
+          "model": "ac07-jsbsim",
+          "failed": false
+        },
+        "after": {
+          "tick": 64,
+          "throttle": 0.8741190679186629,
+          "flaps": 0,
+          "paused": false,
+          "phase": "airborne",
+          "model": "ac07-jsbsim",
+          "failed": false
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "focusMethod": "browser DOM blur event after second-tab attempt (not physical tab focus)",
+  "pass": true
+}
