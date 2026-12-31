@@ -351,8 +351,8 @@
   },
   {
     "path": "qa/review-tilt-browser.py",
-    "bytes": 3847,
-    "sha256": "c14b5cf3821fae610ad977cf2ce1c40ec20fd170d3821c83fb57c6c756c25ff2"
+    "bytes": 4506,
+    "sha256": "f17414e497df81893040c5731fb97f1c9d47618be1e24dec0765593cc35102a2"
   },
   {
     "path": "scripts/externalize-assets.py",
@@ -1171,8 +1171,8 @@
   },
   {
     "path": "src/core/input.js",
-    "bytes": 18654,
-    "sha256": "b4107ba4f2220a5c2f00ff54ff020c168af17151450ea2cbc4fd93381b6ed3b2"
+    "bytes": 18676,
+    "sha256": "914a5931e55f822f93e76036fd942156c20b3d91931edd65665c50e4707e15a9"
   },
   {
     "path": "src/core/instruments.js",
@@ -1201,8 +1201,8 @@
   },
   {
     "path": "src/core/tilt.js",
-    "bytes": 6359,
-    "sha256": "9ee7e49f91569c9e90ad540bce7768255f87193102c5547bfa3f8cb8fc26589a"
+    "bytes": 6687,
+    "sha256": "76f09208515001eded4c53bd4539b6450f7a1d83e76acdf6f95f530ab2cf85b0"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -1746,8 +1746,8 @@
   },
   {
     "path": "tests/tilt-controls.mjs",
-    "bytes": 4979,
-    "sha256": "cc129fa32b38742c292d4a9b869d45b0deb0042b093d22067fded9dac37d781c"
+    "bytes": 5514,
+    "sha256": "775d0bdfeb3b6a9fe830512601cc2e7087242eec76dba9e23825c35d10b9298f"
   },
   {
     "path": "tests/two-tone-lighting-contracts.mjs",

@@ -25,6 +25,10 @@ assert(await tilt.enable());t.steady();assert.deepEqual(tilt.read(),neutral);
 for(let i=0;i<10;i++)t.motion(72,45);
 assert(tilt.read().roll>.2&&tilt.read().pitch>.3);
 for(let i=0;i<10;i++){t.ms+=100;t.emit('devicemotion',{rotationRate:{alpha:0,beta:0,gamma:0}})}assert(tilt.read().roll>.2,'steady held command remains live with motion heartbeat');
+t.ms+=20;t.emit('devicemotion',{rotationRate:{alpha:15,beta:0,gamma:0}});
+for(let i=0;i<6;i++){t.ms+=100;t.emit('devicemotion',{rotationRate:{alpha:0,beta:0,gamma:0}})}
+assert.deepEqual(tilt.read(),neutral,'rotation followed by only steady gyro cannot hold stale pose');
+t.steady(60,0);for(let i=0;i<10;i++)t.motion(72,45);assert(tilt.read().roll>.2);
 t.ms+=501;t.emit('devicemotion',{rotationRate:{alpha:0,beta:0,gamma:0}});assert.deepEqual(tilt.read(),neutral);
 t.steady(72,45);assert.deepEqual(tilt.read(),neutral);
 tilt.blur();t.steady(30,-20);assert.deepEqual(tilt.read(),neutral);
@@ -42,7 +46,9 @@ const root={querySelectorAll(s){return s==='[data-tilt-toggle]'?[toggle]:s==='[d
 const input=createInput(root,{target:inputTarget});
 toggle.dispatchEvent(new Event('click'));inputTarget.steady();for(let i=0;i<10;i++)inputTarget.motion(72,45);
 const motion=input.read();assert(motion.roll>.1&&motion.pitch>.2);assert.equal(motion.throttle,0);assert.equal(motion.rudder,0);
-inputTarget.emit('keydown',{code:'KeyA',key:'a'});const keyboard=input.read();assert.equal(keyboard.roll,-1);assert.equal(keyboard.pitch,0);
+inputTarget.emit('keydown',{code:'KeyA',key:'a'});inputTarget.emit('keydown',{code:'KeyD',key:'d'});
+const oppose=input.read();assert.equal(oppose.roll,0);assert.equal(oppose.pitch,0);
+inputTarget.emit('keyup',{code:'KeyD',key:'d'});const keyboard=input.read();assert.equal(keyboard.roll,-1);assert.equal(keyboard.pitch,0);
 inputTarget.emit('keyup',{code:'KeyA',key:'a'});assert.equal(input.read().roll,0);inputTarget.steady();for(let i=0;i<10;i++)inputTarget.motion(72,45);assert(input.read().roll>.1);
 input.releaseAll();assert.equal(input.read().pitch,0);assert.equal(input.read().roll,0);
 inputTarget.steady();for(let i=0;i<10;i++)inputTarget.motion(72,45);inputTarget.emit('blur');assert.equal(input.read().roll,0);assert.equal(input.read().pitch,0);

@@ -24,10 +24,10 @@ export function relativeTilt(gravity,basis){
 }
 const ZERO=Object.freeze({roll:0,pitch:0});
 export function createTilt({target=window,onStatus=()=>{},now=()=>target.performance?.now?.()??Date.now()}={}){
- let enabled=false,permissionPending=false,focused=true,basis=null,angle=null,last=null,filtered=ZERO,epoch=0,status='Off',attached=false,centerCandidate=null,centerAnchor=null,centerSince=null,centerSampleAt=null,lastFresh=null,waitingSince=0,centerTimer=null;
+ let enabled=false,permissionPending=false,focused=true,basis=null,angle=null,last=null,filtered=ZERO,epoch=0,status='Off',attached=false,centerCandidate=null,centerAnchor=null,centerSince=null,centerSampleAt=null,lastFresh=null,waitingSince=0,centerTimer=null,rotationSinceOrientation=false;
  const announce=s=>{if(status!==s){status=s;onStatus(s,enabled,permissionPending);}};
  const clearCenter=()=>{if(centerTimer!==null){target.clearTimeout?.(centerTimer);centerTimer=null;}};
- const reset=()=>{clearCenter();basis=null;angle=null;last=null;lastFresh=null;filtered=ZERO;centerCandidate=null;centerAnchor=null;centerSince=null;centerSampleAt=null;waitingSince=now();if(enabled)announce('Hold your phone steady to center');};
+ const reset=()=>{clearCenter();basis=null;angle=null;last=null;lastFresh=null;rotationSinceOrientation=false;filtered=ZERO;centerCandidate=null;centerAnchor=null;centerSince=null;centerSampleAt=null;waitingSince=now();if(enabled)announce('Hold your phone steady to center');};
  const visible=()=>!target.document?.hidden&&focused;
  function finishCenter(){
   if(!enabled||!visible()||basis||!centerCandidate||now()-centerSince<120||now()-centerSampleAt>500)return false;
@@ -38,13 +38,17 @@ export function createTilt({target=window,onStatus=()=>{},now=()=>target.perform
  // integrating rotation, storing raw data or reading the magnetometer.
  function motion(event){
   if(!enabled||!visible()||!basis||lastFresh===null||now()-lastFresh>500)return;
-  const r=event.rotationRate;if(r&&[r.alpha,r.beta,r.gamma].every(Number.isFinite)&&Math.hypot(r.alpha,r.beta,r.gamma)<2.5)lastFresh=now();
+  const r=event.rotationRate;if(!r||![r.alpha,r.beta,r.gamma].every(Number.isFinite))return;
+  if(Math.hypot(r.alpha,r.beta,r.gamma)>=2.5){rotationSinceOrientation=true;return;}
+  // After rotation, only a fresh orientation sample establishes the new
+  // pose. A subsequent steady gyro reading must not extend the stale pose.
+  if(!rotationSinceOrientation)lastFresh=now();
  }
  function orientation(event){
   if(!enabled||!visible())return;
   const a=screenAngle(target),g=screenGravity(event.beta,event.gamma,a);if(!g)return;
   if(angle!==null&&angle!==a)reset();
-  const time=now();
+  const time=now();rotationSinceOrientation=false;
   if(!basis){
    if(!tiltBasis(g)){clearCenter();centerCandidate=null;centerAnchor=null;centerSince=null;centerSampleAt=null;announce('Hold your phone in a normal flying position');return;}
    if(!centerAnchor||dot(centerAnchor,g)<Math.cos(3*D)||angle!==a){clearCenter();centerAnchor=g;centerSince=time;angle=a;announce('Hold your phone steady to center');}

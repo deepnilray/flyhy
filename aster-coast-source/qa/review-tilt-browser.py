@@ -27,11 +27,17 @@ try:
   for i in range(12):emit(72+(i%2)*.5,45);p.wait_for_timeout(30)
   motion=read();assert motion['roll']>.15 and motion['pitch']>.2,motion
   assert motion['throttle']==0 and motion['rudder']==0
-  p.keyboard.down('KeyA');manual=read();assert manual['roll']==-1 and manual['pitch']==0,manual
+  p.keyboard.down('KeyA');p.keyboard.down('KeyD');opposed=read();assert opposed['roll']==0 and opposed['pitch']==0,opposed
+  p.keyboard.up('KeyD');manual=read();assert manual['roll']==-1 and manual['pitch']==0,manual
   p.keyboard.up('KeyA');assert read()['roll']==0
   for i in range(10):emit(60+(i%2)*.5,0);p.wait_for_timeout(30)
   for i in range(12):emit(72+(i%2)*.5,45);p.wait_for_timeout(30)
   assert read()['roll']>.15
+  # Synthetic motion sequence isolates the actual stale heartbeat condition:
+  # orientation was trusted CDP sensor data; the gyro fault is simulated.
+  p.evaluate("()=>{const fire=(a)=>window.dispatchEvent(new DeviceMotionEvent('devicemotion',{rotationRate:{alpha:a,beta:0,gamma:0}}));fire(15);window.qaGyro=setInterval(()=>fire(0),100)}")
+  p.wait_for_timeout(700);assert read()['roll']==0 and read()['pitch']==0
+  p.evaluate("clearInterval(window.qaGyro)");report['staleAfterMotionBlocked']=True;report['opposedManualNeutral']=opposed
   p.evaluate("window.dispatchEvent(new Event('blur'))");assert read()['roll']==0
   p.evaluate("window.dispatchEvent(new Event('focus'))")
   for i in range(10):emit(72+(i%2)*.5,45);p.wait_for_timeout(30)

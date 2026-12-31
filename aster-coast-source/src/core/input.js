@@ -205,7 +205,7 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
    if(padGear)onAction('gear');if(padFlaps)onAction('flaps');
    // Tilt is an exclusive optional analog source; deliberate keyboard, touch
    // stick or gamepad input overrides it without adding steering commands.
-   const keysSteering=axis('pitchUp','pitchDown')||axis('rollRight','rollLeft'),padStick=pad?shapeStick(pad.axes?.[0],pad.axes?.[1],settings):null;
+   const keysSteering=active('pitchUp')||active('pitchDown')||active('rollRight')||active('rollLeft'),padStick=pad?shapeStick(pad.axes?.[0],pad.axes?.[1],settings):null;
    const manualSteering=Boolean(stick||keysSteering||padStick?.roll||padStick?.pitch);
    if(tilt.isEnabled()&&manualSteering!==tiltOverride){tilt.reset();tiltOverride=manualSteering;}
    const motion=tilt.isEnabled()&&!manualSteering?tilt.read():null;
