@@ -149,7 +149,7 @@ void main(){
  col=asterRainbow(col,d,uSun,7000.,uHazeDensity*6500.);
  gl_FragColor=vec4(col,1.); ${output}
 }`;
-const worldVert=`varying vec3 vWorld;void main(){vWorld=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);}`;
+const worldVert=`varying vec3 vWorldInput;void main(){vWorldInput=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vWorldInput,1.);}`;
 
 // A low-resolution local field, updated incrementally only while visible water/clouds could use it.
 // Height encodes at 11.8m/byte; separate water depth channel encodes at 0.7m/byte.
@@ -167,7 +167,7 @@ vec3 localTerrainAt(vec2 p){
 float localCoastAt(vec2 p){vec2 uv=(p-uLocalInfo.xy)/uLocalInfo.z;float gate=localGate(uv,p);return texture2D(uLocalTerrain,(clamp(uv,0.,1.)*95.+.5)/96.).b*gate;}
 `;
 const waterFrag=`
-varying vec3 vWorld;uniform vec3 uSun,uHorizon,uWater,uZenith,uCloud,uShadow,uSurfaceSky,uSurfaceSunColor;uniform float uSurfaceSunPower,uTime,uWaterDetail,uHazeDensity,uScatter,uCloudCoverBias,uWetness,uRainRate,uGeoWater,uLakeSurface; ${glslNoise}
+varying vec3 vWorldInput;uniform vec3 uWaterRay0,uWaterRayDx,uWaterRayDy;uniform vec3 uSun,uHorizon,uWater,uZenith,uCloud,uShadow,uSurfaceSky,uSurfaceSunColor;uniform float uSurfaceSunPower,uTime,uWaterDetail,uHazeDensity,uScatter,uCloudCoverBias,uWetness,uRainRate,uGeoWater,uLakeSurface; ${glslNoise}
 ${AERIAL_PERSPECTIVE}
 ${TERRAIN_SAMPLE}
 ${COAST_DISTANCE_GLSL}
@@ -180,6 +180,9 @@ float asterBand(float phase){return cos(phase)*(1.-smoothstep(.28,1.85,fwidth(ph
 // wider visible scale aggregates rain impacts over a pixel footprint, not metre-sized droplets.
 vec3 rainImpact(vec2 p,float tm,float scale,float seed){vec2 q=p/scale,cell=floor(q),f=fract(q);float h=hash21(cell+seed),a=fract(tm*(.72+.54*h)+h);vec2 center=.26+.48*vec2(hash21(cell+seed+11.2),hash21(cell+seed+38.7));vec2 dv=f-center;float r=length(dv),radius=.06+a*.46,x=(r-radius)*22.,aa=1.-smoothstep(.055,.23,fwidth(r));float ring=cos((r-radius)*85.)*exp(-x*x)*(1.-a)*smoothstep(.0,.12,a)*aa;float crest=exp(-x*x*1.3)*(1.-a)*aa;return vec3(dv/max(.015,r)*ring,crest);}
 void main(){
+ vec3 vWorld=vWorldInput;
+ // Stable screen-ray/flat-sea intersection, independent of camera-follow grid triangulation.
+ if(uLakeSurface<.5&&abs(cameraPosition.y)>.01){vec3 ray=uWaterRay0+uWaterRayDx*gl_FragCoord.x+uWaterRayDy*gl_FragCoord.y;if(abs(ray.y)>.00001){float t=-cameraPosition.y/ray.y;if(t>=0.)vWorld=vec3(cameraPosition.x+ray.x*t,0.,cameraPosition.z+ray.z*t);}}
  vec3 delta=cameraPosition-vWorld;float dist=length(delta);vec3 view=delta/max(dist,.1);
  float lake=uLakeSurface,altitude=max(0.,cameraPosition.y-vWorld.y*lake),rangeScale=mix(1.,.52,smoothstep(550.,2500.,altitude));
  float nearEnd=mix(10500.,17600.,uWaterDetail)*rangeScale,waveBlend=(1.-smoothstep(nearEnd*.35,nearEnd,dist))*smoothstep(.003,.035,abs(view.y));
@@ -574,13 +577,20 @@ function paletteEnvironment(p,alt=0){
  }
  const tex=new T.DataTexture(data,width,height,T.RGBAFormat,T.HalfFloatType);tex.colorSpace=T.LinearSRGBColorSpace;tex.mapping=T.EquirectangularReflectionMapping;tex.minFilter=tex.magFilter=T.LinearFilter;tex.needsUpdate=true;return tex;
 }
+export function waterRayBasis(camera,viewport,ray0,dx,dy){
+ const p=camera.projectionMatrix.elements,m=camera.matrixWorld.elements;
+ const sx=2/(Math.max(1,viewport.z)*p[0]),sy=2/(Math.max(1,viewport.w)*p[5]),x0=(-1+p[8])/p[0]-viewport.x*sx,y0=(-1+p[9])/p[5]-viewport.y*sy;
+ dx.set(m[0]*sx,m[1]*sx,m[2]*sx);dy.set(m[4]*sy,m[5]*sy,m[6]*sy);ray0.set(m[0]*x0+m[4]*y0-m[8],m[1]*x0+m[5]*y0-m[9],m[2]*x0+m[6]*y0-m[10]);
+}
 export class Atmosphere{
 constructor(scene){
  this.scene=scene;let p=PAL.golden;
  this.u={uSun:{value:vec(p.sun).normalize()},uZenith:{value:vec(p.top)},uHorizon:{value:vec(p.horizon)},uCloud:{value:vec(p.cloud)},uShadow:{value:vec(p.shadow)},uWater:{value:vec(p.water)},uTime:{value:0},uScatter:{value:.7},uSteps:{value:7},uShadowSteps:{value:1},uWaterDetail:{value:0},uHazeDensity:{value:.000048},uCloudNoise:{value:makeCloudNoise()},uInvProjection:{value:new T.Matrix4()},uCameraWorld:{value:new T.Matrix4()},uCloudVP:{value:new T.Matrix4()},uLocalFogCloud:{value:0},uCloudCoverBias:{value:.04},uWetness:{value:0},uSnowCover:{value:0},uRainRate:{value:0},uWeatherCloud:{value:0},uStormFlash:{value:0},uSkyDetail:{value:0},uGeoWater:{value:0},uLakeSurface:{value:0},uAurora:{value:0},uGeoCS:{value:new T.Vector2(1,0)},uLocalTerrain:{value:null},uLocalInfo:{value:new T.Vector4(0,0,16000,0)},uLocalEdgeInfo:{value:new T.Vector4(0,0,16000,0)}};
  const marine=makeCoastalWaterUniforms(),bathy=makeBathymetryUniforms();Object.assign(this.u,marine.uniforms,bathy.uniforms,{uRainbowAmount:{value:0},uShaftEnable:{value:1}});this.marineStats={...marine.stats,bathymetry:bathy.stats};this.localData=new Uint8Array(96*96*4);let tile=new T.DataTexture(this.localData,96,96,T.RGBAFormat,T.UnsignedByteType);tile.minFilter=tile.magFilter=T.LinearFilter;tile.needsUpdate=true;this.u.uLocalTerrain.value=tile;this.localJob=null;this.localCenter=null;this.localFade=0;
  this.sky=new T.Mesh(new T.SphereGeometry(50000,32,18),new T.ShaderMaterial({uniforms:this.u,vertexShader:skyVert,fragmentShader:skyFrag,side:T.BackSide,depthWrite:false}));this.sky.renderOrder=10;this.sky.frustumCulled=false;scene.add(this.sky);
- this.u.uSurfaceSky={value:new T.Vector3()};this.u.uSurfaceGround={value:new T.Vector3()};this.u.uSurfaceSunColor={value:new T.Color(0)};this.u.uSurfaceSunPower={value:0};this.seaGrid=createSeaGrid(T);this.seaCoverage=createSeaCoverage(T);this.water=new T.Mesh(this.seaGrid.geometry,new T.ShaderMaterial({uniforms:this.u,vertexShader:worldVert,fragmentShader:waterFrag,side:T.DoubleSide}));this.water.rotation.x=-Math.PI/2;scene.add(this.water);
+ this.u.uWaterRay0={value:new T.Vector3()};this.u.uWaterRayDx={value:new T.Vector3()};this.u.uWaterRayDy={value:new T.Vector3()};this.u.uSurfaceSky={value:new T.Vector3()};this.u.uSurfaceGround={value:new T.Vector3()};this.u.uSurfaceSunColor={value:new T.Color(0)};this.u.uSurfaceSunPower={value:0};this.seaGrid=createSeaGrid(T);this.seaCoverage=createSeaCoverage(T);this.water=new T.Mesh(this.seaGrid.geometry,new T.ShaderMaterial({uniforms:this.u,vertexShader:worldVert,fragmentShader:waterFrag,side:T.DoubleSide}));this.water.rotation.x=-Math.PI/2;scene.add(this.water);
+ const waterVP=new T.Vector4(),ray0=this.u.uWaterRay0.value,dx=this.u.uWaterRayDx.value,dy=this.u.uWaterRayDy.value;
+ this.water.onBeforeRender=(renderer,_,camera)=>{renderer.getCurrentViewport(waterVP);waterRayBasis(camera,waterVP,ray0,dx,dy);};
  this.cloudEntry=new T.PlaneGeometry(92000,92000);this.cloudEntry.rotateX(-Math.PI/2);this.cloudInterior=new T.SphereGeometry(33000,24,14);
  let quad=(frag,layer=0)=>new T.Mesh(this.cloudEntry,new T.ShaderMaterial({uniforms:{...this.u,uCloudLayer:{value:layer}},vertexShader:cloudVert,fragmentShader:frag,side:T.DoubleSide,transparent:true,depthWrite:false,depthTest:true}));
  this.volume=quad(cloudFrag);this.simple=quad(simpleFrag);for(let c of[this.volume,this.simple]){c.renderOrder=3;c.frustumCulled=false;scene.add(c)}
