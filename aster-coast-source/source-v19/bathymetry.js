@@ -1,6 +1,7 @@
+import {decodeGeoBytes} from './decode-geodata.js';
 import * as T from './vendor/three.module.min.js';
 import {BATHYMETRY_META as meta,BATHYMETRY_GZIP} from './bathymetry-data.js';
-const packed=Uint8Array.from(atob(BATHYMETRY_GZIP),c=>c.charCodeAt(0));
+const packed=decodeGeoBytes(BATHYMETRY_GZIP);
 const raw=new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 if(raw.length!==meta.width*meta.height*2)throw new Error('Bathymetry texture size mismatch');
 let shared;
