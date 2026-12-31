@@ -12,6 +12,7 @@ function snap(x,z){o.updateLocalTerrain({position:{x,z}},1/60,true);let v=o.u.uL
 for(let i=0;i<100;i++)snap(0,0);
 assert.equal(o.u.uLocalInfo.value.w,1);
 let first=o.u.uLocalTerrain.value.image.data,oldX=o.u.uLocalInfo.value.x;
+assert.equal(oldX,-8000);assert.equal(o.u.uLocalInfo.value.y,-8000); // same initial origin as previous release
 let records=[];for(let i=0;i<100;i++)records.push(snap(3200,0));
 assert(records.every(r=>r.central===1&&r.w===1));
 assert(records.every(r=>r.row===null||r.row<=96));

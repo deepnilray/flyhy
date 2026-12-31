@@ -611,7 +611,10 @@ updateLocalTerrain(camera,dt,visible){
  const edge=this.u.uLocalEdgeInfo.value,rate=Math.max(.018,dt)*4;
  if(!this.localJob&&edge.w>0)edge.w=Math.max(0,edge.w-rate);
  if(!this.localJob&&edge.w===0&&(!this.localCenter||Math.hypot(x-this.localCenter.x,z-this.localCenter.z)>3000)){
-   const gx=Math.round(x/(6*step))*6-47,gz=Math.round(z/(6*step))*6-47;let minX=gx*step,minZ=gz*step,cx=minX+span*.5,cz=minZ+span*.5;this.localJob={cx,cz,gx,gz,minX,minZ,row:0,data:new Uint8Array(96*96*4)};
+   // Preserve the exact first field location and anchor one lattice for this scene.
+   if(!this.localLattice)this.localLattice={x:Math.round(x/1000)*1000-span*.5,z:Math.round(z/1000)*1000-span*.5};
+   const origin=this.localLattice,gx=Math.round((x-origin.x-span*.5)/(6*step))*6,gz=Math.round((z-origin.z-span*.5)/(6*step))*6;
+   let minX=origin.x+span*gx/95,minZ=origin.z+span*gz/95,cx=minX+span*.5,cz=minZ+span*.5;this.localJob={cx,cz,gx,gz,minX,minZ,row:0,data:new Uint8Array(96*96*4)};
    if(this.localCenter)edge.set(minX,minZ,span,0);
  }
  if(this.localJob){
@@ -619,8 +622,8 @@ updateLocalTerrain(camera,dt,visible){
    if(this.localCenter)edge.w=Math.min(1,edge.w+rate);
    // A few rows/frame, at most ~2ms excluding one row, no blocking re-generation.
    if(job.row<96)do {
-     let j=job.row++,i=j*96*4,wz=(job.gz+j)*step;
-     for(let a=0;a<96;a++){let wx=(job.gx+a)*step,h=terrainHeight(wx,wz),m=this.region==='lofoten'?mappedSurface(wx,wz).kind:0;job.data[i++]=Math.round(255*clamp((h+180)/3000));job.data[i++]=Math.round(255*clamp(-h/180));job.data[i++]=(m===1||(m===0&&h>2))?255:0;job.data[i++]=255}
+     let j=job.row++,i=j*96*4,wz=this.localLattice.z+span*(job.gz+j)/95;
+     for(let a=0;a<96;a++){let wx=this.localLattice.x+span*(job.gx+a)/95,h=terrainHeight(wx,wz),m=this.region==='lofoten'?mappedSurface(wx,wz).kind:0;job.data[i++]=Math.round(255*clamp((h+180)/3000));job.data[i++]=Math.round(255*clamp(-h/180));job.data[i++]=(m===1||(m===0&&h>2))?255:0;job.data[i++]=255}
    }while(job.row<96&&performance.now()-t0<1.65);
    if(job.row===96&&(!this.localCenter||edge.w>=1)){
      // Two-pass chamfer distance-to-dry-land; 96² fixed-size field, no extra texture.
