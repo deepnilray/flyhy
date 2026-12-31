@@ -1,0 +1,646 @@
+{
+  "browser": "Chromium 156.0.8078.159",
+  "verifiedRuntimeCommit": "c13335854f92ba576ab244f4865126025ad7e54b",
+  "scope": "actual Low mobile emulated software WebGL fixed Helle pose; paired fresh processes, prior exact decoder bytes; no physical device FPS assertion",
+  "base": {
+    "menu": {
+      "label": "menu",
+      "heap": {
+        "usedSize": 77252356,
+        "totalSize": 79540224,
+        "embedderHeapUsedSize": 2092456,
+        "backingStorageSize": 279953291
+      },
+      "pss": {
+        "rows": [
+          {
+            "id": 27,
+            "type": "browser",
+            "pssKiB": 49534,
+            "rssKiB": 94512,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 64,
+            "type": "renderer",
+            "pssKiB": 528014,
+            "rssKiB": 571028,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 51,
+            "type": "GPU",
+            "pssKiB": 253509,
+            "rssKiB": 290220,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 53,
+            "type": "network.mojom.NetworkService",
+            "pssKiB": 26209,
+            "rssKiB": 62000,
+            "swapPssKiB": 0
+          }
+        ],
+        "allReadable": true,
+        "totalPssKiB": 857266
+      }
+    },
+    "settled": {
+      "label": "settled",
+      "heap": {
+        "usedSize": 79524736,
+        "totalSize": 80326656,
+        "embedderHeapUsedSize": 2026704,
+        "backingStorageSize": 280644649
+      },
+      "pss": {
+        "rows": [
+          {
+            "id": 27,
+            "type": "browser",
+            "pssKiB": 50171,
+            "rssKiB": 95200,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 64,
+            "type": "renderer",
+            "pssKiB": 548329,
+            "rssKiB": 592712,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 51,
+            "type": "GPU",
+            "pssKiB": 370335,
+            "rssKiB": 408252,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 53,
+            "type": "network.mojom.NetworkService",
+            "pssKiB": 26188,
+            "rssKiB": 62000,
+            "swapPssKiB": 0
+          }
+        ],
+        "allReadable": true,
+        "totalPssKiB": 995023
+      }
+    },
+    "frames": [
+      {
+        "fixture": "helle-close-day",
+        "pose": {
+          "x": -0.3449045005068667,
+          "z": 0.8384067713753536,
+          "y": 124,
+          "east": 486288,
+          "north": 7569949,
+          "heading": -0.9,
+          "pitch": -0.12,
+          "light": "day"
+        },
+        "first": {
+          "ms": 562.5,
+          "backing": null
+        },
+        "initialUpload": {
+          "data": {
+            "34962": {
+              "calls": 229,
+              "bytes": 1723672
+            },
+            "34963": {
+              "calls": 70,
+              "bytes": 364218
+            }
+          },
+          "subData": {
+            "34962": {
+              "calls": 23,
+              "bytes": 342964
+            }
+          }
+        },
+        "steady": {
+          "n": 8,
+          "p50": 4.799999999930151,
+          "p95": 10,
+          "max": 12.300000000046566
+        },
+        "backing": null,
+        "steadyUploads": {
+          "data": {},
+          "subData": {}
+        },
+        "selfExact": true
+      }
+    ],
+    "errors": [],
+    "pass": true,
+    "preTerrain": {
+      "sha": "0f84372c44b0146df6ed9e32ed8a7df821fd4cd06420304e75ed12e5e742328f",
+      "bytes": 18201954,
+      "atmoTime": 0
+    },
+    "context": {
+      "supported": true,
+      "before": {
+        "camera": {
+          "matrix": [
+            0.5360088206078264,
+            -0.009189919486609244,
+            -0.8441623597451124,
+            0,
+            -0.27244579915110406,
+            0.944554717522134,
+            -0.1832748540624103,
+            0,
+            0.7990418204046164,
+            0.328225427087103,
+            0.503785905179934,
+            0,
+            10.891866775821164,
+            128.99166416030354,
+            7.585128952866919,
+            1
+          ],
+          "projection": [
+            1.2266791004732116,
+            0,
+            0,
+            0,
+            0,
+            2.654659386665104,
+            0,
+            0,
+            0,
+            0,
+            -1.0000129231604264,
+            -1,
+            0,
+            0,
+            -0.8400054277273792,
+            0
+          ]
+        },
+        "pose": [
+          -0.3449045005068667,
+          124,
+          0.8384067713753536,
+          -0.9,
+          -0.12
+        ],
+        "detail": "low",
+        "light": "day",
+        "scenery": {
+          "visible": 24,
+          "triangles": 42004,
+          "backing": null
+        },
+        "render": {
+          "calls": 186,
+          "triangles": 195379
+        },
+        "memory": {
+          "geometries": 248,
+          "textures": 95
+        },
+        "terrain": {
+          "built": 17,
+          "morphed": 9,
+          "tiles": 16,
+          "pending": 0,
+          "job": false,
+          "morphs": 0
+        },
+        "size": [
+          607,
+          280
+        ]
+      },
+      "restored": true,
+      "lost": false,
+      "uploads": {
+        "data": {
+          "34962": {
+            "calls": 791,
+            "bytes": 8361170
+          },
+          "34963": {
+            "calls": 187,
+            "bytes": 1629066
+          }
+        },
+        "subData": {}
+      },
+      "sameCamera": true,
+      "sameRender": true,
+      "samePNG": false,
+      "backingBefore": null,
+      "backingAfter": null
+    }
+  },
+  "candidate": {
+    "menu": {
+      "label": "menu",
+      "heap": {
+        "usedSize": 77267092,
+        "totalSize": 80326656,
+        "embedderHeapUsedSize": 2181208,
+        "backingStorageSize": 244235754
+      },
+      "pss": {
+        "rows": [
+          {
+            "id": 108,
+            "type": "browser",
+            "pssKiB": 50984,
+            "rssKiB": 95124,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 137,
+            "type": "renderer",
+            "pssKiB": 497701,
+            "rssKiB": 541136,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 131,
+            "type": "GPU",
+            "pssKiB": 263592,
+            "rssKiB": 301416,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 133,
+            "type": "network.mojom.NetworkService",
+            "pssKiB": 26201,
+            "rssKiB": 62448,
+            "swapPssKiB": 0
+          }
+        ],
+        "allReadable": true,
+        "totalPssKiB": 838478
+      }
+    },
+    "settled": {
+      "label": "settled",
+      "heap": {
+        "usedSize": 79538140,
+        "totalSize": 80850944,
+        "embedderHeapUsedSize": 2017000,
+        "backingStorageSize": 244927112
+      },
+      "pss": {
+        "rows": [
+          {
+            "id": 108,
+            "type": "browser",
+            "pssKiB": 50765,
+            "rssKiB": 94900,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 137,
+            "type": "renderer",
+            "pssKiB": 512463,
+            "rssKiB": 556120,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 131,
+            "type": "GPU",
+            "pssKiB": 358998,
+            "rssKiB": 396780,
+            "swapPssKiB": 0
+          },
+          {
+            "id": 133,
+            "type": "network.mojom.NetworkService",
+            "pssKiB": 26226,
+            "rssKiB": 62448,
+            "swapPssKiB": 0
+          }
+        ],
+        "allReadable": true,
+        "totalPssKiB": 948452
+      }
+    },
+    "frames": [
+      {
+        "fixture": "helle-close-day",
+        "pose": {
+          "x": -0.3449045005068667,
+          "z": 0.8384067713753536,
+          "y": 124,
+          "east": 486288,
+          "north": 7569949,
+          "heading": -0.9,
+          "pitch": -0.12,
+          "light": "day"
+        },
+        "first": {
+          "ms": 582.4000000000233,
+          "backing": {
+            "attributes": 479,
+            "originalBytes": 28809596,
+            "packedBytes": 6823200,
+            "savedBytes": 21986396,
+            "expandedBytes": 0,
+            "peakExpandedBytes": 85040,
+            "expansions": 7,
+            "firstUploads": 7,
+            "failOpen": 0,
+            "decodeMs": 1.2000000000698492,
+            "maxDecodeMs": 0.5999999999767169,
+            "packMs": 41.89999999967404
+          }
+        },
+        "initialUpload": {
+          "data": {
+            "34962": {
+              "calls": 234,
+              "bytes": 1738309
+            },
+            "34963": {
+              "calls": 71,
+              "bytes": 368058
+            }
+          },
+          "subData": {
+            "34962": {
+              "calls": 30,
+              "bytes": 390754
+            },
+            "34963": {
+              "calls": 2,
+              "bytes": 43392
+            }
+          }
+        },
+        "steady": {
+          "n": 8,
+          "p50": 5.900000000023283,
+          "p95": 7.299999999930151,
+          "max": 10.79999999993015
+        },
+        "backing": {
+          "attributes": 479,
+          "originalBytes": 28809596,
+          "packedBytes": 6823200,
+          "savedBytes": 21986396,
+          "expandedBytes": 0,
+          "peakExpandedBytes": 85040,
+          "expansions": 7,
+          "firstUploads": 7,
+          "failOpen": 0,
+          "decodeMs": 1.2000000000698492,
+          "maxDecodeMs": 0.5999999999767169,
+          "packMs": 41.89999999967404
+        },
+        "steadyUploads": {
+          "data": {},
+          "subData": {}
+        },
+        "selfExact": true
+      }
+    ],
+    "errors": [],
+    "pass": true,
+    "preTerrain": {
+      "sha": "0f84372c44b0146df6ed9e32ed8a7df821fd4cd06420304e75ed12e5e742328f",
+      "bytes": 18201954,
+      "atmoTime": 0
+    },
+    "context": {
+      "supported": true,
+      "before": {
+        "camera": {
+          "matrix": [
+            0.5360088206078264,
+            -0.009189919486609244,
+            -0.8441623597451124,
+            0,
+            -0.27244579915110406,
+            0.944554717522134,
+            -0.1832748540624103,
+            0,
+            0.7990418204046164,
+            0.328225427087103,
+            0.503785905179934,
+            0,
+            10.891866775821164,
+            128.99166416030354,
+            7.585128952866919,
+            1
+          ],
+          "projection": [
+            1.2266791004732116,
+            0,
+            0,
+            0,
+            0,
+            2.654659386665104,
+            0,
+            0,
+            0,
+            0,
+            -1.0000129231604264,
+            -1,
+            0,
+            0,
+            -0.8400054277273792,
+            0
+          ]
+        },
+        "pose": [
+          -0.3449045005068667,
+          124,
+          0.8384067713753536,
+          -0.9,
+          -0.12
+        ],
+        "detail": "low",
+        "light": "day",
+        "scenery": {
+          "visible": 24,
+          "triangles": 42004,
+          "backing": {
+            "attributes": 479,
+            "originalBytes": 28809596,
+            "packedBytes": 6823200,
+            "savedBytes": 21986396,
+            "expandedBytes": 0,
+            "peakExpandedBytes": 85040,
+            "expansions": 7,
+            "firstUploads": 7,
+            "failOpen": 0,
+            "decodeMs": 1.2000000000698492,
+            "maxDecodeMs": 0.5999999999767169,
+            "packMs": 41.89999999967404
+          }
+        },
+        "render": {
+          "calls": 186,
+          "triangles": 195379
+        },
+        "memory": {
+          "geometries": 248,
+          "textures": 95
+        },
+        "terrain": {
+          "built": 17,
+          "morphed": 10,
+          "tiles": 16,
+          "pending": 0,
+          "job": false,
+          "morphs": 0
+        },
+        "size": [
+          607,
+          280
+        ]
+      },
+      "restored": true,
+      "lost": false,
+      "uploads": {
+        "data": {
+          "34962": {
+            "calls": 753,
+            "bytes": 8066665
+          },
+          "34963": {
+            "calls": 187,
+            "bytes": 1629066
+          }
+        },
+        "subData": {}
+      },
+      "sameCamera": true,
+      "sameRender": true,
+      "samePNG": false,
+      "backingBefore": {
+        "attributes": 479,
+        "originalBytes": 28809596,
+        "packedBytes": 6823200,
+        "savedBytes": 21986396,
+        "expandedBytes": 0,
+        "peakExpandedBytes": 85040,
+        "expansions": 7,
+        "firstUploads": 7,
+        "failOpen": 0,
+        "decodeMs": 1.2000000000698492,
+        "maxDecodeMs": 0.5999999999767169,
+        "packMs": 41.89999999967404
+      },
+      "backingAfter": {
+        "attributes": 479,
+        "originalBytes": 28809596,
+        "packedBytes": 6823200,
+        "savedBytes": 21986396,
+        "expandedBytes": 0,
+        "peakExpandedBytes": 85040,
+        "expansions": 14,
+        "firstUploads": 14,
+        "failOpen": 0,
+        "decodeMs": 1.3000000001629815,
+        "maxDecodeMs": 0.5999999999767169,
+        "packMs": 41.89999999967404
+      }
+    }
+  },
+  "pairs": [
+    {
+      "pose": "context-restored-128-repeat",
+      "baseSha": "d8448721eb7f6f9929a722b2c4c3448698f982c290b8f100d8a0eac481e58b56",
+      "candidateSha": "d8448721eb7f6f9929a722b2c4c3448698f982c290b8f100d8a0eac481e58b56",
+      "pixelDifferences": 0,
+      "maxDelta": 0
+    },
+    {
+      "pose": "context-restored-128",
+      "baseSha": "d8448721eb7f6f9929a722b2c4c3448698f982c290b8f100d8a0eac481e58b56",
+      "candidateSha": "d8448721eb7f6f9929a722b2c4c3448698f982c290b8f100d8a0eac481e58b56",
+      "pixelDifferences": 0,
+      "maxDelta": 0
+    },
+    {
+      "pose": "context-restored-192-repeat",
+      "baseSha": "f6af0d0b3cf49d8331e343084a18416008202470f5a097ea27596448e5d04a8c",
+      "candidateSha": "f6af0d0b3cf49d8331e343084a18416008202470f5a097ea27596448e5d04a8c",
+      "pixelDifferences": 0,
+      "maxDelta": 0
+    },
+    {
+      "pose": "context-restored-192",
+      "baseSha": "0c3777878f67b6b97de978193dd92a0ad97a8db8faa2f2d7810546f60210f6d6",
+      "candidateSha": "0c3777878f67b6b97de978193dd92a0ad97a8db8faa2f2d7810546f60210f6d6",
+      "pixelDifferences": 0,
+      "maxDelta": 0
+    },
+    {
+      "pose": "context-restored-256-repeat",
+      "baseSha": "bd9b395f05cc3513c90f003ce5030ab72af641a2476be6b8f51794148f9e9d4d",
+      "candidateSha": "bd9b395f05cc3513c90f003ce5030ab72af641a2476be6b8f51794148f9e9d4d",
+      "pixelDifferences": 0,
+      "maxDelta": 0
+    },
+    {
+      "pose": "context-restored-256",
+      "baseSha": "5dfa26fa0c12fb9560f777daa0df804ef6307a533059ab4a757b6fe53b5779a1",
+      "candidateSha": "5dfa26fa0c12fb9560f777daa0df804ef6307a533059ab4a757b6fe53b5779a1",
+      "pixelDifferences": 0,
+      "maxDelta": 0
+    },
+    {
+      "pose": "helle-close-day-repeat",
+      "baseSha": "1333c6f416ef11437ea90c8a6ffa011ecb7718f61a609b6ed163a6a5d8a92f28",
+      "candidateSha": "1333c6f416ef11437ea90c8a6ffa011ecb7718f61a609b6ed163a6a5d8a92f28",
+      "pixelDifferences": 0,
+      "maxDelta": 0
+    },
+    {
+      "pose": "helle-close-day",
+      "baseSha": "1333c6f416ef11437ea90c8a6ffa011ecb7718f61a609b6ed163a6a5d8a92f28",
+      "candidateSha": "1333c6f416ef11437ea90c8a6ffa011ecb7718f61a609b6ed163a6a5d8a92f28",
+      "pixelDifferences": 0,
+      "maxDelta": 0
+    }
+  ],
+  "context": [
+    {
+      "warmCount": 128,
+      "terrainExact": true,
+      "terrainSha": "0f84372c44b0146df6ed9e32ed8a7df821fd4cd06420304e75ed12e5e742328f",
+      "atmoTime": 0,
+      "baseFrameSelfExact": true,
+      "candidateFrameSelfExact": true,
+      "firstSameSHA": true,
+      "repeatSameSHA": true
+    },
+    {
+      "warmCount": 192,
+      "terrainExact": true,
+      "terrainSha": "0f84372c44b0146df6ed9e32ed8a7df821fd4cd06420304e75ed12e5e742328f",
+      "atmoTime": 0,
+      "baseFrameSelfExact": false,
+      "candidateFrameSelfExact": false,
+      "firstSameSHA": true,
+      "repeatSameSHA": true
+    },
+    {
+      "warmCount": 256,
+      "terrainExact": true,
+      "terrainSha": "0f84372c44b0146df6ed9e32ed8a7df821fd4cd06420304e75ed12e5e742328f",
+      "atmoTime": 0,
+      "baseFrameSelfExact": false,
+      "candidateFrameSelfExact": false,
+      "firstSameSHA": true,
+      "repeatSameSHA": true
+    }
+  ]
+}
