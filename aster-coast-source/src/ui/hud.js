@@ -11,9 +11,9 @@ export function createHUD(root=document){
   ready(){f('loading').hidden=true;f('start').disabled=false;},
   fail(err){f('loading').hidden=false;text('loading-text',String(err?.message||err));f('retry').hidden=false;f('start').disabled=true;},
   update(state,metrics,clock,{departureAdvisory=false}={}){
-   text('speed-kind',metrics.speedKind+' · KT');assign(f('speed-kind'),'title',metrics.indicatedApproximate?'Approximate indicated airspeed':metrics.speedKind==='GS'?'Ground speed':'True airspeed');text('ias',Math.round(metrics.speedKnots));text('alt',Math.round(metrics.altitudeFeet).toLocaleString('en-US'));text('hdg',String(Math.round(metrics.headingDeg)%360).padStart(3,'0'));text('vs',Math.round(metrics.verticalFpm).toLocaleString('en-US'));
+   text('speed-kind',metrics.speedKind+' · KT');assign(f('speed-kind'),'title',metrics.speedKind==='GS'?'Ground speed':metrics.speedKind==='IAS'?(metrics.indicatedApproximate?'Approximate indicated airspeed':'Indicated airspeed'):'True airspeed');text('ias',Math.round(metrics.speedKnots));text('alt',Math.round(metrics.altitudeFeet).toLocaleString('en-US'));text('hdg',String(Math.round(metrics.headingDeg)%360).padStart(3,'0'));text('vs',Math.round(metrics.verticalFpm).toLocaleString('en-US'));
    const trk=Math.round(metrics.trackDeg??metrics.headingDeg)%360,hdg=Math.round(metrics.headingDeg)%360,drift=Math.atan2(Math.sin((trk-hdg)*Math.PI/180),Math.cos((trk-hdg)*Math.PI/180))*180/Math.PI;
-   text('heading-kind',Math.abs(drift)>=3?'HDG · TRK '+String(trk).padStart(3,'0'):'HDG · °');
+   text('heading-kind',Number.isFinite(metrics.groundSpeedKnots)&&metrics.groundSpeedKnots>=3&&Math.abs(drift)>=3?'HDG · TRK '+String(trk).padStart(3,'0'):'HDG · °');
    const bank=Number.isFinite(metrics.bankDeg)?metrics.bankDeg:Number.isFinite(state.roll)?state.roll*180/Math.PI:null,pitch=Number.isFinite(metrics.pitchDeg)?metrics.pitchDeg:Number.isFinite(state.pitch)?state.pitch*180/Math.PI:null;
    const bankText=bank===null?'—':Math.abs(bank)<.5?'0°':(bank>0?'L':'R')+Math.round(Math.abs(bank))+'°';
    const pitchText=pitch===null?'—':(Math.round(pitch)>0?'+':'')+Math.round(pitch)+'°';text('bank-readout',bankText);text('pitch-readout',pitchText);

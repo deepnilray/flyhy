@@ -15,3 +15,9 @@ export function analogNeedle(value,min,max){
  if(!(max>min))throw Error('Invalid gauge span');
  return Math.PI*.75-Math.PI*1.5*Math.max(0,Math.min(1,(value-min)/(max-min)));
 }
+
+// The physical airspeed indicator never follows the digital GS/TAS display.
+export function analogAirspeedKnots(readout={}){
+ for(const value of [readout.iasKnots,readout.speedKnots])if(Number.isFinite(value))return Math.max(0,value);
+ return 0;
+}
