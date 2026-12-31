@@ -11,12 +11,36 @@ const POS = ['x','y','z','pitch','vertical','speed','rpm','time','controlRoll','
 const ANGLES=['heading','roll'];
 const SNAPSHOT_KEYS=[...POS,...ANGLES,'near'];
 const snapshot = state => {
-  const pose={phase:state.phase};
+  const pose={phase:state.phase,wow:state.wow};
   for(const k of SNAPSHOT_KEYS)if(Number.isFinite(state[k]))pose[k]=state[k];
   return pose;
 };
+const departurePhase=new Map([['parked',0],['taxi',1],['takeoff',2],['airborne',3]]);
+function continuousPhase(previous,current){
+ if(previous===current)return true;
+ const a=departurePhase.get(previous),b=departurePhase.get(current);
+ return Number.isInteger(a)&&Number.isInteger(b)&&b>a;
+}
+// Only presentation interpolates. The authoritative solver and its collision
+// checks stay at 60 Hz; never join a touchdown/crash or a discontinuous reset.
+export function departurePoseInterpolation(previous,current,onRunway,allowAirborneDeparture=false){
+ if(previous.near>35&&current.near>35)return true;
+ if(!continuousPhase(previous.phase,current.phase)||current.phase==='crashed')return false;
+ if(current.phase==='airborne'&&(current.wow===true||previous.phase==='airborne'&&previous.wow===true))return false;
+ const ground=p=>p==='parked'||p==='taxi'||p==='takeoff';
+ // Frozen/uninitialized state and discontinuous poses must snap, not blend.
+ const dt=current.time-previous.time;
+ if(!(dt>0&&dt<=1/30+1e-8))return false;
+ const distance=Math.hypot(current.x-previous.x,current.y-previous.y,current.z-previous.z);
+ if(!Number.isFinite(distance)||distance>Math.max(previous.speed||0,current.speed||0)*dt*1.5+.2)return false;
+ // Wheel support is only safely interpolated across the measured paved strip.
+ if(ground(previous.phase)&&!onRunway?.(previous.x,previous.z,0))return false;
+ if(ground(current.phase)&&!onRunway?.(current.x,current.z,0))return false;
+ // Below 35 m continue blending the departure, not a landing approach.
+ return ground(previous.phase)||ground(current.phase)||allowAirborneDeparture;
+}
 export function interpolatePose(previous,current,alpha,canInterpolate){
-  if(!previous||previous.phase!==current.phase||current.phase==='crashed'||
+  if(!previous||!continuousPhase(previous.phase,current.phase)||current.phase==='crashed'||
       (canInterpolate&&!canInterpolate(previous,current)))return current;
   const t=clamp(alpha,0,1),pose={...current};
   for(const key of POS) if(Number.isFinite(previous[key])&&Number.isFinite(current[key]))

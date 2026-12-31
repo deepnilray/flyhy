@@ -1,4 +1,4 @@
-import {SimulationClock} from './clock.js';
+import {SimulationClock,departurePoseInterpolation} from './clock.js';
 import {pilotCommand} from './pilot-command.js';
 import {createAccessibleController} from './accessible-command.js';
 import {departureAdvisory} from './departure-advisory.js';
@@ -11,11 +11,12 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
  const views=['wide','clear','panel'];let cockpitView='wide';
  try{const saved=globalThis.localStorage?.getItem('aster-coast-cockpit-view');if(views.includes(saved))cockpitView=saved}catch{}
  let environment={weather:'clear',light:'day'},preparedSortie=null;state.cockpitView=cockpitView;
- const profiles=flight.campaignWorld?.()?.aircraftProfiles??{};
+ const campaignWorld=flight.campaignWorld?.(),profiles=campaignWorld?.aircraftProfiles??{};
  const accessibleCommand=createAccessibleController(name=>profiles[name]);
  let priorPhase=state.phase,departedAt=null;
  const clock=new SimulationClock({
   state,
+  canInterpolate:(p,c)=>departurePoseInterpolation(p,c,campaignWorld?.onRunway,departedAt!==null&&c.phase==='airborne'&&c.time-departedAt<=40),
   readCommand:()=>pilotCommand(input.read()),
   step:(current,command,dt)=>flight.step(current,{...flight.environmentCommand?.(current,environment),...accessibleCommand(current,command),
     ...(Number.isFinite(command.throttleSet)?{}:Number.isFinite(command.powerNudge)?{throttleSet:Math.max(0,Math.min(1,current.throttle+command.powerNudge))}:{}),
