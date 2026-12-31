@@ -11,7 +11,7 @@ export function selectInformationAirport(state,airfields,missionRoute){
 // For the native and Full simulations only, these are the same published
 // game presets and oscillation frequencies used by the current flight solver.
 // Maritime conditions use the exact shared spatial weather function instead.
-const PRESET={clear:[0,0,0,0],overcast:[3,0,-1.5,.5],rain:[5,.1,-3,1],snow:[4,-.1,-2,.8]};
+const PRESET={clear:[0,0,0,0],overcast:[3,0,-1.5,.5],rain:[5,.1,-3,1],storm:[10,0,-6,3.2],snow:[4,-.1,-2,.8]};
 export function informationWind(state,airport,weather,maritimeWeather){
  let w=null;
  if(weather==='maritime'&&typeof maritimeWeather==='function')w=maritimeWeather({...state,x:airport.x,z:airport.z})?.wind;

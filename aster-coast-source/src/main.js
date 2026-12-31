@@ -20,7 +20,7 @@ document.querySelector('#departure').value=allowed(query.get('departure'),['airp
 document.querySelector('#aircraft').value=allowed(query.get('aircraft'),['jet','prop','concorde'],'jet');
 document.querySelector('#flight-mode').value=allowed(query.get('mode'),['accessible','full'],'accessible');
 document.querySelector('#fdm-engine').value=query.get('fdm')==='jsbsim'?'jsbsim':'standard';
-document.querySelector('#weather-select').value=allowed(query.get('weather'),['clear','maritime','overcast','rain'],'clear');
+document.querySelector('#weather-select').value=allowed(query.get('weather'),['clear','maritime','overcast','rain','storm'],'clear');
 document.querySelector('#light-select').value=allowed(query.get('light'),['day','dusk','night'],'day');
 document.querySelector('#retry').addEventListener('click',()=>location.reload());
 let session=null;
