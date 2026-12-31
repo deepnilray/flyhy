@@ -1,0 +1,375 @@
+diff --git a/aster-coast-source/index.html b/aster-coast-source/index.html
+index 712a12c..ed8aee2 100644
+--- a/aster-coast-source/index.html
++++ b/aster-coast-source/index.html
+@@ -3,7 +3,7 @@
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+-<title>Aster Coast</title>
++<title>Aster Coast · Licensed terrain preview</title>
+ <link rel="stylesheet" href="./loading-v38.css">
+ <script defer src="./loading-cinema-bridge.js"></script>
+ </head>
+diff --git a/aster-coast-source/source-v19/live-world-imagery.js b/aster-coast-source/source-v19/live-world-imagery.js
+new file mode 100644
+index 0000000..8f96cce
+--- /dev/null
++++ b/aster-coast-source/source-v19/live-world-imagery.js
+@@ -0,0 +1,70 @@
++// Licensed, opt-in World Imagery receiver. No provider access or allocation until explicit authorization.
++import * as T from './vendor/three.module.min.js';
++import {toProjected} from '../src/data/world-frame.js';
++const ORIGIN=Object.freeze([1632894.0754863534, 10519471.129382594]);
++const CENTER=Object.freeze([456600,7558200]),SCALE=50000;
++const C=Object.freeze([[-79347.4658958429, -32461.159064908963], [-2265.0347601041167, 134021.2457383954], [133896.07861511127, 2267.1521709720982], [-47.68569241167353, 1302.6748269634627], [2607.793601471959, 95.37801206670419], [47.685754398479844, -1305.1164045705082], [-0.9741968482120522, 18.278476107947256], [54.85511355132498, 2.9239480988846083], [2.9248485115628586, -54.86828265686492], [-18.291855879064023, -0.9753855622923311], [-0.019888426078750854, 0.28001981349552807], [1.1205768498759963, 0.07960937373510402], [0.11945741432164425, -1.6812333379821212], [-1.1210754096510083, -0.07966297349046658], [-0.019924626452336724, 0.2803836672610487]]);
++const EXP=Object.freeze([[0, 0], [0, 1], [1, 0], [0, 2], [1, 1], [2, 0], [0, 3], [1, 2], [2, 1], [3, 0], [0, 4], [1, 3], [2, 2], [3, 1], [4, 0]]);
++export function projectedToMercator(east,north){const e=(east-CENTER[0])/SCALE,n=(north-CENTER[1])/SCALE;let x=0,y=0;for(let i=0;i<C.length;i++){const w=e**EXP[i][0]*n**EXP[i][1];x+=w*C[i][0];y+=w*C[i][1];}return {x,y};}
++const ROOT="https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer";
++const HALF=Math.PI*6378137,TILE=256,LEVELS=5,GRID=3,SLOTS=LEVELS*GRID*GRID;
++export function tileAt(mx,my,z){const span=2*HALF/2**z,x=Math.floor((mx+ORIGIN[0]+HALF)/span),y=Math.floor((HALF-my-ORIGIN[1])/span);return{x,y,z,span,left:x*span-HALF-ORIGIN[0],top:HALF-y*span-ORIGIN[1]};}
++export function selectTileRings(camera,detail){const p=toProjected(camera.position.x,camera.position.z),m=projectedToMercator(p.east,p.north),dir=camera.getWorldDirection(new T.Vector3()),q=toProjected(camera.position.x+dir.x*100,camera.position.z+dir.z*100),forward=projectedToMercator(q.east,q.north),dx=(forward.x-m.x)/100,dy=(forward.y-m.y)/100;const zlist=detail==='high'?[11,13,15,17,18]:[11,13,15,16,17];return zlist.map(z=>{const span=2*HALF/2**z;const aim=Math.min(3200,Math.max(0,span*.18));const t=tileAt(m.x+dx*aim,m.y+dy*aim,z),left=t.left-span,top=t.top+span;const tiles=Array.from({length:9},(_,i)=>({z,x:t.x-1+i%3,y:t.y-1+Math.floor(i/3)}));return{z,left,top,span,tiles}});}
++export function tileURL(tile){return new URL(`${ROOT}/tile/${tile.z}/${tile.y}/${tile.x}`);}
++export const WORLD_IMAGERY_FRAGMENT=`
++ uniform highp sampler2DArray uLiveImagery; uniform vec4 uLiveRings[5];
++ uniform int uLiveSlots[45];uniform float uLiveReady[45];uniform float uLiveEnabled;
++ vec2 liveMercator(vec2 geo){vec2 p=(geo-vec2(456600.,7558200.))/50000.;float e=p.x,n=p.y,e2=e*e,n2=n*n,e3=e2*e,n3=n2*n,e4=e3*e,n4=n3*n;return vec2(-79347.4658958429,-32461.1590649090)*(1.*1.)+vec2(-2265.0347601041,134021.2457383954)*(1.*n)+vec2(133896.0786151113,2267.1521709721)*(e*1.)+vec2(-47.6856924117,1302.6748269635)*(1.*n2)+vec2(2607.7936014720,95.3780120667)*(e*n)+vec2(47.6857543985,-1305.1164045705)*(e2*1.)+vec2(-0.9741968482,18.2784761079)*(1.*n3)+vec2(54.8551135513,2.9239480989)*(e*n2)+vec2(2.9248485116,-54.8682826569)*(e2*n)+vec2(-18.2918558791,-0.9753855623)*(e3*1.)+vec2(-0.0198884261,0.2800198135)*(1.*n4)+vec2(1.1205768499,0.0796093737)*(e*n3)+vec2(0.1194574143,-1.6812333380)*(e2*n2)+vec2(-1.1210754097,-0.0796629735)*(e3*n)+vec2(-0.0199246265,0.2803836673)*(e4*1.);}
++ vec3 applyLiveImagery(vec2 geo,vec3 fallback,float terrainField,float h){
++   if(uLiveEnabled<.5||h<.2||terrainField>.99||geo.x<415000.||geo.x>498500.||geo.y<7527500.||geo.y>7589000.)return fallback;
++   vec2 m=liveMercator(geo);vec2 dmx=dFdx(m),dmy=dFdy(m);vec3 colour=fallback;
++   for(int i=0;i<5;i++){vec4 ring=uLiveRings[i];vec2 p=vec2(m.x-ring.x,ring.y-m.y)/ring.z;
++    ivec2 cell=ivec2(floor(p));if(cell.x<0||cell.y<0||cell.x>2||cell.y>2)continue;
++    int k=i*9+cell.y*3+cell.x,slot=uLiveSlots[k];if(slot<0||uLiveReady[k]<=0.)continue;
++    vec2 uv=fract(p);float boundary=min(min(p.x,p.y),min(3.-p.x,3.-p.y));
++    // Fade parent-to-child, independent of tile arrival order; the existing map is always underneath.
++    float edge=smoothstep(0.,.20,boundary);vec4 photo=textureGrad(uLiveImagery,vec3(uv,float(slot)),dmx*vec2(1.,-1.)/ring.z,dmy*vec2(1.,-1.)/ring.z);
++    colour=mix(colour,photo.rgb,uLiveReady[k]*edge*(1.-terrainField)*photo.a);
++   }return colour;
++ }
++`;
++function authorized(token){return typeof token==='string'&&token.trim().length>=20;}
++export async function createLicensedWorldImagery({renderer,accessToken,licensed=false,maxRequests=45,attributionContainer=document.body,signal}){
++ if(!licensed||!authorized(accessToken))throw Error('Authorized ArcGIS location-service access token and licence required');
++ if(!Number.isInteger(maxRequests)||maxRequests<1||maxRequests>120)throw Error('Set explicit per-session tile budget, 1–120');
++ // Metadata before tile requests. Never expose the credential in UI, storage, or logs.
++ const metadataURL=new URL(ROOT);metadataURL.searchParams.set('f','json');const headers={Authorization:'Bearer '+accessToken};
++ const meta=await fetch(metadataURL,{cache:'no-store',credentials:'omit',headers,signal,referrerPolicy:'origin'}).then(r=>{if(!r.ok)throw Error('World Imagery metadata authorization failed');return r.json()});
++ if(signal?.aborted)throw Error('Imagery authorization cancelled');
++ if(meta.error||meta.tileInfo?.rows!==TILE||meta.tileInfo?.cols!==TILE||!meta.copyrightText)throw Error('World Imagery provider metadata not authorized or unsupported');
++ const credit=document.createElement('div');credit.className='ac-world-imagery-credit';credit.textContent='Powered by Esri | '+meta.copyrightText;credit.setAttribute('aria-label','Imagery data attribution');Object.assign(credit.style,{position:'fixed',right:'8px',bottom:'5px',zIndex:'10000',background:'rgba(0,0,0,.76)',color:'#fff',font:'11px sans-serif',padding:'4px',maxWidth:'95vw',pointerEvents:'none'});attributionContainer.append(credit);
++ const fetchTile=async(tile,signal)=>{const r=await fetch(tileURL(tile),{cache:'no-store',credentials:'omit',headers,signal,referrerPolicy:'origin'});if(!r.ok)throw Error('World Imagery tile unavailable');const b=await r.blob();if(!b.type.startsWith('image/'))throw Error('World Imagery tile invalid');return createImageBitmap(b);};
++ return createWorldImageryReceiver({renderer,fetchTile,maxRequests,onDispose:()=>credit.remove()});
++}
++// Receiver consumes a display-only provider. No requests below Low/without enable.
++export function createWorldImageryReceiver({renderer,fetchTile,maxRequests=90,onDispose=()=>{}}){
++ let texture=null;const empty=new T.DataArrayTexture(new Uint8Array(4),1,1,1);empty.needsUpdate=true;
++ function allocate(){if(texture)return;texture=new T.DataArrayTexture(new Uint8Array(TILE*TILE*4*SLOTS),TILE,TILE,SLOTS);texture.format=T.RGBAFormat;texture.colorSpace=T.SRGBColorSpace;texture.magFilter=T.LinearFilter;texture.minFilter=T.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.needsUpdate=true;renderer.initTexture(texture);texture.image.data=null;uniforms.uLiveImagery.value=texture;} // GPU owns current layers; no CPU tile archive
++ function release(){texture?.dispose();texture=null;uniforms.uLiveImagery.value=empty;}
++ const rings=Array.from({length:LEVELS},()=>new T.Vector4(0,0,1,0)),slots=new Int32Array(SLOTS).fill(-1),ready=new Float32Array(SLOTS),uniforms={uLiveImagery:{value:empty},uLiveRings:{value:rings},uLiveSlots:{value:slots},uLiveReady:{value:ready},uLiveEnabled:{value:0}};
++ const canvas=document.createElement('canvas');canvas.width=canvas.height=TILE;const ctx=canvas.getContext('2d',{willReadFrequently:true});
++ const active=new Map(),free=Array.from({length:SLOTS},(_,i)=>i),pending=new Map();let wanted=[],requests=0,disposed=false,lastPlan='',lastUpload=0,uploaded=0,failed=0,lastPlanAt=-Infinity,lastTier=null;
++ const key=t=>`${t.z}/${t.x}/${t.y}`;
++ function plan(camera,detail){const rows=selectTileRings(camera,detail),next=rows.flatMap(row=>row.tiles),identity=next.map(key).join('|');if(identity===lastPlan)return;lastPlan=identity;wanted=next;const set=new Set(next.map(key));
++  for(const [k,v] of active)if(!set.has(k)){if(v.slot>=0)free.push(v.slot);active.delete(k)}
++  for(const [k,v] of pending)if(!set.has(k)){v.cancel.abort();v.bitmap?.close?.();pending.delete(k)}
++  for(let i=0;i<rows.length;i++){const row=rows[i];rings[i].set(row.left,row.top,row.span,row.z)}
++ }
++ function start(tile){const k=key(tile),cancel=new AbortController(),record={cancel,bitmap:null};pending.set(k,record);requests++;
++  fetchTile(tile,cancel.signal).then(bitmap=>{if(disposed||pending.get(k)!==record){bitmap.close?.();return;}if(bitmap.width!==TILE||bitmap.height!==TILE){bitmap.close?.();throw Error('Unexpected imagery tile dimensions')}record.bitmap=bitmap;}).catch(()=>{if(pending.get(k)===record){pending.delete(k);failed++;active.set(k,{slot:-1,failed:true});}});
++ }
++ function update(camera,detail,now=performance.now()) {if(disposed)return;if(detail==='low'){uniforms.uLiveEnabled.value=0;for(const v of pending.values()){v.cancel.abort();v.bitmap?.close?.()}pending.clear();active.clear();free.splice(0,free.length,...Array.from({length:SLOTS},(_,i)=>i));lastPlan='';lastTier=null;slots.fill(-1);ready.fill(0);release();return;}
++   allocate();if(lastTier!==detail||now-lastPlanAt>=250){plan(camera,detail);lastTier=detail;lastPlanAt=now;}uniforms.uLiveEnabled.value=1;
++   // At most one GPU tile upload per 250ms, two bounded outstanding requests.
++   if(now-lastUpload>=250){for(const [k,r] of pending)if(r.bitmap&&free.length){const slot=free.pop();ctx.clearRect(0,0,TILE,TILE);ctx.drawImage(r.bitmap,0,0);r.bitmap.close?.();const bytes=ctx.getImageData(0,0,TILE,TILE).data;const src=new T.DataTexture(new Uint8Array(bytes.buffer),TILE,TILE,T.RGBAFormat);src.colorSpace=T.SRGBColorSpace;renderer.copyTextureToTexture(src,texture,null,new T.Vector3(0,0,slot));src.dispose();lastUpload=now;active.set(k,{slot,arrived:now});pending.delete(k);uploaded++;break;}}
++   for(const tile of wanted){const k=key(tile);if(pending.size>=2||requests>=maxRequests)break;if(!active.has(k)&&!pending.has(k))start(tile)}
++   for(let i=0;i<wanted.length;i++){const v=active.get(key(wanted[i]));slots[i]=v?.slot??-1;ready[i]=v?.slot>=0?Math.min(1,Math.max(0,(now-v.arrived)/350)):0;}
++ }
++ function dispose(){disposed=true;for(const v of pending.values()){v.cancel.abort();v.bitmap?.close?.()}pending.clear();active.clear();ctx.clearRect(0,0,TILE,TILE);release();empty.dispose();uniforms.uLiveEnabled.value=0;onDispose();}
++ return Object.freeze({uniforms,update,dispose,info:()=>({requests,uploaded,failed,ready:[...ready].filter(v=>v>=1).length,active:[...active.values()].filter(v=>v.slot>=0).length,pending:pending.size,maxRequests,gpuBaseBytes:texture?TILE*TILE*4*SLOTS:0})});
++}
+diff --git a/aster-coast-source/source-v19/terrain-shading.js b/aster-coast-source/source-v19/terrain-shading.js
+index 523a7b2..6ab2bf1 100644
+--- a/aster-coast-source/source-v19/terrain-shading.js
++++ b/aster-coast-source/source-v19/terrain-shading.js
+@@ -1,3 +1,4 @@
++import {WORLD_IMAGERY_FRAGMENT} from './live-world-imagery.js';
+ import {terrainPhotos} from './terrain-photo-materials.js';
+ import {HORIZON_REGION_0,HORIZON_REGION_1,HORIZON_REGION_META} from './lofoten-horizons-region-blended.js';
+ import {COAST_DISTANCE_GLSL,makeCoastalWaterUniforms} from './coastal-water.js';
+@@ -126,14 +127,18 @@ export function makeTerrainMaterial(atmo,shadowQuality,shadowPower){
+ 
+  const horizonTex=(b,w=256,h=288)=>{const t=new T.DataTexture(b,w,h,T.RGBAFormat);t.colorSpace=T.NoColorSpace;t.flipY=false;t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;return t;};
+  const horizon0=horizonTex(HORIZON_REGION_0,HORIZON_REGION_META.width,HORIZON_REGION_META.height),horizon1=horizonTex(HORIZON_REGION_1,HORIZON_REGION_META.width,HORIZON_REGION_META.height),coast=makeCoastalWaterUniforms().uniforms,forestMap=portable?null:forestMaskTextures();
+- mat.userData.updateLandUse=()=>{};
+- mat.customProgramCacheKey=()=> 'lofoten-terrain-v19-licensed-material-scans-'+(portable?'portable':'full');
++ let liveImagery=null;
++ mat.userData.installLiveImagery=receiver=>{if(liveImagery===receiver)return;liveImagery?.dispose();liveImagery=receiver;mat.needsUpdate=true;};
++ mat.userData.updateLandUse=(camera,detail)=>liveImagery?.update(camera,detail);
++ mat.userData.liveImageryInfo=()=>liveImagery?.info()??{active:0,requests:0,gpuBaseBytes:0};
++ mat.customProgramCacheKey=()=> 'lofoten-terrain-v19-licensed-material-scans-'+(portable?'portable':'full')+(liveImagery?'-licensed-imagery':'');
+  mat.onBeforeCompile=s=>{
+   Object.assign(s.uniforms,{
+    uTerrainAtlas:{value:terrainAtlas()},uRockAtlas:rockSampler,uSurfaceTurf:turfSampler,uSurfaceMoor:moorSampler,uPhotoReady:photoReady,uPhotoStrength:photoStrength,uOrganicGround:{value:organicGroundAtlas()},uLeknes:{value:new T.Vector4(LEKNES.x,LEKNES.z,Math.cos(LEKNES.heading),Math.sin(LEKNES.heading))},uLeknesHalf:{value:new T.Vector2(LEKNES.runwayWidth/2-.02,LEKNES.runwayLength/2-.05)},uForestNear:{value:forestMap?.near.texture??photoFallback},uForestWide:{value:forestMap?.wide.texture??photoFallback},uForestNearBounds:{value:forestMap?.near.bounds??new T.Vector4(0,0,1,1)},uForestWideBounds:{value:forestMap?.wide.bounds??new T.Vector4(0,0,1,1)},uCanopyRelief:{value:portable?photoFallback:canopyReliefAtlas()},uSatellite:sat,uSatelliteReady:satReady,uSatelliteRegion:satRegion,uSatelliteRegionReady:satRegionReady,uHorizonA:{value:horizon0},uHorizonB:{value:horizon1},cloudShadowTime:atmo.u.uTime,cloudShadowSun:atmo.u.uSun,cloudShadowQuality:shadowQuality,cloudShadowPower:shadowPower,cloudShadowCoverBias:atmo.u.uCloudCoverBias??{value:0},
+    uCoastDistance:atmo.u.uCoastDistance??coast.uCoastDistance,uCoastBounds:atmo.u.uCoastBounds??coast.uCoastBounds,uCoastCS:atmo.u.uCoastCS??coast.uCoastCS,uWestCoastDistance:atmo.u.uWestCoastDistance??coast.uWestCoastDistance,uWestCoastBounds:atmo.u.uWestCoastBounds??coast.uWestCoastBounds,uRainbowAmount:atmo.u.uRainbowAmount??{value:0},
+    uWetness:atmo.u.uWetness??{value:0},uSnowCover:atmo.u.uSnowCover??{value:0},uSun:atmo.u.uSun,uZenith:atmo.u.uZenith,uHorizon:atmo.u.uHorizon,uScatter:atmo.u.uScatter,uHazeDensity:atmo.u.uHazeDensity,uTerrainDetail:atmo.u.uWaterDetail
+   });
++  if(liveImagery)Object.assign(s.uniforms,liveImagery.uniforms);
+   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 terrainAuxData; varying vec3 vTerrainAux; varying vec3 rockWorld;').replace('#include <begin_vertex>','#include <begin_vertex>\nrockWorld=(modelMatrix*vec4(position,1.)).xyz;vTerrainAux=terrainAuxData;');
+   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+ #define ASTER_TERRAIN_PORTABLE ${portable?1:0}
+@@ -153,6 +158,7 @@ uniform vec3 cloudShadowSun,uSun,uZenith,uHorizon;
+ uniform float uScatter,uHazeDensity,uTerrainDetail;
+ ${AERIAL_PERSPECTIVE}
+ ${COAST_DISTANCE_GLSL}
++${liveImagery?WORLD_IMAGERY_FRAGMENT:''}
+ vec2 forestUV(vec2 en,vec4 b){return vec2(en.x-b.x,b.y-en.y)/b.zw;}
+ float maskEdge(vec2 uv){return min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y));}
+ float mappedForest(vec2 en){
+@@ -386,6 +392,7 @@ vec4 triplanarRock(vec3 p,vec3 n,float invScale,vec3 pdx,vec3 pdy){
+  // Preserve observed regional hue, but keep actual canopy cells visible after
+  // satellite blending; mipmapped contrast naturally disappears at great distance.
+  layer*=mix(1.,.83+.34*cells.r-.13*cells.g,farCanopy*.82);
++ ${liveImagery?'layer=applyLiveImagery(geo,layer,field,h);':''}
+  float snowPatch=smoothstep(.30,.66,.62*macroA.r+.38*macroB.g+.24*uSnowCover);
+  float sysSnow=uSnowCover*smoothstep(95.,570.,h)*smoothstep(.50,.86,worldNormal.y)*snowPatch*(1.-field);
+  float frostGrass=uSnowCover*.20*(1.-rock)*(1.-smoothstep(180.,700.,h))*smoothstep(.22,.68,macroB.a)*(1.-field);
+diff --git a/aster-coast-source/src/adapters/renderer-v19.js b/aster-coast-source/src/adapters/renderer-v19.js
+index 3508303..96971b3 100644
+--- a/aster-coast-source/src/adapters/renderer-v19.js
++++ b/aster-coast-source/src/adapters/renderer-v19.js
+@@ -33,13 +33,21 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
+  const coast=installCoastalRenderContract(view,coastData,terrain);
+  view.frame(state,0,true);
+  if(!view.renderer.getContext().getParameter(view.renderer.getContext().VERSION).includes('WebGL 2.0'))throw Error('WebGL2 required; do not silently substitute a simpler renderer');
+- const lost=e=>{e.preventDefault();onLost(Error('WebGL context was lost. Retry the engine startup.'));};
++ let sampleActive=false,sampleTimer=0;
++ function hideTerrainSample(){if(!sampleActive)return;sampleActive=false;clearTimeout(sampleTimer);sampleTimer=0;view.frame(state,0,true);}
++ function showTerrainSample(){if(sampleActive)return true;sampleActive=true;const a=483780.-486288.521882,b=7569400.-7569949.741299;const pose={...state,x:.9752088472092223*a-.22128647569352214*b,z:-.22128647569352214*a-.9752088472092223*b,y:450,heading:-.95,pitch:-.12,roll:0,cam:'cockpit',cockpitView:'clear',time:1234,phase:'flight',photoMode:true};let ticks=0,lastReady=-9;
++  const draw=()=>{view.atmo.apply('day','clear','lofoten');coast.updatePhoto?.(pose,view.detail);view.frame(pose,0,true);};draw();
++  const pump=()=>{if(!sampleActive)return;if(document.hidden){sampleTimer=setTimeout(pump,1000);return;}ticks++;for(let i=0;i<4;i++)view.warmTerrainIdle(.05);view.terrain.mat.userData.updateLandUse(view.camera,view.detail);const r=view.terrain.mat.userData.liveImageryInfo();const active=r.pending>0||r.ready<r.active||r.active<45&&r.requests<r.maxRequests;const settled=!active&&ticks>=4;if(r.ready>=lastReady+9||ticks===2||settled){draw();lastReady=r.ready??0;}if(!settled&&ticks<180)sampleTimer=setTimeout(pump,280);};sampleTimer=setTimeout(pump,280);return true;}
++ const lost=e=>{e.preventDefault();sampleActive=false;clearTimeout(sampleTimer);view.terrain.mat.userData.installLiveImagery?.(null);onLost(Error('WebGL context was lost. Retry the engine startup.'));};
+  canvas.addEventListener('webglcontextlost',lost,{once:true}); 
+  const resize=()=>view.resize();window.addEventListener('resize',resize);
+  return Object.freeze({
+   name:'V19 editable Three.js renderer + V48 authoritative terrain binding',
++  showTerrainSample,hideTerrainSample,imageryInfo:()=>view.terrain.mat.userData.liveImageryInfo(),qualityTier:()=>view.detail,
++  async configureLicensedWorldImagery(options){const {createLicensedWorldImagery}=await import('../../source-v19/live-world-imagery.js');const receiver=await createLicensedWorldImagery({...options,renderer:view.renderer});if(options.signal?.aborted){receiver.dispose();throw Error('Imagery authorization cancelled');}view.terrain.mat.userData.installLiveImagery(receiver);return receiver.info();},
++  disableLicensedWorldImagery:()=>view.terrain.mat.userData.installLiveImagery(null),
+   prepareAircraft:name=>view.ensureAircraft(name),
+-  draw:(pose,dt,force=false,metrics)=>{const before=performance.now();coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
++  draw:(pose,dt,force=false,metrics)=>{if(sampleActive)return;const before=performance.now();coast.updatePhoto?.(pose,view.detail);view.frame({...pose,instrumentReadout:metrics,...(view.settings.weather==='maritime'?{maritimeWeather:terrain.maritimeWeather(pose)}:{})},dt,force);
+    if(quality){if(dt<=0||document.hidden){quality.reset();lastDrawTime=null;}else{if(lastDrawTime!==null){const next=quality.observe(before-lastDrawTime,performance.now()-before);if(next)view.setQuality(next);}lastDrawTime=before;}}},
+   warmDeparture:options=>warmDepartureTerrain({terrain:view.terrain,step:()=>view.warmTerrainIdle(.016),...options}),
+   groundAnimated:!view.software,
+@@ -50,7 +58,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
+   prepareSafety:(state,dt,force=false)=>view.terrain.prepareSafety(state,dt,force),
+   obstacleTop:(x,z)=>view.coastalRoofHeight?.(x,z)??-Infinity,
+   setEnvironment:environment=>view.applySettings({...view.settings,...environment}),
+-  resize,info:()=>({...view.info(),coastalRender:coast.info(),qualityPolicy:quality?.info()??{tier:view.detail,reason:'explicit quality'}}),
+-  dispose(){window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);coast.dispose();view.cloudQuarter.dispose();view.renderer.dispose()}
++  resize,info:()=>({...view.info(),liveImagery:view.terrain.mat.userData.liveImageryInfo?.()??{active:0,requests:0},coastalRender:coast.info(),qualityPolicy:quality?.info()??{tier:view.detail,reason:'explicit quality'}}),
++  dispose(){sampleActive=false;clearTimeout(sampleTimer);window.removeEventListener('resize',resize);canvas.removeEventListener('webglcontextlost',lost);view.terrain.mat.userData.installLiveImagery?.(null);coast.dispose();view.cloudQuarter.dispose();view.renderer.dispose()}
+  });
+ }
+diff --git a/aster-coast-source/src/core/input.js b/aster-coast-source/src/core/input.js
+index f45a069..05178f6 100644
+--- a/aster-coast-source/src/core/input.js
++++ b/aster-coast-source/src/core/input.js
+@@ -1,3 +1,4 @@
++import {previewStorage} from '../preview/preview-storage.js';
+ // Every physical key and pointer is an independent source. Edge commands are
+ // buffered once per deliberate press, then consumed at simulator ticks.
+ const KEY={
+@@ -36,7 +37,7 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
+  // one existing-rate tick; a held source already sampled must never add a nudge.
+  const markTrim=(id,action)=>{if(TRIM.has(action))unreadTrim.set(id,action)};
+  const finishTrim=(id,deliberate)=>{const a=unreadTrim.get(id);unreadTrim.delete(id);if(deliberate&&a)trimTap+=a==='trimUp'?1:-1};
+- try{settings=valid(JSON.parse(target.localStorage.getItem(PREF)))}catch{}
++ try{settings=valid(JSON.parse(previewStorage.getItem(PREF)))}catch{}
+  const response=root.querySelector?.('#stick-response'),dead=root.querySelector?.('#stick-dead');
+  if(response&&dead){response.value=settings.response;dead.value=String(settings.dead);}
+  // Standard mapping only. Device-specific axes are never guessed. Browsers can
+@@ -92,7 +93,7 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
+  };
+  const on=(node,type,fn)=>{node.addEventListener(type,fn);disposers.push(()=>node.removeEventListener(type,fn))};
+  if(response&&dead){
+-  const save=()=>{settings=valid({response:response.value,dead:dead.value});try{target.localStorage.setItem(PREF,JSON.stringify(settings))}catch{}};
++  const save=()=>{settings=valid({response:response.value,dead:dead.value});try{previewStorage.setItem(PREF,JSON.stringify(settings))}catch{}};
+   on(response,'change',save);on(dead,'change',save);
+  }
+  const down=e=>{
+diff --git a/aster-coast-source/src/core/session.js b/aster-coast-source/src/core/session.js
+index 2a0ad6a..c7bc6b6 100644
+--- a/aster-coast-source/src/core/session.js
++++ b/aster-coast-source/src/core/session.js
+@@ -1,3 +1,4 @@
++import {previewStorage} from '../preview/preview-storage.js';
+ import {SimulationClock,departurePoseInterpolation} from './clock.js';
+ import {pilotCommand} from './pilot-command.js';
+ import {createAccessibleController} from './accessible-command.js';
+@@ -9,7 +10,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
+  const reduceGroundMotion=view.groundAnimated===false||(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
+  let state=initialState,running=false,paused=true,raf=0,lastFrame=0,lastDraw=-Infinity,nextDraw=-Infinity,lastCadence=30,dirty=true,failed=false,hudDirty=true;
+  const views=['wide','clear','panel'];let cockpitView='wide';
+- try{const saved=globalThis.localStorage?.getItem('aster-coast-cockpit-view');if(views.includes(saved))cockpitView=saved}catch{}
++ try{const saved=previewStorage.getItem('aster-coast-cockpit-view');if(views.includes(saved))cockpitView=saved}catch{}
+  let environment={weather:'clear',light:'day'},preparedSortie=null;state.cockpitView=cockpitView;
+  const campaignWorld=flight.campaignWorld?.(),profiles=campaignWorld?.aircraftProfiles??{};
+  const accessibleCommand=createAccessibleController(name=>profiles[name]);
+@@ -94,6 +95,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
+  const resize=()=>{dirty=true};window.addEventListener('resize',resize);
+  clock.setPaused(true,performance.now());raf=requestAnimationFrame(frame);
+  return Object.freeze({
++  isRunning:()=>running,
+   prepareAircraft:name=>view.prepareAircraft?.(name),
+   prepareSortie,cancelPreparedSortie,
+   groundAvailable:()=>view.groundAvailable?.(),
+@@ -112,7 +114,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
+   togglePause(){if(running)setPaused(!paused)},
+   stop(){if(failed)return;running=false;setPaused(true);if(state.fdmModel==='ac07-jsbsim')flight.disposeState?.(state);hud.setRunning(false);dirty=true;input.releaseAll()},
+   setEnvironment(next){if(failed||presentationSuspended)return;environment={...next};view.setEnvironment?.(environment);dirty=true},
+-  cycleCockpitView(){if(failed||!running)return cockpitView;cockpitView=views[(views.indexOf(cockpitView)+1)%views.length];state.cockpitView=cockpitView;try{globalThis.localStorage?.setItem('aster-coast-cockpit-view',cockpitView)}catch{}state.cam='cockpit';dirty=true;try{presentationFrames++;view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}return cockpitView},
++  cycleCockpitView(){if(failed||!running)return cockpitView;cockpitView=views[(views.indexOf(cockpitView)+1)%views.length];state.cockpitView=cockpitView;try{previewStorage.setItem('aster-coast-cockpit-view',cockpitView)}catch{}state.cam='cockpit';dirty=true;try{presentationFrames++;view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}return cockpitView},
+   toggleCamera(){if(failed||!running)return;try{state.cam=state.cam==="cockpit"?"chase":"cockpit";hudDirty=true;presentationFrames++;view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}},
+   reset(next,{prepared=false}={}){if(failed||presentationSuspended)return false;if(!next)throw Error('Reset requires a new aircraft state');if(prepared&&(!preparedSortie?.ready||preparedSortie.state!==next))throw Error('Flight preparation is incomplete');let adopted=false;try{if(state!==next)flight.disposeState?.(state);state=next;adopted=true;chart?.reset?.();hudDirty=true;priorPhase=state.phase;departedAt=null;state.cam='cockpit';state.cockpitView=cockpitView;clock.reset(performance.now(),state);clock.setPaused(paused,performance.now());input.releaseAll();if(prepared){environment=preparedSortie.environment;preparedSortie=null;dirty=false;groundChanged=false;lastDraw=performance.now();nextDraw=lastDraw+1000/30;}else{view.prepareSafety?.(state,0,true);presentationFrames++;view.draw(state,0,true,flight.instruments(state))}return true}catch(e){fail(e);return adopted}},
+   abort:fail,
+diff --git a/aster-coast-source/src/main.js b/aster-coast-source/src/main.js
+index 1d41c4a..ad45e6b 100644
+--- a/aster-coast-source/src/main.js
++++ b/aster-coast-source/src/main.js
+@@ -1,3 +1,4 @@
++import {mountLicensedTerrainPreview} from './preview/licensed-terrain-preview-ui.js';
+ import './style.css';
+ import {makeFlightRelease} from './adapters/flight-release.js';
+ import {createRenderer} from './adapters/renderer-v19.js';
+@@ -17,7 +18,8 @@ function selected(){
+  return{departure,aircraft,mode:aircraft==='concorde'?'accessible':document.querySelector('#flight-mode').value};
+ }
+ document.querySelector('#departure').value=allowed(query.get('departure'),['airport','leknes','coast','approach-helle','approach-leknes'],'coast');
+-document.querySelector('#aircraft').value=allowed(query.get('aircraft'),['jet','prop','concorde'],'jet');
++document.querySelector('#aircraft').querySelector('option[value=jet]')?.remove();
++document.querySelector('#aircraft').value=allowed(query.get('aircraft'),['prop','concorde'],'prop');
+ document.querySelector('#flight-mode').value=allowed(query.get('mode'),['accessible','full'],'accessible');
+ document.querySelector('#fdm-engine').value=query.get('fdm')==='jsbsim'?'jsbsim':'standard';
+ document.querySelector('#weather-select').value=allowed(query.get('weather'),['clear','maritime','overcast','rain'],'clear');
+@@ -35,7 +37,7 @@ async function boot(){
+  // the title or a film. The actual launch initializes a fresh native runtime
+  // after binding the authoritative coastal surface. Even a renderer failure
+  // must release the preview's native owner.
+- let view;try{view=await createRenderer({canvas:document.querySelector('#scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:allowed(query.get('quality'),['auto','low','medium','high'],'auto'),...play.initialEnvironment()}})}finally{flight.disposeState(initial)}
++ let view;try{view=await createRenderer({canvas:document.querySelector('#scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:allowed(query.get('quality'),['auto','low','medium','high'],'medium'),...play.initialEnvironment()}})}finally{flight.disposeState(initial)}
+  flight.setCampaignSurface(view.surfaceHeight);
+  const map=createFlightChart({view,flight,route:()=>play.navigation()});
+  const afis=createAFIS({flight,missionRoute:()=>play.informationRoute()});
+@@ -58,5 +60,8 @@ async function boot(){
+  document.querySelector('.flight-actions').addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('button')?.id)audio.cue(e.target.closest('button').id.replace('story-return','reset'))},{capture:true});
+ 
+  hud.setRunning(false);hud.ready();
++ // Credential prompt lives only in the standalone preview entry. No actual access without user input and entitlement confirmation.
++ let resumeAfterPreview=false;
++ mountLicensedTerrainPreview({configure:options=>view.configureLicensedWorldImagery(options),disable:()=>view.disableLicensedWorldImagery(),info:()=>view.imageryInfo(),getDetail:()=>view.qualityTier(),canSample:()=>!session.isRunning(),showSample:()=>!session.isRunning()&&view.showTerrainSample(),hideSample:()=>view.hideTerrainSample(),onOpen:()=>{const s=session.snapshot();resumeAfterPreview=s.running&&!s.paused;if(resumeAfterPreview)session.togglePause();},onClose:()=>{if(resumeAfterPreview&&session.snapshot().running&&session.snapshot().paused)session.togglePause();resumeAfterPreview=false;}});
+ }
+ boot().catch(e=>{console.error(e);hud.fail(e)});
+diff --git a/aster-coast-source/src/preview/licensed-terrain-preview-ui.js b/aster-coast-source/src/preview/licensed-terrain-preview-ui.js
+new file mode 100644
+index 0000000..dc7e21a
+--- /dev/null
++++ b/aster-coast-source/src/preview/licensed-terrain-preview-ui.js
+@@ -0,0 +1,24 @@
++// Separate, explicitly authorized terrain preview. No credentials, data or settings persist.
++export function mountLicensedTerrainPreview({configure,disable,info,getDetail,onOpen=()=>{},onClose=()=>{},showSample=()=>false,hideSample=()=>{},canSample=()=>false}){
++ const host=document.createElement('section');host.setAttribute('aria-label','Live aerial imagery preview');host.className='ac-imagery-host';
++ const style=document.createElement('style');style.textContent=`
++ .ac-terrain-sample> :not(#scene):not(.ac-imagery-host):not(.ac-world-imagery-credit){visibility:hidden!important;pointer-events:none!important}
++ .ac-imagery-launch{position:fixed;z-index:9998;right:12px;bottom:max(32px,env(safe-area-inset-bottom));background:#14232c;color:#edf6fa;border:1px solid #7692a0;border-radius:5px;padding:8px 12px;font:600 12px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 12px #0007}
++ .ac-imagery-dialog{box-sizing:border-box;width:min(480px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:1px solid #7196ac;background:#15232e;color:#e7f0f6;padding:24px;border-radius:10px;font:14px/1.5 system-ui,sans-serif;box-shadow:0 15px 70px #000a}
++ .ac-imagery-dialog::backdrop{background:#040c15b8}.ac-imagery-dialog h2{margin:0 0 5px;font:650 23px/1.12 system-ui,sans-serif;letter-spacing:.01em}.ac-imagery-dialog p{margin:10px 0}.ac-imagery-dialog small{display:block;color:#adc2d1;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
++ .ac-imagery-dialog label{display:block;margin:14px 0 6px;font-weight:600}.ac-imagery-dialog input[type=password],.ac-imagery-dialog select{display:block;box-sizing:border-box;width:100%;height:42px;border:1px solid #698b9f;background:#0d1821;color:#eff7fb;border-radius:5px;padding:8px;font:14px system-ui,sans-serif}.ac-imagery-dialog input:focus,.ac-imagery-dialog button:focus,.ac-imagery-dialog select:focus{outline:2px solid #83d4f5;outline-offset:3px}
++ .ac-imagery-dialog .ac-imagery-entitlement{display:flex;align-items:start;gap:8px;font-size:13px;font-weight:400;line-height:1.4}.ac-imagery-entitlement input{margin-top:4px;flex:none}.ac-imagery-dialog button{font:600 13px system-ui,sans-serif;min-height:40px;padding:8px 13px;border-radius:5px;border:1px solid #7492a4;background:#1e394a;color:#fff;cursor:pointer}.ac-imagery-dialog button[data-primary]{background:#add5e7;border-color:#c3e3ef;color:#122532}.ac-imagery-dialog button:disabled{opacity:.45;cursor:default}.ac-imagery-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.ac-imagery-status{min-height:22px;color:#f5d4a0;font:12px/1.4 system-ui,sans-serif}.ac-imagery-dialog a{color:#9ce0fd}
++ `;host.append(style);
++ const launch=document.createElement('button');launch.type='button';launch.className='ac-imagery-launch';launch.textContent='Terrain preview · Off';host.append(launch);
++ const dialog=document.createElement('dialog');dialog.className='ac-imagery-dialog';dialog.setAttribute('aria-labelledby','ac-imagery-title');
++ // Constant markup, never interpolate external data or a credential.
++ dialog.innerHTML=`<small>Aster Coast · isolated preview</small><h2 id="ac-imagery-title">Real-world aerial terrain</h2><p>Use your authorized ArcGIS World Imagery access token for live high-resolution aerial tiles. Existing measured terrain and the current game remain the fallback.</p><p>Requires a licensed ArcGIS account or Location Platform entitlement. Usage may incur charges under your account. No tile data is saved or exported. <a href="https://developers.arcgis.com/terms/attribution/" target="_blank" rel="noopener noreferrer">Provider requirements</a>.</p><label for="ac-imagery-key">ArcGIS access token</label><input id="ac-imagery-key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter privately in this preview"><label for="ac-imagery-budget">Maximum tile requests in this session</label><select id="ac-imagery-budget"><option value="45" selected>45 – one complete view</option><option value="90">90 – limited exploration</option><option value="120">120 – longer exploration</option></select><label class="ac-imagery-entitlement"><input type="checkbox" id="ac-imagery-entitlement"><span>I have permission to use this service and authorize the selected tile budget plus one metadata request.</span></label><p class="ac-imagery-status" role="status" aria-live="polite">Imagery is off. Medium or High quality required.</p><div class="ac-imagery-actions"><button type="button" data-primary disabled>Enable live imagery</button><button type="button" data-reset disabled>Disable &amp; clear</button><button type="button" data-sample>View fixed Helle terrain</button><button type="button" data-close>Continue with current terrain</button></div>`;
++ host.append(dialog);document.body.append(host);const key=dialog.querySelector('#ac-imagery-key'),budget=dialog.querySelector('#ac-imagery-budget'),entitlement=dialog.querySelector('#ac-imagery-entitlement'),connect=dialog.querySelector('[data-primary]'),reset=dialog.querySelector('[data-reset]'),sample=dialog.querySelector('[data-sample]'),close=dialog.querySelector('[data-close]'),status=dialog.querySelector('[role=status]');let enabled=false,busy=false,controller=null,disposed=false,timer=null,sampleActive=false;
++ const say=s=>{status.textContent=s;};const refresh=()=>{const detail=getDetail();connect.disabled=busy||enabled||!entitlement.checked||key.value.trim().length<20||detail==='low';reset.disabled=!enabled&&!busy;budget.disabled=busy||enabled;key.disabled=busy||enabled;entitlement.disabled=busy||enabled;sample.disabled=busy||!canSample();launch.textContent=sampleActive?'Return to flight setup':enabled?`Terrain preview · Live ${info().active??0}/45`:busy?'Terrain preview · Connecting':'Terrain preview · Off';if(enabled){const i=info();say(detail==='low'?'Low quality: original terrain, live tile GPU memory released.':`Live imagery: ${i.active??0}/45 active tiles; ${i.requests??0}/${i.maxRequests??0} requests used. Original terrain covers unavailable tiles.`);}else if(detail==='low'&&!busy)say('Select Medium or High in game settings before enabling live imagery.');};
++ dialog.addEventListener('keydown',e=>e.stopPropagation());dialog.addEventListener('keyup',e=>e.stopPropagation());
++ const clearInput=()=>{key.value='';entitlement.checked=false;};const stop=()=>{controller?.abort();controller=null;disable();enabled=false;busy=false;clearInput();say('Live imagery disabled. Original terrain restored.');refresh();};
++ const enable=async()=>{if(connect.disabled||disposed)return;let token=key.value.trim();key.value='';busy=true;controller=new AbortController();const attempt=controller;say('Verifying licensed service access…');refresh();try{await configure({accessToken:token,licensed:true,maxRequests:Number(budget.value),signal:attempt.signal});if(disposed||attempt.signal.aborted||controller!==attempt)return;enabled=true;say('Authorized. Loading the current view.');}catch{if(controller===attempt){disable();enabled=false;say('Unable to access the service. Check token permissions, account entitlement and origin restrictions. Original terrain remains available.');}}finally{token='';if(controller===attempt){controller=null;busy=false;clearInput();refresh();}}};
++ launch.addEventListener('click',()=>{if(sampleActive){sampleActive=false;hideSample();document.body.classList.remove('ac-terrain-sample');refresh();return;}refresh();if(!dialog.open){onOpen();dialog.showModal();}});sample.addEventListener('click',()=>{if(sample.disabled)return;try{if(!showSample())return;sampleActive=true;document.body.classList.add('ac-terrain-sample');clearInput();dialog.close();refresh();}catch{say('Unable to open the fixed terrain view. The existing game is unchanged.');}});dialog.addEventListener('close',()=>onClose());connect.addEventListener('click',enable);key.addEventListener('input',refresh);entitlement.addEventListener('change',refresh);key.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();enable();}});reset.addEventListener('click',stop);close.addEventListener('click',()=>{if(busy)stop();clearInput();dialog.close();refresh();});dialog.addEventListener('cancel',()=>{if(busy)stop();clearInput();});
++ timer=setInterval(()=>{if(enabled||busy||dialog.open)refresh();},750);refresh();onOpen();dialog.showModal();
++ const unload=()=>{controller?.abort();hideSample();document.body.classList.remove('ac-terrain-sample');disable();clearInput();};window.addEventListener('pagehide',unload);return{dispose(){disposed=true;unload();clearInterval(timer);window.removeEventListener('pagehide',unload);host.remove();}};
++}
+diff --git a/aster-coast-source/src/preview/preview-storage.js b/aster-coast-source/src/preview/preview-storage.js
+new file mode 100644
+index 0000000..ccc6b72
+--- /dev/null
++++ b/aster-coast-source/src/preview/preview-storage.js
+@@ -0,0 +1,3 @@
++// This standalone terrain preview never touches live game saves or preferences.
++const values=new Map();
++export const previewStorage=Object.freeze({getItem:k=>values.get(String(k))??null,setItem:(k,v)=>{values.set(String(k),String(v))},removeItem:k=>{values.delete(String(k))},clear:()=>values.clear(),key:i=>[...values.keys()][i]??null,get length(){return values.size}});
+diff --git a/aster-coast-source/src/story/play-controller.js b/aster-coast-source/src/story/play-controller.js
+index 2873fef..06ac2c8 100644
+--- a/aster-coast-source/src/story/play-controller.js
++++ b/aster-coast-source/src/story/play-controller.js
+@@ -1,3 +1,4 @@
++import {previewStorage} from '../preview/preview-storage.js';
+ import {createOfflineStory} from './offline-story.js';
+ import {createLastLightHistory} from './last-light.js';
+ import {createOpeningFilm} from './opening-film.js';
+@@ -12,8 +13,8 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
+  let scenePlayed=null;
+  let ui,session,current=null,active=false,restartArmed=false,busy=false,pageHiding=false,pendingNotice='';
+  const notice=m=>{pendingNotice=m;ui?.notice(m)};
+- const local=(()=>{try{return globalThis.localStorage}catch{return null}})();
+- const store=createCampaignStore({engine,storage:local,onNotice:notice});
++ const local=previewStorage;
++ const store=createCampaignStore({engine,storage:local,locks:null,onNotice:notice});
+  const history=createLastLightHistory(local,store.historyTransaction),scenes=createOfflineStory(root,history);
+  // Film completion is scoped to this sortie-entry flow, never a saved global preference.
+  const film=openingFilm?createOpeningFilm(root,{...openingFilm,recoverable:true}):null;
+@@ -194,7 +195,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
+   if(ui.story){campaignReturn();void start()}
+   else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);if(!wasPaused)session.togglePause()}catch(e){console.error('Flight reset failed:',e);notice('Unable to restart the flight. Try again from the menu.')}finally{busy=false}}
+  }
+- const defaultStory=query.get('play')==='story'||(!query.has('play')&&!query.has('departure')&&!query.has('aircraft')&&!query.has('mode'));
++ const defaultStory=false;
+  ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{scenePlayed=null;resetDay1Briefing();restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
+  if(pendingNotice)ui.notice(pendingNotice);else ui.notice('');
+  const changed=()=>{
+@@ -208,7 +209,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
+   }
+   if(!active&&!store.owned){store.reload();ui.updateMenu();void preview()}
+  };
+- globalThis.addEventListener('storage',e=>{if(e.key===null||e.key==='flyhy-island-link-campaign-v2-scale100'||e.key==='flyhy-island-link-campaign-v2-scale060')changed()});
++ // No cross-tab campaign storage events in the standalone preview.
+  globalThis.addEventListener('pagehide',()=>{
+   pageHiding=true;
+   if(active&&current)journal.finalize(current);
+diff --git a/aster-coast-source/src/ui/flight-chart.js b/aster-coast-source/src/ui/flight-chart.js
+index bd777b1..cc2fd1e 100644
+--- a/aster-coast-source/src/ui/flight-chart.js
++++ b/aster-coast-source/src/ui/flight-chart.js
+@@ -1,3 +1,4 @@
++import {previewStorage} from '../preview/preview-storage.js';
+ import {toWorld,toProjected,projectionHeading,FRAME} from '../data/world-frame.js';
+ import './flight-chart.css';
+ const COLORS={0:[36,49,57],32:[53,78,76],64:[44,85,114],128:[69,96,68],255:[30,61,83]};
+@@ -47,7 +48,7 @@ export function createFlightChart({view,flight,route=()=>null}){
+  const panel=create('aside',{class:'flight-chart','aria-label':'Flight chart'}),toggle=create('button',{type:'button','aria-expanded':'false','aria-label':'Open flight chart'}),body=create('div',{class:'chart-body'}),scaleButton=create('button',{type:'button','aria-label':'Change map range'}),orientationButton=create('button',{type:'button','aria-label':'Toggle heading-up chart','aria-pressed':'false'}),canvas=create('canvas',{width:192,height:192,role:'img','aria-label':'North-up chart showing aircraft, actual terrain and airports'}),caption=create('output',{class:'chart-scale'}),nav=create('output',{class:'chart-scale chart-navigation','aria-label':'Active waypoint or airport bearing and distance'});
+  toggle.textContent='MAP';scaleButton.textContent='REGION';body.hidden=true;body.append(scaleButton,orientationButton,canvas,caption,nav);panel.append(toggle,body);document.body.append(panel);
+  const ctx=canvas.getContext('2d',{alpha:false}),base=document.createElement('canvas');base.width=base.height=96;const bc=base.getContext('2d',{alpha:false}),W=192;let opened=false,mode='LOCAL',dirty=true,last=-Infinity,frame=null,state=null,headingUp=false;
+- try{headingUp=localStorage.getItem('aster-coast-chart-heading-up')==='true'}catch{}
++ try{headingUp=previewStorage.getItem('aster-coast-chart-heading-up')==='true'}catch{}
+  const updateOrientation=()=>{orientationButton.textContent=headingUp?'N UP':'HDG UP';orientationButton.setAttribute('aria-pressed',String(headingUp));orientationButton.setAttribute('aria-label',headingUp?'Switch map to north-up':'Switch map to heading-up');canvas.setAttribute('aria-label',(headingUp?'Heading-up':'North-up')+' chart showing aircraft, actual terrain and airports')};updateOrientation();
+  const regional={east:455000,north:7560000,range:85000};let raster=null;
+  const detailed=()=>mode==='LOCAL'||mode==='FINAL';
+@@ -168,6 +169,6 @@ export function createFlightChart({view,flight,route=()=>null}){
+  }
+  toggle.addEventListener('click',()=>{opened=!opened;body.hidden=!opened;toggle.setAttribute('aria-expanded',String(opened));toggle.textContent=opened?'HIDE':'MAP';if(opened){dirty=true;draw()}});
+  scaleButton.addEventListener('click',()=>{mode=nextMode(route());dirty=true;draw()});
+- orientationButton.addEventListener('click',()=>{headingUp=!headingUp;try{localStorage.setItem('aster-coast-chart-heading-up',String(headingUp))}catch{}updateOrientation();dirty=true;draw()});
++ orientationButton.addEventListener('click',()=>{headingUp=!headingUp;try{previewStorage.setItem('aster-coast-chart-heading-up',String(headingUp))}catch{}updateOrientation();dirty=true;draw()});
+  return{reset(){state=null;dirty=true;last=-Infinity;mode='LOCAL';opened=false;body.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='MAP'},update(next,ms){state=next;if(!opened)return;if(dirty||ms-last>500){dirty=false;last=ms;draw()}},dispose(){panel.remove()}};
+ }

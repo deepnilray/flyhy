@@ -1,0 +1,4 @@
+Civilian flight simulation code, used in Full Simulation mode only.
+Original Gökyüzü generic fixed-wing aero and utility modules (code only, no original assets): https://github.com/erendikmenn/gokyuzu commit 649374c830032e10f864f9f207f242f7fe826135. Apache-2.0. No military aircraft model or functionality reused.
+Original FlightCraft Corvid civilian propeller nondimensional curves and bisection method: https://github.com/flightcraft-sim/flightcraft commit 9387abacf85ca8e590d11069bd7074c4d21f185e. Apache-2.0.
+Adapted in civil-aero-reference.js to Flyhy fictional civilian aircraft game parameters; not certified type performance. Original license and notices retained.

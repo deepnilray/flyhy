@@ -1,0 +1,526 @@
+<?xml version="1.0"?>
+<fdm_config name="Aster Coast AC-07 original fictional" version="2.0" release="BETA">
+  <fileheader>
+    <author>Aster Coast original game profile conversion</author>
+    <description>Fictional civil tailwheel touring prop; no C172 model data; experimental gameplay physics</description>
+  </fileheader>
+  <metrics>
+    <wingarea unit="FT2">188.3684322924201</wingarea>
+    <wingspan unit="FT">35.039370078740156</wingspan>
+    <chord unit="FT">5.380577427821521</chord>
+    <location unit="IN" name="AERORP">
+      <x>0.0</x>
+      <y>0.0</y>
+      <z>0.0</z>
+    </location>
+    <location unit="IN" name="VRP">
+      <x>0.0</x>
+      <y>0.0</y>
+      <z>0.0</z>
+    </location>
+  </metrics>
+  <mass_balance>
+    <ixx unit="SLUG*FT2">2102.0521254394503</ixx>
+    <iyy unit="SLUG*FT2">1770.1491582648</iyy>
+    <izz unit="SLUG*FT2">3060.88291949955</izz>
+    <emptywt unit="LBS">2821.916955968</emptywt>
+    <location unit="IN" name="CG">
+      <x>0.0</x>
+      <y>0.0</y>
+      <z>0.0</z>
+    </location>
+  </mass_balance>
+  <ground_reactions>
+    <contact type="BOGEY" name="LEFT_MAIN">
+      <location unit="IN">
+        <x>-19.685039</x>
+        <y>-35.03937</y>
+        <z>-49.409449</z>
+      </location>
+      <static_friction>0.78</static_friction>
+      <dynamic_friction>0.5</dynamic_friction>
+      <rolling_friction>0.023</rolling_friction>
+      <spring_coeff unit="LBS/FT">2500</spring_coeff>
+      <damping_coeff unit="LBS/FT/SEC">400</damping_coeff>
+      <damping_coeff_rebound unit="LBS/FT/SEC">2000</damping_coeff_rebound>
+      <max_steer unit="DEG">0</max_steer>
+      <brake_group>LEFT</brake_group>
+      <retractable>0</retractable>
+    </contact>
+    <contact type="BOGEY" name="RIGHT_MAIN">
+      <location unit="IN">
+        <x>-19.685039</x>
+        <y>35.03937</y>
+        <z>-49.409449</z>
+      </location>
+      <static_friction>0.78</static_friction>
+      <dynamic_friction>0.5</dynamic_friction>
+      <rolling_friction>0.023</rolling_friction>
+      <spring_coeff unit="LBS/FT">2500</spring_coeff>
+      <damping_coeff unit="LBS/FT/SEC">400</damping_coeff>
+      <damping_coeff_rebound unit="LBS/FT/SEC">2000</damping_coeff_rebound>
+      <max_steer unit="DEG">0</max_steer>
+      <brake_group>RIGHT</brake_group>
+      <retractable>0</retractable>
+    </contact>
+    <contact type="BOGEY" name="TAIL_WHEEL">
+      <location unit="IN">
+        <x>130.708661</x>
+        <y>0.0</y>
+        <z>-20.275591</z>
+      </location>
+      <static_friction>0.78</static_friction>
+      <dynamic_friction>0.5</dynamic_friction>
+      <rolling_friction>0.023</rolling_friction>
+      <spring_coeff unit="LBS/FT">850</spring_coeff>
+      <damping_coeff unit="LBS/FT/SEC">350</damping_coeff>
+      <max_steer unit="DEG">25</max_steer>
+      <brake_group>NONE</brake_group>
+      <retractable>0</retractable>
+    </contact>
+    <contact type="STRUCTURE" name="AIRFRAME_0">
+      <location unit="IN">
+        <x>-33.464567</x>
+        <y>-210.23622</y>
+        <z>61.811024</z>
+      </location>
+      <static_friction>0.45</static_friction>
+      <dynamic_friction>0.3</dynamic_friction>
+      <spring_coeff unit="LBS/FT">12000</spring_coeff>
+      <damping_coeff unit="LBS/FT/SEC">2000</damping_coeff>
+    </contact>
+    <contact type="STRUCTURE" name="AIRFRAME_1">
+      <location unit="IN">
+        <x>-33.464567</x>
+        <y>210.23622</y>
+        <z>61.811024</z>
+      </location>
+      <static_friction>0.45</static_friction>
+      <dynamic_friction>0.3</dynamic_friction>
+      <spring_coeff unit="LBS/FT">12000</spring_coeff>
+      <damping_coeff unit="LBS/FT/SEC">2000</damping_coeff>
+    </contact>
+    <contact type="STRUCTURE" name="AIRFRAME_2">
+      <location unit="IN">
+        <x>-171.259843</x>
+        <y>0.0</y>
+        <z>5.11811</z>
+      </location>
+      <static_friction>0.45</static_friction>
+      <dynamic_friction>0.3</dynamic_friction>
+      <spring_coeff unit="LBS/FT">12000</spring_coeff>
+      <damping_coeff unit="LBS/FT/SEC">2000</damping_coeff>
+    </contact>
+    <contact type="STRUCTURE" name="AIRFRAME_3">
+      <location unit="IN">
+        <x>155.511811</x>
+        <y>0.0</y>
+        <z>4.724409</z>
+      </location>
+      <static_friction>0.45</static_friction>
+      <dynamic_friction>0.3</dynamic_friction>
+      <spring_coeff unit="LBS/FT">12000</spring_coeff>
+      <damping_coeff unit="LBS/FT/SEC">2000</damping_coeff>
+    </contact>
+  </ground_reactions>
+  <propulsion>
+    <engine file="ac07_engine">
+      <feed>0</feed>
+      <thruster file="ac07_prop">
+        <location unit="IN">
+          <x>-153.543307</x>
+          <y>0.0</y>
+          <z>5.11811</z>
+        </location>
+        <orient unit="DEG">
+          <roll>0</roll>
+          <pitch>0</pitch>
+          <yaw>0</yaw>
+        </orient>
+        <sense>1</sense>
+      </thruster>
+    </engine>
+    <tank type="FUEL">
+      <location unit="IN">
+        <x>0.0</x>
+        <y>0.0</y>
+        <z>0.0</z>
+      </location>
+      <capacity unit="LBS">374.7858457145</capacity>
+      <contents unit="LBS">374.7858457145</contents>
+    </tank>
+  </propulsion>
+  <flight_control name="AC07 original controls">
+    <channel name="Pitch">
+      <summer name="ac07/pitch">
+        <input>fcs/elevator-cmd-norm</input>
+        <input>fcs/pitch-trim-cmd-norm</input>
+        <clipto>
+          <min>-1</min>
+          <max>1</max>
+        </clipto>
+        <output>fcs/elevator-pos-norm</output>
+      </summer>
+    </channel>
+    <channel name="Roll">
+      <summer name="ac07/roll">
+        <input>fcs/aileron-cmd-norm</input>
+        <input>fcs/roll-trim-cmd-norm</input>
+        <clipto>
+          <min>-1</min>
+          <max>1</max>
+        </clipto>
+        <output>fcs/left-aileron-pos-norm</output>
+      </summer>
+    </channel>
+    <channel name="Yaw">
+      <summer name="ac07/yaw">
+        <input>fcs/rudder-cmd-norm</input>
+        <input>fcs/yaw-trim-cmd-norm</input>
+        <clipto>
+          <min>-1</min>
+          <max>1</max>
+        </clipto>
+        <output>fcs/rudder-pos-norm</output>
+      </summer>
+    </channel>
+    <channel name="Flaps">
+      <kinematic name="ac07/flaps">
+        <input>fcs/flap-cmd-norm</input>
+        <traverse>
+          <setting>
+            <position>0</position>
+            <time>0</time>
+          </setting>
+          <setting>
+            <position>1</position>
+            <time>5</time>
+          </setting>
+        </traverse>
+        <output>fcs/flap-pos-norm</output>
+      </kinematic>
+    </channel>
+  </flight_control>
+  <aerodynamics>
+    <axis name="LIFT">
+      <function name="aero/ac07/lift">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <table>
+            <independentVar lookup="row">aero/alpha-rad</independentVar>
+            <independentVar lookup="column">fcs/flap-pos-norm</independentVar>
+            <tableData>
+      0.0 1.0
+      -1.570796327 -0.00000000 -0.00000000
+      -1.535889742 -0.05580518 -0.05580518
+      -1.500983157 -0.11133848 -0.11133848
+      -1.466076572 -0.16632935 -0.16632935
+      -1.431169987 -0.22050988 -0.22050988
+      -1.396263402 -0.27361611 -0.27361611
+      -1.361356817 -0.32538931 -0.32538931
+      -1.326450232 -0.37557725 -0.37557725
+      -1.291543646 -0.42393541 -0.42393541
+      -1.256637061 -0.47022820 -0.47022820
+      -1.221730476 -0.51423009 -0.51423009
+      -1.186823891 -0.55572670 -0.55572670
+      -1.151917306 -0.59451586 -0.59451586
+      -1.117010721 -0.63040860 -0.63040860
+      -1.082104136 -0.66323006 -0.66323006
+      -1.047197551 -0.69282032 -0.69282032
+      -1.012290966 -0.71903524 -0.71903524
+      -0.977384381 -0.74174708 -0.74174708
+      -0.942477796 -0.76084521 -0.76084521
+      -0.907571211 -0.77623658 -0.77623658
+      -0.872664626 -0.78784620 -0.78784620
+      -0.837758041 -0.79561752 -0.79561752
+      -0.802851456 -0.79951266 -0.79951266
+      -0.767944871 -0.79951266 -0.79951266
+      -0.733038286 -0.79561752 -0.79561752
+      -0.698131701 -0.78784620 -0.78784620
+      -0.663225116 -0.77623658 -0.77623658
+      -0.628318531 -0.76084521 -0.76084521
+      -0.593411946 -0.74174708 -0.74174708
+      -0.558505361 -0.71903524 -0.71903524
+      -0.523598776 -0.69282032 -0.69282032
+      -0.488692191 -0.66323006 -0.77308340
+      -0.453785606 -0.69503255 -0.88062876
+      -0.418879020 -0.79934387 -0.99182608
+      -0.383972435 -0.90943445 -1.10302710
+      -0.349065850 -1.02190569 -1.11490855
+      -0.314159265 -1.13275959 -0.99117244
+      -0.279252680 -1.09162720 -0.82187550
+      -0.244346095 -0.94507856 -0.65257856
+      -0.209439510 -0.77578162 -0.48328162
+      -0.174532925 -0.60648469 -0.31398469
+      -0.139626340 -0.43718775 -0.14468775
+      -0.104719755 -0.26789081 0.02460919
+      -0.069813170 -0.09859387 0.19390613
+      -0.034906585 0.07070306 0.36320306
+      0.000000000 0.24000000 0.53250000
+      0.034906585 0.40929694 0.70179694
+      0.069813170 0.57859387 0.87109387
+      0.104719755 0.74789081 1.04039081
+      0.139626340 0.91718775 1.20968775
+      0.174532925 1.08648469 1.37898469
+      0.209439510 1.25578162 1.54828162
+      0.244346095 1.40642884 1.71757856
+      0.279252680 1.45999792 1.86359130
+      0.314159265 1.34839745 1.90311092
+      0.349065850 1.23106980 1.78817359
+      0.383972435 1.11307550 1.66487574
+      0.418879020 0.99819550 1.53780383
+      0.453785606 0.88961772 1.41094499
+      0.488692191 0.78994750 1.28769568
+      0.523598776 0.70122237 1.17087471
+      0.558505361 0.71903524 1.06274045
+      0.593411946 0.74174708 0.96501194
+      0.628318531 0.76084521 0.87889339
+      0.663225116 0.77623658 0.80510177
+      0.698131701 0.78784620 0.78784620
+      0.733038286 0.79561752 0.79561752
+      0.767944871 0.79951266 0.79951266
+      0.802851456 0.79951266 0.79951266
+      0.837758041 0.79561752 0.79561752
+      0.872664626 0.78784620 0.78784620
+      0.907571211 0.77623658 0.77623658
+      0.942477796 0.76084521 0.76084521
+      0.977384381 0.74174708 0.74174708
+      1.012290966 0.71903524 0.71903524
+      1.047197551 0.69282032 0.69282032
+      1.082104136 0.66323006 0.66323006
+      1.117010721 0.63040860 0.63040860
+      1.151917306 0.59451586 0.59451586
+      1.186823891 0.55572670 0.55572670
+      1.221730476 0.51423009 0.51423009
+      1.256637061 0.47022820 0.47022820
+      1.291543646 0.42393541 0.42393541
+      1.326450232 0.37557725 0.37557725
+      1.361356817 0.32538931 0.32538931
+      1.396263402 0.27361611 0.27361611
+      1.431169987 0.22050988 0.22050988
+      1.466076572 0.16632935 0.16632935
+      1.500983157 0.11133848 0.11133848
+      1.535889742 0.05580518 0.05580518
+      1.570796327 0.00000000 0.00000000
+</tableData>
+          </table>
+        </product>
+      </function>
+    </axis>
+    <axis name="DRAG">
+      <function name="aero/ac07/drag">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <table>
+            <independentVar lookup="row">aero/alpha-rad</independentVar>
+            <independentVar lookup="column">fcs/flap-pos-norm</independentVar>
+            <tableData>
+      0.0 1.0
+      -1.570796327 1.65200000 1.72700000
+      -1.535889742 1.65005124 1.72505124
+      -1.500983157 1.64421445 1.71921445
+      -1.466076572 1.63451808 1.70951808
+      -1.431169987 1.62100936 1.69600936
+      -1.396263402 1.60375410 1.67875410
+      -1.361356817 1.58283637 1.65783637
+      -1.326450232 1.55835807 1.63335807
+      -1.291543646 1.53043848 1.60543848
+      -1.256637061 1.49921360 1.57421360
+      -1.221730476 1.46483555 1.53983555
+      -1.186823891 1.42747184 1.50247184
+      -1.151917306 1.38730449 1.46230449
+      -1.117010721 1.34452918 1.41952918
+      -1.082104136 1.29935432 1.37435432
+      -1.047197551 1.25200000 1.32700000
+      -1.012290966 1.20269692 1.27769692
+      -0.977384381 1.15168527 1.22668527
+      -0.942477796 1.09921360 1.17421360
+      -0.907571211 1.04553752 1.12053752
+      -0.872664626 0.99091854 1.06591854
+      -0.837758041 0.93562277 1.01062277
+      -0.802851456 0.87991960 0.95491960
+      -0.767944871 0.82408040 0.89908040
+      -0.733038286 0.76837723 0.84337723
+      -0.698131701 0.71308146 0.78808146
+      -0.663225116 0.65846248 0.73346248
+      -0.628318531 0.60478640 0.67978640
+      -0.593411946 0.55231473 0.62731473
+      -0.558505361 0.50130308 0.57630308
+      -0.523598776 0.45200000 0.52700000
+      -0.488692191 0.40464485 0.46330452
+      -0.453785606 0.34301034 0.38319320
+      -0.418879020 0.26935012 0.31016335
+      -0.383972435 0.20455665 0.25876287
+      -0.349065850 0.16112684 0.22337100
+      -0.314159265 0.14313964 0.19108177
+      -0.279252680 0.12658525 0.16823517
+      -0.244346095 0.10652448 0.15299688
+      -0.209439510 0.08873962 0.14125792
+      -0.174532925 0.07445409 0.13301828
+      -0.139626340 0.06366787 0.12827797
+      -0.104719755 0.05638098 0.12703697
+      -0.069813170 0.05259341 0.12929530
+      -0.034906585 0.05230516 0.13505294
+      0.000000000 0.05551624 0.14430991
+      0.034906585 0.06222663 0.15706621
+      0.069813170 0.07243635 0.17332182
+      0.104719755 0.08614539 0.19307675
+      0.139626340 0.10335375 0.21633101
+      0.174532925 0.12406143 0.24308459
+      0.209439510 0.14826844 0.27333749
+      0.244346095 0.17275113 0.30708971
+      0.279252680 0.18212482 0.33901033
+      0.314159265 0.17018211 0.34809753
+      0.349065850 0.17931697 0.32219785
+      0.383972435 0.21495408 0.31737406
+      0.418879020 0.27392762 0.34375400
+      0.453785606 0.34412496 0.39781709
+      0.488692191 0.40464487 0.46665064
+      0.523598776 0.45200000 0.52700000
+      0.558505361 0.50130308 0.57630308
+      0.593411946 0.55231473 0.62731473
+      0.628318531 0.60478640 0.67978640
+      0.663225116 0.65846248 0.73346248
+      0.698131701 0.71308146 0.78808146
+      0.733038286 0.76837723 0.84337723
+      0.767944871 0.82408040 0.89908040
+      0.802851456 0.87991960 0.95491960
+      0.837758041 0.93562277 1.01062277
+      0.872664626 0.99091854 1.06591854
+      0.907571211 1.04553752 1.12053752
+      0.942477796 1.09921360 1.17421360
+      0.977384381 1.15168527 1.22668527
+      1.012290966 1.20269692 1.27769692
+      1.047197551 1.25200000 1.32700000
+      1.082104136 1.29935432 1.37435432
+      1.117010721 1.34452918 1.41952918
+      1.151917306 1.38730449 1.46230449
+      1.186823891 1.42747184 1.50247184
+      1.221730476 1.46483555 1.53983555
+      1.256637061 1.49921360 1.57421360
+      1.291543646 1.53043848 1.60543848
+      1.326450232 1.55835807 1.63335807
+      1.361356817 1.58283637 1.65783637
+      1.396263402 1.60375410 1.67875410
+      1.431169987 1.62100936 1.69600936
+      1.466076572 1.63451808 1.70951808
+      1.500983157 1.64421445 1.71921445
+      1.535889742 1.65005124 1.72505124
+      1.570796327 1.65200000 1.72700000
+</tableData>
+          </table>
+        </product>
+      </function>
+    </axis>
+    <axis name="SIDE">
+      <function name="aero/ac07/side_beta">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <property>aero/beta-rad</property>
+          <value>-0.72</value>
+        </product>
+      </function>
+    </axis>
+    <axis name="ROLL">
+      <function name="aero/ac07/roll_aileron">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <property>metrics/bw-ft</property>
+          <property>fcs/left-aileron-pos-norm</property>
+          <value>0.047</value>
+        </product>
+      </function>
+      <function name="aero/ac07/roll_beta">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <property>metrics/bw-ft</property>
+          <property>aero/beta-rad</property>
+          <value>-0.022</value>
+        </product>
+      </function>
+      <function name="aero/ac07/roll_rate">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <property>metrics/bw-ft</property>
+          <property>velocities/p-aero-rad_sec</property>
+          <property>aero/bi2vel</property>
+          <value>-0.55</value>
+        </product>
+      </function>
+    </axis>
+    <axis name="PITCH">
+      <function name="aero/ac07/pitch_bias">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <property>metrics/cbarw-ft</property>
+          <value>0.0070981025361712404</value>
+        </product>
+      </function>
+      <function name="aero/ac07/pitch_alpha">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <property>metrics/cbarw-ft</property>
+          <property>aero/alpha-rad</property>
+          <value>-0.62</value>
+        </product>
+      </function>
+      <function name="aero/ac07/pitch_elevator">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <property>metrics/cbarw-ft</property>
+          <property>fcs/elevator-pos-norm</property>
+          <value>-0.125</value>
+        </product>
+      </function>
+      <function name="aero/ac07/pitch_rate">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <property>metrics/cbarw-ft</property>
+          <property>velocities/q-aero-rad_sec</property>
+          <property>aero/ci2vel</property>
+          <value>-8</value>
+        </product>
+      </function>
+    </axis>
+    <axis name="YAW">
+      <function name="aero/ac07/yaw_beta">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <property>metrics/bw-ft</property>
+          <property>aero/beta-rad</property>
+          <value>0.09</value>
+        </product>
+      </function>
+      <function name="aero/ac07/yaw_rudder">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <property>metrics/bw-ft</property>
+          <property>fcs/rudder-pos-norm</property>
+          <value>-0.035</value>
+        </product>
+      </function>
+      <function name="aero/ac07/yaw_rate">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <property>metrics/bw-ft</property>
+          <property>velocities/r-aero-rad_sec</property>
+          <property>aero/bi2vel</property>
+          <value>-0.35</value>
+        </product>
+      </function>
+    </axis>
+  </aerodynamics>
+</fdm_config>
