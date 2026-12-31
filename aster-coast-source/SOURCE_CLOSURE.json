@@ -6,8 +6,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 10123,
-    "sha256": "773df15600d07479bd06b669387717784dbe37704e48dce903b9fdcd5e09b232"
+    "bytes": 10143,
+    "sha256": "f8e004cfc97821e82cea07c1f961fc216aa553f55a178ab4d6c6b2768b32b940"
   },
   {
     "path": "package-lock.json",
@@ -325,6 +325,16 @@
     "sha256": "6bf91e2e43a2e718470fae93980a980fc0261df1057d761ecb0ae5a74227f74d"
   },
   {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
+    "bytes": 122471,
+    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
+  },
+  {
+    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
+    "bytes": 1588236,
+    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
+  },
+  {
     "path": "public/fdm/sdk/wasm.d.ts",
     "bytes": 487,
     "sha256": "b7bbbab6f5e6b0b297dfeff117351e53d4d8598fecde7e805ea9aee7b2923353"
@@ -338,16 +348,6 @@
     "path": "public/fdm/sdk/wasm.js.map",
     "bytes": 751,
     "sha256": "d75a89efd5b3cf07ebfbe70d321f55c01bd8cdde1be50a15d1dcfad21a7ca763"
-  },
-  {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.mjs",
-    "bytes": 122471,
-    "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
-  },
-  {
-    "path": "public/fdm/sdk/wasm/jsbsim_wasm.wasm",
-    "bytes": 1588236,
-    "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
   },
   {
     "path": "public/loading-cinema-bridge.js",
@@ -391,8 +391,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 6592,
-    "sha256": "4f85ed1a2237f2b147557eb22d350567a9e84f541c157b5605c56268a9c45d2f"
+    "bytes": 6704,
+    "sha256": "711b9dbf2fb03a70e4a86e8af7b1aef7f477b304283841dfd9a3c7444e16afce"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1106,8 +1106,8 @@
   },
   {
     "path": "src/adapters/flight-release.js",
-    "bytes": 5407,
-    "sha256": "de98ff2677038cf0e9a4ab3af492d6d7456948c7e1598573b39ccaec197a0092"
+    "bytes": 5528,
+    "sha256": "7841b2a9c9acc4e2352b57ad10f4b7e64edee3311e298a1a327616ecfa50a5f1"
   },
   {
     "path": "src/adapters/release-physics/chunk-WOT6VMZA.js",
@@ -1326,8 +1326,8 @@
   },
   {
     "path": "src/fdm/ac07-assist.js",
-    "bytes": 4483,
-    "sha256": "ba99aa16b3d144ab3a99997b56b180de0590c03fe2b03a74808a5d4d6c767900"
+    "bytes": 4814,
+    "sha256": "7042fe2c512f878a4e631c2c1c773baea5eca0e46cbaefff63b2959e853214c6"
   },
   {
     "path": "src/fdm/ac07-bridge.js",
@@ -1336,8 +1336,13 @@
   },
   {
     "path": "src/fdm/ac07-runtime.js",
-    "bytes": 8611,
-    "sha256": "3a88311dcbbcf7565b96c24a4dd5d0a94422fe54a84ca2eb0443d4052bf87992"
+    "bytes": 10014,
+    "sha256": "f8f9ed59ad7b49b429c1fae175d62402663808a1984f55915f38e061cc3de0b0"
+  },
+  {
+    "path": "src/fdm/free-field-contact.js",
+    "bytes": 3264,
+    "sha256": "1daa997afae3058c56cce5d5fae655162e2864506682ce63379fd8eef0a91b6a"
   },
   {
     "path": "src/main.js",
@@ -1391,8 +1396,8 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 16470,
-    "sha256": "4905bf7a9e7ae4afa7c307d2d8667d171243dd24f9b03dd560840153ac627a1f"
+    "bytes": 16495,
+    "sha256": "b76fa9710bd0fe6fe0d25334f83a2c6b1891ca5ba327ce3c405d1e0307e2624c"
   },
   {
     "path": "src/style.css",
@@ -1560,6 +1565,11 @@
     "sha256": "68e3f41ed73c286d50923e8c4cf671cbe01f54dcdbd95040884dc36294ef0536"
   },
   {
+    "path": "tests/free-field-native-gate.mjs",
+    "bytes": 5449,
+    "sha256": "281d4f82b90c22f68ee3d0722215e30290a3460622ab6d647ff6e25297b9445d"
+  },
+  {
     "path": "tests/gamepad-rearm.mjs",
     "bytes": 2622,
     "sha256": "f758795ca09a58ad4cae4202ad941bef74c5c4a8ba15a8139cbd9bc69d79db1b"
@@ -1626,8 +1636,8 @@
   },
   {
     "path": "tests/native-landing-contact.mjs",
-    "bytes": 3370,
-    "sha256": "2154ca31c816af7603e5e265cece0b9ca152a1e7cebb4e883642c3be84d77e0f"
+    "bytes": 3473,
+    "sha256": "01d05cf4b6b3fff8cd5342f6d4e2f66ad0c24940cc7a3d8bb76603d327651d6a"
   },
   {
     "path": "tests/nearby-lamp-index.mjs",
@@ -1798,6 +1808,16 @@
     "path": "verification/campaign-actual-solver-results.json",
     "bytes": 52017,
     "sha256": "45e19239bd392129f18e8a85aae18f85329c83e757e582b45d11cff117be0e69"
+  },
+  {
+    "path": "verification/native-fdm/accessible-bank-climb-control-gate.mjs",
+    "bytes": 5336,
+    "sha256": "155e74d52eaba46c6a7742777e5b0411538c6ca4bd8e5fd993ba5fdc49776edd"
+  },
+  {
+    "path": "verification/native-fdm/native-harness.mjs",
+    "bytes": 1324,
+    "sha256": "8f4ee120b22c0bf822f85e9424e979cc8849c48be6021b20a108082dbf36bcc1"
   },
   {
     "path": "vite.config.js",
