@@ -6,12 +6,12 @@
 <title>Aster Coast</title>
 <link rel="stylesheet" href="./loading-v38.css">
 <script defer src="./loading-cinema-bridge.js"></script>
-  <script type="module" crossorigin src="./assets/index-CU6-Jb-e.js"></script>
+  <script type="module" crossorigin src="./assets/index-UXdOUOXz.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/instruments-prh1S9gs.js">
   <link rel="modulepreload" crossorigin href="./assets/render-terrain-binding-B3okD4h2.js">
   <link rel="modulepreload" crossorigin href="./assets/world-frame-DKuUpC38.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module.min-jUVdebAi.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BOx86egu.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Dl2cm8-x.css">
 </head>
 <body>
 <canvas id="scene" aria-label="First person real-terrain cockpit"></canvas>
@@ -68,12 +68,17 @@
    <label>Stick response<select id="stick-response"><option value="precise">Fine control</option><option selected value="linear">Linear</option><option value="quick">Quick</option></select></label>
    <label>Center dead zone<select id="stick-dead"><option value="0.05">5%</option><option selected value="0.1">10%</option><option value="0.15">15%</option><option value="0.2">20%</option></select></label>
   </div>
+  <div class="tilt-options" aria-label="Optional phone tilt controls">
+   <button type="button" data-tilt-toggle aria-pressed="false">Enable tilt</button><button type="button" data-tilt-center disabled>Recenter tilt</button>
+   <p data-tilt-status role="status" aria-live="polite">Off</p>
+  </div>
+  <p>Optional phone tilt controls: tilt left/right to bank, and pull the top edge toward you to raise the nose. Hold the phone steady to calibrate. Touch stick, keyboard and gamepad override tilt.</p>
   <p>Touch: main flight stick on the left; separate right throttle and rudder. Controller left stick: pitch and bank. Triggers: power. Bumpers: rudder. Bottom face button (A/Cross): brake. Right face (B/Circle): gear. Left face (X/Square): flaps. D-pad up/down: trim. Release all controller inputs to neutral before resuming from pause or reconnecting.</p>
   <p>Keyboard: W / ↑ nose down; S / ↓ nose up; A / ← bank left; D / → bank right; Q / E rudder left/right; Shift / + power up; Ctrl / − power down; Space / B brake; F flaps; G gear (where available); [ / ] trim down/up.</p>
  </details>
  <button id="start" disabled>TAKE FLIGHT</button>
  <button id="fullscreen" type="button" hidden>FULLSCREEN</button>
- <div class="flight-actions"><button id="pause" disabled>PAUSE</button><button id="look-view" aria-label="Wide cockpit. Switch to clear forward view">WIDE</button><details class="flight-secondary"><summary aria-label="More flight controls">•••</summary><div class="flight-extra"><button id="reset" disabled>RESET</button><button id="camera">VIEW</button></div></details></div>
+ <div class="flight-actions"><button id="pause" disabled>PAUSE</button><button id="look-view" aria-label="Wide cockpit. Switch to clear forward view">WIDE</button><details class="flight-secondary"><summary aria-label="More flight controls">•••</summary><div class="flight-extra"><button id="reset" disabled>RESET</button><button id="camera">VIEW</button><div class="tilt-options" aria-label="Optional phone tilt controls"><button type="button" data-tilt-toggle aria-pressed="false">Enable tilt</button><button type="button" data-tilt-center disabled>Recenter tilt</button><p data-tilt-status role="status" aria-live="polite">Off</p></div></div></details></div>
 </section>
 <div id="loading">
 <section id="loadingCinema" aria-label="Aster Coast loading" data-progress="indeterminate">
