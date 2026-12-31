@@ -46,7 +46,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const isJsb=()=>!ui.story&&$('aircraft').value==='prop'&&$('fdm-engine').value==='jsbsim';
  function limitFdm(){const ok=!ui.story&&$('aircraft').value==='prop';$('fdm-choice').hidden=!ok;$('fdm-engine').disabled=!ok;const aok=isJsb();for(const o of $('departure').querySelectorAll('[data-ac07-approach]')){o.hidden=!aok;o.disabled=!aok}if(!aok&&$('departure').value.startsWith('approach-'))$('departure').value='airport'}
  let previewSeq=0;
- function freeChoice(){const aircraft=$('aircraft').value;return {departure:$('departure').value,aircraft,mode:aircraft==='concorde'?'accessible':mode(),fdm:isJsb()?'jsbsim':null,weather:$('weather-select')?.value??'clear',light:$('light-select')?.value??'day'}}
+ function freeChoice(){const aircraft=$('aircraft').value;return {departure:$('departure').value,aircraft,mode:aircraft==='concorde'?'accessible':mode(),fdm:isJsb()?'jsbsim':null,freeFieldLanding:isJsb(),weather:$('weather-select')?.value??'clear',light:$('light-select')?.value??'day'}}
  function missionChoice(){const mission=engine.currentMission(store.state);const aircraft=mission.allowedAircraft.includes($('aircraft').value)?$('aircraft').value:mission.recommendedAircraft;return {departure:mission.departure,aircraft,mode:mode(),fdm:aircraft==='prop'?'jsbsim':null,weather:mission.weather,light:mission.light}}
  const choice=()=>ui.story?missionChoice():freeChoice();
  const choiceKey=()=>JSON.stringify([ui.story,choice()]);

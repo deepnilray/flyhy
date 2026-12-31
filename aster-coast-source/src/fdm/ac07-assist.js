@@ -3,12 +3,12 @@
 const D=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),num=v=>Number.isFinite(v)?v:0;
 const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
 export function createAc07Assist(world){
- let wasGround=null,departure=false,departedAt=0,departedY=0,bias=0,trimOffset=null,fromGround=false;
+ let wasGround=null,departure=false,departedAt=0,departedY=0,bias=0,bankBias=0,trimOffset=null,fromGround=false;
  return (s,c,dt)=>{
   const g=s.wow||['parked','taxi','takeoff','landed'].includes(s.phase);
   if(wasGround===null)wasGround=g;
   if(g){
-   wasGround=true;departure=false;bias=0;trimOffset=0;fromGround=false;
+   wasGround=true;departure=false;bias=0;bankBias=0;trimOffset=0;fromGround=false;
    const air=world.nearestAirfield(s.x,s.z),yaw=clamp(num(c.rudder),-1,1),stick=clamp(num(c.pitch),-1,1),bank=clamp(num(c.roll),-1,1);
    if(!air||s.phase==='landed'||Math.abs(yaw)>.05||s.brake>.5)return c;
    const h=air.heading+((Math.abs(wrap(s.heading-air.heading))>Math.PI/2)?Math.PI:0);
@@ -34,11 +34,16 @@ export function createAc07Assist(world){
   const stick=clamp(num(c.pitch),-1,1),roll=clamp(num(c.roll),-1,1);
   if(departure&&(s.time-departedAt>=40||s.y-departedY>=115||stick<-.10))departure=false;
   const gamma=num(s.gamma),ias=Math.max(1,s.ias),stall=31.0/Math.sqrt(Math.max(.6,Math.cos(s.roll)));
-  const margin=ias/stall,energy=clamp((margin-1.03)/.3,0,1);
+  const margin=ias/stall,energy=clamp((margin-1.03)/.24,0,1);
   const bankDemand=-(margin<1.15?15:30)*D*roll;
-  const rollCmd=-clamp((bankDemand-num(s.fdmRoll))*2.3-num(s.fdmRollRate)*.38,-1,1);
+  // Bank-angle integral cancels steady propeller/airframe roll moment.
+  // No heading, track, runway, terrain or position is used. Manual bank
+  // demand is unchanged, and the correction is bounded against wind-up.
+  const bankError=bankDemand-num(s.fdmRoll);
+  bankBias=clamp(bankBias+bankError*dt*.8,-.28,.28);
+  const rollCmd=-clamp(bankError*2.3-num(s.fdmRollRate)*.38+bankBias,-1,1);
   const neutral=departure?4*D*energy:0;
-  let desiredGamma=stick>=0?neutral*(1-stick)+8*D*stick*energy:neutral*(1+stick)+8*D*stick;
+  let desiredGamma=stick>=0?neutral*(1-stick)+10*D*stick*energy:neutral*(1+stick)+8*D*stick;
   if(margin<1.03)desiredGamma=Math.min(desiredGamma,-3*D*clamp((1.03-margin)/.12,0,1));
   const cl=1450*9.80665/(.5*1.225*ias*ias*17.5*Math.max(.62,Math.cos(s.roll)));
   const alphaTrim=clamp((cl-.24-.2925*num(s.flaps))/4.85,-5*D,13*D);
@@ -56,7 +61,7 @@ export function createAc07Assist(world){
   // their original exact control law, and deliberate rudder remains direct.
   const yaw=clamp(num(c.rudder),-1,1),fade=fromGround?clamp(1-Math.max(0,s.time-departedAt-35)/15,0,1)*clamp(1-Math.max(0,s.y-departedY-95)/40,0,1):0;
   const desiredYaw=9.80665*Math.tan(clamp(num(s.fdmRoll),-.6,.6))/Math.max(25,ias);
-  const coordinated=Math.abs(yaw)>.05?yaw:clamp(yaw+fade*(.04*num(s.throttle)+.9*(desiredYaw-num(s.fdmYawRate))-.75*num(s.beta)),-.35,.35);
+  const coordinated=Math.abs(yaw)>.05?yaw:clamp(yaw+fade*(.01*num(s.throttle)+.9*(desiredYaw-num(s.fdmYawRate))-.75*num(s.beta)),-.35,.35);
   return {...c,roll:rollCmd,pitch:pitchCmd,rudder:coordinated};
  };
 }

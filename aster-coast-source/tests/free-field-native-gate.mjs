@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {f,w,dep} from '../verification/native-fdm/native-harness.mjs';import {assessFieldPatch,assessFieldTouchdown} from '../src/fdm/free-field-contact.js';import {createCampaignEngine} from '../src/story/campaign-engine.js';
+const url=new URL('../src/fdm/ac07-runtime.js',import.meta.url);let src=await readFile(url,'utf8');for(const spec of ['./ac07-bridge.js','./ac07-assist.js','./free-field-contact.js','../data/world-frame.js'])src=src.replace(JSON.stringify(spec).replaceAll('"',"'"),JSON.stringify(new URL(spec,url).href));
+// Only initial-condition parameters of the actual native runtime are changed
+// in the test fixture. No force, contact rule, terrain, pilot channel or state
+// teleport after initialization. Production preset remains unchanged.
+const fixture=(source,speed,pitch,gamma)=>import('data:text/javascript;base64,'+Buffer.from(source.replace('app?82:92',`app?${speed}:92`).replace('app?5:3',`app?${pitch}:3`).replace('app?-3:0',`app?${gamma}:0`)).toString('base64'));
+const {createRuntime}=await fixture(src,64,8,-.5),flat={x:-38775,z:18550,heading:Math.PI},steep={x:-41000,z:11500,heading:Math.PI},rough={x:-39950,z:12100,heading:Math.PI},water={x:1000,z:500,heading:0},onRunway={x:0,z:300,heading:0},rows=[];
+const noObstacle=()=>-Infinity;const terrainPose=p=>({...p,track:p.heading,groundSpeed:33.3});
+assert.equal(assessFieldPatch(w,{obstacleTop:noObstacle},terrainPose(flat),{corridor:true}).ok,true);
+assert.equal(assessFieldPatch(w,{obstacleTop:noObstacle},terrainPose(steep),{corridor:true}).reason,'FIELD TOO STEEP');
+assert.equal(assessFieldPatch(w,{obstacleTop:noObstacle},terrainPose(rough),{corridor:true}).reason,'FIELD TOO ROUGH');
+assert.equal(assessFieldPatch(w,{obstacleTop:noObstacle},terrainPose(water),{corridor:true}).ok,false);
+assert.equal(assessFieldPatch(w,{obstacleTop:noObstacle},terrainPose(onRunway),{corridor:true}).ok,false);
+assert.equal(assessFieldPatch(w,{},terrainPose(flat),{corridor:true}).ok,false);
+const baseTouch={...terrainPose(flat),aircraft:'prop',fdmModel:'ac07-jsbsim',pitch:0,roll:0,gear:1};assert(assessFieldTouchdown(w,{obstacleTop:noObstacle},baseTouch,1.5).ok);for(const bad of [{aircraft:'jet'},{aircraft:'concorde'},{groundSpeed:49},{roll:NaN},{track:NaN},{gear:0}])assert(!assessFieldTouchdown(w,{obstacleTop:noObstacle},{...baseTouch,...bad},1.5).ok);assert(!assessFieldTouchdown(w,{obstacleTop:noObstacle},baseTouch,3).ok);
+async function run(id,p,{allow=true,height=1.45,obstacleTop=noObstacle,factory=createRuntime,mode='full'}={}){const s=f.spawn({aircraft:'prop',mode,departure:'coast'});Object.assign(s,{...p,y:Math.max(0,f.surfaceHeight(p.x,p.z))+height,approachStart:true,physicsMode:mode,phase:'airborne'});const n=await factory(s,w,dep,{allowFieldLanding:allow});let touch=false,first=null;for(let i=0;i<60*30;i++){
+ const yaw=Math.atan2(Math.sin(p.heading-s.heading),Math.cos(p.heading-s.heading));const pitch=touch?Math.max(-.3,Math.min(.55,.09+5*(.1-s.pitch)-.6*s.fdmPitchRate)):.35;
+ const before=s.vertical;n.step(s,{pitch,roll:0,rudder:touch?Math.max(-.8,Math.min(.8,yaw*4-s.fdmYawRate*.4)):0,throttleSet:touch?0:.15,brake:touch?.5:0,weather:'clear',wind:{x:0,y:0,z:0},surfaceHeight:f.surfaceHeight,obstacleTop},1/60);
+ if(!touch&&s.wow){touch=true;first={x:s.x,z:s.z,speed:s.groundSpeed,sink:before};}if(s.phase==='crashed'||s.phase==='landed'&&s.groundSpeed<.2)break;
+ }const result={id,allow,phase:s.phase,warning:s.warning,first,landingSample:s.landingSample,time:s.time,gs:s.groundSpeed,landings:s.landings,crashes:s.crashes,final:{x:s.x,y:s.y,z:s.z}};rows.push(result);n.dispose();console.log(JSON.stringify(result));return result;}
+const accessible=await run('actual detailed flat field/accessible',flat,{mode:'accessible'});assert.equal(accessible.phase,'landed');assert(accessible.gs<.2);assert.equal(accessible.crashes,0);assert.equal(accessible.landings,1);assert.equal(accessible.landingSample.runway,null);
+const success=await run('actual detailed flat field/full',flat);assert.equal(success.phase,'landed');assert(success.gs<.2);assert.equal(success.crashes,0);assert.equal(success.landingSample.runway,null);assert.equal(success.landingSample.surface,'field');assert.equal(success.landings,1);
+for(const [name,p,opts] of [['campaign default',flat,{allow:false}],['water',water,{}],['steep',steep,{}],['rough',rough,{}],['known obstacle',flat,{obstacleTop:(x,z)=>f.surfaceHeight(x,z)+3}],['excessive sink',flat,{height:5}]]){const r=await run(name,p,opts);assert.equal(r.phase,'crashed',name);assert(!r.landingSample,name);}
+const runway=await run('actual paved runway',onRunway,{allow:false});assert.equal(runway.phase,'landed');assert.equal(runway.landingSample.runway,'airport');assert(runway.gs<.2);const runwayFree=await run('actual paved runway/free enabled',onRunway,{allow:true});assert.deepEqual({...runwayFree,id:runway.id,allow:false},runway);
+// A true off-airport landing cannot produce a campaign completion record.
+const eng=createCampaignEngine(w),campaign=eng.newCampaign();assert(eng.startSortie(campaign,{aircraft:'prop'}));assert.equal(campaign.status,'active');assert(!eng.validateCompletedRecord({...success.landingSample,id:'letters-1',day:1,leg:0,from:'airport',to:null},eng.legs[0]));
+console.log('PASS field landing full stop; campaign, water, cliff, rough, obstacle and excessive sink fail closed; paved landing unchanged.');

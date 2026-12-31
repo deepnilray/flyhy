@@ -41,7 +41,7 @@ export function makeFlightRelease(){
    const f=this.spawn({...opts,departure:app?air.id:opts.departure});f.physicsMode=opts.mode;
    if(app){const sn=Math.sin(air.heading),cs=Math.cos(air.heading);Object.assign(f,{x:air.x-1000*sn,z:air.z+1000*cs,y:release.E(air.x-300*sn,air.z+300*cs)+1.3+700*Math.tan(Math.PI/60),heading:air.heading,phase:'airborne',approachStart:true})}
    jsbModule??=import('../fdm/ac07-runtime.js').catch(e=>{jsbModule=null;throw e});const {createRuntime}=await jsbModule;
-   jsb.set(f,await createRuntime(f,this.campaignWorld()));nativeCreated++;return f;
+   jsb.set(f,await createRuntime(f,this.campaignWorld(),null,{allowFieldLanding:opts.freeFieldLanding===true}));nativeCreated++;return f;
   },
   disposeState(s){const r=jsb.get(s);if(r){r.dispose();jsb.delete(s);nativeDisposed++}},
   runtimeInfo:()=>({nativeCreated,nativeDisposed,nativeLive:nativeCreated-nativeDisposed}),
@@ -52,7 +52,7 @@ export function makeFlightRelease(){
   setCampaignSurface:sample=>{if(typeof sample!=='function')throw TypeError('Campaign surface sampler required');campaignSurface=sample},
   campaignWorld:()=>Object.freeze({terrainHeight:(x,z)=>campaignSurface?campaignSurface(x,z):release.E(x,z),safeBeacon:release.G,beacons:release.s,
    physicalMetres:release.b,sourceUnits:release.a,inAirfield:release.B,onRunway:release.C,
-   surfaceElevation:release.D,nearestAirfield:release.z,aircraftProfiles:release.J,helle:release.x,leknes:release.p}),
+   surfaceElevation:release.D,fieldSurface:release.n,fieldDetail:release.l,fieldHeight:release.E,nearestAirfield:release.z,aircraftProfiles:release.J,helle:release.x,leknes:release.p}),
   maritimeWeather:state=>release.f({time:state.time,x:state.x,z:state.z}),
   environmentCommand(state,environment){const weather=environment?.weather??'clear';
    const maritime=weather==='maritime'?release.f({time:state.time,x:state.x,z:state.z}):null;

@@ -5,7 +5,7 @@ const runtimeURL=new URL('../../src/fdm/ac07-runtime.js',import.meta.url),assist
 const candidate=await readFile(assistURL,'utf8');
 const baseline=candidate.replace(/const pull=stick>0&&s\.iasKnots>55.*?;\n   const wanted=clamp\(base\+\(s\.iasKnots>55\?\.15:\.05\)\*pull,\.02,\.25\);/s,'const wanted=clamp(base+(s.iasKnots>55?.15:.05)*stick,.02,.25);');
 assert.notEqual(baseline,candidate);
-const source=(await readFile(runtimeURL,'utf8')).replace("'./ac07-bridge.js'",JSON.stringify(new URL('./ac07-bridge.js',runtimeURL).href)).replace("'../data/world-frame.js'",JSON.stringify(new URL('../data/world-frame.js',runtimeURL).href));
+const source=(await readFile(runtimeURL,'utf8')).replace("'./ac07-bridge.js'",JSON.stringify(new URL('./ac07-bridge.js',runtimeURL).href)).replace("'./free-field-contact.js'",JSON.stringify(new URL('./free-field-contact.js',runtimeURL).href)).replace("'../data/world-frame.js'",JSON.stringify(new URL('../data/world-frame.js',runtimeURL).href));
 const url='data:text/javascript;base64,'+Buffer.from(baseline).toString('base64');
 const baselineFactory=(await import('data:text/javascript;base64,'+Buffer.from(source.replace("'./ac07-assist.js'",JSON.stringify(url))).toString('base64'))).createRuntime;
 const all=[],D=180/Math.PI,wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
