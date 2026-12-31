@@ -1,0 +1,484 @@
+{
+  "base": "8370a4c666eef9fdc65c402aea0d8a068940e5d3",
+  "sourcePatchSha256": "3e977ceedb783a9613fec7f3b350d59cd09afa50721ce925da441e7e26ee25f1",
+  "test": "one mission, civilian prop; clear weather, memory-only, no production locks or storage events",
+  "nativeRoute": {
+    "passed": true,
+    "receipt": "letters-1",
+    "time": 1413.15,
+    "manualOverride": true
+  },
+  "browserGate": "pending",
+  "distFiles": [
+    {
+      "path": "assets/BufferGeometryUtils-CfNAqoAS.js",
+      "sha256": "887f17e3324caebae802a248ced0dac5b4397e808334c6c61eeeed64956aed59",
+      "size": 4865
+    },
+    {
+      "path": "assets/README.md",
+      "sha256": "b2e0c349b45bd3a40fd7c7450e6ba406565ebe5fe11566d08c5a293b0b3befbd",
+      "size": 614
+    },
+    {
+      "path": "assets/ac07-runtime-DmxIYFRG.js",
+      "sha256": "765a4b3cd37322db4f63e7348fa511441426e877188921380dabe3bfd45ba917",
+      "size": 14905
+    },
+    {
+      "path": "assets/aircraft/CITATION_COCKPIT_NOTICE.txt",
+      "sha256": "1e19fe2657b9df4bbcb07965e155c7abc5c582df139e2cb1c6a129ffc4f90497",
+      "size": 1707
+    },
+    {
+      "path": "assets/aircraft/CONCORDE_COCKPIT_NOTICE.txt",
+      "sha256": "a1c943beb98c68e1e705f69e1507d615d8edea3a1c996468e57a6d9dd77eef66",
+      "size": 918
+    },
+    {
+      "path": "assets/aircraft/CONCORDE_SOURCE_AND_LICENSE.txt",
+      "sha256": "787bb976c465f4264024b581964cbeade8aa2a5846967d8b84dd98d5c7d6b86f",
+      "size": 3182
+    },
+    {
+      "path": "assets/aircraft/CitationX-cockpit-source-code.zip",
+      "sha256": "c47cf1ace8f4e4049a6157de59078e0a0387472f31a98ae71c32b7328d2567ce",
+      "size": 629477
+    },
+    {
+      "path": "assets/aircraft/CitationX-cockpit-source-textures-a.zip",
+      "sha256": "8b1d2920d9306b340ee0f0ef26cee1f5f8bb33c90dea569c06d062414c6010f1",
+      "size": 10278019
+    },
+    {
+      "path": "assets/aircraft/CitationX-cockpit-source-textures-b.zip",
+      "sha256": "e16d97722ae5bc47149f6606d0a80d371a45c7fc543f47c735ca1ee139328b3a",
+      "size": 8177120
+    },
+    {
+      "path": "assets/aircraft/CitationX-source.zip",
+      "sha256": "43e06c6faaadc7b34bc10a1308c6c103832ddd002848541f49a4be1360f5769e",
+      "size": 6047727
+    },
+    {
+      "path": "assets/aircraft/Concorde-cockpit-source.zip",
+      "sha256": "0ad50bf208fbe1448eaf6d82b7e6f8a01d9c245cee8348bd8ee07a6bbfc22f38",
+      "size": 3130577
+    },
+    {
+      "path": "assets/aircraft/Concorde-source.zip",
+      "sha256": "a4954ab163edc030ed69dce864bf136afba16087d22075eb78e60fe0b8fa71a6",
+      "size": 3118531
+    },
+    {
+      "path": "assets/aircraft/SOURCE_AND_LICENSE.txt",
+      "sha256": "636964230153029b5a489404513ae10aade1847db6fbeefb3167685f9b910337",
+      "size": 986
+    },
+    {
+      "path": "assets/aircraft/citationx-cockpit.glb",
+      "sha256": "a603d93d730d509fae34967cf437cacdc693e5357d5df0a502a6a57f0236bfbd",
+      "size": 2785312
+    },
+    {
+      "path": "assets/aircraft/citationx-paf-webp.glb",
+      "sha256": "e7f8ad6fa55c906c15533783f13d0d4abaf0f03a1f25bc5741d22cb95d933c7b",
+      "size": 946752
+    },
+    {
+      "path": "assets/aircraft/citationx-paf.glb",
+      "sha256": "f68802edc77b28363288f10a632b2eef938f330d21625492e6f5ce227635efdc",
+      "size": 1387148
+    },
+    {
+      "path": "assets/aircraft/concorde-cockpit-webp.glb",
+      "sha256": "8078721a93b511b8ed6ad838cab80acbbb195e01f587914fb5235f992239581d",
+      "size": 820676
+    },
+    {
+      "path": "assets/aircraft/concorde-cockpit.glb",
+      "sha256": "123497f3903e70de7f747b9851dd4fbbc2d6e5997c84ede54be85c31f2919ad2",
+      "size": 1115372
+    },
+    {
+      "path": "assets/aircraft/concorde-webp.glb",
+      "sha256": "09b5a56992cfbe86a073ee2212e93daf77c07a093269c6583c79378363d1c5a4",
+      "size": 1340636
+    },
+    {
+      "path": "assets/aircraft/concorde.glb",
+      "sha256": "066ce891a658b00acd70b668fe51872804274e9976c6cb05c9f99a64525d8fbe",
+      "size": 1401992
+    },
+    {
+      "path": "assets/coast-global-guarded-fHL--3ha.gz",
+      "sha256": "51c14429709325bbdf6d78d49ef024fcd67f2317965652082ec92c8c47384d9b",
+      "size": 79495
+    },
+    {
+      "path": "assets/coast-local-5m-gjpn93UH.gz",
+      "sha256": "0b0c85f3d41a1fdfe1e3fd58dc78111d0c1d3a3b19c6e66fe2d89116e0b15b61",
+      "size": 65061
+    },
+    {
+      "path": "assets/flyhy-assets-DEE9mw-U.js",
+      "sha256": "9b6fd3be8aff704fcb5f7846c474980585d61921461f9794316da5315aba7601",
+      "size": 66553
+    },
+    {
+      "path": "assets/fonts/Tektur-OFL.txt",
+      "sha256": "ff4bb37f716836feb5038e1bf5c47e5a1946717fcfabb175086ed49f85ea47fd",
+      "size": 4385
+    },
+    {
+      "path": "assets/fonts/Tektur-variable.woff",
+      "sha256": "07af4f8bad94c12c4483e72fbe16d774e76f5686898d18558902a3b2dad57c16",
+      "size": 78252
+    },
+    {
+      "path": "assets/index-BE0gttfD.js",
+      "sha256": "9c28882a0890a59c616696108451cc4ced930f51ba7f9523a2ae29c681475a51",
+      "size": 1233645
+    },
+    {
+      "path": "assets/index-NBEswWqW.css",
+      "sha256": "2a196e0f14d65ae59ea9d408268cd3d96e89473493a93d844314bca4e0a73c7c",
+      "size": 35744
+    },
+    {
+      "path": "assets/instruments-prh1S9gs.js",
+      "sha256": "47caa33d3f39b2646b9e15efba735939a3541bafc8967d7b2c81be531078946c",
+      "size": 1172
+    },
+    {
+      "path": "assets/leknes-sentinel2-10m-BUjl3FvE.jpg",
+      "sha256": "e5d3e0c0e6c6f003c689eb573f9b282bb194cec29b710ddde26f41187fac3a58",
+      "size": 1182734
+    },
+    {
+      "path": "assets/moor-photo-CDcwjBpG.webp",
+      "sha256": "a7d89e599c7f59bdb35f6c0588aa810492595d299db7107e954aff2828ce5e72",
+      "size": 120882
+    },
+    {
+      "path": "assets/reine-coast-distance-10m-QAxiEXg9.gz",
+      "sha256": "a43d67ca3e56847d3e66a0d5a7d8177eae84150565496511d9298d5226bed19b",
+      "size": 90986
+    },
+    {
+      "path": "assets/reine-sentinel2-relief-CezGwCpy.webp",
+      "sha256": "051c0bfc9075c6236ed0fdc62d73e5566200179ee1f5e059c4755e6a1c08b6d0",
+      "size": 592462
+    },
+    {
+      "path": "assets/render-terrain-binding-B3okD4h2.js",
+      "sha256": "5ed4a95cc93fbabbe048ccc7967140503a1b7bd1db81ea70236352f2afcc24ce",
+      "size": 4088752
+    },
+    {
+      "path": "assets/rock-relief-C-vxZVyE.png",
+      "sha256": "bd5cdeca415a3219b816a73e7f510092a5bea77ca08d4851d0f33cd24ef907e6",
+      "size": 190704
+    },
+    {
+      "path": "assets/scenery/CABIN_PLACEMENT_QA.json",
+      "sha256": "2c9db935252189084d6530ad71b46771f96610c1107daeab31ac703bf26ecaa9",
+      "size": 1854
+    },
+    {
+      "path": "assets/scenery/CONVERSION_MANIFEST.json",
+      "sha256": "385e9e687e5c9373cbaef9a74546d4314f712e9be516c05a32793dca9b8a33d1",
+      "size": 5585
+    },
+    {
+      "path": "assets/scenery/RENDER_MANIFEST.json",
+      "sha256": "640821d106920ffdb505518fd4091cf55f5ccce93ac7c9bd2d364b5a4c827005",
+      "size": 2235
+    },
+    {
+      "path": "assets/scenery/SOURCE_MANIFEST.json",
+      "sha256": "898331d7ef4be46fc98905e9db14190a409a46570aa17129262518d179b8f9d5",
+      "size": 30777
+    },
+    {
+      "path": "assets/scenery/red-cottage-webp.glb",
+      "sha256": "e363542fbc70e7480d6a65d9b2c67220a357d6711fbe203119a196aa4840dc41",
+      "size": 111584
+    },
+    {
+      "path": "assets/scenery/red-cottage.glb",
+      "sha256": "6c287d154d17e382411d0692367d5bc2e571259a879c633566c91b0b25ab5043",
+      "size": 155268
+    },
+    {
+      "path": "assets/scenery/silver-birch-webp.glb",
+      "sha256": "ded1ea8434899b6cf572163d62adcbff8ab66f6ea8ca5b38ceb2d7f1d9cf3869",
+      "size": 709556
+    },
+    {
+      "path": "assets/scenery/silver-birch.glb",
+      "sha256": "459392fa960626101a3e3700451edcccc19cd7f7952126fe18c656b099b8d149",
+      "size": 845792
+    },
+    {
+      "path": "assets/scenery/wooden-jetty-webp.glb",
+      "sha256": "ef4623944950c883697fbd41efdf401cf209c2d156a0ccd22e0b90af81949774",
+      "size": 103768
+    },
+    {
+      "path": "assets/scenery/wooden-jetty.glb",
+      "sha256": "1095b7677bd3937bb7907b7e0c68544e8c187a8689aa8bc4de9d95e98eb1957d",
+      "size": 138872
+    },
+    {
+      "path": "assets/scenery/young-spruce-webp.glb",
+      "sha256": "00839008e44235a309c365357f9a5a2925d43d21ae40d5453d7f0caae6ba35de",
+      "size": 127896
+    },
+    {
+      "path": "assets/scenery/young-spruce.glb",
+      "sha256": "5faf343293fe7f76fdf7a80a3b678e6d891b228b2f3d1a0ac09eb911a4fe8ea3",
+      "size": 146748
+    },
+    {
+      "path": "assets/terrain-photo-materials-BrCzXt7O.js",
+      "sha256": "675b970391c325c8a816e812d5184653c0d907bf832820c12d11c3e0968a3b8a",
+      "size": 786
+    },
+    {
+      "path": "assets/terrain-stream-lI94zgy4.js",
+      "sha256": "cb1a7337860d0f7b3d6da2065cd3e1bad485709b83b5a020349ef72c08af77d0",
+      "size": 3489355
+    },
+    {
+      "path": "assets/three.module.min-jUVdebAi.js",
+      "sha256": "ec4bb1fbc9eb65cd582edde1e1ec877286a9d51e203482f5291a42c7323d7a75",
+      "size": 596969
+    },
+    {
+      "path": "assets/turf-photo-uoFGJu9Q.webp",
+      "sha256": "4dd4a918f11600837d57d499bf6d7838de94982618bae95d746aee538d3dbd29",
+      "size": 78886
+    },
+    {
+      "path": "assets/visual-CPpcd5KS.js",
+      "sha256": "4ae588de4ac011fa14f7586974f4bf8db01b1ecbcdc64378726a62f754046b29",
+      "size": 4739653
+    },
+    {
+      "path": "assets/world-frame-DKuUpC38.js",
+      "sha256": "00bf5ea99fadac0d17db4ed732f8703b6401b15108dab2c9797ff338bdc17cbc",
+      "size": 387
+    },
+    {
+      "path": "cinematics/REUNION.md",
+      "sha256": "c7dff19dde7c6f18c851628b784e8d56560ae777c0eba6d5f8f60b06725a66e9",
+      "size": 541
+    },
+    {
+      "path": "cinematics/day1-aa44d865.mp4",
+      "sha256": "aa44d865fbc80f5324259abd6de3216db196c8cdbdef42abd0d73fd41c980ce6",
+      "size": 5183801
+    },
+    {
+      "path": "cinematics/reunion-holistic-2dd1f477.mp4",
+      "sha256": "2dd1f477d0ecb0e60b3509245406f44a40a0b47ad7d14393e38293c4345dee97",
+      "size": 1842526
+    },
+    {
+      "path": "cinematics/reunion-holistic-2dd1f477.vtt",
+      "sha256": "2d1d8b2af3efda531e78324a84f11072e40f3bf94c21c1101f713d9ef20adf25",
+      "size": 256
+    },
+    {
+      "path": "cinematics/reunion-licenses/LICENSE-CC0.txt",
+      "sha256": "4cd458affd9c30d068b7dfc10502d952b811500732560e32be608d99ce06e351",
+      "size": 296
+    },
+    {
+      "path": "cinematics/reunion-licenses/LICENSE-CONVERSION.md",
+      "sha256": "e4a26033e3551fb2722888949fbb41e77aee628e8e8f04dcffeee301aa7e5634",
+      "size": 1079
+    },
+    {
+      "path": "cinematics/reunion-licenses/LICENSE-ROCKETBOX.md",
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+      "size": 1066
+    },
+    {
+      "path": "cinematics/reunion-licenses/MESHOPT_LICENSE.txt",
+      "sha256": "e4a26033e3551fb2722888949fbb41e77aee628e8e8f04dcffeee301aa7e5634",
+      "size": 1079
+    },
+    {
+      "path": "cinematics/reunion-licenses/REUNION-HOLISTIC-PROVENANCE.json",
+      "sha256": "846a1c828e56c835d817558e5ef3ee8ce3d6315967915fdf7426aeb59545ac56",
+      "size": 9470
+    },
+    {
+      "path": "cinematics/reunion-licenses/THREE-LICENSE",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "size": 1081
+    },
+    {
+      "path": "data/FULL_TERRAIN_PROVENANCE.md",
+      "sha256": "8a209923fa027ff516225f959c91e3a7e36216949d7e840c32c35117958d4785",
+      "size": 7717
+    },
+    {
+      "path": "data/full-terrain-errors.json",
+      "sha256": "886585a9678802a78f8e4ef38db1072d4bd3bdce0637071dba917cc309ca7503",
+      "size": 33737
+    },
+    {
+      "path": "data/full-terrain-manifest.json",
+      "sha256": "9dffee1f9461e108d590f8429430cde78b5c2978a00b24787818ac263dbd6a6b",
+      "size": 47345
+    },
+    {
+      "path": "data/ridge-residual-manifest.json",
+      "sha256": "2807157f27697c80fa19e3a3fc19c4472f915cdcfc6f048c4071242434579e0a",
+      "size": 1186
+    },
+    {
+      "path": "data/ridge-residual.gz",
+      "sha256": "b3cc046fb65d8324743a6773795f8961d5bd584a96ac0877b4554ca210b832f5",
+      "size": 164272
+    },
+    {
+      "path": "fdm/Corresponding-Source.zip",
+      "sha256": "0bee05d2e898d2db6d7b82d1fecc3d656878c04cf2c4c09d537454b254fd5c78",
+      "size": 1298101
+    },
+    {
+      "path": "fdm/NOTICE.txt",
+      "sha256": "a9875d9e8471fadaf785680475ce1983d7d179f835badba2496fd9ef7650b71d",
+      "size": 680
+    },
+    {
+      "path": "fdm/licenses/JSBSim-LGPL2.1.txt",
+      "sha256": "1e7e6bae5a5bde32f1ae5a7c37a082d1ab03cf89354f7f936ac40be9e39a6531",
+      "size": 27032
+    },
+    {
+      "path": "fdm/licenses/PROJ4-MIT.txt",
+      "sha256": "d514fd8b286fc00a5c97a29f8a99b73f1a4053bbdd00c400aee5f24a1b6b301e",
+      "size": 1454
+    },
+    {
+      "path": "fdm/licenses/SDK-MIT.txt",
+      "sha256": "15e2d343fc930439fb82351d7c30f3d151b4c42ca3132c13ff1a60da527a1259",
+      "size": 1071
+    },
+    {
+      "path": "fdm/original-ac07/aircraft/ac07/ac07.xml",
+      "sha256": "7fb0c17fb1d8988a0fe4a567120be2eb849cbc376f6c04c5b1c1ba840b27d00a",
+      "size": 18672
+    },
+    {
+      "path": "fdm/original-ac07/engine/ac07_engine.xml",
+      "sha256": "a05db16bbeffb9a1a358805c072d4d9809f26a4736e3ff797434325e557162cb",
+      "size": 427
+    },
+    {
+      "path": "fdm/original-ac07/engine/ac07_prop.xml",
+      "sha256": "ffbfb1a40860d4211eb97c47ea7a9d51384352ced28f9a5237ee4136e3a17c59",
+      "size": 519
+    },
+    {
+      "path": "fdm/original-ac07/licenses/FlightCraft-LICENSE.txt",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "size": 10174
+    },
+    {
+      "path": "fdm/original-ac07/licenses/FlightCraft-NOTICE.txt",
+      "sha256": "36bb4d8373a39e41b311f74fc017adfc1e114b74b1bfc5359285945bc91c236f",
+      "size": 307
+    },
+    {
+      "path": "fdm/original-ac07/licenses/Gokyuzu-LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "path": "fdm/original-ac07/licenses/Gokyuzu-NOTICE.txt",
+      "sha256": "4e8e10e50ddc32265cd99f5fe8eb4ed2309dff5c26400b9c89fd46b25ea0901b",
+      "size": 13161
+    },
+    {
+      "path": "fdm/original-ac07/licenses/PROVENANCE.txt",
+      "sha256": "1b37850b82654e46e54cb27241e9095285b2d4846f5fdd54e3412326faebbeb6",
+      "size": 676
+    },
+    {
+      "path": "fdm/proj4.js",
+      "sha256": "dcc94716307e15fb250a93c76fb353c2beb0e3cc39ed53cf3777993fee2734f8",
+      "size": 136263
+    },
+    {
+      "path": "fdm/sdk/index.d.ts",
+      "sha256": "c3e659bda4f4699f46de85fe0a4413650f709fea99e366237c4ac149224224a3",
+      "size": 35486
+    },
+    {
+      "path": "fdm/sdk/index.js",
+      "sha256": "d54a8be7dcdaec9f4f70aed2580797d67e6e18aff60b1bf5bbfd2df915ac5bc7",
+      "size": 27044
+    },
+    {
+      "path": "fdm/sdk/index.js.map",
+      "sha256": "6bf91e2e43a2e718470fae93980a980fc0261df1057d761ecb0ae5a74227f74d",
+      "size": 63377
+    },
+    {
+      "path": "fdm/sdk/wasm/jsbsim_wasm.mjs",
+      "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a",
+      "size": 122471
+    },
+    {
+      "path": "fdm/sdk/wasm/jsbsim_wasm.wasm",
+      "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92",
+      "size": 1588236
+    },
+    {
+      "path": "fdm/sdk/wasm.d.ts",
+      "sha256": "b7bbbab6f5e6b0b297dfeff117351e53d4d8598fecde7e805ea9aee7b2923353",
+      "size": 487
+    },
+    {
+      "path": "fdm/sdk/wasm.js",
+      "sha256": "758d98989301d86ec3aa589fa851d6416b305eca58bb1e6b9579780ea339e09b",
+      "size": 368
+    },
+    {
+      "path": "fdm/sdk/wasm.js.map",
+      "sha256": "d75a89efd5b3cf07ebfbe70d321f55c01bd8cdde1be50a15d1dcfad21a7ca763",
+      "size": 751
+    },
+    {
+      "path": "index.html",
+      "sha256": "f884742b87324f5ca6b5134d8026a609357c741c6c61f84c789ca8444440885b",
+      "size": 10565
+    },
+    {
+      "path": "loading-cinema-bridge.js",
+      "sha256": "63a9db303e2c339bca39c01b3f7dbbae36eb39078bed096b6f8001b40991c4cc",
+      "size": 2438
+    },
+    {
+      "path": "loading-relief-v38.webp",
+      "sha256": "5121c46b3ea74a7d996fdb301cc8fbabd4b86f022a099370033a2f99b16a17bb",
+      "size": 98750
+    },
+    {
+      "path": "loading-v38.css",
+      "sha256": "240489ad80fabba1f54a2f31c93c768506225ab46999edca337bc62d3882dd60",
+      "size": 6832
+    },
+    {
+      "path": "lofoten10m.fdtpack",
+      "sha256": "fd249ba4eceb7ee0d9f5e9e1f73a819bc1c79b8bcc9b13db01aaa214a1148ce0",
+      "size": 7543543
+    }
+  ]
+}
