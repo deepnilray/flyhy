@@ -37,6 +37,10 @@ export function cockpitComposition({profile='prop',sourced=false,eye,aspect=1.8,
    if(weight>.001)near=.24;
   }
  }
+ // Look down from the same eye. Keep the instrument wells in frame.
+ if(selected==='panel'&&profile==='prop'){
+  elevation=-33;fov=portrait?88:60;
+ }
  if(selected==='clear'){
   // Accessibility sightline: same eye and body attitude, no interior mesh.
   // Slightly tighter framing gives runway/terrain useful apparent size.

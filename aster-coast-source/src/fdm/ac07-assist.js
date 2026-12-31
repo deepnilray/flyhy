@@ -16,7 +16,7 @@ export function createAc07Assist(world){
    // Lateral velocity feedback reduces crosswind overshoot without holding
    // the aircraft to a position or preventing deliberate rudder input.
    const crossRate=num(s.vx)*Math.cos(h)+num(s.vz)*Math.sin(h);
-   const steering=clamp(4*(err*2-cross*.055-crossRate*.05-num(s.fdmYawRate)*.25),-.95,.95);
+   const steering=clamp(4*(err*2-cross*.055-crossRate*.11-num(s.fdmYawRate)*.25),-.95,.95);
    const target=clamp(.6*err-.003*cross,-.15,.15);
    const rollCmd=Math.abs(bank)>.06?bank:-clamp(1.4*(target-num(s.fdmRoll))-num(s.fdmRollRate)*.35,-.45,.45);
    // Hold the tailwheel attitude on the ground, but only a deliberate pull
@@ -35,8 +35,14 @@ export function createAc07Assist(world){
   if(departure&&(s.time-departedAt>=40||s.y-departedY>=115||stick<-.10))departure=false;
   const gamma=num(s.gamma),ias=Math.max(1,s.ias),stall=31.0/Math.sqrt(Math.max(.6,Math.cos(s.roll)));
   const margin=ias/stall,energy=clamp((margin-1.03)/.3,0,1);
-  const bankDemand=-(margin<1.15?15:30)*D*roll;
-  const rollCmd=-clamp((bankDemand-num(s.fdmRoll))*2.3-num(s.fdmRollRate)*.38,-1,1);
+  // Accessible only. Blend the low-energy bank envelope instead of dropping
+  // 15 degrees of command at a single speed. Schedule feedback about 92 kt.
+  const reserve=clamp((margin-1.05)/.15,0,1);
+  const bankDemand=-(15+15*reserve*reserve*(3-2*reserve))*D*roll;
+  const speedScale=clamp((92*.514444)/ias,.68,1.26);
+  const rateDemand=clamp(2.75*(bankDemand-num(s.fdmRoll)),-.6,.6);
+  const feedback=.33*speedScale*speedScale*(rateDemand-num(s.fdmRollRate));
+  const rollCmd=-clamp(.42*speedScale*rateDemand+feedback,-1,1);
   const neutral=departure?4*D*energy:0;
   let desiredGamma=stick>=0?neutral*(1-stick)+8*D*stick*energy:neutral*(1+stick)+8*D*stick;
   if(margin<1.03)desiredGamma=Math.min(desiredGamma,-3*D*clamp((1.03-margin)/.12,0,1));
@@ -50,13 +56,26 @@ export function createAc07Assist(world){
   if(trimOffset===null)trimOffset=!s.approachStart&&Math.abs(gamma)<.01?-nominal:0;
   const feedForward=nominal+trimOffset;
   const pitchCmd=clamp(feedForward+3.0*(pitchDemand-num(s.pitch))-.65*num(s.fdmPitchRate)+bias,-1,1);
-  // Accessible departure-only yaw damping with a small measured power-
-  // dependent prop compensation. No heading or ground-track target.
-  // Taper the assistance gradually; native trimmed airborne spawns keep
-  // their original exact control law, and deliberate rudder remains direct.
+  // Coordinate turns in Accessible. Only the prop-power bias tapers out
+  // after departure. Manual rudder takes precedence over the assist.
   const yaw=clamp(num(c.rudder),-1,1),fade=fromGround?clamp(1-Math.max(0,s.time-departedAt-35)/15,0,1)*clamp(1-Math.max(0,s.y-departedY-95)/40,0,1):0;
   const desiredYaw=9.80665*Math.tan(clamp(num(s.fdmRoll),-.6,.6))/Math.max(25,ias);
-  const coordinated=Math.abs(yaw)>.05?yaw:clamp(yaw+fade*(.04*num(s.throttle)+.9*(desiredYaw-num(s.fdmYawRate))-.75*num(s.beta)),-.35,.35);
+  const coordination=.95*(desiredYaw-num(s.fdmYawRate))+1.45*num(s.beta)-.12*rollCmd;
+  const coordinated=Math.abs(yaw)>.05?yaw:clamp(yaw+fade*.04*num(s.throttle)+coordination,-.35,.35);
   return {...c,roll:rollCmd,pitch:pitchCmd,rudder:coordinated};
  };
+}
+
+// Full-mode control gearing. No attitude target or automatic rudder. Smooth,
+// odd and monotone. Retain full stops, neutral trim and taxi steering. Ease
+// in above rotation so touchdown and lift-off do not cause a command step.
+export function ac07Manual(s,c){
+ const t=clamp((num(s.near)-3)/12,0,1);
+ const weight=s.phase==='airborne'&&!s.wow?t*t*(3-2*t):0;
+ if(!weight)return c;
+ const pitch=clamp(num(c.pitch),-1,1),rudder=clamp(num(c.rudder),-1,1);
+ const reserve=clamp((num(s.iasKnots)-65)/20,0,1);
+ const authority=pitch>0?reserve*reserve*(3-2*reserve):1;
+ return {...c,pitch:pitch*(1+.48*authority*weight*(1-Math.abs(pitch))),
+  rudder:rudder*(1-.44*weight*(1-Math.abs(rudder)))};
 }

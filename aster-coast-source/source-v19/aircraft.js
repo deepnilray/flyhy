@@ -1,3 +1,4 @@
+import {makeAttitudeDial} from './attitude-dial.js';
 import {analogNeedle} from '../src/core/instruments.js';
 import*as T from'./vendor/three.module.min.js';import{pbrMaps}from'./textures.js';import{clamp}from'./world.js';import{makeHeadGeometry}from'./head_geometry.js';
 const v=a=>new T.Vector3(...a);
@@ -293,14 +294,33 @@ for(const boot of rotor.userData.suspension||[]){let target=wheeled?.85:1;boot.s
 if(rotor.userData.propeller){rotor.userData.propeller.visible=f.rpm<550;rotor.visible=f.rpm>=550}}
 
 import {propRain} from './jet-optics.js';
-export function makeCockpit(){let group=new T.Group(),{mesh,tube,sphere}=builder(group),dark=std(0x253038,.83,.10,pbrMaps('metal',.08)),trim=std(0x697780,.45,.55),cream=new T.MeshBasicMaterial({color:0xf0dec2}),red=varnish(0xf1ede1,.68,.14),black=new T.MeshBasicMaterial({color:0x111a20});sphere([0,.56,-2.47],[.43,.22,1.39],red);// Rounded instrument console and anti-glare brow, no false flat black rectangle.
+export function makeCockpit(){let group=new T.Group(),{mesh,tube,sphere}=builder(group),dark=std(0x485052,.76,.13,pbrMaps('metal',.08)),trim=std(0x697780,.45,.55),cream=new T.MeshBasicMaterial({color:0xf0dec2}),red=varnish(0xf1ede1,.68,.14),black=new T.MeshBasicMaterial({color:0x111a20});sphere([0,.56,-2.47],[.43,.22,1.39],red);// Rounded instrument console and anti-glare brow, no false flat black rectangle.
  const shape=new T.Shape();shape.moveTo(-.45,-.25);shape.quadraticCurveTo(-.50,-.25,-.50,-.19);shape.lineTo(-.50,.17);shape.quadraticCurveTo(-.50,.245,-.42,.25);shape.lineTo(.42,.25);shape.quadraticCurveTo(.50,.245,.50,.17);shape.lineTo(.50,-.19);shape.quadraticCurveTo(.50,-.25,.45,-.25);shape.closePath();
  mesh(new T.ExtrudeGeometry(shape,{depth:.10,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:2,curveSegments:8}),dark,[0,.73,-1.035]);
  sphere([0,.985,-1.10],[.51,.048,.16],dark);
  const bez=std(0x0c1319,.8);mesh(new T.BoxGeometry(.75,.162,.013),bez,[0,.59,-.913]);
  for(let s of[-1,1])for(let y of[.53,.93]){const screw=mesh(new T.CylinderGeometry(.014,.014,.007,12),trim,[s*.46,y,-.898]);screw.rotation.x=Math.PI/2;mesh(new T.BoxGeometry(.016,.0025,.002),bez,[s*.46,y,-.892]);}
- // Sidewall structure, vents and throttle/radio knobs stay within cockpit.
- for(let s of[-1,1]){mesh(new T.BoxGeometry(.09,.30,.96),dark,[s*.49,.49,-.48]);mesh(new T.BoxGeometry(.083,.09,.43),trim,[s*.435,.47,-.36]);for(let j=0;j<3;j++){let knob=mesh(new T.CylinderGeometry(.020,.020,.022,12),black,[s*.415,.65+j*.048,-.901]);knob.rotation.x=Math.PI/2;}}for(let s of[-1,1]){tube([s*.43,.81,-1.10],[s*.41,1.38,-.49],.014,trim);tube([s*.45,.81,-1.1],[s*.55,.54,.23],.02,dark)}let arch=new T.CatmullRomCurve3([new T.Vector3(-.41,1.38,-.49),new T.Vector3(-.21,1.50,-.50),new T.Vector3(0,1.54,-.50),new T.Vector3(.21,1.50,-.50),new T.Vector3(.41,1.38,-.49)]);mesh(new T.TubeGeometry(arch,32,.013,6,false),trim);
+ // Close the footwell under the panel. The previous floating controls
+ // left a sightline straight through the nose to the water below.
+ mesh(new T.BoxGeometry(.945,.55,.044),bez,[0,.222,-.953]);
+ mesh(new T.BoxGeometry(.96,.035,1.27),dark,[0,.015,-.36]);
+ mesh(new T.BoxGeometry(.14,.19,.34),dark,[0,.393,-.773]);
+ mesh(new T.BoxGeometry(.126,.144,.013),bez,[0,.395,-.595]);
+ for(let s of [-1,1]){
+  mesh(new T.BoxGeometry(.046,.48,1.28),bez,[s*.473,.256,-.326]);
+  mesh(new T.BoxGeometry(.206,.216,.012),dark,[s*.25,.369,-.921]);
+  for(let j=0;j<6;j++)mesh(new T.BoxGeometry(.16,.009,.008),bez,[s*.25,.397+j*.012,-.910]);
+  for(let x of [.172,.327])mesh(new T.CircleGeometry(.006,10),trim,[s*x,.47,-.905]);
+ }
+ // Folded glareshield lip, side rails and rotating control grips.
+ for(let s of[-1,1]){
+  mesh(new T.BoxGeometry(.09,.30,.96),dark,[s*.49,.49,-.48]);
+  mesh(new T.BoxGeometry(.083,.09,.43),trim,[s*.435,.47,-.36]);
+  tube([s*.415,.702,-.916],[s*.415,.92,-.916],.003,trim);
+ }
+ mesh(new T.BoxGeometry(.89,.009,.025),trim,[0,.981,-.945]);
+ mesh(new T.BoxGeometry(.904,.016,.019),bez,[0,.692,-.916]);
+ for(let s of[-1,1]){tube([s*.43,.81,-1.10],[s*.41,1.38,-.49],.014,trim);tube([s*.45,.81,-1.1],[s*.55,.54,.23],.02,dark)}let arch=new T.CatmullRomCurve3([new T.Vector3(-.41,1.38,-.49),new T.Vector3(-.21,1.50,-.50),new T.Vector3(0,1.54,-.50),new T.Vector3(.21,1.50,-.50),new T.Vector3(.41,1.38,-.49)]);mesh(new T.TubeGeometry(arch,32,.013,6,false),trim);
  // Original transparent windscreen with physical sky reflection, no refraction pass.
  const windshield=new T.BufferGeometry(),wp=[],wi=[];for(let j=0;j<=12;j++){let u=j/12;for(let i=0;i<=16;i++){let t=i/16,x=(t-.5)*(.86-.04*u),y=.81+u*(.60+.13*Math.sin(t*Math.PI)),z=-1.1+.61*u;wp.push(x,y,z);}}for(let j=0;j<12;j++)for(let i=0;i<16;i++){let a=j*17+i,b=a+17;wi.push(a,a+1,b,a+1,b+1,b);}windshield.setAttribute('position',new T.Float32BufferAttribute(wp,3));windshield.setIndex(wi);let wu=[];for(let j=0;j<=12;j++)for(let i=0;i<=16;i++)wu.push(i/16,j/12);windshield.setAttribute('uv',new T.Float32BufferAttribute(wu,2));windshield.computeVertexNormals();const wind=mesh(windshield,new T.MeshPhysicalMaterial({color:0xa6c0cc,roughness:.07,metalness:0,clearcoat:.05,clearcoatRoughness:.16,transparent:true,opacity:.065,depthWrite:false,side:T.DoubleSide,envMapIntensity:.7,...componentMaps('glass',.025)}));wind.renderOrder=5;const updateRain=propRain(wind);
  
@@ -325,11 +345,20 @@ merge(control);
 group.add(control);
 // Recessed instrument wells. The airspeed needle remains on IAS even
 // during a takeoff roll when the digital speed window reports ground speed.
-const needles=[];
+const needles=[],attitude=makeAttitudeDial();
 function gauge(x,name,marks){
- const r=.104,y=.814,z=-.903;
- mesh(new T.TorusGeometry(r,.012,8,48),bez,[x,y,z-.009]);
+ const r=.094,y=.814,z=-.903;
+ mesh(new T.BoxGeometry(.209,.211,.012),bez,[x,y,z-.018]);
+ for(const i of [-1,1])for(const j of [-1,1]){
+  mesh(new T.CircleGeometry(.006,10),trim,[x+.092*i,y+.091*j,z-.008]);
+  mesh(new T.BoxGeometry(.009,.0018,.002),black,[x+.092*i,y+.091*j,z-.006]).rotation.z=i*j*.7;
+ }
+ mesh(new T.TorusGeometry(r,.009,8,48),bez,[x,y,z-.009]);
  mesh(new T.TorusGeometry(r-.003,.003,6,48),trim,[x,y,z]);
+ if(name==='ATT'){
+  mesh(new T.CircleGeometry(.090,48),new T.MeshBasicMaterial({map:attitude.map,toneMapped:false}),[x,y,z+.001]);
+  return;
+ }
  const c=document.createElement('canvas');c.width=c.height=256;
  const d=c.getContext('2d');d.scale(2,2);d.translate(64,64);
  const grad=d.createLinearGradient(0,-62,0,62);grad.addColorStop(0,'#1e313c');grad.addColorStop(1,'#060e14');
@@ -343,22 +372,25 @@ function gauge(x,name,marks){
  }
  d.fillStyle='#91e3ed';d.font='bold 12px monospace';d.fillText(name,0,42);
  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;
- mesh(new T.CircleGeometry(.099,48),new T.MeshBasicMaterial({map}),[x,y,z+.001]);
+ mesh(new T.CircleGeometry(.090,48),new T.MeshBasicMaterial({map,toneMapped:false}),[x,y,z+.001]);
  const needle=new T.Group();needle.position.set(x,y,z+.006);group.add(needle);
- const tip=new T.Mesh(new T.BoxGeometry(.0068,.095,.003),cream);
- tip.position.y=.035;needle.add(tip);needles.push(needle);
+ const tip=new T.Mesh(new T.BoxGeometry(.0056,.082,.003),cream);
+ tip.position.y=.031;needle.add(tip);needles.push(needle);
  mesh(new T.CircleGeometry(.012,18),trim,[x,y,z+.011]);
  mesh(new T.CircleGeometry(.007,18),black,[x,y,z+.012]);
 }
-gauge(-.295,'IAS',[0,55,110,165,220]);gauge(0,'KFT',[0,5,10,15,20]);gauge(.295,'VSI',[-5,-2.5,0,2.5,5]);
+gauge(-.333,'IAS',[0,55,110,165,220]);
+gauge(-.111,'ATT');
+gauge(.111,'KFT',[0,5,10,15,20]);
+gauge(.333,'VSI',[-5,-2.5,0,2.5,5]);
 // Three-position flap selector and continuous throttle follower, driven by
 // the same commanded detent and throttle values as the touch/keyboard controls.
 const switches=[];
-for(const x of [-.1475,.1475]){
- mesh(new T.BoxGeometry(.044,.114,.012),bez,[x,.812,-.904]);
- mesh(new T.BoxGeometry(.014,.093,.004),black,[x,.812,-.895]);
- for(const y of [.775,.812,.849])mesh(new T.BoxGeometry(.009,.003,.002),cream,[x-.015,y,-.894]);
- const lever=new T.Group();group.add(lever);lever.position.set(x,.812,-.884);
+for(const x of [-.412,.412]){
+ mesh(new T.BoxGeometry(.044,.114,.012),bez,[x,.59,-.904]);
+ mesh(new T.BoxGeometry(.014,.093,.004),black,[x,.59,-.895]);
+ for(const y of [.553,.590,.627])mesh(new T.BoxGeometry(.009,.003,.002),cream,[x-.015,y,-.894]);
+ const lever=new T.Group();group.add(lever);lever.position.set(x,.59,-.884);
  const grip=new T.Mesh(new T.BoxGeometry(.036,.015,.022),x<0?trim:cream);
  lever.add(grip);switches.push(lever);
 }
@@ -367,22 +399,32 @@ const d=c.getContext('2d'),tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColor
 mesh(new T.PlaneGeometry(.74,.145),new T.MeshBasicMaterial({map:tex}),[0,.59,-.895]);
 const cap=document.createElement('canvas');cap.width=1024;cap.height=64;
 const tx=cap.getContext('2d');tx.textAlign='center';tx.fillStyle='#c5d8d8';tx.font='bold 26px monospace';
-['KT','PWR','ALT ×1000','FLAP','FPM ×1000'].forEach((t,i)=>tx.fillText(t,176+i*168,40));
+['IAS · KT','ATTITUDE','ALT ×1000','FPM ×1000'].forEach((t,i)=>tx.fillText(t,134+i*252,40));
 const ct=new T.CanvasTexture(cap);ct.colorSpace=T.SRGBColorSpace;
 mesh(new T.PlaneGeometry(.901,.058),new T.MeshBasicMaterial({map:ct,transparent:true,depthWrite:false}),[0,.956,-.903]);
 let last='';
 function update(f,dt){
- updateRotor(rotor,f,dt);control.rotation.z=(f.controlRoll||0)*.19;control.rotation.x=(f.controlPitch||0)*.12;
- control.position.y=Math.sin((f.propPhase||0)*2)*.00085*clamp((f.rpm||0)/1000,0,1);
+ updateRotor(rotor,f,dt);
+ // Pivot the column about its base and the yoke about the centre of the grip.
+ const bank=(f.controlRoll||0)*.24,pull=(f.controlPitch||0)*.20;
+ control.rotation.set(pull,0,bank,'XYZ');
+ const arm=.64*(1-Math.cos(bank))-.37;
+ control.position.set(.64*Math.sin(bank),
+  .37+arm*Math.cos(pull)-.43*Math.sin(pull),
+  arm*Math.sin(pull)+.43*(Math.cos(pull)-1));
+ control.position.y+=Math.sin((f.propPhase||0)*2)*.00085*clamp((f.rpm||0)/1000,0,1);
  const m=f.instrumentReadout||{speedKind:'TAS',speedKnots:f.speed*1.943844,altitudeFeet:f.y*3.28084,verticalFpm:f.vertical*196.8504,headingDeg:(f.heading*180/Math.PI+12.47+360)%360};
+ attitude.update(f.pitch||0,f.roll||0);
  needles[0].rotation.z=analogNeedle(m.iasKnots??m.speedKnots,0,220);
  needles[1].rotation.z=analogNeedle(m.altitudeFeet,0,20000);
  needles[2].rotation.z=analogNeedle(m.verticalFpm,-5000,5000);
- switches[0].position.y=.775+.074*clamp(f.throttle??0,0,1);
- switches[1].position.y=.849-.074*clamp(f.flapTarget??f.flaps??0,0,1);
+ switches[0].position.y=.553+.074*clamp(f.throttle??0,0,1);
+ switches[1].position.y=.627-.074*clamp(f.flapTarget??f.flaps??0,0,1);
  const values=[Math.round(m.speedKnots),Math.round(m.altitudeFeet),String(Math.round(m.headingDeg)%360).padStart(3,'0'),Math.round(m.verticalFpm/10)*10];
  const str=m.speedKind+'|'+values.join('|');if(str===last)return;last=str;
  d.fillStyle='#081920';d.fillRect(0,0,768,160);d.textAlign='center';
+ d.fillStyle='#356170';for(const x of [170,375,559])d.fillRect(x,16,2,128);
+ d.fillStyle='#48c3b6';d.fillRect(0,0,768,4);
  [m.speedKind+' KT','ALT FT','HDG','V/S FPM'].forEach((label,i)=>{
   const x=[82,276,467,655][i];d.font='bold 29px monospace';d.fillStyle='#8dd4e0';d.fillText(label,x,46);
   d.font='bold 63px monospace';d.fillStyle=i===2?'#ffdc93':'#f2f6e8';d.fillText(String(values[i]),x,123,i===0?148:186);

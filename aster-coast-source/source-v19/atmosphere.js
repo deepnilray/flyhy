@@ -186,8 +186,11 @@ void main(){
  // wavelength), not opposing regular sinusoidal grids. The two slow noise
  // fields bend and break crests without a noisy screen-space pattern.
  float warp=waveBlend>.001?n2(p*.0048+wind*.035+vec2(4.8,16.3))-.5:0.,warp2=waveBlend>.001?n2(p*.0123-wind*.028+vec2(-11.3,7.1))-.5:0.;
- vec2 dA=vec2(.86,.51),dB=vec2(.385,.923),dC=vec2(-.245,.970),dD=vec2(.970,-.243);
- float pa=dot(p,dA)*.105-uTime*1.015+warp*8.4+warp2*3.,pb=dot(p,dB)*.167-uTime*1.28-warp*5.6+warp2*5.1,pc=dot(p,dC)*.292-uTime*1.69+warp*4.2-warp2*5.;
+ vec2 dA=vec2(.86,.51),dB=vec2(.725,.689),dC=vec2(.940,.341),dD=vec2(.586,.810);
+ // Spatially varying wave packets break up long, intersecting regular trains.
+ // Use independent group envelopes for swell and wind chop.
+ float packet=n2(p*.018+vec2(2.1,-8.6)-dA*uTime*.076);
+ float pa=dot(p,dA)*.105-uTime*1.015+warp*12.8+warp2*5.4+packet*2.7,pb=dot(p,dB)*.167-uTime*1.28-warp*8.1+warp2*9.3-packet*3.1,pc=dot(p,dC)*.292-uTime*1.69+warp*4.2-warp2*5.;
  float pd=dot(p,dD)*.541-uTime*2.30+warp2*6.3,detailWave=asterBand(pd);
  float a=asterBand(pa),b=asterBand(pb),c=asterBand(pc);
  vec2 rippleP=p+vec2(warp+warp2*.26,warp2-warp*.35)*19.,rippleDx=dFdx(rippleP),rippleDy=dFdy(rippleP);
@@ -202,13 +205,13 @@ void main(){
  if(waveBlend>.001){
    // Slow oriented swell + actual mipmapped two-/three-layer derivative normal maps.
    // Replaces broad circular granular glint blobs with finer directional capillaries.
-   vec2 nw=(dA*a*.043*(.82+.32*warp)+dB*b*.033*(.82+.32*warp2)+dC*c*.022+dD*detailWave*.012);
+   vec2 nw=(dA*a*.040*(.36+.85*packet)+dB*b*.028*(1.18-packet)+dC*c*.015+dD*detailWave*.009);
    float swellPatch=n2(p*.006+wind*.12),grain=n2(p*.038+wind*.41);
    nw*=mix(.64,1.32,smoothstep(.12,.88,swellPatch));
    // Clear calm fjords have gentler aerial-scale waves; retain actual
    // capillary structure, close detail, rain and stronger weather waves.
    float aerialCalm=(1.-lake)*smoothstep(350.,1800.,dist)*(1.-smoothstep(.12,.65,uWetness+uRainRate*.25));
-   nw*=mix(1.,.73,aerialCalm);
+   nw*=mix(1.,.55,aerialCalm);
    vec2 ripple=coastalRippleSlopes(rippleP,wind,uWaterDetail,rippleDx,rippleDy);nw+=ripple*mix(1.,.84,aerialCalm);
    if(uWaterDetail>.5){
      vec2 cloudPoint=p+uSun.xz*max(0.,655.-vWorld.y)/max(uSun.y,.09);vec2 q=cloudPoint*.00105+vec2(uTime*.0024,-uTime*.0015);

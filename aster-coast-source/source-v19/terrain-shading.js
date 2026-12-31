@@ -1,3 +1,4 @@
+import {loadRelief} from './coastal-relief.js';
 import {terrainPhotos} from './terrain-photo-materials.js';
 import {HORIZON_REGION_0,HORIZON_REGION_1,HORIZON_REGION_META} from './lofoten-horizons-region-blended.js';
 import {COAST_DISTANCE_GLSL,makeCoastalWaterUniforms} from './coastal-water.js';
@@ -112,6 +113,8 @@ export function terrainAux(x,z,h,slope){
 export function makeTerrainMaterial(atmo,shadowQuality,shadowPower){
  const portable=atmo.terrainProfile?.mode==='portable';
  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0,envMapIntensity:.24,dithering:true});
+ const relief={uRelief:{value:null},uReliefReady:{value:0}};
+ if((atmo.terrainProfile?.units??16)>=16)loadRelief(mat,relief);
  const pixel=new T.DataTexture(new Uint8Array([127,127,127,255]),1,1,T.RGBAFormat);pixel.colorSpace=T.SRGBColorSpace;pixel.needsUpdate=true;
  const sat={value:pixel},satReady={value:0},widePixel=new T.DataTexture(new Uint8Array([0,0,0,255]),1,1,T.RGBAFormat);widePixel.colorSpace=T.SRGBColorSpace;widePixel.needsUpdate=true;const satRegion={value:widePixel},satRegionReady={value:0};mat.userData.satelliteReady=()=>satReady.value===1&&satRegionReady.value===1;
  const photoStrength={value:1},rockSampler={value:terrainPhotos.rock??fractureAtlas()};
@@ -129,7 +132,7 @@ export function makeTerrainMaterial(atmo,shadowQuality,shadowPower){
  mat.userData.updateLandUse=()=>{};
  mat.customProgramCacheKey=()=> 'lofoten-terrain-v19-licensed-material-scans-'+(portable?'portable':'full');
  mat.onBeforeCompile=s=>{
-  Object.assign(s.uniforms,{
+  Object.assign(s.uniforms,relief,{
    uTerrainAtlas:{value:terrainAtlas()},uRockAtlas:rockSampler,uSurfaceTurf:turfSampler,uSurfaceMoor:moorSampler,uPhotoReady:photoReady,uPhotoStrength:photoStrength,uOrganicGround:{value:organicGroundAtlas()},uLeknes:{value:new T.Vector4(LEKNES.x,LEKNES.z,Math.cos(LEKNES.heading),Math.sin(LEKNES.heading))},uLeknesHalf:{value:new T.Vector2(LEKNES.runwayWidth/2-.02,LEKNES.runwayLength/2-.05)},uForestNear:{value:forestMap?.near.texture??photoFallback},uForestWide:{value:forestMap?.wide.texture??photoFallback},uForestNearBounds:{value:forestMap?.near.bounds??new T.Vector4(0,0,1,1)},uForestWideBounds:{value:forestMap?.wide.bounds??new T.Vector4(0,0,1,1)},uCanopyRelief:{value:portable?photoFallback:canopyReliefAtlas()},uSatellite:sat,uSatelliteReady:satReady,uSatelliteRegion:satRegion,uSatelliteRegionReady:satRegionReady,uHorizonA:{value:horizon0},uHorizonB:{value:horizon1},cloudShadowTime:atmo.u.uTime,cloudShadowSun:atmo.u.uSun,cloudShadowQuality:shadowQuality,cloudShadowPower:shadowPower,cloudShadowCoverBias:atmo.u.uCloudCoverBias??{value:0},
    uCoastDistance:atmo.u.uCoastDistance??coast.uCoastDistance,uCoastBounds:atmo.u.uCoastBounds??coast.uCoastBounds,uCoastCS:atmo.u.uCoastCS??coast.uCoastCS,uWestCoastDistance:atmo.u.uWestCoastDistance??coast.uWestCoastDistance,uWestCoastBounds:atmo.u.uWestCoastBounds??coast.uWestCoastBounds,uRainbowAmount:atmo.u.uRainbowAmount??{value:0},
    uWetness:atmo.u.uWetness??{value:0},uSnowCover:atmo.u.uSnowCover??{value:0},uSun:atmo.u.uSun,uZenith:atmo.u.uZenith,uHorizon:atmo.u.uHorizon,uScatter:atmo.u.uScatter,uHazeDensity:atmo.u.uHazeDensity,uTerrainDetail:atmo.u.uWaterDetail
@@ -147,6 +150,8 @@ uniform vec4 uForestNearBounds,uForestWideBounds,uLeknes;
 uniform vec2 uLeknesHalf;
 uniform float uSatelliteReady;
 uniform float uSatelliteRegionReady;
+uniform sampler2D uRelief;
+uniform float uReliefReady;
 varying vec3 rockWorld; varying vec3 vTerrainAux;
 uniform float cloudShadowTime,cloudShadowQuality,cloudShadowPower,cloudShadowCoverBias,uWetness,uSnowCover;
 uniform vec3 cloudShadowSun,uSun,uZenith,uHorizon;
@@ -188,10 +193,21 @@ vec4 triplanarRock(vec3 p,vec3 n,float invScale,vec3 pdx,vec3 pdy){
  float dist=length(cameraPosition-rockWorld);
  float closeFade=1.-smoothstep(mix(550.,1100.,uTerrainDetail),mix(2400.,5100.,uTerrainDetail),dist);
  vec3 worldNormal=normalize(inverseTransformDirection(normalize(vNormal),viewMatrix));
- float slope=1.-max(0.,worldNormal.y),h=rockWorld.y,field=clamp(vTerrainAux.y,0.,1.);
+ float h=rockWorld.y,field=clamp(vTerrainAux.y,0.,1.);
  vec2 xy=rockWorld.xz;
  float pixelFoot=max(length(dFdx(rockWorld)),length(dFdy(rockWorld)));
  vec2 geo=vec2(486288.521882+.975208*xy.x-.221287*xy.y,7569949.741299-.221287*xy.x-.975208*xy.y);
+ // Stabilise the distant lighting footprint while terrain tiles change LOD.
+ // Use full-precision local offsets for UTM coordinates, no large northing.
+ vec2 regionalOffset=vec2(71088.521882,18250.258701)+mat2(.975208,.221287,-.221287,.975208)*xy;
+ vec2 reliefUV=regionalOffset/vec2(82800.,60000.);
+ vec2 edgeM=min(regionalOffset,vec2(82800.,60000.)-regionalOffset);
+ float surveyWeight=uReliefReady*smoothstep(0.,400.,min(edgeM.x,edgeM.y))*
+   smoothstep(600.,2850.,dist)*smoothstep(10.,85.,h)*(1.-field)*.89;
+ vec2 surveyXZ=(texture2D(uRelief,reliefUV).rg*255.-128.)/127.;
+ vec3 surveyN=vec3(surveyXZ.x,sqrt(max(.001,1.-dot(surveyXZ,surveyXZ))),surveyXZ.y);
+ worldNormal=normalize(mix(worldNormal,surveyN,surveyWeight));
+ float slope=1.-max(0.,worldNormal.y);
  // Macro fields use distinct rotations and scales so repeating samples cannot look stamped.
  vec4 macroA=texture2D(uTerrainAtlas,.00051*mat2(.83,-.56,.56,.83)*xy+vec2(.12,.49));
  vec4 macroB=texture2D(uTerrainAtlas,.00137*mat2(.38,.925,-.925,.38)*xy+vec2(.71,.27));
@@ -307,7 +323,7 @@ vec4 triplanarRock(vec3 p,vec3 n,float invScale,vec3 pdx,vec3 pdy){
  vec2 satelliteUv=vec2(geo.x-460410.,7578870.-geo.y)/vec2(30540.,27090.);
  vec2 satDx=dFdx(satelliteUv),satDy=dFdy(satelliteUv);
  float eastGate=uSatelliteReady*smoothstep(0.,.012,min(min(satelliteUv.x,satelliteUv.y),min(1.-satelliteUv.x,1.-satelliteUv.y)));
- vec2 regionUV=vec2(geo.x-415200.,7588200.-geo.y)/vec2(82800.,60000.);
+ vec2 regionUV=reliefUV;
  vec2 regDx=dFdx(regionUV),regDy=dFdy(regionUV);
  float regionGate=uSatelliteRegionReady*smoothstep(0.,.006,min(min(regionUV.x,regionUV.y),min(1.-regionUV.x,1.-regionUV.y)));
  float satEdge=max(eastGate,regionGate);
@@ -413,6 +429,16 @@ vec4 triplanarRock(vec3 p,vec3 n,float invScale,vec3 pdx,vec3 pdy){
   float sparkle=smoothstep(.985,.999,flake)*pow(max(0.,dot(worldNormal,hv)),36.)*(1.-smoothstep(.09,.27,pixelFoot));
   layer+=vec3(.08,.10,.12)*sparkle*snowCoverage;
  }
+ // Preserve local contrast on faces sheltered from the sun. Terrain concavity,
+ // slope and sun orientation are independent of the satellite capture time.
+ float crag=smoothstep(.026,.37,slope)*(1.-field)*(1.-snowCoverage);
+ float shelter=1.-smoothstep(-.25,.43,dot(worldNormal,cloudShadowSun));
+ layer*=mix(vec3(1.),vec3(.62,.73,.86),shelter*crag);
+ // Rock outcrops and shadowed clefts remain legible after LOD decimation.
+ float ridgeLight=dot(worldNormal,cloudShadowSun)-cloudShadowSun.y;
+ float ravine=clamp(valley*.7+fracture*.21,0.,1.);
+ layer*=mix(1.,clamp(1.+.45*ridgeLight-.39*ravine,.55,1.3),surveyWeight*smoothstep(45.,290.,h));
+ layer*=mix(vec3(1.),vec3(1.10,.99,.95),crag*(1.-shelter));
  layer*=1.-.27*marineWet;
  float groundGrazing=pow(1.-max(0.,dot(worldNormal,normalize(cameraPosition-rockWorld))),5.);
  layer+=vec3(.008,.010,.011)*groundGrazing*uWetness*(1.-field)*(1.-snowCoverage*.42);
@@ -420,6 +446,8 @@ vec4 triplanarRock(vec3 p,vec3 n,float invScale,vec3 pdx,vec3 pdy){
  `)
  .replace('#include <roughnessmap_fragment>',`float wetFilm=uWetness*(1.-snowCoverage)*(1.-field)*(.25+.75*smoothstep(.30,.74,.57*macroB.r+.43*macroA.g));float roughnessFactor=mix(.96,.87,rock);roughnessFactor=mix(roughnessFactor,.88,fracture*rock*.40);roughnessFactor=mix(roughnessFactor,.54,wet*.75);roughnessFactor=mix(roughnessFactor,.45,marineWet*.70);roughnessFactor=mix(roughnessFactor,.86,frost);roughnessFactor=mix(roughnessFactor,.97,field);roughnessFactor=mix(roughnessFactor,mix(.66,.46,rock),wetFilm);roughnessFactor=mix(roughnessFactor,.54,wetCliff*uWetness*.42);roughnessFactor=mix(roughnessFactor,.86,snowCoverage);vec3 nx=dFdx(worldNormal),ny=dFdy(worldNormal);float normalVariance=max(dot(nx,nx),dot(ny,ny));roughnessFactor=sqrt(clamp(roughnessFactor*roughnessFactor+clamp(normalVariance*.24,0.,.16),0.,1.));`)
  .replace('#include <normal_fragment_maps>',`
+ // Relight both the material masks and the actual directional light response.
+ normal=normalize(mat3(viewMatrix)*worldNormal);
  // Texture-gradient microrelief uses derivatives of already sampled atlas data (no additional fetch).
  vec3 pt=-vViewPosition;vec3 sx=dFdx(pt),sy=dFdy(pt);
  vec3 r1=cross(sy,normal),r2=cross(normal,sx);float det=dot(sx,r1);

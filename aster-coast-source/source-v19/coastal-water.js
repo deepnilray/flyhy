@@ -32,8 +32,24 @@ export function makeRippleNormal(){
  // 2D texture contains signed slope components, not a painted repeating color.
  // Integer wave vectors tile perfectly; two/three independently rotated layers
  // are sampled at distinct spatial scales and directions in the water shader.
- const waves=[[2,1,.65,1.11],[1,3,.55,2.83],[4,-2,.48,5.17],[-2,5,.42,.64],[5,3,.36,3.59],[1,-6,.28,5.86],[7,-4,.22,2.48],[-5,8,.17,.9],[12,5,.10,4.12],[8,-11,.08,5.20]];
- for(let z=0;z<n;z++)for(let x=0;x<n;x++){let u=x/n,v=z/n,a=0,b=0;for(const[k,l,amp,ph]of waves){const d=Math.hypot(k,l),f=amp*Math.cos(TAU*(k*u+l*v)+ph);a+=f*k/d;b+=f*l/d;}let i=z*n+x;sx[i]=a;sz[i]=b;sum+=a*a+b*b;}
+ // A broad deterministic spectrum keeps a few low harmonics from
+ // printing a checkerboard over the airborne view. Build once, with
+ // cached circular phases rather than one trig call per wave per texel.
+ const waves=[],cosine=Float32Array.from({length:n},(_,i)=>Math.cos(TAU*i/n));
+ let seed=19653;
+ const draw=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ for(let j=0;j<80;j++){
+  const angle=(draw()+draw()-1)*1.65+.22,frequency=4+draw()*23;
+  waves.push([Math.round(Math.cos(angle)*frequency),Math.round(Math.sin(angle)*frequency),1/Math.sqrt(frequency),Math.floor(draw()*n)]);
+ }
+ for(const [k,l,amp,phase] of waves){
+  const scale=amp/Math.hypot(k,l);
+  for(let z=0,i=0;z<n;z++)for(let x=0;x<n;x++,i++){
+   const slope=scale*cosine[(k*x+l*z+phase)&(n-1)];
+   sx[i]+=slope*k;sz[i]+=slope*l;
+  }
+ }
+ for(let i=0;i<sx.length;i++)sum+=sx[i]*sx[i]+sz[i]*sz[i];
  const gain=.59/Math.sqrt(sum/(n*n));let rms=0,peak=0;for(let i=0;i<sx.length;i++){const x=Math.max(-1,Math.min(1,sx[i]*gain)),z=Math.max(-1,Math.min(1,sz[i]*gain));rms+=x*x+z*z;peak=Math.max(peak,Math.hypot(x,z));data[i*4]=Math.round(127.5+127.5*x);data[i*4+1]=Math.round(127.5+127.5*z);data[i*4+2]=Math.round(255*Math.max(0,Math.min(1,.45+.35*Math.hypot(x,z))));data[i*4+3]=255;}
  const tex=new T.DataTexture(data,n,n,T.RGBAFormat);tex.colorSpace=T.NoColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;tex.generateMipmaps=true;tex.anisotropy=2;tex.needsUpdate=true;
  return {texture:tex,stats:{size:n,layersLow:2,layersHigh:3,rmsSlope:Math.sqrt(rms/(n*n)),peakSlope:peak,mipmapped:true,periodic:true}};
