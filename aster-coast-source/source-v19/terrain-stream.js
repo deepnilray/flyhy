@@ -230,7 +230,7 @@ morph(mesh,reference,kind,k,entry){
   ids.push(id);from.push(kind==='up'?h:y);to.push(kind==='up'?y:h);if(kind==='up')p.array[id*3+1]=h;
  }
  if(!ids.length)return false;
- p.needsUpdate=true;this.morphs.set(k,{mesh,kind,entry,ids:Uint16Array.from(ids),from:Float32Array.from(from),to:Float32Array.from(to),age:0,duration:.36});this.morphed++;
+ p.needsUpdate=true;this.morphs.set(k,{mesh,kind,entry,ids:(ids[ids.length-1]>65535?Uint32Array:Uint16Array).from(ids),from:Float32Array.from(from),to:Float32Array.from(to),age:0,duration:.36});this.morphed++;
  return true;
 }
 advanceMorphs(dt){

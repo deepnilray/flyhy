@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1918,
-    "sha256": "b2b3f23dfbec9c6a789cacb275f35b5f875ed29b440a0b3791e382dfe6e58c8d"
+    "bytes": 1957,
+    "sha256": "d136a3ec7fbb24ce5baa520d3f37c7c7b532bad6676262082daafb290537b220"
   },
   {
     "path": "public/assets/README.md",
@@ -371,8 +371,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 6029,
-    "sha256": "2cb3ed09ecff499fff4c7663b3baae7e119d9907ba3246b1236eb8454748f606"
+    "bytes": 6073,
+    "sha256": "e3206bc9d97513785cfe1b75299f4f87620e2ec9c4f2c8dd7c4cbc3515e210a3"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -936,8 +936,8 @@
   },
   {
     "path": "source-v19/terrain-stream.js",
-    "bytes": 32864,
-    "sha256": "24c3b3144efaaef1198ef0639022c96013319e5de6847aba9d12ea9c29dba5cb"
+    "bytes": 32902,
+    "sha256": "ca2256d9cd52ffdabe675b00270df47f63a7212ae7a431b54941fe46ec37e748"
   },
   {
     "path": "source-v19/test-flight-audio.mjs",
@@ -1316,8 +1316,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 5199,
-    "sha256": "2f15278b49a0508e7478a795d869c5ce310e1f33f6d594ed5cccaa029da6bfed"
+    "bytes": 5211,
+    "sha256": "186f7838cd7e40b86233b030cd8299c9fdca3863d9f349c570377a88b80bf34a"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -1371,8 +1371,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 29063,
-    "sha256": "f4ccc9b8d824a59c35a29a9f64e493b91cd20e40fa0e667250d47234daffaf41"
+    "bytes": 29701,
+    "sha256": "28954cedeb7105eaee1167aeab42116c6fdcf25dbf1030a3ecf1b7286a5e6259"
   },
   {
     "path": "src/ui/afis.css",
@@ -1386,13 +1386,13 @@
   },
   {
     "path": "src/ui/flight-chart.css",
-    "bytes": 1703,
-    "sha256": "39a72492715f10c58274a8c424d86a28c3327d6ceebbe4eeca5bf81c2703fcd5"
+    "bytes": 2367,
+    "sha256": "18aa5c950297bd1af2ebcbf087f26ef27cc898aa5f5f5debd9297204d5c9112f"
   },
   {
     "path": "src/ui/flight-chart.js",
-    "bytes": 9130,
-    "sha256": "f77f19cafe1a243433e594810e14e70c1ffbbfe3c4ea645fbf47a50ef19a12a9"
+    "bytes": 13653,
+    "sha256": "0cc84cc58c0ec0cf9baaa27498a803f20381974c2afd592c7ee0e59b74eb4750"
   },
   {
     "path": "src/ui/hud.js",
@@ -1436,8 +1436,8 @@
   },
   {
     "path": "tests/android-controls-production.py",
-    "bytes": 9857,
-    "sha256": "c455b0439ead6d34f02b87384c55dfb83899874df489dac343d7389ab05def5a"
+    "bytes": 10314,
+    "sha256": "fc7047f84a5b77287f259ae51b5456699cfbf74dedbfa70d7076ebde55f3696d"
   },
   {
     "path": "tests/android-input-browser.py",
@@ -1451,8 +1451,8 @@
   },
   {
     "path": "tests/attitude-production.py",
-    "bytes": 5652,
-    "sha256": "41fe7dfc68bae4446fa96c8fcb90e425e060c1643a184777babb53cd3ce68720"
+    "bytes": 5686,
+    "sha256": "4d5b29282ea4dd6f71c950e001bcdf04dbaf64c33af0c2ffd17282ec50c80b8e"
   },
   {
     "path": "tests/browser-smoke.cjs",
@@ -1486,8 +1486,8 @@
   },
   {
     "path": "tests/chart-orientation.mjs",
-    "bytes": 3899,
-    "sha256": "4d7acbea10027b508f06e5405d7002c1997f078810825486aef225d9d05cfbde"
+    "bytes": 6749,
+    "sha256": "42b77ff465b103611f90e1eafd1bd58c134f532df89db4c3ceb06e502c902401"
   },
   {
     "path": "tests/core-contracts.mjs",
@@ -1688,6 +1688,11 @@
     "path": "tests/suspended-audio-work.mjs",
     "bytes": 2139,
     "sha256": "ecc84645fe2104a8f80eeff2649bc05b914a6c3e07b611aab48279d0dc4be34e"
+  },
+  {
+    "path": "tests/terrain-morph-width.mjs",
+    "bytes": 1868,
+    "sha256": "6b9ef59d6a518ed6f2a89fe3f3c455ad2b6e49fd1972bce25245c1dac5dfa4da"
   },
   {
     "path": "tests/terrain-parity.mjs",
