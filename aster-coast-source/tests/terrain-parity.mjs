@@ -42,6 +42,10 @@ const mesh=[...safety.patches.values()][0].mesh;assert(mesh.geometry.attributes.
 console.log('PASS measured ridge safety '+JSON.stringify({originalGap:target.gap,correctedGap:error,active:safety.stats.active,probe:target}));
 
 import * as reference from '../src/adapters/release-physics/chunk-Z7LI7W3I.js';
+import {createFullFlightDynamics} from '../src/core/full-flight-dynamics.js';
+// Keep the exact historical replay with lateral effects isolated. Exercise
+// the production adapter independently on every step with the same inputs.
+const historical=createFullFlightDynamics(reference,{lateralAerodynamics:false});
 // The corrected Full prop RPM is an instrument/rotor value from the
 // actual prop solve rather than the archived throttle estimate. Preserve
 // exact equality for every other field, and retain exact jet equality.
@@ -50,6 +54,13 @@ const compare=(a,b,aircraft)=>{if(aircraft==='prop'){assert.deepEqual(withoutPro
 for(const departure of ['airport','leknes','coast','ridge'])for(const aircraft of ['prop','jet']){
  const a=reference.N(departure,aircraft,'full'),b=bridge.spawn({departure,aircraft,mode:'full'});
  compare(a,b,aircraft);
- for(let i=0;i<120;i++){const input={throttleSet:.72,pitch:.1,roll:.03,wind:{x:2,y:0,z:-1}};reference.P(a,input,1/60);bridge.step(b,input,1/60);compare(a,b,aircraft);}
+ const live=structuredClone(b),repeat=structuredClone(b);
+ for(let i=0;i<120;i++){const input={throttleSet:.72,pitch:.1,roll:.03,wind:{x:2,y:0,z:-1}};reference.P(a,input,1/60);historical.step(b,input,1/60,reference.geometryPolicy);compare(a,b,aircraft);
+  bridge.step(live,input,1/60);bridge.step(repeat,input,1/60);
+  assert.deepEqual(live,repeat);
+  assert.equal(live.phase,a.phase);
+  assert(Math.hypot(live.x-a.x,live.z-a.z,live.y-a.y)<3);
+  if(a.phase!=='airborne')compare(a,live,aircraft);
+ }
 }
-console.log('PASS integrated editable full solver 960 exact full-DEM physics state comparisons (prop display values separately bounded)');
+console.log('PASS integrated editable full solver 960 exact historical comparisons and 960 deterministic current replay pairs (prop display values separately bounded)');

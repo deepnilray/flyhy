@@ -42,6 +42,7 @@ for(let i=0;i<12000;i++){const pos=toWorld(415215+82770*rand(),7528215+59970*ran
 const terrainHash=terrain.digest('hex');assert.equal(terrainHash,'016cf1aea376798030f3c85690b3c186eb01161d311b03bf88ae9b0d270d8c8b');
 const s=b.spawn({departure:'coast',aircraft:'prop',mode:'full'}),trace=crypto.createHash('sha256');
 for(let i=0;i<2400;i++){b.step(s,{...b.environmentCommand(s,{weather:'maritime'}),pitch:0.05*Math.sin(i/150),roll:0.08*Math.sin(i/300),throttleSet:.65,brake:false,surfaceHeight:b.surfaceHeight},1/60);trace.update(JSON.stringify([s.x,s.y,s.z,s.heading,s.pitch,s.speed,s.vertical,s.phase,s.warning]))}
-const flightHash=trace.digest('hex');assert.equal(flightHash,'7ca6bcf38f41604f6f5d4aa0fcb5cb74099e4268b82600fad5a9385360c31b1c');assert.equal(s.phase,'airborne');
+// Updated for measured sideslip and differential aileron drag. Terrain hash above stays fixed.
+const flightHash=trace.digest('hex');assert.equal(flightHash,'b31f2fa659ac0ecb4d110ed6e3bb01969b1b364ae29953a3cd4cb3a4522e9368');assert.equal(s.phase,'airborne');
 for(const {key,buf,sha} of refs)assert.equal(hash(Buffer.from(buf)),sha,key+' mutated or detached');
 console.log(JSON.stringify({physicsStats,rendererStats,sharedSourceBytes:bytes,terrainHash,flightHash,phase:s.phase,allSharedBuffersUnchanged:true}));

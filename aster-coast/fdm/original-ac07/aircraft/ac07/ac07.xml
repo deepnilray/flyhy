@@ -309,6 +309,16 @@
       </function>
     </axis>
     <axis name="DRAG">
+      <!-- Airframe crossflow costs energy for slips in either direction. -->
+      <function name="aero/ac07/slip_drag">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <sin><property>aero/beta-rad</property></sin>
+          <sin><property>aero/beta-rad</property></sin>
+          <value>0.648</value>
+        </product>
+      </function>
       <function name="aero/ac07/drag">
         <product>
           <property>aero/qbar-psf</property>
@@ -431,7 +441,7 @@
           <property>metrics/Sw-sqft</property>
           <property>metrics/bw-ft</property>
           <property>fcs/left-aileron-pos-norm</property>
-          <value>0.047</value>
+          <value>0.067</value>
         </product>
       </function>
       <function name="aero/ac07/roll_beta">
@@ -493,13 +503,24 @@
       </function>
     </axis>
     <axis name="YAW">
+      <!-- Differential drag during aileron deflection. -->
+      <function name="aero/ac07/adverse_yaw">
+        <product>
+          <property>aero/qbar-psf</property>
+          <property>metrics/Sw-sqft</property>
+          <property>metrics/bw-ft</property>
+          <property>fcs/left-aileron-pos-norm</property>
+          <value>-0.002</value>
+        </product>
+      </function>
       <function name="aero/ac07/yaw_beta">
         <product>
           <property>aero/qbar-psf</property>
           <property>metrics/Sw-sqft</property>
           <property>metrics/bw-ft</property>
-          <property>aero/beta-rad</property>
-          <value>0.09</value>
+          <sin><property>aero/beta-rad</property></sin>
+          <cos><property>aero/beta-rad</property></cos>
+          <value>0.103</value>
         </product>
       </function>
       <function name="aero/ac07/yaw_rudder">

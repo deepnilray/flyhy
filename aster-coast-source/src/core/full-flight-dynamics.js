@@ -25,7 +25,7 @@ export const PROP_CONTACTS = Object.freeze(
     [0, 0.12, 3.95],
   ].map((p) => Object.freeze(p)),
 );
-export function createFullFlightDynamics(world) {
+export function createFullFlightDynamics(world, {lateralAerodynamics=true}={}) {
   const required = [
     "terrainHeight",
     "inAirfield",
@@ -270,7 +270,7 @@ export function createFullFlightDynamics(world) {
       });
     return ((z = { detents: f, model: t }), cache.set(model, z), z);
   }
-  function conventionalCoefficients(model, alpha, flaps = 0, gear = 0, mach = 0, height = 1 / 0, inFlight = true) {
+  function conventionalCoefficients(model, alpha, flaps = 0, gear = 0, mach = 0, height = 1 / 0, inFlight = true, beta = 0) {
     let { detents: v, model: b } = conventionalModel(model, inFlight),
       V = interpolateFlaps(v, clampTable(flaps, 0, 1), {});
     V.dCD = model.flapDrag * flaps * flaps;
@@ -282,7 +282,7 @@ export function createFullFlightDynamics(world) {
       b.drag(
         {
           alpha: alpha,
-          beta: 0,
+          beta,
           M: mach,
           CL: u,
           phiGE: x,
@@ -305,6 +305,7 @@ export function createFullFlightDynamics(world) {
         stallAlphaNeg: X.alphaStallNeg,
         groundEffect: 1 - x,
         induced: Z.K * u * u * x,
+        inducedFactor: Z.K * x,
         aspectRatio: b.AR,
         stalled: alpha > X.alphaStall || alpha < X.alphaStallNeg,
       }
@@ -583,9 +584,9 @@ export function createFullFlightDynamics(world) {
     ];
   }
   var flapFraction = (r) => clamp(r.flaps || 0, 0, 1);
-  function aeroCoefficients(model, alpha, flaps = 0, gear = 0, mach = 0, height = 1 / 0, inFlight = true) {
+  function aeroCoefficients(model, alpha, flaps = 0, gear = 0, mach = 0, height = 1 / 0, inFlight = true, beta = 0) {
     if (!model.airborneOnly)
-      return conventionalCoefficients(model, alpha, flaps, gear, mach, height, inFlight);
+      return conventionalCoefficients(model, alpha, flaps, gear, mach, height, inFlight, beta);
     let v = Math.abs(alpha),
       b = model.alphaStall + flaps * 2 * DEG,
       V = model.clMax + model.flapLift * flaps,
@@ -623,6 +624,19 @@ export function createFullFlightDynamics(world) {
           Math.pow(air.densityRatio, 0.66) *
           Math.max(0.55, 1 - 0.24 * (airspeed / 260));
   }
+  const effectiveControl=(a,input)=>a*(.66+.34*a*a)*clamp(Number(input.sensitivity)||1,.55,1.35);
+  // Split a conventional wing into two equal panels at quarter-span arms.
+  // Their opposite lift increments give the existing aileron rolling moment.
+  // Averaging K*(CL +/- delta)^2 adds drag. The difference gives adverse yaw.
+  // Body convention here is roll right-wing up and yaw nose right.
+  function rollResponse(state,input,model,coef){
+    const separation=separationResponse(model,coef);
+    const roll=model.rollMoment*effectiveControl(state.controlRoll||0,input)*
+      (1-separation*(model.fixedGear ? .55 : .72));
+    const delta=lateralAerodynamics&&state.phase==='airborne'&&!model.airborneOnly?4*roll*(1-separation):0;
+    const k=coef.inducedFactor||0;
+    return {roll,drag:k*delta*delta,yaw:.5*k*coef.cl*delta};
+  }
   function forceSnapshot(state, input, model, surfaceY) {
     let e = orientationBasis(state.heading, state.pitch, state.roll),
       s = windVector(state, input),
@@ -635,9 +649,10 @@ export function createFullFlightDynamics(world) {
       Z = atmosphere(physicalMetres(state.y)),
       d = 0.5 * Z.density * V * V,
       n = Math.max(0, physicalMetres(state.y - surfaceY)),
-      P = aeroCoefficients(model, x, flapFraction(state), state.gear || 0, V / Z.speedOfSound, n, state.phase === "airborne"),
+      P = aeroCoefficients(model, x, flapFraction(state), state.gear || 0, V / Z.speedOfSound, n, state.phase === "airborne",lateralAerodynamics&&state.phase==="airborne"?u:0),
+      aileron=rollResponse(state,input,model,P),
       W = d * model.area * P.cl,
-      a = d * model.area * P.cd,
+      a = d * model.area * (P.cd+aileron.drag),
       prop = model.power ? propellerThrust(model, V, state.engineSpool || 0, Z.density) : null,
       l = prop
         ? prop.thrust
@@ -650,6 +665,7 @@ export function createFullFlightDynamics(world) {
         add(scaleVector(e.f, l), scaleVector(m, H)),
       );
     return {
+      aileron,
       axes: e,
       wind: s,
       v,
@@ -1168,17 +1184,14 @@ export function createFullFlightDynamics(world) {
     let s = surfaceForCollision(state, input, state.x, state.z),
       v = forceSnapshot(state, input, model, s),
       b = Math.max(14, v.tas),
-      V = clamp(Number(input.sensitivity) || 1, 0.55, 1.35),
-      X = (A) => A * (0.66 + 0.34 * A * A),
       separation = separationResponse(model, v.coef),
-      u = X(state.controlRoll) * V * (1-separation*(model.fixedGear?0.55:0.72)),
-      x = X(state.controlPitch) * V,
-      Z = X(state.controlRudder) * V,
+      x = effectiveControl(state.controlPitch,input),
+      Z = effectiveControl(state.controlRudder,input),
       d = v.q * model.area,
       n =
         d *
         model.span *
-        (model.rollMoment * u -
+        (v.aileron.roll -
           (model.rollDamp * state.rollRate * model.span) / (2 * b) +
           0.022 * v.beta),
       P =
@@ -1190,7 +1203,7 @@ export function createFullFlightDynamics(world) {
       W =
         d *
         model.span *
-        (model.yawMoment * Z +
+        (model.yawMoment * Z + v.aileron.yaw +
           model.weathercock * v.beta -
           (model.yawDamp * state.yawRate * model.span) / (2 * b));
     if (separation > 0) state.wingSeparation = separation;
