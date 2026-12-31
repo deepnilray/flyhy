@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1918,
-    "sha256": "b2b3f23dfbec9c6a789cacb275f35b5f875ed29b440a0b3791e382dfe6e58c8d"
+    "bytes": 1993,
+    "sha256": "73463ba1ae028316b2e55522de9bd068fed537fc9200e4b047df8b7b56f61ff7"
   },
   {
     "path": "public/assets/README.md",
@@ -371,8 +371,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 6029,
-    "sha256": "2cb3ed09ecff499fff4c7663b3baae7e119d9907ba3246b1236eb8454748f606"
+    "bytes": 6103,
+    "sha256": "5c20ec4dfd04e397445ed9e86a2e39a304c91db8ce2167846ec4bc01f34afb57"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1166,8 +1166,8 @@
   },
   {
     "path": "src/core/input.js",
-    "bytes": 15474,
-    "sha256": "4c9fd89ee8c3abf7a204c9484c313ae837819d919fe181fb69840c496374d6de"
+    "bytes": 16826,
+    "sha256": "52a90a64512d0b606c53a33a8f3ce3452419dbb78d21df9a1da3f7ff85a2d5d6"
   },
   {
     "path": "src/core/instruments.js",
@@ -1191,8 +1191,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 10260,
-    "sha256": "519b8795e355b5197ed6f54ec3ceb9a163b45254fff3ddcebd89ba650ebfdf85"
+    "bytes": 10633,
+    "sha256": "2a1474c8c70478fbb0793419dd4c6bf86f1ddde0864f82d5f9a6163a2d401b75"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -1316,8 +1316,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 5199,
-    "sha256": "2f15278b49a0508e7478a795d869c5ce310e1f33f6d594ed5cccaa029da6bfed"
+    "bytes": 5211,
+    "sha256": "186f7838cd7e40b86233b030cd8299c9fdca3863d9f349c570377a88b80bf34a"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -1371,8 +1371,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 29063,
-    "sha256": "f4ccc9b8d824a59c35a29a9f64e493b91cd20e40fa0e667250d47234daffaf41"
+    "bytes": 29701,
+    "sha256": "28954cedeb7105eaee1167aeab42116c6fdcf25dbf1030a3ecf1b7286a5e6259"
   },
   {
     "path": "src/ui/afis.css",
@@ -1386,18 +1386,18 @@
   },
   {
     "path": "src/ui/flight-chart.css",
-    "bytes": 1703,
-    "sha256": "39a72492715f10c58274a8c424d86a28c3327d6ceebbe4eeca5bf81c2703fcd5"
+    "bytes": 2367,
+    "sha256": "18aa5c950297bd1af2ebcbf087f26ef27cc898aa5f5f5debd9297204d5c9112f"
   },
   {
     "path": "src/ui/flight-chart.js",
-    "bytes": 9130,
-    "sha256": "f77f19cafe1a243433e594810e14e70c1ffbbfe3c4ea645fbf47a50ef19a12a9"
+    "bytes": 13653,
+    "sha256": "0cc84cc58c0ec0cf9baaa27498a803f20381974c2afd592c7ee0e59b74eb4750"
   },
   {
     "path": "src/ui/hud.js",
-    "bytes": 5388,
-    "sha256": "3285dbe9b2cc650b60c777ad0ce875945c65accb24e8a6b35031551aa20079b6"
+    "bytes": 5509,
+    "sha256": "70071c56c06947df69025fce9c92808a64a4a588f19726e919ed7e447647157d"
   },
   {
     "path": "src/ui/offline-story.css",
@@ -1436,8 +1436,8 @@
   },
   {
     "path": "tests/android-controls-production.py",
-    "bytes": 9857,
-    "sha256": "c455b0439ead6d34f02b87384c55dfb83899874df489dac343d7389ab05def5a"
+    "bytes": 10314,
+    "sha256": "fc7047f84a5b77287f259ae51b5456699cfbf74dedbfa70d7076ebde55f3696d"
   },
   {
     "path": "tests/android-input-browser.py",
@@ -1451,8 +1451,8 @@
   },
   {
     "path": "tests/attitude-production.py",
-    "bytes": 5652,
-    "sha256": "41fe7dfc68bae4446fa96c8fcb90e425e060c1643a184777babb53cd3ce68720"
+    "bytes": 5686,
+    "sha256": "4d5b29282ea4dd6f71c950e001bcdf04dbaf64c33af0c2ffd17282ec50c80b8e"
   },
   {
     "path": "tests/browser-smoke.cjs",
@@ -1486,8 +1486,13 @@
   },
   {
     "path": "tests/chart-orientation.mjs",
-    "bytes": 3899,
-    "sha256": "4d7acbea10027b508f06e5405d7002c1997f078810825486aef225d9d05cfbde"
+    "bytes": 6749,
+    "sha256": "42b77ff465b103611f90e1eafd1bd58c134f532df89db4c3ceb06e502c902401"
+  },
+  {
+    "path": "tests/control-cancellation-focus.mjs",
+    "bytes": 8999,
+    "sha256": "5ae70a678866fbd282b5568f25be1fa3173a6f746f427f3228146a3e1816e952"
   },
   {
     "path": "tests/core-contracts.mjs",
@@ -1543,6 +1548,11 @@
     "path": "tests/ground-story-contract.mjs",
     "bytes": 2079,
     "sha256": "d97aa12dfc0ccd49b3fec0cfbaf4763be6257ed6a40432002fa251aebea5c025"
+  },
+  {
+    "path": "tests/hud-labels.mjs",
+    "bytes": 1575,
+    "sha256": "293f713a34b0b5dcaddfb8109ee68821b87a7ce34be211f5cf282f06dd36fd0b"
   },
   {
     "path": "tests/input-regression.cjs",

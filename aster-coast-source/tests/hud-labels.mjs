@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {createHUD} from '../src/ui/hud.js';
+const nodes=new Map(),root={body:{dataset:{}},getElementById(id){if(!nodes.has(id))nodes.set(id,{textContent:'',title:'',hidden:false,style:{getPropertyValue(){return ''},setProperty(){}},getAttribute(){return null},setAttribute(){}});return nodes.get(id)},querySelector(id){return this.getElementById(id)}};
+const hud=createHUD(root),state={fdmModel:'ac07-jsbsim',phase:'parked',aircraft:'prop',physicsMode:'full',throttle:0,trimNorm:0,flaps:0,gear:1,speed:0};
+let metrics={speedKind:'IAS',indicatedApproximate:false,speedKnots:0,groundSpeedKnots:0,altitudeFeet:17,headingDeg:194,trackDeg:170,verticalFpm:0,bankDeg:0,pitchDeg:0};
+const update=patch=>{Object.assign(metrics,patch);hud.update(state,metrics,{paused:true});};
+update({});assert.equal(nodes.get('speed-kind').title,'Indicated airspeed');assert.equal(nodes.get('heading-kind').textContent,'HDG · °');
+update({speedKind:'IAS',indicatedApproximate:true});assert.equal(nodes.get('speed-kind').title,'Approximate indicated airspeed');
+update({speedKind:'GS',indicatedApproximate:true,groundSpeedKnots:5});assert.equal(nodes.get('speed-kind').title,'Ground speed');assert.equal(nodes.get('heading-kind').textContent,'HDG · TRK 170');
+update({speedKind:'TAS',indicatedApproximate:false,groundSpeedKnots:2.99});assert.equal(nodes.get('speed-kind').title,'True airspeed');assert.equal(nodes.get('heading-kind').textContent,'HDG · °');
+console.log('Exact IAS, approximate IAS, GS/TAS semantics and undefined near-zero track PASS');
