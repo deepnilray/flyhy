@@ -35,3 +35,63 @@ export function createRadioVoice({host=globalThis,status=()=>{},cue=()=>{}}={}){
  }
  return {play,stop,setEnabled(on){enabled=on;stop()}};
 }
+
+// Compact recorded transmissions share the station report's rounded wind.
+// Detailed traffic vectors and runway length remain on the radio display.
+export function stationClips({airport,weather,wind}){
+ const parts=[airport==='airport'?'helle':'leknes',weather];
+ if(!wind)return parts;
+ if(wind.speedKnots===0)return [...parts,'calm'];
+ const direction=String(wind.fromDeg||360).padStart(3,'0');
+ return [...parts,'wind',...direction,'degrees',...String(wind.speedKnots),'knots'];
+}
+export function createController(options,host=globalThis){
+ const fallback=createRadioVoice({...options,host});
+ const buffers=new Map(),sources=new Set();
+ let ctx,serial=0,enabled=true;
+ function stop(){
+  ++serial;
+  for(const s of sources){s.onended=null;try{s.stop()}catch{}s.disconnect()}
+  sources.clear();fallback.stop();
+ }
+ async function load(key){
+  if(!buffers.has(key)){
+   const url=new URL('radio/'+key+'.mp3',host.document.baseURI);
+   buffers.set(key,host.fetch(url).then(r=>{
+    if(!r.ok)throw Error('Station clip unavailable');
+    return r.arrayBuffer();
+   }).then(data=>ctx.decodeAudioData(data)).catch(e=>{buffers.delete(key);throw e}));
+  }
+  return buffers.get(key);
+ }
+ async function play(text,clips=[]){
+  stop();
+  if(!enabled||!text)return;
+  const token=serial;
+  if(!clips.length||!(host.AudioContext||host.webkitAudioContext))return fallback.play(text);
+  try{
+   ctx??=new (host.AudioContext||host.webkitAudioContext)();
+   options.status('CALLING');
+   await ctx.resume();
+   if(serial!==token)return;
+   const decoded=await Promise.all(clips.map(load));
+   if(serial!==token)return;
+   let start=ctx.currentTime+.035;
+   options.status('RECEIVING');
+   for(let i=0;i<decoded.length;i++){
+    const source=ctx.createBufferSource();source.buffer=decoded[i];
+    source.connect(ctx.destination);sources.add(source);
+    source.onended=()=>{
+     sources.delete(source);source.disconnect();
+     if(serial===token&&!sources.size)options.status('READY');
+    };
+    if(clips[i]==='wind'||clips[i]==='calm')start+=.30;
+    source.start(start);start+=source.buffer.duration;
+   }
+  }catch{
+   if(serial===token){stop();fallback.play(text)}
+  }
+ }
+ return {play,stop,setEnabled(on){enabled=on;stop();fallback.setEnabled(on)},
+  dispose(){stop();buffers.clear();ctx?.close().catch(()=>{})}};
+}

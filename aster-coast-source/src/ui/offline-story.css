@@ -8,3 +8,21 @@ body:has(.offline-story[data-phase=opening]:not([hidden])) :is(.launch,.instrume
 }
 .offline-story .offline-footer{border-radius:0 8px 8px 0;background:#08121ded}
 .offline-story .offline-actions button{font-family:system-ui,sans-serif;font-weight:650}
+
+/* Let the paper take its own row so long lines and small screens can scroll. */
+.offline-story:has(.offline-paper:not([hidden])){display:flex;flex-direction:column}
+.offline-story:has(.offline-paper:not([hidden])) .offline-footer{position:relative;flex:none;left:auto;bottom:auto;transform:none;margin:16px auto max(14px,env(safe-area-inset-bottom))}
+.offline-paper{box-sizing:border-box;position:relative;flex:none;transform:rotate(-2deg);width:min(80vw,480px);margin:auto;padding:clamp(16px,3.4vh,34px) 7%;padding-inline:clamp(20px,4vw,42px);color:#342f25;background:linear-gradient(91deg,#0000 48%,#74563322 49.8%,#fff6 50%,#0000 53%),linear-gradient(123deg,#ede6ce,#f6f1dc 50%,#d3c39f);box-shadow:0 2px 1px #fff5 inset,0 16px 38px #02091199;font:clamp(19px,3vw,27px)/1.35 Georgia,serif}
+.paper-stamp{display:block;letter-spacing:.16em;font:700 11px monospace;color:#675839;border-bottom:1px solid #94846188;padding-bottom:8px;margin-bottom:12px}
+.paper-address,.paper-note{display:block;transform:rotate(-4deg);font:italic 1.42em Georgia,serif;text-align:center;color:#383e49}
+.paper-clause del{position:relative;display:inline-block;text-decoration:none}
+.paper-clause del:after{content:'';position:absolute;inset:52% -4px auto;height:2px;background:#853d31;transform:rotate(-6deg);box-shadow:1px 3px #8a392588}
+.paper-note{margin:8px 0 0 auto;text-align:right;color:#713328}
+.offline-paper[data-page=clause]{padding-bottom:calc(clamp(16px,3.4vh,34px) + 1.65em + 8px)}
+@media(max-height:560px){
+ .offline-story:has(.offline-paper:not([hidden])) .offline-heading{margin:10px 6vw}
+ .offline-story:has(.offline-paper:not([hidden])) .offline-title{font-size:22px}
+ .offline-paper{font-size:17px;padding-block:10px}
+ .paper-stamp{margin-bottom:6px;padding-bottom:4px}
+ .offline-paper[data-page=clause]{padding-bottom:calc(18px + 1.65em)}
+}

@@ -581,6 +581,7 @@ export function createCampaignEngine(world) {
       mapScale: MAP_SCALE,
       coordinateUnits: "source metres",
       status: e.status,
+      completedTime: i?.time??null,
       attemptsThisLeg: e.attemptsThisLeg,
       reason: e.reason,
     };

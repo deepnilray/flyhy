@@ -169,5 +169,5 @@ export function createFlightChart({view,flight,route=()=>null}){
  toggle.addEventListener('click',()=>{opened=!opened;body.hidden=!opened;toggle.setAttribute('aria-expanded',String(opened));toggle.textContent=opened?'HIDE':'MAP';if(opened){dirty=true;draw()}});
  scaleButton.addEventListener('click',()=>{mode=nextMode(route());dirty=true;draw()});
  orientationButton.addEventListener('click',()=>{headingUp=!headingUp;try{localStorage.setItem('aster-coast-chart-heading-up',String(headingUp))}catch{}updateOrientation();dirty=true;draw()});
- return{reset(){state=null;dirty=true;last=-Infinity;mode='LOCAL';opened=false;body.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='MAP'},update(next,ms){state=next;if(!opened)return;if(dirty||ms-last>500){dirty=false;last=ms;draw()}},dispose(){panel.remove()}};
+ return{showRoute(){if(opened&&validPoint(route())){mode='ROUTE';dirty=true;draw()}},reset(){state=null;dirty=true;last=-Infinity;mode='LOCAL';opened=false;body.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='MAP'},update(next,ms){state=next;if(!opened)return;if(dirty||ms-last>500){dirty=false;last=ms;draw()}},dispose(){panel.remove()}};
 }

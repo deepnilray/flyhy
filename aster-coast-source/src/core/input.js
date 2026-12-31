@@ -89,7 +89,7 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
  const down=e=>{
   // Local slider arrow/Home/End handlers prevent propagation themselves.
   // Other flight keys must keep working while a single slider has focus.
-  if(editable(e.target)||e.target?.closest?.('.stick-settings')||e.altKey||e.metaKey)return;
+  if(editable(e.target)||e.target?.closest?.('#flight-book')||e.target?.closest?.('.stick-settings')||e.altKey||e.metaKey)return;
   const focused=controlFor(e.target);
   // Keyboard activation on native non-flight buttons remains native. On a
   // flight button it becomes one independent held action (or one edge).

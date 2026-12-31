@@ -9,8 +9,13 @@ export function createOfflineStory(root,history){
  const activeFilm=()=>Object.values(films).find(f=>f.active);
  const panel=el('section','offline-story');panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','The Last Light story scene');
  const still=el('img','offline-still');still.hidden=true;still.alt='';const heading=el('header','offline-heading'),kicker=el('span','offline-kicker'),title=el('h1','offline-title');heading.append(kicker,title);
+ // The same prop returns after the final flight. Text equivalents are in the dialogue.
+ const paper=el('aside','offline-paper'),stamp=el('span','paper-stamp','SKROVA  /  WORKSHOP'),address=el('i','paper-address','Anders'),clause=el('div','paper-clause'),note=el('i','paper-note','Both ways.');
+ paper.hidden=true;paper.setAttribute('aria-hidden','true');
+ clause.append(el('span','','The workshop agrees to use '),el('del','','exclusive'),el('span','',' freight services.'));
+ paper.append(stamp,address,clause,note);
  const footer=el('footer','offline-footer'),speaker=el('strong','offline-speaker'),line=el('p','offline-line'),choices=el('div','offline-choices'),actions=el('div','offline-actions');line.setAttribute('aria-live','polite');choices.setAttribute('role','group');choices.setAttribute('aria-label','Trygve’s response');
- const next=el('button','offline-next','Continue'),back=el('button','offline-back','Back to menu'),skip=el('button','offline-skip','Skip scene');for(const b of [next,back,skip])b.type='button';actions.append(next,skip,back);footer.append(speaker,line,choices,actions);panel.append(still,heading,footer);root.body.append(panel);
+ const next=el('button','offline-next','Continue'),back=el('button','offline-back','Back to menu'),skip=el('button','offline-skip','Skip scene');for(const b of [next,back,skip])b.type='button';actions.append(next,skip,back);footer.append(speaker,line,choices,actions);panel.append(still,heading,paper,footer);root.body.append(panel);
  let phase='idle',mission=null,entries=[],i=0,callback=null,oldFocus=null,locked=[],choice=null,stillKey=null,session=null,sequence=0;
  function modeLabel(){return phase==='epilogue'?'EPILOGUE · WEEKS LATER':phase==='arrival'&&mission.id==='ferry-1'?'LEKNES MEETING':phase==='arrival'?'ARRIVAL · '+mission.to.icao:'DAY '+mission.day+' · '+mission.from.name}
  function setStill(key){stillKey=key;still.hidden=true;still.removeAttribute('src');delete panel.dataset.still;const asset=sceneStills[key];kicker.textContent=modeLabel()+' · STORY TRANSCRIPT';if(asset){still.alt=asset.alt;still.src=new URL(asset.src,root.baseURI).href;still.hidden=false;panel.dataset.still='true';kicker.textContent=modeLabel()+' · STORY STILL'}}
@@ -29,6 +34,9 @@ export function createOfflineStory(root,history){
   const entry=resolveEntry();if(!entry){finish('continue');return}
   const chosen=entry.options?.find(x=>history.get(entry.id)===x.id);choice=entry.options&&!chosen?entry.id:null;
   const view=chosen?.reply||entry;speaker.textContent=view.speaker;line.textContent=view.text;choices.replaceChildren();choices.hidden=!choice;next.hidden=!!choice;
+  paper.hidden=!entry.paper;paper.dataset.page=entry.paper||'';
+  address.hidden=entry.paper!=='letter';clause.hidden=entry.paper==='letter';note.hidden=entry.paper!=='amendment';
+  if(entry.paper==='clause')line.textContent+=' Anders has crossed out “exclusive”.';
   next.textContent=entry.film?'Watch reunion':i===entries.length-1?(phase==='opening'?'Begin flight':phase==='epilogue'?'Close the logbook':'Complete handover'):'Continue';
   if(choice)for(const opt of entry.options){const b=el('button','offline-choice',opt.text);b.type='button';b.dataset.choice=opt.id;b.addEventListener('click',()=>{if(!history.choose(entry.id,opt.id)){finish('menu');return}paint();next.focus({preventScroll:true})});choices.append(b)}
  }
