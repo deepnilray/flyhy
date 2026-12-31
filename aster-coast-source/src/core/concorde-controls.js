@@ -14,8 +14,10 @@ export function createConcordeControls(){
   // Progressive response for brief digital key taps and direct access to full
   // authority with a deliberate hold; quicker return lets the pilot correct.
   const rate=(current,target,onset,returning)=>current!==0&&(Math.sign(current)!==Math.sign(target)||Math.abs(target)<Math.abs(current))?returning:onset;
-  m.roll=move(m.roll,roll,rate(m.roll,roll,1.1,2.2),d);
-  m.pitch=move(m.pitch,pitch,rate(m.pitch,pitch,.75,2.4),d);
+  // A released key is no longer a pilot command. The existing solver still
+  // damps its physical surface/rotation state; never replay a stale command.
+  m.roll=roll===0?0:move(m.roll,roll,rate(m.roll,roll,1.1,2.2),d);
+  m.pitch=pitch===0?0:move(m.pitch,pitch,rate(m.pitch,pitch,.75,2.4),d);
   state.trimNorm=clamp((Number(state.trimNorm)||0)+norm(command.trim)*.05*d,-.18,.18);
   return {...command,roll:m.roll,pitch:clamp(m.pitch+state.trimNorm,-1,1)};
  };

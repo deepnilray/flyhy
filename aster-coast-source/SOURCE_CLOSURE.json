@@ -1156,8 +1156,8 @@
   },
   {
     "path": "src/core/concorde-controls.js",
-    "bytes": 1451,
-    "sha256": "7f7919290fdb7ce2c95fb669435bab71f9be413f42c7c3b40e67b4549f847c01"
+    "bytes": 1628,
+    "sha256": "7235c496513d4d7af9515f55c6be9d79d1bd1e999cc443a7461b99c3b2b748d5"
   },
   {
     "path": "src/core/departure-advisory.js",
@@ -1501,8 +1501,8 @@
   },
   {
     "path": "tests/concorde-arcade-controls.mjs",
-    "bytes": 3388,
-    "sha256": "db8fb774cf2e9acfa9c9f5a19e1f2192a60e0c27b89c1c03ad8b9789e851ba93"
+    "bytes": 3367,
+    "sha256": "9be45a77bb6cee6880fd26f40eca786a1e43104cf8f8167c6b27aa7aacac61be"
   },
   {
     "path": "tests/control-cancellation-focus.mjs",
@@ -1766,8 +1766,8 @@
   },
   {
     "path": "verification/concorde-arcade-reference.md",
-    "bytes": 2809,
-    "sha256": "57b939f3a2907c1c949b011a18a070eed6834d462457bee20451c8cdd40f42ae"
+    "bytes": 2857,
+    "sha256": "5a0d234eae4638cacdf6ae6fa0ec7cd93fdb7edf26078c3306a06dd25df88986"
   },
   {
     "path": "vite.config.js",

@@ -6,15 +6,15 @@ Reference: FlightGear's public Concorde JSBSim model and FlightGear Concorde wal
 - Local native WASM reference load required excluding the ground-only pushback Tractor PID (incompatible in bundled WASM); actual flight-control/aerodynamic/propulsion data were untouched. Trimmed at 126083 kg, 200.6 m/s, 1800 m; raw 35% aileron command held 5s reached about 84.5° bank. This is a model comparison, not certified Concorde performance or actual FlightGear desktop gameplay.
 - Current game's hidden Full mode, same raw 35% bank 5s, reached 56.6° bank at coast and subsequently crashed without counter-input. Do not expose that as qualified Full controls. The official FlightGear reference also requires proper manual control and fuel-balance/trim systems; the browser Arcade profile has neither equivalent full fuel nor ground systems.
 - Helle 949 m and Leknes 1070.906 m mapped runway, both 30 m wide. The FlightGear walkthrough's nominal simulated takeoff/landing minimums of about 3500/2300 m exceed both. Game model is explicitly airborne-only; no fake ground operations or runway extension.
-- Arcade-only source change progressively slews the existing normalized manual roll/pitch signal (retains full authority on sustained intentional hold), applies original bounded pilot-set pitch trim, removes the previous automatic boundary bank (warnings and map limit stay), exposes three existing airborne presets. No power, yaw, aerodynamics, contact, throttle, weather or world geometry changes.
+- Arcade-only source change progressively slews the existing normalized manual roll/pitch signal (retains full authority on sustained intentional hold, clears the normalized pilot command on release), applies original bounded pilot-set pitch trim, removes the previous automatic boundary bank (warnings and map limit stay), exposes three existing airborne presets. No power, yaw, aerodynamics, contact, throttle, weather or world geometry changes.
 
 Measured 60 Hz, same game surface, 1-second full input then neutral:
 | Scenario | Baseline | Candidate |
 |---|---:|---:|
-| Coast max bank from key tap | 23.44° | 15.54° |
-| Coast max nose-up angle change | 15.45° | 5.51° |
-| Coast max vertical response | 10.54 m/s | 3.80 m/s |
-| High-speed max nose-up angle change | 16.75° | 5.89° |
+| Coast max bank from key tap | 23.44° | 10.56° |
+| Coast max nose-up angle change | 15.45° | 4.09° |
+| Coast max vertical response | 10.54 m/s | 2.74 m/s |
+| High-speed max nose-up angle change | 16.75° | 4.37° |
 | Neutral near east edge, 5 s auto-bank | 7.90° | 0° |
 | Trim 3 s positive | ignored | +15%, measurable climb |
 

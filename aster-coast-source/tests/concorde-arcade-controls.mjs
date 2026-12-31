@@ -9,7 +9,7 @@ for(const s of [{...base,aircraft:'prop'},{...base,aircraft:'jet'},{...base,phys
 const state={...base};let c;
 for(let i=0;i<180;i++)c=ctrl(state,{...direct,roll:-1,pitch:1},dt);
 assert.equal(c.roll,-1);assert.equal(c.pitch,1);assert.equal(c.rudder,.3);assert.equal(c.throttleSet,.7);
-for(let i=0;i<60;i++)c=ctrl(state,{roll:0,pitch:0},dt);
+c=ctrl(state,{roll:0,pitch:0},dt);
 assert.equal(c.roll,0);assert.equal(c.pitch,0);
 const f=makeFlightRelease();await f.prepare({manifest:JSON.parse(await readFile('./public/data/full-terrain-manifest.json')),pack:new Blob([await readFile('./public/lofoten10m.fdtpack')]),baseURL:'file:///unused/'});
 const step=(s,c={})=>f.step(s,{...c,weather:'clear',surfaceHeight:f.surfaceHeight},dt);
