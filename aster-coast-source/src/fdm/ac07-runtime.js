@@ -1,5 +1,6 @@
 import {createCivilianFdmBridge,makeProjection} from './ac07-bridge.js';
 import {createAc07Assist} from './ac07-assist.js';
+import {assessFieldPatch,assessFieldTouchdown} from './free-field-contact.js';
 import {toProjected} from '../data/world-frame.js';
 const url=p=>new URL(p,new URL('fdm/',document.baseURI)).href;
 let deps=null;
@@ -25,8 +26,8 @@ function runwayGeometry(s,a){const p=runwayLocal(a,s.x,s.z),v=runwayLocal(a,a.x+
 function contactLocations(s,geometry=contacts){const cr=Math.cos(s.roll),sr=Math.sin(s.roll),cp=Math.cos(s.pitch),sp=Math.sin(s.pitch),ch=Math.cos(s.heading),sh=Math.sin(s.heading);
  return geometry.map(([u,v,w])=>{const dx=u*cr-v*sr,dy=u*sr+v*cr,h=dy*cp-w*sp,l=dy*sp+w*cp;return [dx*ch-l*sh,dx*sh+l*ch,h]});}
 function obstacle(cmd,x,z){return cmd.obstacleTop?.(x,z)??-Infinity}
-export async function createRuntime(s,world,providedDeps=null){
- const surfaceHeight=world.terrainHeight,dep=providedDeps??await(deps??=load().catch(e=>{deps=null;throw e})),bridge=await createCivilianFdmBridge({...dep,surfaceHeight});let disposed=false,contact=null;
+export async function createRuntime(s,world,providedDeps=null,{allowFieldLanding=false}={}){
+ const surfaceHeight=world.terrainHeight,dep=providedDeps??await(deps??=load().catch(e=>{deps=null;throw e})),bridge=await createCivilianFdmBridge({...dep,surfaceHeight});let disposed=false,contact=null,fieldRollout=false,lastFieldCheck=null;
  const assist=createAc07Assist(world),mode=s.physicsMode==='accessible'?'accessible':'full';
  function crash(reason){s.phase='crashed';s.crashes=(s.crashes||0)+1;s.warning='SORTIE ENDED · '+reason;s.collided=true;}
  try{const ground=['parked','taxi','takeoff','landed'].includes(s.phase),app=s.approachStart;
@@ -34,7 +35,7 @@ export async function createRuntime(s,world,providedDeps=null){
  Object.assign(s,init,{fdmModel:'ac07-jsbsim',physicsMode:mode,aircraft:'prop',pause:false,warning:'',departed:!ground,gear:1,gearTarget:1,flapTarget:app?.5:0,landings:0,crashes:0,landingSample:null,brake:false,brakePressure:0,cam:'cockpit',speed:ground?init.groundSpeed:init.tas});
  return {step(s,cmd,dt){if(disposed)throw Error('Released flight engine');if(s.phase==='crashed')return s;
  const [wx,wy,wz,am]=winds[cmd.weather]??winds.clear,t=s.time,wind=cmd.wind??{x:wx+am*Math.sin(.37*t+s.x*.0009),y:wy+.25*am*Math.sin(.71*t+s.z*.0013),z:wz+.7*am*Math.sin(.53*t+s.z*.0006)};
- const before=s.phase,previousWow=s.wow,previousVertical=s.vertical,rot=s.propPhase||0,controls=mode==='accessible'?assist(s,{...cmd,wind},dt):{...cmd,wind},q=bridge.step(controls,dt);Object.assign(s,q);
+ const before=s.phase,previousWow=s.wow,previousVertical=s.vertical,rot=s.propPhase||0,controls=mode==='accessible'&&!(allowFieldLanding===true&&s.wow&&!world.inAirfield(s.x,s.z,0))?assist(s,{...cmd,wind},dt):{...cmd,wind},q=bridge.step(controls,dt);Object.assign(s,q);
  s.propPhase=(rot+q.rpm*Math.PI*2/60*dt)%(Math.PI*2);s.gearTarget=1;s.brakePressure=Math.max(0,Math.min(1,Number(cmd.brake)||0));s.brake=s.brakePressure>0;s.departed ||=q.phase==='airborne';s.maxAlt=Math.max(s.maxAlt||0,s.y);
  s.speed=q.phase==='airborne'?q.tas:q.groundSpeed;s.stall=q.phase==='airborne'&&(q.iasKnots<57||Math.abs(q.alpha)>15*D);s.warning=s.stall?'STALL · REDUCE ANGLE OF ATTACK':'';
  if(!inside(s.x,s.z)){crash('OUTSIDE MEASURED WORLD');return s;}
@@ -43,14 +44,29 @@ export async function createRuntime(s,world,providedDeps=null){
  for(const [dx,dz,dy] of points){const x=s.x+dx,z=s.z+dz;if(!inside(x,z)){crash('OUTSIDE MEASURED WORLD');return s;}
   if(s.y+dy<Math.max(surfaceHeight(x,z),obstacle(cmd,x,z))-.08){crash('AIRFRAME CONTACT');return s;}}
  if(roof>floor+1&&s.y-.2<roof){crash('OBSTACLE CONTACT');return s;}
- if(s.wow&&(floor<.05||!world.inAirfield(s.x,s.z,0))){crash(floor<.05?'WATER CONTACT':'OFF-RUNWAY CONTACT');return s;}
- // A bounce breaks the consecutive wheel-contact interval.
- // Validate the next rising edge and never credit a stale touchdown.
- if(q.phase==='airborne'&&!s.wow)contact=null;
+ const onAirfield=world.inAirfield(s.x,s.z,0),onRunway=world.onRunway(s.x,s.z,0),fieldEligible=allowFieldLanding===true&&!onAirfield&&floor>=.05;
+ // A bounce breaks the consecutive wheel-contact interval. Any subsequent
+ // contact must qualify again; previous accepted ground contact does not
+ // turn the rest of the island into an unrestricted surface.
+ if(q.phase==='airborne'&&!s.wow){contact=null;fieldRollout=false;lastFieldCheck=null;}
+ if(fieldRollout&&!s.wow){contact=null;fieldRollout=false;lastFieldCheck=null;}
+ if(s.wow&&(floor<.05||!onAirfield)){
+  if(!fieldEligible||!s.departed){crash(floor<.05?'WATER CONTACT':'OFF-RUNWAY CONTACT');return s;}
+  if(fieldRollout&&(!lastFieldCheck||Math.hypot(s.x-lastFieldCheck.x,s.z-lastFieldCheck.z)>2)){
+   const field=assessFieldPatch(world,cmd,s);if(!field.ok){crash(field.reason);return s;}lastFieldCheck={x:s.x,z:s.z};
+  }
+  if(!fieldRollout&&previousWow){crash('UNVERIFIED FIELD CONTACT');return s;}
+ }
  if(s.departed&&s.wow&&!previousWow&&!contact){
   const sink=Math.max(0,-previousVertical);
-  if(!world.onRunway(s.x,s.z,0)||sink>7.6||Math.abs(s.roll)>15*D||rg.headingError>22*D||rg.trackError>22*D){crash('UNSAFE RUNWAY CONTACT');return s;}
-  contact=Object.freeze({contactTime:s.time,x:s.x,y:s.y,z:s.z,aircraft:s.aircraft,runway:air.id,runwayName:air.name,speed:s.groundSpeed,tas:s.tas,ias:s.ias,sinkRate:sink,vertical:previousVertical,bank:s.roll,pitch:s.pitch,heading:s.heading,headingError:rg.headingError,trackError:rg.trackError,lateralOffset:rg.p.x,physicsMode:mode,flaps:s.flaps,gear:s.gear});
+  if(fieldEligible){
+   const field=assessFieldTouchdown(world,cmd,s,sink);if(!field.ok){crash(field.reason);return s;}
+   fieldRollout=true;lastFieldCheck={x:s.x,z:s.z};
+   contact=Object.freeze({contactTime:s.time,x:s.x,y:s.y,z:s.z,aircraft:s.aircraft,runway:null,runwayName:'Unprepared field',surface:'field',speed:s.groundSpeed,tas:s.tas,ias:s.ias,sinkRate:sink,vertical:previousVertical,bank:s.roll,pitch:s.pitch,heading:s.heading,physicsMode:mode,flaps:s.flaps,gear:s.gear,grade:field.grade,roughness:field.roughness});
+  }else{
+   if(!onRunway||sink>7.6||Math.abs(s.roll)>15*D||rg.headingError>22*D||rg.trackError>22*D){crash('UNSAFE RUNWAY CONTACT');return s;}
+   contact=Object.freeze({contactTime:s.time,x:s.x,y:s.y,z:s.z,aircraft:s.aircraft,runway:air.id,runwayName:air.name,speed:s.groundSpeed,tas:s.tas,ias:s.ias,sinkRate:sink,vertical:previousVertical,bank:s.roll,pitch:s.pitch,heading:s.heading,headingError:rg.headingError,trackError:rg.trackError,lateralOffset:rg.p.x,physicsMode:mode,flaps:s.flaps,gear:s.gear});
+  }
  }
  if(q.phase==='landed'&&before==='airborne'){
   if(!contact){crash('UNVERIFIED RUNWAY CONTACT');return s;}
