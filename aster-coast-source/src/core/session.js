@@ -106,6 +106,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
    return true;
   },
   start(){if(running||failed||presentationSuspended)return;running=true;hud.setRunning(true);setPaused(false)},
+  isPaused:()=>paused,
   togglePause(){if(running)setPaused(!paused)},
   stop(){if(failed)return;chart?.reset?.();running=false;setPaused(true);if(state.fdmModel==='ac07-jsbsim')flight.disposeState?.(state);hud.setRunning(false);dirty=true;input.releaseAll()},
   setEnvironment(next){if(failed||presentationSuspended)return;environment={...next};view.setEnvironment?.(environment);dirty=true},

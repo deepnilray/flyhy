@@ -1,0 +1,117 @@
+/* Keep the flight deck centred between two pairs of thumb targets. */
+body[data-running=true][data-instruments] .launch{top:max(7px,env(safe-area-inset-top));left:max(9px,env(safe-area-inset-left));bottom:auto;transform:none}
+body[data-running=true][data-instruments] .flight-chart{top:max(7px,env(safe-area-inset-top))}
+body[data-running=true][data-instruments] .flight-chart>button,
+body[data-running=true][data-instruments] .flight-actions>button{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:46px;min-height:44px;
+ padding:6px 10px;color:#f5fafc;background:#0a1a29b8;border:1px solid #cedfec52;
+ font:700 12px/1 system-ui,sans-serif;letter-spacing:.045em;text-transform:uppercase;
+}
+body[data-running=true][data-instruments] .flight-chart>button+button{margin-left:4px}
+body[data-running=true][data-instruments] .flight-chart>button[aria-expanded=true]{background:#dbf1f5;color:#122734}
+body[data-running=true][data-instruments] #open-book{color:#ffdb9d}
+body[data-running=true][data-instruments] .phase{left:max(10px,env(safe-area-inset-left));top:59px}
+body[data-running=true][data-instruments=compact] :is(.phase,.attitude-status),
+body[data-running=true][data-instruments=compact]:not(:has([data-control^=trim][data-held=true])) .trim-instrument,
+body[data-running=true][data-instruments=panel] :is(.phase,.instruments,.attitude-status,.keyboard-power-status,.pilot-cue){display:none!important}
+body[data-running=true][data-instruments=compact] :is(.warning,.pilot-cue){top:62px;left:50%;transform:translateX(-50%)}
+body[data-running=true][data-instruments=panel] .warning{top:10px;left:50%;transform:translateX(-50%)}
+body[data-running=true][data-instruments] .instruments{background:#0a1a29cc;border-radius:9px}
+body[data-running=true][data-instruments] .instruments small{color:#c1d9e7}
+body[data-running=true][data-instruments] .instruments strong{color:#f8fcff}
+body[data-running=true][data-instruments] .flight-chart .chart-body:not(.afis-panel){position:absolute}
+body[data-running=true][data-instruments] .flight-chart .chart-body[hidden]{display:none}
+@media(min-width:721px) and (min-height:431px) and (pointer:fine){
+ body[data-running=true][data-instruments] .flight-chart .chart-body:not(.afis-panel){right:0;top:51px}
+}
+@media(max-width:720px){
+ body[data-running=true][data-instruments] .flight-actions>button,
+ body[data-running=true][data-instruments] .flight-chart>button{padding-inline:6px;font-size:11px;gap:4px}
+}
+@media(max-width:720px) and (orientation:landscape){
+ body[data-running=true][data-instruments] .instruments{left:50%;max-width:calc(100vw - 260px)}
+ body[data-running=true][data-instruments] .instruments>div{min-width:0;flex:1;padding-inline:5px}
+ body[data-running=true][data-instruments] .instruments strong{font-size:16px;white-space:nowrap}
+ body[data-running=true][data-instruments] .instruments small{white-space:nowrap;letter-spacing:0}
+ body[data-running=true][data-instruments]:has(.flight-chart [aria-expanded=true]) :is(.warning,.pilot-cue){top:61px;left:8px;transform:none;max-width:148px}
+ body[data-running=true][data-instruments=full]:has(.flight-chart [aria-expanded=true]) .phase{display:none}
+}
+@media(orientation:portrait),(max-width:540px){
+ body[data-running=true][data-instruments] .instruments{left:10px;top:6px;transform:none;width:calc(100vw - 20px);max-width:none}
+ body[data-running=true][data-instruments] .instruments>div{min-width:0;flex:1;padding-inline:3px}
+ body[data-running=true][data-instruments] :is(.launch,.flight-chart){top:60px}
+ body[data-running=true][data-instruments] .phase{top:112px}
+ body[data-running=true][data-instruments] .attitude-status{top:110px;left:auto;right:10px;transform:none}
+ body[data-running=true][data-instruments] :is(.pilot-cue,.warning){top:144px;left:50%;transform:translateX(-50%)}
+ body[data-running=true][data-instruments] .story-cue{top:180px}
+ body[data-running=true][data-instruments=compact] :is(.pilot-cue,.warning){top:110px}
+ body[data-running=true][data-instruments=panel] .warning{top:10px}
+}
+#open-book svg,#flight-book svg:not(.book-runway svg){width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#flight-book{
+ --sand:#f3cf92;--ice:#98e4ec;--border:#344957;
+ width:min(476px,96vw);max-width:96vw;max-height:94dvh;margin:auto;padding:0;overflow:hidden;
+ color:#edf6fc;background:#0c1c29;border:1px solid #506372;border-radius:14px;
+ font:500 14px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 14px 60px #0008;
+}
+#flight-book[open]{display:flex;flex-direction:column}
+#flight-book::backdrop{background:#04101b88}
+#flight-book [hidden]{display:none!important}
+#flight-book :is(header,nav,footer,.book-line,header span,.book-modes,.book-direct){display:flex;align-items:center;gap:8px}
+#flight-book :is(header,nav,footer){flex:none;padding:9px 18px;border-bottom:1px solid var(--border)}
+#flight-book header span{color:var(--sand);font-size:18px;margin-right:auto}
+#flight-book small{color:#aac2d2;font:700 11px/1.3 system-ui,sans-serif;letter-spacing:.09em}
+#flight-book button,#flight-book label{min-height:44px}
+#flight-book button{
+ display:flex;align-items:center;justify-content:center;gap:7px;flex:1;min-width:0;margin:0;
+ border-radius:7px;background:#152e40;border:1px solid #3b5262;font:650 14px/1.1 system-ui,sans-serif;letter-spacing:0;color:#edf6fc;
+}
+#flight-book button:hover{border-color:var(--ice)}
+#flight-book button[aria-pressed=true]{background:#244656;border-color:#7fb9ca;color:#c3f4ff}
+#flight-book #book-close{flex:0 0 44px;font-size:24px;background:transparent;border:0}
+#flight-book nav{padding-block:0}
+#flight-book nav button{border:0;border-radius:0;background:transparent;color:#acc1ce}
+#flight-book nav button[aria-pressed=true]{color:var(--sand);border-bottom:2px solid}
+.book-sheet{padding:16px 18px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#flight-book .book-line{justify-content:space-between;margin-bottom:13px}
+#flight-book strong{font:650 18px/1.2 system-ui,sans-serif}
+.book-data{display:grid;grid-template-columns:repeat(3,1fr);padding-top:16px}
+.book-data div+div{border-left:1px solid var(--border);padding-left:15px}
+.book-data b{display:block;font-size:24px}
+#flight-book p{font-size:13px;color:#b4c8d6;margin:6px 0 14px}
+#flight-book p:last-child{margin-bottom:0}
+.book-runway{display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:12px}
+.book-runway div{display:grid;gap:4px}
+.book-runway b{font-size:17px}
+.book-runway svg{width:96px;flex:none;fill:none;stroke:#526a7b}
+.book-runway svg text{fill:#bdcfdd;stroke:none;font:bold 10px system-ui;text-anchor:middle}
+#book-axis rect{fill:#344957;stroke:#b2ccd7}
+#book-axis path{stroke:#ddebf0}
+#book-wind-arrow path{stroke:var(--sand);stroke-width:3}
+#book-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#book-checks label{display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);cursor:pointer}
+#book-checks input{width:20px;height:20px;accent-color:var(--ice)}
+#book-checks label:has(:checked){color:var(--ice)}
+#flight-book footer{border-top:1px solid var(--border);border-bottom:none;padding-block:12px}
+#flight-book #book-atc{color:#0e2130;background:var(--sand)}
+@media(max-height:580px){
+ #flight-book{width:min(720px,96vw)}
+ #flight-book :is(header,nav,footer){padding:3px 12px}
+ #flight-book .book-sheet{padding:10px 14px}
+ #flight-book [data-sheet=route]{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+ #flight-book [data-sheet=route]>*{grid-column:1}
+ #flight-book .book-runway{grid-column:2;grid-row:1/4;border:0;border-left:1px solid var(--border);padding:0 0 0 12px}
+ #flight-book #book-source{grid-column:2;grid-row:4;margin:6px 0}
+ #flight-book .book-runway svg{width:72px}
+ #flight-book .book-line{margin-bottom:6px}
+ #flight-book small{font-size:10px}
+ #flight-book .book-data{padding-top:9px}
+ #flight-book .book-data b{font-size:19px}
+ #flight-book .book-data div+div{padding-left:6px}
+ #flight-book p{font-size:12px;margin-bottom:0}
+ #flight-book #book-tools{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:539px){
+ #flight-book button{font-size:13px;padding:5px}
+ #flight-book [data-sheet=route]{display:block}
+}

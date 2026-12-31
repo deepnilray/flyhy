@@ -46,7 +46,21 @@ export function makeFlightRelease(){
   },
   disposeState(s){const r=jsb.get(s);if(r){r.dispose();jsb.delete(s);nativeDisposed++}},
   runtimeInfo:()=>({nativeCreated,nativeDisposed,nativeLive:nativeCreated-nativeDisposed}),
-  step(state,cmd,dt){if(jsb.has(state))return jsb.get(state).step(state,cmd,dt);if(state.fdmModel==='ac07-jsbsim')throw Error('Native flight state has no live runtime');if(!initialized)throw Error('Prepare terrain before stepping');return state.physicsMode==='full'?fullFlight.step(state,cmd,dt,release.geometryPolicy):release.P(state,cmd,dt);},
+  step(state,cmd,dt){if(jsb.has(state))return jsb.get(state).step(state,cmd,dt);if(state.fdmModel==='ac07-jsbsim')throw Error('Native flight state has no live runtime');if(!initialized)throw Error('Prepare terrain before stepping');if(state.physicsMode==='full')return fullFlight.step(state,cmd,dt,release.geometryPolicy);
+   // Accessible ground steering integrates along heading. At a crosswind
+   // touchdown the wheel path starts along the previous ground track.
+   // Preserve the contact record and ease the visual crab out independently.
+   if(state.phase!=='landed'||!Number.isFinite(state.track))return release.P(state,cmd,dt);
+   const delta=state.heading-state.track;
+   const crab=Math.atan2(Math.sin(delta),Math.cos(delta));
+   if(Math.abs(crab)<1e-6)return release.P(state,cmd,dt);
+   state.heading=state.track;
+   const next=release.P(state,cmd,dt);
+   if(state.phase==='landed'){
+    const yaw=state.heading+crab*Math.exp(-4*Math.max(0,dt));
+    state.heading=Math.atan2(Math.sin(yaw),Math.cos(yaw));
+   }
+   return next;},
   // Instruments read committed JSBSim fields, including a detached preview.
   // Never substitute legacy approximations for the same frozen state.
   instruments:state=>state.fdmModel==='ac07-jsbsim'?Object.freeze({...instrumentReadout({...state,physicsMode:'full'},{iasKnots:state.iasKnots,tasKnots:state.tasKnots,mach:state.mach}),headingDeg:state.trueHeadingDeg,trackDeg:state.trueTrackDeg,indicatedApproximate:false}):instrumentReadout(state,state.physicsMode==='full'?fullFlight.instruments(state.tas??state.speed,state.y):release.L(state)),

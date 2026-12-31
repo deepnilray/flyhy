@@ -8,6 +8,8 @@ import {createPlayController} from './story/play-controller.js';
 import {createFlightAudio} from '../source-v19/flight-audio.js';
 import {createFlightChart} from './ui/flight-chart.js';
 import {createAFIS} from './ui/afis.js';
+import {createFlightPlan} from './core/flight-plan.js';
+import {createFlightBook} from './ui/flight-book.js';
 const hud=createHUD();
 const flight=makeFlightRelease();
 const query=new URLSearchParams(location.search);
@@ -40,9 +42,11 @@ async function boot(){
  // must release the preview's native owner.
  let view;try{view=await createRenderer({canvas:document.querySelector('#scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:allowed(query.get('quality'),['auto','low','medium','high'],'auto'),...play.initialEnvironment()}})}finally{flight.disposeState(initial)}
  flight.setCampaignSurface(view.surfaceHeight);
- const map=createFlightChart({view,flight,route:()=>play.navigation()});
- const afis=createAFIS({flight,cue:action=>audio.cue(action),missionRoute:()=>play.informationRoute()});
- const chart={update(state,ms,environment){map.update(state,ms);afis.update(state,ms,environment)},reset(){afis.reset();map.reset()},dispose(){afis.dispose();map.dispose()}};
+ const plan=createFlightPlan(flight.airfields,play);
+ let book;
+ const map=createFlightChart({view,flight,route:plan.route});
+ const afis=createAFIS({flight,cue:action=>audio.cue(action),missionRoute:plan.information});
+ const chart={update(state,ms,environment){map.update(state,ms);afis.update(state,ms,environment);book?.update(state,environment)},reset(){book?.reset();afis.reset();map.reset()},dispose(){book?.dispose();afis.dispose();map.dispose()}};
  const input=createInput(document,{onAction:action=>audio.cue(action)});
  session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:play.observe,audio,chart});
  window.engineRebuildStatus=()=>({...session.snapshot(),...play.snapshot()});
@@ -60,6 +64,7 @@ async function boot(){
  sound.addEventListener('click',()=>{const enabled=!audio.info().enabled;audio.setEnabled(enabled);afis.setEnabled(enabled);sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?'SOUND':'MUTED';sound.setAttribute('aria-label',enabled?'Mute game audio':'Unmute game audio');if(enabled)void audio.unlock()});
  document.querySelector('.flight-actions').addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('button')?.id)audio.cue(e.target.closest('button').id.replace('story-return','reset'))},{capture:true});
 
+ book=createFlightBook({flight,session,plan,afis,map});
  hud.setRunning(false);hud.ready();
 }
 boot().catch(e=>{console.error(e);hud.fail(e)});
