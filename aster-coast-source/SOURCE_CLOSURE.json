@@ -1321,8 +1321,8 @@
   },
   {
     "path": "src/story/campaign-engine.js",
-    "bytes": 35883,
-    "sha256": "de17d473c3f57aae2d660557721c74ea0092d11f7722927d7eb31e9a2d6fe271"
+    "bytes": 36355,
+    "sha256": "03a8e6ec7d0582682d4f430494b571ad1cbfea65af69ff88ac4eee4a0300700d"
   },
   {
     "path": "src/story/campaign-storage.js",
@@ -1341,8 +1341,8 @@
   },
   {
     "path": "src/story/last-light.js",
-    "bytes": 13931,
-    "sha256": "d7519b0ae177868de2cb3325b9bcea9ce4c226a3b6353dfe758f5d8ff766c165"
+    "bytes": 14701,
+    "sha256": "858d14f15ecd719148eceb3e8d3d4221e2ae715197412ea83827177e0194ea82"
   },
   {
     "path": "src/story/offline-media.js",
@@ -1566,8 +1566,8 @@
   },
   {
     "path": "tests/last-light-contracts.mjs",
-    "bytes": 4051,
-    "sha256": "4c26bb6e4fea2dc7acbc1062f54921739732dd9c96926aee2f9dccb948679278"
+    "bytes": 6192,
+    "sha256": "20d77cb82a9dad5098637aa5c3b4b9c89a42248196c6bc99b6d8caa80137df1f"
   },
   {
     "path": "tests/launch-readiness-browser.cjs",

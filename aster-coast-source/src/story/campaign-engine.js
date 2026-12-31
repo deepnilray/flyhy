@@ -105,7 +105,7 @@ export function createCampaignEngine(world) {
         "letters",
         "A letter with no stamp",
         "Ingrid \xB7 operations manager",
-        "Trygve Solheim is home after years away. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid offers Trygve temporary work carrying spare parts and island post. She checks the manifest and leaves tomorrow\u2019s line blank.",
+        "Trygve Solheim is home after years away, returning on an authorized military transfer before he formally leaves the service. His last disputed flight is still talked about on the islands. Marta has bundled the post twice: once against the sea, once against you. She slips a letter for Anders under the string. At Helle, Ingrid offers Trygve temporary work carrying spare parts and island post. She checks the manifest and leaves tomorrow\u2019s line blank.",
         "Marta calls: Anders received Henrik’s proposal, still unsigned. Ingrid signs the post delivery and pencils your name beside Asta’s clinic cooler for the next flight back to Helle.",
         [
           legDefinition(
@@ -220,7 +220,7 @@ export function createCampaignEngine(world) {
         "The kettle is still on",
         "Eirik \xB7 airport rescue crew",
         "After Signe lost yesterday’s order, rain disrupts the ferry timetable. Passengers and essentials are at Helle for a westbound flight to Leknes. Henrik travels with them to observe the service; Eirik is on duty.",
-        "The passengers make their connections at Leknes. Later the old investigation finding is circulated, and a meeting forces Trygve and Elias to account for the false report. The operator reviews Trygve’s eligibility independently; he can fly, but trust still has to be earned.",
+        "The passengers make their connections at Leknes. The old flight record is circulated: Trygve diverted from a route assessed as unsafe and brought the crew home, but medical supplies arrived late. Several children fell ill later, including Henrik’s child; the review could not establish that delay caused the illnesses. Ingrid stops the public accusations and obtains an independent eligibility review. Trygve can fly, but trust still has to be earned.",
         [
           legDefinition(
             "airport",
@@ -237,8 +237,8 @@ export function createCampaignEngine(world) {
                 "“Henrik is travelling with the passengers after yesterday’s delay. Record when you actually depart, not when the ferry was due.”",
               decision:
                 "Use the direct route if conditions warrant. \xD8rsv\xE5gv\xE6r is optional; the only obligation is a safe delivery.",
-              via: "Ørsvågvær logged and passengers connected at Leknes. Later, the investigation finding is circulated; the eligibility review follows.",
-              direct: "Direct to Leknes, passengers connected. Later, the investigation finding is circulated; the eligibility review follows.",
+              via: "Ørsvågvær logged and passengers connected at Leknes. Later, the old flight record is circulated; the eligibility review follows.",
+              direct: "Direct to Leknes, passengers connected. Later, the old flight record is circulated; the eligibility review follows.",
             },
           ),
         ],
@@ -248,7 +248,7 @@ export function createCampaignEngine(world) {
         "Part number 47",
         "Anders \xB7 harbour mechanic",
         "The independent review confirms Trygve can continue flying. The pump component on Anders’s receipt has turned up in Leknes, and Marta adds a replacement bulb for the harbour hall. Carry both to Helle for onward delivery to Skrova.",
-        "Eirik receives the component and bulb at Helle for onward delivery. Later Anders confirms the pump turns again and talks to Trygve about trust. The hall has its new bulb.",
+        "Eirik receives the component and bulb at Helle for onward delivery. Later Anders confirms the pump turns again and admits that, on a past flight, he continued under pressure and lost two crew members. Trygve admits he misses flying. The hall has its new bulb.",
         [
           legDefinition(
             "leknes",
@@ -265,8 +265,8 @@ export function createCampaignEngine(world) {
                 "“The part from the receipt is here. Forty-seven. Not forty-seven B. Bring it to Helle.”",
               decision:
                 "The showers have eased; Kabelv\xE5g is an optional check-in on the way home. Staying direct is equally valid.",
-              via: "Kabelvåg logged. The pump component and hall bulb arrived at Helle for onward delivery; Anders confirms the repair.",
-              direct: "Direct return. The pump component and hall bulb reached Helle for onward delivery; Anders confirms the repair.",
+              via: "Kabelvåg logged. The pump component and hall bulb arrived at Helle for onward delivery; Anders confirms the repair and speaks about his past flight.",
+              direct: "Direct return. The pump component and hall bulb reached Helle for onward delivery; Anders confirms the repair and speaks about his past flight.",
             },
           ),
         ],
@@ -526,7 +526,7 @@ export function createCampaignEngine(world) {
         ],
         "ferry-1": [
           "Eirik",
-          "Passengers connected. The investigation finding came out; the independent eligibility review is complete.",
+          "Passengers connected. The old flight record was reviewed; the independent eligibility review is complete.",
         ],
         "repair-1": [
           "Anders",
