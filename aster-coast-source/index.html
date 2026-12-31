@@ -52,7 +52,7 @@
   <label><span>DEPARTURE</span><select id="departure"><option value="coast">Coast • airborne</option><option value="airport">Svolvær Helle</option><option value="leknes">Leknes</option><option data-ac07-approach value="approach-helle" hidden disabled>Helle · final approach</option><option data-ac07-approach value="approach-leknes" hidden disabled>Leknes · final approach</option></select></label>
   <label><span>AIRCRAFT</span><select id="aircraft"><option value="jet">J-12</option><option value="prop">Touring prop</option><option value="concorde">Concorde</option></select></label>
   <label><span>SIMULATION</span><select id="flight-mode"><option value="accessible">Accessible</option><option value="full">Full physics</option></select></label>
-  <label id="fdm-choice" hidden><span>FLIGHT ENGINE</span><select id="fdm-engine" disabled><option value="standard">Standard</option><option value="jsbsim">JSBSim AC-07 (experimental)</option></select></label>
+  <label id="fdm-choice" hidden><span>FLIGHT ENGINE</span><select id="fdm-engine" disabled><option value="standard">Standard</option><option value="jsbsim">AC-07 flight model (beta)</option></select></label>
   <label id="weather-choice"><span>WEATHER</span><select id="weather-select"><option value="clear">Clear</option><option value="maritime">Variable coastal</option><option value="overcast">Overcast</option><option value="rain">Rain</option></select></label>
   <label id="light-choice"><span>TIME</span><select id="light-select"><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
  </div>
@@ -62,12 +62,17 @@
    <label>Stick response<select id="stick-response"><option value="precise">Fine control</option><option selected value="linear">Linear</option><option value="quick">Quick</option></select></label>
    <label>Center dead zone<select id="stick-dead"><option value="0.05">5%</option><option selected value="0.1">10%</option><option value="0.15">15%</option><option value="0.2">20%</option></select></label>
   </div>
+  <div class="tilt-options" aria-label="Optional phone tilt controls">
+   <button type="button" data-tilt-toggle aria-pressed="false">Enable tilt</button><button type="button" data-tilt-center disabled>Recenter tilt</button>
+   <p data-tilt-status role="status" aria-live="polite">Off</p>
+  </div>
+  <p>Optional phone tilt controls: tilt left/right to bank, and pull the top edge toward you to raise the nose. Hold the phone steady to calibrate. Touch stick, keyboard and gamepad override tilt.</p>
   <p>Touch: main flight stick on the left; separate right throttle and rudder. Controller left stick: pitch and bank. Triggers: power. Bumpers: rudder. Bottom face button (A/Cross): brake. Right face (B/Circle): gear. Left face (X/Square): flaps. D-pad up/down: trim. Release all controller inputs to neutral before resuming from pause or reconnecting.</p>
   <p>Keyboard: W / ↑ nose down; S / ↓ nose up; A / ← bank left; D / → bank right; Q / E rudder left/right; Shift / + power up; Ctrl / − power down; Space / B brake; F flaps; G gear (where available); [ / ] trim down/up.</p>
  </details>
  <button id="start" disabled>TAKE FLIGHT</button>
  <button id="fullscreen" type="button" hidden>FULLSCREEN</button>
- <div class="flight-actions"><button id="pause" disabled>PAUSE</button><button id="look-view" aria-label="Wide cockpit. Switch to clear forward view">WIDE</button><details class="flight-secondary"><summary aria-label="More flight controls">•••</summary><div class="flight-extra"><button id="reset" disabled>RESET</button><button id="camera">VIEW</button></div></details></div>
+ <div class="flight-actions"><button id="pause" disabled>PAUSE</button><button id="look-view" aria-label="Wide cockpit. Switch to clear forward view">WIDE</button><details class="flight-secondary"><summary aria-label="More flight controls">•••</summary><div class="flight-extra"><button id="reset" disabled>RESET</button><button id="camera">VIEW</button><div class="tilt-options" aria-label="Optional phone tilt controls"><button type="button" data-tilt-toggle aria-pressed="false">Enable tilt</button><button type="button" data-tilt-center disabled>Recenter tilt</button><p data-tilt-status role="status" aria-live="polite">Off</p></div></div></details></div>
 </section>
 <div id="loading">
 <section id="loadingCinema" aria-label="Aster Coast loading" data-progress="indeterminate">

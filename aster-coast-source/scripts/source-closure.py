@@ -14,6 +14,7 @@ starts += ['tests/terrain-morph-width.mjs']
 starts += ['tests/control-cancellation-focus.mjs','tests/hud-labels.mjs','tests/analog-airspeed-prop-sound.mjs','tests/takeoff-presentation.mjs']
 starts += ['tests/campaign-narrative-transaction.mjs','tests/campaign-narrative-controller.mjs','tests/campaign-handover-browser.cjs','verification/campaign-actual-solver-results.json']
 starts += ['tests/water-local-recenter.mjs','tests/water-ray-basis.mjs']
+starts += ['tests/tilt-controls.mjs','tests/tilt-browser-fixture.html','qa/review-tilt-browser.py']
 pattern=re.compile(r'''(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)['"]([.][^'"]+)['"]''')
 seen=set();pending=[root/x for x in starts]
 while pending:
@@ -29,7 +30,7 @@ while pending:
    else:raise FileNotFoundError((str(p),ref))
 # Build metadata, explicit data pack references and model provenance;
 # current terrain payload and model binary required by browser runtime.
-extra=['scripts/pack_lossless_webp.py','scripts/pack-photo-materials.py','source-v19/assets/materials/PROVENANCE.json','index.html','package.json','package-lock.json','vite.config.js','README.md','scripts/source-closure.py','scripts/extract-current-terrain.mjs','scripts/externalize-assets.py','public/lofoten10m.fdtpack','public/loading-v38.css','public/loading-relief-v38.webp','public/loading-cinema-bridge.js','public/assets/fonts/Tektur-variable.woff','public/assets/fonts/Tektur-OFL.txt','public/data/FULL_TERRAIN_PROVENANCE.md','public/data/full-terrain-manifest.json','public/data/full-terrain-errors.json','public/data/ridge-residual-manifest.json','public/data/ridge-residual.gz']
+extra=['scripts/pack_lossless_webp.py','scripts/pack-photo-materials.py','source-v19/assets/materials/PROVENANCE.json','index.html','package.json','package-lock.json','vite.config.js','README.md','scripts/source-closure.py','scripts/extract-current-terrain.mjs','scripts/externalize-assets.py','public/lofoten10m.fdtpack','public/loading-v38.css','public/loading-relief-v38.webp','public/loading-cinema-bridge.js','public/assets/fonts/Tektur-variable.woff','public/assets/fonts/Tektur-OFL.txt','public/assets/fonts/B612-Bold.woff2','public/assets/fonts/B612Mono-Bold.woff2','public/assets/fonts/B612-OFL.txt','public/assets/fonts/B612-PROVENANCE.txt','public/data/FULL_TERRAIN_PROVENANCE.md','public/data/full-terrain-manifest.json','public/data/full-terrain-errors.json','public/data/ridge-residual-manifest.json','public/data/ridge-residual.gz']
 for name in extra:
  p=root/name
  if p.is_file():seen.add(p.resolve())

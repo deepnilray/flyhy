@@ -1,3 +1,4 @@
+import {createTilt} from './tilt.js';
 // Every physical key and pointer is an independent source. Edge commands are
 // buffered once per deliberate press, then consumed at simulator ticks.
 const KEY={
@@ -31,7 +32,7 @@ export function shapeStick(dx,dy,p=defaults){
 export function createInput(root=document,{target=window,onAction=()=>{}}={}){
  const keys=new Map(),pointers=new Map(),sticks=new Map(),throttlePointers=new Map(),rudderPointers=new Map(),rudderKeys=new Map(),edges=[],powerEdges=[],absolutePower=[],disposers=[],unreadTrim=new Map();
  let throttleTarget=null,trimTap=0,settings=defaults,padAPI=true;
- let padIdentity=null,padArmed=false,padEdges={gear:false,flaps:false};
+ let padIdentity=null,padArmed=false,padEdges={gear:false,flaps:false},tiltOverride=false;
  // A complete trim press/release between fixed physics ticks still contributes
  // one existing-rate tick; a held source already sampled must never add a nudge.
  const markTrim=(id,action)=>{if(TRIM.has(action))unreadTrim.set(id,action)};
@@ -65,6 +66,12 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
  }
  const controls=[...root.querySelectorAll?.('[data-control]')||[]];
  const levers=[...root.querySelectorAll?.('[data-throttle]')||[]],joysticks=[...root.querySelectorAll?.('[data-joystick]')||[]],rudders=[...root.querySelectorAll?.('[data-rudder]')||[]];
+ const tiltButtons=[...root.querySelectorAll?.('[data-tilt-toggle]')||[]],tiltCenters=[...root.querySelectorAll?.('[data-tilt-center]')||[]],tiltStatus=[...root.querySelectorAll?.('[data-tilt-status]')||[]];
+ const tilt=createTilt({target,onStatus:(message,enabled,pending)=>{
+  for(const el of tiltButtons){el.textContent=enabled?'Disable tilt':'Enable tilt';el.disabled=pending;el.setAttribute('aria-pressed',String(enabled))}
+  for(const el of tiltCenters)el.disabled=!enabled;
+  for(const el of tiltStatus)el.textContent=message;
+ }});
  const heldKeys=new Set(),heldActions=new Set();
  const active=k=>heldActions.has(k);
  const axis=(positive,negative)=>Number(active(positive))-Number(active(negative));
@@ -86,11 +93,18 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
  const rudderValue=()=>{let sum=0;for(const p of rudderKeys.values())sum+=p.value;return clampRudder((rudderPointers.values().next().value?.value||0)+sum)};
  const syncRudder=()=>{const value=rudderValue();for(const el of rudders){const radius=el.getBoundingClientRect().width*.40;el.style.setProperty('--rudder-x',value*radius+'px');el.setAttribute('aria-valuenow',String(Math.round(value*100)));el.setAttribute('aria-valuetext',Math.abs(value)<.01?'Centered':Math.round(Math.abs(value)*100)+' percent '+(value<0?'left':'right'));if(Math.abs(value)>.01)el.setAttribute('data-held','true');else el.removeAttribute('data-held')}};
  const releaseAll=()=>{
-  resetPad();
+  resetPad();tilt.reset();tiltOverride=false;
   const captures=[...pointers.entries(),...sticks.entries(),...throttlePointers.entries(),...rudderPointers.entries()];keys.clear();rudderKeys.clear();rudderPointers.clear();syncRudder();pointers.clear();sticks.clear();throttlePointers.clear();edges.length=0;unreadTrim.clear();trimTap=0;throttleTarget=null;absolutePower.length=0;powerEdges.length=0;sync();for(const lever of levers){lever.removeAttribute('data-held');lever.style.removeProperty('--lever-request')}for(const el of joysticks){el.style.setProperty("--stick-x","0px");el.style.setProperty("--stick-y","0px")}
   for(const [id,p] of captures)try{if(p.el.hasPointerCapture?.(id))p.el.releasePointerCapture(id)}catch{}
  };
  const on=(node,type,fn)=>{node.addEventListener(type,fn);disposers.push(()=>node.removeEventListener(type,fn))};
+ for(const button of tiltButtons)on(button,'click',()=>{if(tilt.state().enabled)tilt.disable();else void tilt.enable()});
+ for(const button of tiltCenters)on(button,'click',()=>tilt.reset());
+ on(target,'blur',()=>tilt.blur());on(target,'focus',()=>tilt.focus());
+ if(target.document?.addEventListener)on(target.document,'visibilitychange',()=>{if(target.document.hidden)tilt.blur();else if(target.document.hasFocus?.()!==false)tilt.focus()});
+ on(target,'orientationchange',()=>tilt.reset());
+ if(target.screen?.orientation?.addEventListener)on(target.screen.orientation,'change',()=>tilt.reset());
+
  if(response&&dead){
   const save=()=>{settings=valid({response:response.value,dead:dead.value});try{target.localStorage.setItem(PREF,JSON.stringify(settings))}catch{}};
   on(response,'change',save);on(dead,'change',save);
@@ -189,7 +203,13 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
    const pad=armedPad(),gearPressed=button(pad,1)>.5,flapsPressed=button(pad,2)>.5,padGear=gearPressed&&!padEdges.gear,padFlaps=flapsPressed&&!padEdges.flaps;
    padEdges={gear:gearPressed,flaps:flapsPressed};
    if(padGear)onAction('gear');if(padFlaps)onAction('flaps');
-   const analog=stick??(pad?shapeStick(pad.axes?.[0],pad.axes?.[1],settings):null);
+   // Tilt is an exclusive optional analog source; deliberate keyboard, touch
+   // stick or gamepad input overrides it without adding steering commands.
+   const keysSteering=active('pitchUp')||active('pitchDown')||active('rollRight')||active('rollLeft'),padStick=pad?shapeStick(pad.axes?.[0],pad.axes?.[1],settings):null;
+   const manualSteering=Boolean(stick||keysSteering||padStick?.roll||padStick?.pitch);
+   if(tilt.isEnabled()&&manualSteering!==tiltOverride){tilt.reset();tiltOverride=manualSteering;}
+   const motion=tilt.isEnabled()&&!manualSteering?tilt.read():null;
+   const analog=stick??(manualSteering?padStick:motion?shapeStick(motion.roll,motion.pitch,settings):padStick);
    const trigger=i=>{const v=button(pad,i);return v>.03?(v-.03)/.97:0};
    const targetValue=throttleTarget,nudge=Math.max(-.5,Math.min(.5,powerEdges.reduce((sum,e)=>sum+e.value,0)));throttleTarget=null;absolutePower.length=0;powerEdges.length=0;if(!throttlePointers.size)for(const lever of levers)if(lever.style.getPropertyValue('--lever-request'))lever.style.removeProperty('--lever-request');
    // Preserve more than one deliberate short tap between physics ticks.
@@ -200,6 +220,6 @@ export function createInput(root=document,{target=window,onAction=()=>{}}={}){
     rudder:clamp(axis('rudderRight','rudderLeft')+button(pad,5)-button(pad,4)+rudderValue()),throttle:clamp(Number(heldKeys.has('powerUp'))-Number(heldKeys.has('powerDown'))+(targetValue===null&&!throttlePointers.size?trigger(7)-trigger(6):0)),
     trim,brake:active('brake')||button(pad,0)>.5,gearToggle:gearIndex>=0||padGear,flapsToggle:flapsIndex>=0||padFlaps};
   },
-  releaseAll,dispose(){releaseAll();disposers.forEach(fn=>fn())}
+  releaseAll,dispose(){releaseAll();tilt.dispose();disposers.forEach(fn=>fn())}
  });
 }

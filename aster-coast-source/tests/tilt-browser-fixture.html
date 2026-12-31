@@ -1,0 +1,10 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+<button data-tilt-toggle aria-pressed="false">Enable tilt</button>
+<button data-tilt-center disabled>Recenter tilt</button><p data-tilt-status>Off</p>
+<button data-control="powerUp">Power up</button><button data-control="rudderRight">Rudder right</button>
+<div data-joystick style="width:120px;height:120px;background:#ddd;touch-action:none"></div>
+<script type="module">
+import {createInput} from '../src/core/input.js';
+window.testInput=createInput(document);window.samples=[];
+window.addEventListener('deviceorientation',e=>samples.push([e.beta,e.gamma,e.isTrusted]));
+</script>
