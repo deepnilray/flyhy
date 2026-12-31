@@ -11,7 +11,7 @@ starts += ['tests/gamepad-rearm.mjs']
 starts += ['tests/asset-registry-parser-retention.mjs','tests/gltf-parser-retention-browser.cjs']
 starts += ['tests/chart-orientation.mjs']
 starts += ['tests/terrain-morph-width.mjs']
-starts += ['tests/control-cancellation-focus.mjs','tests/hud-labels.mjs','tests/analog-airspeed-prop-sound.mjs','tests/takeoff-presentation.mjs']
+starts += ['tests/control-cancellation-focus.mjs','tests/hud-labels.mjs','tests/analog-airspeed-prop-sound.mjs','tests/takeoff-presentation.mjs','tests/tilt-controls.mjs','tests/tilt-browser-fixture.html','qa/review-tilt-browser.py']
 starts += ['tests/campaign-narrative-transaction.mjs','tests/campaign-narrative-controller.mjs','tests/campaign-handover-browser.cjs','verification/campaign-actual-solver-results.json']
 pattern=re.compile(r'''(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)['"]([.][^'"]+)['"]''')
 seen=set();pending=[root/x for x in starts]

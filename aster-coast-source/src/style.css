@@ -111,6 +111,12 @@ body:not([data-running=true]) .setup label{min-width:0}body:not([data-running=tr
 .stick-options label,.stick-settings p{font-size:12px;line-height:1.35}
 .stick-settings p{margin:7px 0 9px;color:#bbced3}
 body[data-running=true] .stick-settings{display:none}
+.tilt-options{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-items:center;margin:8px 0}
+.tilt-options button{min-height:44px;white-space:normal;font-size:12px;line-height:1.15}
+.tilt-options [data-tilt-toggle][aria-pressed=true]{border-color:#7bc4b4}
+.tilt-options [data-tilt-status]{grid-column:1/-1;margin:0;color:#c5d7de;font-size:11px;line-height:1.3}
+.flight-extra .tilt-options{grid-template-columns:1fr;min-width:112px;margin:0}
+
 
 /* Aster Coast flight overlay — original, restrained, civilian controls. */
 body[data-running=true] .instruments{gap:1px;z-index:6;top:max(7px,env(safe-area-inset-top));border:1px solid #b6d4e348;border-radius:8px;overflow:hidden;background:#0a1b2363}

@@ -6,8 +6,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 10125,
-    "sha256": "9bed05a61dee3291bdad94f2f09380dbb9ad06f52bfd8dac862b450e4bedf6ac"
+    "bytes": 10908,
+    "sha256": "8abfa9d445ca694d4fe31c641ed6bb3df7a4c99c519cf9a8698f59f56677c5e7"
   },
   {
     "path": "package-lock.json",
@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 2115,
-    "sha256": "f5d63063c24154f6defd76c95d9c98858740d014700dde92616e397c3a4493b0"
+    "bytes": 2147,
+    "sha256": "a4d570294eb53201c63e1ca1cbec13fcc95f9f65d600039d767bf86281dbcb63"
   },
   {
     "path": "public/assets/README.md",
@@ -350,6 +350,11 @@
     "sha256": "fd249ba4eceb7ee0d9f5e9e1f73a819bc1c79b8bcc9b13db01aaa214a1148ce0"
   },
   {
+    "path": "qa/review-tilt-browser.py",
+    "bytes": 3847,
+    "sha256": "c14b5cf3821fae610ad977cf2ce1c40ec20fd170d3821c83fb57c6c756c25ff2"
+  },
+  {
     "path": "scripts/externalize-assets.py",
     "bytes": 1387,
     "sha256": "3430b0616da1e5d129111e3b97fb3d3f69a9f35be2c61ade0779993cd9e7d348"
@@ -371,8 +376,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 6219,
-    "sha256": "49ae3ebbeff55ee881b34d64faa2dd9bc382cdd4c48ec7e76192f1b5c18ab249"
+    "bytes": 6307,
+    "sha256": "65dc670acfe417b595f60b57a190167f289c9ddd0de1c64c1e9cae8e6e3d6797"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1166,8 +1171,8 @@
   },
   {
     "path": "src/core/input.js",
-    "bytes": 16826,
-    "sha256": "52a90a64512d0b606c53a33a8f3ce3452419dbb78d21df9a1da3f7ff85a2d5d6"
+    "bytes": 18654,
+    "sha256": "b4107ba4f2220a5c2f00ff54ff020c168af17151450ea2cbc4fd93381b6ed3b2"
   },
   {
     "path": "src/core/instruments.js",
@@ -1193,6 +1198,11 @@
     "path": "src/core/session.js",
     "bytes": 10832,
     "sha256": "dd93faa0aa6d59a58a7fe68ee47d5e0bb7d520e9b7c09da6716e26b2cb418937"
+  },
+  {
+    "path": "src/core/tilt.js",
+    "bytes": 6359,
+    "sha256": "9ee7e49f91569c9e90ad540bce7768255f87193102c5547bfa3f8cb8fc26589a"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -1371,8 +1381,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 29701,
-    "sha256": "28954cedeb7105eaee1167aeab42116c6fdcf25dbf1030a3ecf1b7286a5e6259"
+    "bytes": 30148,
+    "sha256": "460feb79ce839b0f0c823913e2655ca9c840a25013e3b088481c44135355ec7b"
   },
   {
     "path": "src/ui/afis.css",
@@ -1728,6 +1738,16 @@
     "path": "tests/terrain-warning-regression.mjs",
     "bytes": 3075,
     "sha256": "584d7ec8cdd58de7198c33f6d87e4852c33a723bab22199e9c43c75a5ed83259"
+  },
+  {
+    "path": "tests/tilt-browser-fixture.html",
+    "bytes": 665,
+    "sha256": "8a5d5c8f61fc2f9bab424159d005addeeb9bbec76a2b01b2935e761b5b095b4c"
+  },
+  {
+    "path": "tests/tilt-controls.mjs",
+    "bytes": 4979,
+    "sha256": "cc129fa32b38742c292d4a9b869d45b0deb0042b093d22067fded9dac37d781c"
   },
   {
     "path": "tests/two-tone-lighting-contracts.mjs",
