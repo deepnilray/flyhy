@@ -15,7 +15,7 @@ export function selectInformationAirport(state,airfields,missionRoute){
 const PRESET={clear:[0,0,0,0],overcast:[3,0,-1.5,.5],rain:[5,.1,-3,1],snow:[4,-.1,-2,.8]};
 export function informationWind(state,airport,weather,maritimeWeather){
  let w=null;
- if(weather==='maritime'&&typeof maritimeWeather==='function')w=maritimeWeather({...state,x:airport.x,z:airport.z})?.wind;
+ if(weather==='maritime'&&typeof maritimeWeather==='function')w=maritimeWeather({...state,x:airport.x,z:airport.z,y:airport.height})?.wind;
  else if((state.fdmModel==='ac07-jsbsim'||state.physicsMode==='full')&&PRESET[weather]){
   const [wx,,wz,amp]=PRESET[weather],t=Number(state.time)||0;
   w={x:wx+amp*Math.sin(.37*t+airport.x*.0009),z:wz+.7*amp*Math.sin(.53*t+airport.z*.0006)};
@@ -54,7 +54,7 @@ export function createAFIS({flight,missionRoute,onVoiceStatus=()=>{},chartPanel=
  function close(){opened=false;voice.cancel();panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='INFO'}
  function transmit(){
   if(!state||performance.now()-last<5000)return;
-  const r=informationReport(state,flight.airfields,missionRoute?.(),environment,flight.maritimeWeather?.bind(flight));
+  const r=informationReport(state,flight.airfields,missionRoute?.(),environment,flight.maritimeWeather?sample=>flight.maritimeWeather(sample,environment):undefined);
   if(!r)return;last=performance.now();currentReport=r;title.textContent=r.service;pilot.textContent='PILOT: '+r.pilot;info.textContent=r.response;voice.speak(r);
  }
  function clicked(){if(opened){close();return}if(mapToggle.getAttribute('aria-expanded')==='true')mapToggle.click();opened=true;panel.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.textContent='CLOSE';transmit()}

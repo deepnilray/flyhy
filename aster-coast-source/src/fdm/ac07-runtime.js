@@ -27,7 +27,7 @@ function contactLocations(s,geometry=contacts){const cr=Math.cos(s.roll),sr=Math
  return geometry.map(([u,v,w])=>{const dx=u*cr-v*sr,dy=u*sr+v*cr,h=dy*cp-w*sp,l=dy*sp+w*cp;return [dx*ch-l*sh,dx*sh+l*ch,h]});}
 function obstacle(cmd,x,z){return cmd.obstacleTop?.(x,z)??-Infinity}
 export async function createRuntime(s,world,providedDeps=null,{allowFieldLanding=false}={}){
- const surfaceHeight=world.terrainHeight,dep=providedDeps??await(deps??=load().catch(e=>{deps=null;throw e})),bridge=await createCivilianFdmBridge({...dep,surfaceHeight});let disposed=false,contact=null,fieldRollout=false,lastFieldCheck=null;
+ const surfaceHeight=world.terrainHeight,dep=providedDeps??await(deps??=load().catch(e=>{deps=null;throw e})),bridge=await createCivilianFdmBridge({...dep,surfaceHeight});let disposed=false,contact=null,fieldRollout=false,lastFieldCheck=null,introGroundSteeringReleased=false;
  const assist=createAc07Assist(world),mode=s.physicsMode==='accessible'?'accessible':'full';
  function crash(reason){s.phase='crashed';s.crashes=(s.crashes||0)+1;s.warning='SORTIE ENDED · '+reason;s.collided=true;}
  try{const ground=['parked','taxi','takeoff','landed'].includes(s.phase),app=s.approachStart;
@@ -35,7 +35,18 @@ export async function createRuntime(s,world,providedDeps=null,{allowFieldLanding
  Object.assign(s,init,{fdmModel:'ac07-jsbsim',physicsMode:mode,aircraft:'prop',pause:false,warning:'',departed:!ground,gear:1,gearTarget:1,flapTarget:app?.5:0,landings:0,crashes:0,landingSample:null,brake:false,brakePressure:0,cam:'cockpit',speed:ground?init.groundSpeed:init.tas});
  return {step(s,cmd,dt){if(disposed)throw Error('Released flight engine');if(s.phase==='crashed')return s;
  const [wx,wy,wz,am]=winds[cmd.weather]??winds.clear,t=s.time,wind=cmd.wind??{x:wx+am*Math.sin(.37*t+s.x*.0009),y:wy+.25*am*Math.sin(.71*t+s.z*.0013),z:wz+.7*am*Math.sin(.53*t+s.z*.0006)};
- const before=s.phase,previousWow=s.wow,previousVertical=s.vertical,rot=s.propPhase||0,controls=mode==='accessible'&&!(allowFieldLanding===true&&s.wow&&!world.inAirfield(s.x,s.z,0))?assist(s,{...cmd,wind},dt):{...cmd,wind},q=bridge.step(controls,dt);Object.assign(s,q);
+ const before=s.phase,previousWow=s.wow,previousVertical=s.vertical,rot=s.propPhase||0;
+ // Introductory Full-mode ground neutral steering only. Explicit lateral
+ // input immediately hands complete steering back to the player for this
+ // sortie. Pitch, roll, brakes, throttle, native forces and airborne flight
+ // remain direct. Accessible mode retains its original flight-assist law.
+ if(cmd.introGroundSteering&&(Math.abs(cmd.rudder||0)>.05||Math.abs(cmd.roll||0)>.05))introGroundSteeringReleased=true;
+ let controls={...cmd,wind};
+ if(mode==='accessible'&&!(allowFieldLanding===true&&s.wow&&!world.inAirfield(s.x,s.z,0)))controls=assist(s,controls,dt);
+ else if(mode==='full'&&cmd.introGroundSteering&&!introGroundSteeringReleased&&!s.departed&&s.wow&&!(cmd.brake>.5)){
+  controls={...controls,rudder:assist(s,controls,dt).rudder};
+ }
+ const q=bridge.step(controls,dt);Object.assign(s,q);
  s.propPhase=(rot+q.rpm*Math.PI*2/60*dt)%(Math.PI*2);s.gearTarget=1;s.brakePressure=Math.max(0,Math.min(1,Number(cmd.brake)||0));s.brake=s.brakePressure>0;s.departed ||=q.phase==='airborne';s.maxAlt=Math.max(s.maxAlt||0,s.y);
  s.speed=q.phase==='airborne'?q.tas:q.groundSpeed;s.stall=q.phase==='airborne'&&(q.iasKnots<57||Math.abs(q.alpha)>15*D);s.warning=s.stall?'STALL · REDUCE ANGLE OF ATTACK':'';
  if(!inside(s.x,s.z)){crash('OUTSIDE MEASURED WORLD');return s;}

@@ -21,8 +21,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 2679,
-    "sha256": "82f65e681f652af83d6f2302cb881f0ef04978827f8ac6b193e55c6c9ff9c454"
+    "bytes": 2721,
+    "sha256": "0b91a51f77f65b134be9900f230581c1a14d21effd2a97db69af309e30e44667"
   },
   {
     "path": "public/assets/README.md",
@@ -971,8 +971,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 7162,
-    "sha256": "e6f8b810857272d9af7cd92ca574465c95a80074c3642f6f6dc34886cd943144"
+    "bytes": 7210,
+    "sha256": "fbee3dc93c194fa3954112f0817a18515ca9bc53c834663d47c32130e251a571"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1691,8 +1691,8 @@
   },
   {
     "path": "src/adapters/flight-release.js",
-    "bytes": 5528,
-    "sha256": "7841b2a9c9acc4e2352b57ad10f4b7e64edee3311e298a1a327616ecfa50a5f1"
+    "bytes": 5827,
+    "sha256": "f6ac5852df48341ec6f5c39b002ee066a9f601b14963f815aa96fd239ae640ad"
   },
   {
     "path": "src/adapters/release-physics/chunk-WOT6VMZA.js",
@@ -1788,6 +1788,11 @@
     "path": "src/core/instruments.js",
     "bytes": 1661,
     "sha256": "006adea0d1ee1e2eeadbff4a2ded69dd76246e6737aa80843b94fed091fb96bc"
+  },
+  {
+    "path": "src/core/intro-departure-wind.js",
+    "bytes": 1417,
+    "sha256": "33c60901130fdad8a89d4f27f190c7bd7a3317a05a8c416c1c58593b0120a26e"
   },
   {
     "path": "src/core/landing-practice-assist.js",
@@ -1931,8 +1936,8 @@
   },
   {
     "path": "src/fdm/ac07-runtime.js",
-    "bytes": 10014,
-    "sha256": "f8f9ed59ad7b49b429c1fae175d62402663808a1984f55915f38e061cc3de0b0"
+    "bytes": 10673,
+    "sha256": "d791d794638b3ce34921bd9c3e9867ccc4d3bdb49980913608e147ee7a0a9529"
   },
   {
     "path": "src/fdm/free-field-contact.js",
@@ -1996,8 +2001,8 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 17427,
-    "sha256": "b85a73c83564ce5c2986e2381cb79f260111d07f7947c72cc4b73c585a5b8f05"
+    "bytes": 17498,
+    "sha256": "1927df085fcb40bed6ad30bcf527e204f34e978045f12963c1c1f9a7d0aea101"
   },
   {
     "path": "src/style.css",
@@ -2016,8 +2021,8 @@
   },
   {
     "path": "src/ui/afis.js",
-    "bytes": 7246,
-    "sha256": "8e5a2704009bd94ccf93a3a4c1e1e96169fc0d07787098add4852fe1b573ace4"
+    "bytes": 7310,
+    "sha256": "0b801b4c9225bf07498e5c1784c82146581ec8591c4e70b2e59bf86ff66ccb53"
   },
   {
     "path": "src/ui/flight-chart.css",
@@ -2253,6 +2258,11 @@
     "path": "tests/input-regression.cjs",
     "bytes": 9434,
     "sha256": "f54e8458c429aa163579af58a68a7414ca6c1e1fcf0bb1092cbae19feff9357f"
+  },
+  {
+    "path": "tests/intro-departure-neutral.mjs",
+    "bytes": 5357,
+    "sha256": "6762cfff21d6708232791ccba419f6abfd12707d5e99c1457ca23028658136dd"
   },
   {
     "path": "tests/landing-practice-session.mjs",

@@ -17,6 +17,7 @@ starts += ['tests/campaign-narrative-transaction.mjs','tests/campaign-narrative-
 starts += ['tests/water-local-recenter.mjs','tests/water-ray-basis.mjs','tests/panel-runway-visibility.mjs']
 starts += ['tests/free-field-native-gate.mjs','verification/native-fdm/accessible-bank-climb-control-gate.mjs','tests/flight-pause-menu.mjs','tests/flight-pause-menu-browser.cjs']
 starts += ['tests/free-flight-assist.mjs']
+starts += ['tests/intro-departure-neutral.mjs']
 starts += ['src/landing-tutorial.js','verification/native-fdm/landing-tutorial-audit.mjs','tests/landing-practice-session.mjs','tests/player-copy.mjs','tests/afis-voice.mjs']
 pattern=re.compile(r'''(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)['"]([.][^'"]+)['"]''')
 seen=set();pending=[root/x for x in starts]

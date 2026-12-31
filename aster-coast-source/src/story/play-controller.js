@@ -47,11 +47,11 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  function limitFdm(){const ok=!ui.story&&$('aircraft').value==='prop';$('fdm-choice').hidden=!ok;$('fdm-engine').disabled=!ok;const aok=isJsb();for(const o of $('departure').querySelectorAll('[data-ac07-approach]')){o.hidden=!aok;o.disabled=!aok}if(!aok&&$('departure').value.startsWith('approach-'))$('departure').value='airport'}
  let previewSeq=0;
  function freeChoice(){const aircraft=$('aircraft').value;return {departure:$('departure').value,aircraft,mode:aircraft==='concorde'?'accessible':mode(),fdm:isJsb()?'jsbsim':null,freeFieldLanding:isJsb(),weather:$('weather-select')?.value??'clear',light:$('light-select')?.value??'day'}}
- function missionChoice(){const mission=engine.currentMission(store.state);const aircraft=mission.allowedAircraft.includes($('aircraft').value)?$('aircraft').value:mission.recommendedAircraft;return {departure:mission.departure,aircraft,mode:mode(),fdm:aircraft==='prop'?'jsbsim':null,weather:mission.weather,light:mission.light}}
+ function missionChoice(){const mission=engine.currentMission(store.state);const aircraft=mission.allowedAircraft.includes($('aircraft').value)?$('aircraft').value:mission.recommendedAircraft;return {missionId:mission.id,departure:mission.departure,aircraft,mode:mode(),fdm:aircraft==='prop'?'jsbsim':null,weather:mission.weather,light:mission.light}}
  const choice=()=>ui.story?missionChoice():freeChoice();
  const choiceKey=()=>JSON.stringify([ui.story,choice()]);
  const makeState=async opts=>{await session?.prepareAircraft?.(opts.aircraft);const f=opts.fdm==='jsbsim'?await flight.spawnAc07(opts):flight.spawn(opts);f.cam='cockpit';f.zoom=1;return f};
- const env=opts=>({weather:opts.weather??'clear',light:opts.light??'day'});
+ const env=opts=>({weather:opts.weather??'clear',light:opts.light??'day',...(opts.missionId?{missionId:opts.missionId}:{})});
  async function preview(){
   limitFdm();if(!session||active||busy||scenes.active||film?.active)return;
   // The renderer already drew a static initial preview; no continuous world on menus.

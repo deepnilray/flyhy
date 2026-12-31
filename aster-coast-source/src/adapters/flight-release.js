@@ -4,6 +4,7 @@ import {instrumentReadout} from "../core/instruments.js";
 // This module is deliberately the only caller of minified release exports.
 import * as release from './release-physics/chunk-Z7LI7W3I.js';
 import {MAP_SCALE} from './release-physics/world-units.js';
+import {introDepartureWind,isIntroGroundSteering} from '../core/intro-departure-wind.js';
 import {toProjected,toWorld} from '../data/world-frame.js';
 const EXPECTED_MANIFEST_HASH='346c6b4c598f60ab3e4cb60a1c1a63816becd5f17b899d543a0959405cf24a50';
 async function getJson(url){const r=await fetch(url);if(!r.ok)throw Error('Required data '+r.status+' '+url);return r.json();}
@@ -53,10 +54,10 @@ export function makeFlightRelease(){
   campaignWorld:()=>Object.freeze({terrainHeight:(x,z)=>campaignSurface?campaignSurface(x,z):release.E(x,z),safeBeacon:release.G,beacons:release.s,
    physicalMetres:release.b,sourceUnits:release.a,inAirfield:release.B,onRunway:release.C,
    surfaceElevation:release.D,fieldSurface:release.n,fieldDetail:release.l,fieldHeight:release.E,nearestAirfield:release.z,aircraftProfiles:release.J,helle:release.x,leknes:release.p}),
-  maritimeWeather:state=>release.f({time:state.time,x:state.x,z:state.z}),
+  maritimeWeather:(state,environment)=>{const raw=release.f({time:state.time,x:state.x,z:state.z}),wind=introDepartureWind(state,environment,raw.wind,release.x);return wind===raw.wind?raw:{...raw,wind}},
   environmentCommand(state,environment){const weather=environment?.weather??'clear';
-   const maritime=weather==='maritime'?release.f({time:state.time,x:state.x,z:state.z}):null;
-   return {weather,...(maritime?{wind:maritime.wind,wetness:maritime.wet}:{})};
+   const maritime=weather==='maritime'?adapter.maritimeWeather(state,environment):null;
+   return {weather,...(maritime?{wind:maritime.wind,wetness:maritime.wet}:{}),...(isIntroGroundSteering(state,environment,release.C)?{introGroundSteering:true}:{})};
   },
   airfields: Object.freeze([release.x,release.p]), points:()=>release.s
  };
