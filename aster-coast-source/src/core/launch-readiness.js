@@ -23,7 +23,7 @@ export async function warmDepartureTerrain({terrain,step,onProgress=()=>{},canCo
  const started=now();let pending=departurePending(terrain),steps=0,changed=false;
  while(pending&&now()-started<maxMs){
   if(!canContinue())throw Error('Flight preparation interrupted');
-  onProgress('Preparing nearby terrain · '+pending+' remaining');
+  onProgress('Preparing departure surroundings');
   await yieldWork();
   if(!canContinue())throw Error('Flight preparation interrupted');
   if(now()-started>=maxMs)break;

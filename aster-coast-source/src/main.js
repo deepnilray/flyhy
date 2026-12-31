@@ -25,12 +25,12 @@ document.querySelector('#light-select').value=allowed(query.get('light'),['day',
 document.querySelector('#retry').addEventListener('click',()=>location.reload());
 let session=null;
 async function boot(){
- hud.status('Verifying measured terrain…');
- await flight.prepare({onProgress:p=>hud.status('Verifying terrain '+p.done+' / '+p.total)});
+ hud.status('Preparing Lofoten…');
+ await flight.prepare({onProgress:p=>hud.status('Preparing Lofoten terrain…',p)});
  const audio=createFlightAudio({onError:()=>{}});
  const play=createPlayController({flight,query,onStart:()=>{void audio.unlock()}});
  const initial=await play.initialState();
- hud.status('Initializing editable Three.js scene and licensed assets…');
+ hud.status('Preparing the flight deck…');
  // Keep the exact native preview pose, but never retain its FGFDMExec behind
  // the title or a film. The actual launch initializes a fresh native runtime
  // after binding the authoritative coastal surface. Even a renderer failure

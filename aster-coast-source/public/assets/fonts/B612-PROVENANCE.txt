@@ -1,0 +1,13 @@
+B612 and B612 Mono: copyright 2012 The B612 Project Authors, SIL Open Font License 1.1 (included B612-OFL.txt).
+Designed and validated for aircraft cockpit screens; Airbus / ENAC / Université de Toulouse III and Intactile Design.
+Upstream project: https://github.com/polarsys/b612
+Official Google Fonts distribution:
+https://github.com/google/fonts/blob/main/ofl/b612/B612-Bold.ttf
+https://github.com/google/fonts/blob/main/ofl/b612mono/B612Mono-Bold.ttf
+Downloaded upstream SHA-256:
+B612-Bold.ttf 91749541ac7b2c328b58832b7e2c4df809d7e2ba38d62a3a5aa3f8e38b271814
+B612Mono-Bold.ttf b467b1d19fdabed42be51d87e38c86645ceeff2f828f294775188d00d1fd68ca
+Modified only by FontTools subsetting to WOFF2 (Latin Extended, punctuation, currency, arrows, maths, geometric symbols). Hinting and name records retained.
+WOFF2 SHA-256:
+B612-Bold.woff2 a6a22582a347ac93052038649d9a750f9742ed5df4830d04d12b09e6f0debcdd
+B612Mono-Bold.woff2 f9cabaeacb024334ceaf041d3f4f36b279f2c5d26fde251c2beebd9484d40dc9
