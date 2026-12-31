@@ -288,3 +288,34 @@ body[data-ground-story=true] .attitude-status{display:none!important}
  body[data-running=true][data-play-mode] .launch{top:calc(max(8px,env(safe-area-inset-top)) + 105px)}
  body[data-running=true] .flight-chart .chart-body{top:98px}
 }
+
+/* Flight-deck typography: technical labels only. The approved loading cinema,
+   narrative paragraphs, cinematic typography, and physical cockpit stay intact.
+   No B612 request until the loader is hidden. */
+@font-face{
+ font-family:"Aster Flight";src:url('/assets/fonts/B612-Bold.woff2') format('woff2');
+ font-style:normal;font-weight:700;font-display:swap;
+}
+@font-face{
+ font-family:"Aster Flight Mono";src:url('/assets/fonts/B612Mono-Bold.woff2') format('woff2');
+ font-style:normal;font-weight:700;font-display:swap;
+}
+body:has(#loading[hidden]) :is(.instruments small,.phase,.pilot-cue,.warning,.input-bank button,.power-title,.control-visibility,.flight-actions button,.flight-secondary summary,.flight-chart button,.afis-panel small,.afis-panel strong,.launch .eyebrow,.launch .setup label span,.launch select,.launch .story-mode-btn,.launch #start,.launch #fullscreen,.launch .stick-settings summary,.story-briefing h1,.keyboard-power-status small,.story-cue,.story-cue strong){
+ font-family:"Aster Flight",system-ui,sans-serif;font-weight:700;
+}
+body:has(#loading[hidden]) :is(.instruments strong,.attitude-status,.input-bank output,.bank-readout,.chart-scale,.story-day,.story-route,.keyboard-power-status output){
+ font-family:"Aster Flight Mono",ui-monospace,monospace;font-weight:700;
+}
+body[data-running=true]:has(#loading[hidden]) .instruments small{font-size:9px;letter-spacing:.045em}
+@media(max-width:700px),(pointer:coarse) and (orientation:portrait){
+ body[data-running=true]:has(#loading[hidden]) .instruments small{font-size:8px;letter-spacing:.025em}
+}
+/* A tiny landscape deck still needs a clear top instrument row. Place the
+   three utility buttons under it, with attitude between utility and actions. */
+@media(max-width:700px) and (max-height:350px) and (orientation:landscape){
+ body[data-running=true]:has(#loading[hidden]) .flight-chart{top:54px}
+ body[data-running=true]:has(#loading[hidden]) .attitude-status{left:calc(50% + 12px)}
+ body[data-running=true]:has(#loading[hidden]) .story-cue{top:104px;left:calc(50% + 12px);right:auto;transform:translateX(-50%);text-align:center}
+ body[data-running=true]:has(#loading[hidden]):has(#warning:not([hidden]),#pilot-cue:not([hidden])) .story-cue{top:137px}
+ body[data-running=true]:has(#loading[hidden]) .flight-chart .chart-body{top:47px}
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHUD} from '../src/ui/hud.js';
-const nodes=new Map(),root={body:{dataset:{}},getElementById(id){if(!nodes.has(id))nodes.set(id,{textContent:'',title:'',hidden:false,style:{getPropertyValue(){return ''},setProperty(){}},getAttribute(){return null},setAttribute(){}});return nodes.get(id)},querySelector(id){return this.getElementById(id)}};
+const nodes=new Map(),root={body:{dataset:{}},getElementById(id){if(!nodes.has(id))nodes.set(id,{textContent:'',title:'',hidden:false,style:{getPropertyValue(){return ''},setProperty(){}},attrs:new Map(),getAttribute(k){return this.attrs.get(k)??null},setAttribute(k,v){this.attrs.set(k,v)},removeAttribute(k){this.attrs.delete(k)}});return nodes.get(id)},querySelector(id){return this.getElementById(id)}};
 const hud=createHUD(root),state={fdmModel:'ac07-jsbsim',phase:'parked',aircraft:'prop',physicsMode:'full',throttle:0,trimNorm:0,flaps:0,gear:1,speed:0};
 let metrics={speedKind:'IAS',indicatedApproximate:false,speedKnots:0,groundSpeedKnots:0,altitudeFeet:17,headingDeg:194,trackDeg:170,verticalFpm:0,bankDeg:0,pitchDeg:0};
 const update=patch=>{Object.assign(metrics,patch);hud.update(state,metrics,{paused:true});};
@@ -9,3 +9,11 @@ update({speedKind:'IAS',indicatedApproximate:true});assert.equal(nodes.get('spee
 update({speedKind:'GS',indicatedApproximate:true,groundSpeedKnots:5});assert.equal(nodes.get('speed-kind').title,'Ground speed');assert.equal(nodes.get('heading-kind').textContent,'HDG · TRK 170');
 update({speedKind:'TAS',indicatedApproximate:false,groundSpeedKnots:2.99});assert.equal(nodes.get('speed-kind').title,'True airspeed');assert.equal(nodes.get('heading-kind').textContent,'HDG · °');
 console.log('Exact IAS, approximate IAS, GS/TAS semantics and undefined near-zero track PASS');
+
+state.phase='airborne';update({});assert.equal(nodes.get('phase').hidden,true);
+state.warning='TERRAIN AHEAD';update({});assert.equal(nodes.get('warning').textContent,'TERRAIN AHEAD · CLIMB');assert.equal(nodes.get('warning').hidden,false);
+state.phase='landed';update({});assert.equal(nodes.get('phase').hidden,false);assert.equal(nodes.get('phase').textContent,'LANDED');
+hud.status('Preparing Lofoten terrain…',{done:417,total:419});
+const load=nodes.get('loading-text');assert.equal(load.textContent,'Preparing Lofoten terrain…');assert.equal(load.getAttribute('data-progress-now'),'417');assert.equal(load.getAttribute('data-progress-total'),'419');
+hud.status('Preparing the flight deck…');assert.equal(load.getAttribute('data-progress-now'),null);assert.equal(load.getAttribute('data-progress-total'),null);
+console.log('PASS redundant airborne hidden, grounded phase and terrain safety warning retained; actual terrain progress data separated from visible copy');

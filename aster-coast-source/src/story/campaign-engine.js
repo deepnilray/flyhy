@@ -806,7 +806,7 @@ export function createCampaignEngine(world) {
         physicalMetres(Math.abs(t.y - surfaceElevation(t.x, t.z))) > 12
         ? failSortie(
             e,
-            "Start on the scheduled departure runway; an airborne or wrong-airfield spawn is not a delivery.",
+            "Start this flight on the scheduled departure runway.",
           )
         : ((r.initialized = !0),
           (r.last = snapshotFlight(t)),
@@ -870,7 +870,7 @@ export function createCampaignEngine(world) {
         t.phase !== "landed" ||
         o.phase !== "airborne"
       )
-        return failSortie(e, "No verified airborne-to-touchdown event for this delivery.");
+        return failSortie(e, "Landing could not be confirmed. Retry this flight.");
       if (!validateTouchdown(t, a, r))
         return failSortie(
           e,
@@ -881,7 +881,7 @@ export function createCampaignEngine(world) {
         r.airborneTime < (a.distance / AIRCRAFT_PROFILES[r.aircraft].max) * 0.74 ||
         a.waypoints.some((m) => m.required && !r.visited.includes(m.index))
       )
-        return failSortie(e, "Route or airborne travel was incomplete. Retry the sortie.");
+        return failSortie(e, "Complete the planned flight before landing. Try again.");
       r.touchdown = Object.freeze({ ...t.landingSample });
     }
     if (r.touchdown) {
