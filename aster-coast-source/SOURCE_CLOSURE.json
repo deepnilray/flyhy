@@ -1551,8 +1551,8 @@
   },
   {
     "path": "tests/exact-city-attributes.mjs",
-    "bytes": 1975,
-    "sha256": "295663b78cada566a17f386af4cd7e02ad9d70245eae8879a35954178117e123"
+    "bytes": 2186,
+    "sha256": "2a11ef7871e02e2ef5a99a1c48cee13245d7d639a23df8f19d4e98c424f49004"
   },
   {
     "path": "tests/forward-terrain-cull.mjs",
