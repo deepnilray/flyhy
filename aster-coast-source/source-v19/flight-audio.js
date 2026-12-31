@@ -12,6 +12,7 @@ export function createFlightSoundState(){return {jetSpool:.14,propRPM:850,gear:1
 export function flightSoundFrame(state,f={},o={}){
  const dt=clamp(num(o.dt,.05),0,.25),jet=f.aircraft!=='prop',classic=f.aircraft==='concorde',phase=f.phase||'parked',onGround=ground(phase),crashed=phase==='crashed',active=o.active!==false&&!o.hidden&&enabledValue(o.enabled??true)&&!f.pause;
  const speed=clamp(num(f.speed),0,classic?350:260),throttle=clamp(num(classic?f.engineSpool??f.throttle:f.throttle)),rpm=clamp(num(f.rpm,850),0,3600),height=Math.max(0,num(f.y)),air=clamp(Math.exp(-height/11000),.35,1),cockpit=(o.cam||f.cam)==='cockpit';
+ const wheelSpeed=clamp(Number.isFinite(f.groundSpeed)?f.groundSpeed:speed,0,350);
  const rawTime=num(f.time),landings=Math.max(0,num(f.landings)),crashes=Math.max(0,num(f.crashes));
  const reset=state.prevTime!==null&&(rawTime<state.prevTime-.25||landings<state.prevLandings||crashes<state.prevCrashes);
  const initial=!state.initialized||reset;
@@ -33,28 +34,32 @@ export function flightSoundFrame(state,f={},o={}){
  // do not restart the tone on every brief boundary flicker. PULL UP outranks caution.
  if(terrain&&!crashed){const severity=/PULL UP/.test(warning)?2:1;state.terrainClock-=dt;if(state.terrainClock<=0||severity>state.terrainSeverity){events.push({type:'terrain',strength:severity===2?.62:.45});state.terrainClock=1.45;state.terrainSeverity=severity;}}
  else{state.terrainClock=Math.max(0,state.terrainClock-dt);if(state.terrainClock<=0)state.terrainSeverity=0;}
- if(onGround&&speed>8&&!crashed){state.runwayClock-=dt;if(state.runwayClock<=0){events.push({type:'runwayTick',strength:clamp(speed/100,.08,.55)});state.runwayClock=clamp(8.5/Math.max(speed,8),.19,1.1);}}else state.runwayClock=0;
+ if(onGround&&wheelSpeed>8&&!crashed){state.runwayClock-=dt;if(state.runwayClock<=0){events.push({type:'runwayTick',strength:clamp(wheelSpeed/100,.08,.55)});state.runwayClock=clamp(8.5/Math.max(wheelSpeed,8),.19,1.1);}}else state.runwayClock=0;
  }else if(!active){state.stallClock=0;state.terrainClock=0;state.terrainSeverity=0;state.runwayClock=0;}
  // Power, wind, tyre/strut and weather layers use physically motivated but
  // intentionally stylised bounded gains; no claim these are actual engine recordings.
  const spool=clamp(state.jetSpool),power=Math.pow(spool,.88),prop=clamp(state.propRPM/3050),wind=clamp(speed/190),gust=clamp(Math.abs(num(f.rollRate))*.12+Math.abs(num(f.pitchRate))*.16+Math.max(0,num(f.load,1)-1)*.10+(f.stall?.20:0),0,.5);
  const weather=o.weather||'clear',storm=weather==='storm',rain=Number.isFinite(o.rainStrength)?clamp(o.rainStrength):storm?1:weather==='rain'?.82:weather==='snow'?.08:0;
  const throttleGain=crashed?0:1,exterior=cockpit?.43:1,windInside=cockpit?.52:1;
- const braking=onGround&&f.brake?clamp(speed/55):0,rollNoise=onGround?Math.pow(clamp(speed/95),.65):0;
+ const brakePressure=Number.isFinite(f.brakePressure)?clamp(f.brakePressure):(f.brake?1:0);
+ const braking=onGround?brakePressure*clamp(wheelSpeed/55):0,rollNoise=onGround?Math.pow(clamp(wheelSpeed/95),.65):0;
+ // Two blades on the rendered propeller; shaft rumble and induction follow actual RPM/load.
+ const shaftHz=state.propRPM/60,propLoad=(.48+.52*throttle)*clamp(state.propRPM/420);
  const values={
   active,jet,classic,cockpit,phase,spool,rpm:state.propRPM,gear:state.gear,gearMotion,
   jetFanHz:classic?mix(43,126,spool):mix(55,158,spool),jetFanGain:jet?(.024+.105*power)*(classic?.78:1)*exterior*throttleGain:0,
   jetTurbineHz:classic?mix(356,1280,spool):mix(410,1460,spool),jetTurbineGain:jet?(.006+.025*power)*(cockpit?.25:1)*throttleGain:0,
   jetRoarGain:jet?(.022+.145*power)*(classic?1.28:1)*exterior*air*throttleGain:0,
   jetRoarHz:classic?mix(78,340,spool):mix(105,405,spool),jetHissGain:jet?(.004+.053*power)*(cockpit?.29:1)*air*throttleGain:0,
-  propHz:Math.max(7,state.propRPM*3/60),propGain:jet?0:(.026+.139*prop)*exterior*throttleGain,
-  propHarmonicGain:jet?0:(.022+.062*prop)*exterior*throttleGain,propNoiseGain:jet?0:(.014+.061*prop)*exterior*air*throttleGain,
+  propHz:Math.max(7,shaftHz*2),propGain:jet?0:(.026+.139*prop)*propLoad*exterior*throttleGain,
+  propHarmonicGain:jet?0:(.022+.062*prop)*propLoad*exterior*throttleGain,propNoiseGain:jet?0:(.014+.061*prop)*propLoad*exterior*air*throttleGain,
   windGain:(Math.pow(wind,1.37)*.158*(.88+gust))*windInside*air*(crashed?0:1),windHz:mix(430,1350,wind),
   buffetGain:(!onGround&&!crashed?clamp(gust+((f.stall)? .16:0))*.053:0)*windInside,
   rollGain:rollNoise*.105*(cockpit?.62:1)*(crashed?0:1),rollHz:mix(75,240,rollNoise),brakeGain:braking*.047*(cockpit?.72:1),
   rainGain:rain*(cockpit?.064:.042)*(crashed?.4:1),rainHz:cockpit?1730:3150,
   gearGain:gearMotion*.045*(cockpit?.75:1),gearHz:mix(77,115,gearMotion),
-  cabinGain:cockpit&&!crashed?(.005+.013*power):0,
+  cabinHz:jet?44:Math.max(12,shaftHz),
+  cabinGain:cockpit&&!crashed?(jet?.005+.013*power:(.014+.025*prop)*propLoad):0,
   cabinCutoff:cockpit?1800:14000,master:active?volumeValue(o.volume??.65):0,
   events
  };
@@ -122,7 +127,7 @@ export function createFlightAudioGraph(ctx,{destination=ctx.destination,seed=170
   const n=(layer,amp,hz,rt=.07)=>{set(layer.g.gain,amp,t,rt);if(hz!==undefined)set((layer.o||layer.f).frequency,hz,t,rt)};
   n(fan,v.jetFanGain*.66,v.jetFanHz,.10);n(fan2,v.jetFanGain*.40,v.jetFanHz*1.027,.10);n(turbine,v.jetTurbineGain,v.jetTurbineHz,.14);
   n(roar,v.jetRoarGain,v.jetRoarHz,.13);n(hiss,v.jetHissGain,v.jetTurbineHz*.82,.12);n(prop,v.propGain,v.propHz,.07);n(propH,v.propHarmonicGain,v.propHz*2.0,.07);n(propNoise,v.propNoiseGain,v.propHz*2.8,.10);
-  n(wind,v.windGain,v.windHz,.14);n(buffet,v.buffetGain,undefined,.09);n(roll,v.rollGain,v.rollHz);n(brake,v.brakeGain,undefined,.12);n(rain,v.rainGain,v.rainHz,.18);n(gear,v.gearGain,v.gearHz,.09);n(cabinHum,v.cabinGain,undefined,.14);
+  n(wind,v.windGain,v.windHz,.14);n(buffet,v.buffetGain,undefined,.09);n(roll,v.rollGain,v.rollHz);n(brake,v.brakeGain,undefined,.12);n(rain,v.rainGain,v.rainHz,.18);n(gear,v.gearGain,v.gearHz,.09);n(cabinHum,v.cabinGain,v.cabinHz,.14);
   set(cabin.frequency,Math.min(v.cabinCutoff,ctx.sampleRate*.45),t,.16);set(master.gain,v.master,t,v.master===0?.025:.07);
   for(const e of v.events||[])playEvent(e,t);last=v;
  }

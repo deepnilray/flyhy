@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 1918,
-    "sha256": "b2b3f23dfbec9c6a789cacb275f35b5f875ed29b440a0b3791e382dfe6e58c8d"
+    "bytes": 1963,
+    "sha256": "db3d64662feb9f5a9e767933051c4eb5b2ba4881c0682a65676484af498cc0a5"
   },
   {
     "path": "public/assets/README.md",
@@ -371,8 +371,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 6029,
-    "sha256": "2cb3ed09ecff499fff4c7663b3baae7e119d9907ba3246b1236eb8454748f606"
+    "bytes": 6068,
+    "sha256": "d1e007acbb66ce52237c09bd4d07dff1a94e590f75b5c54ec0358a15dd706bc8"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -431,8 +431,8 @@
   },
   {
     "path": "source-v19/aircraft.js",
-    "bytes": 37831,
-    "sha256": "6ed76eefe0e1384edf015816c009a4279e57e0cbd1dc59b6127284f1c5128562"
+    "bytes": 37861,
+    "sha256": "f31906f27b41537575e11a5fce30dd27ccfad4c80fca01a7cdd19f66e09c0ef4"
   },
   {
     "path": "source-v19/airport.js",
@@ -651,8 +651,8 @@
   },
   {
     "path": "source-v19/flight-audio.js",
-    "bytes": 18449,
-    "sha256": "0acccb8136ad8c9a6072e049cd092983ed234942a0f7e8af1278740f8f6c380d"
+    "bytes": 18920,
+    "sha256": "a0d251c9263b90a2190a259f059761e68ff1e3632e0f6c7201cecbe4148306ac"
   },
   {
     "path": "source-v19/flight-lighting.js",
@@ -1171,8 +1171,8 @@
   },
   {
     "path": "src/core/instruments.js",
-    "bytes": 1411,
-    "sha256": "596547f5415b1364d7c93b77359e8df7e0e3eee4484d432abfd9eacd7defe4d3"
+    "bytes": 1661,
+    "sha256": "006adea0d1ee1e2eeadbff4a2ded69dd76246e6737aa80843b94fed091fb96bc"
   },
   {
     "path": "src/core/launch-readiness.js",
@@ -1316,8 +1316,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 5199,
-    "sha256": "2f15278b49a0508e7478a795d869c5ce310e1f33f6d594ed5cccaa029da6bfed"
+    "bytes": 5211,
+    "sha256": "186f7838cd7e40b86233b030cd8299c9fdca3863d9f349c570377a88b80bf34a"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -1371,8 +1371,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 29063,
-    "sha256": "f4ccc9b8d824a59c35a29a9f64e493b91cd20e40fa0e667250d47234daffaf41"
+    "bytes": 29701,
+    "sha256": "28954cedeb7105eaee1167aeab42116c6fdcf25dbf1030a3ecf1b7286a5e6259"
   },
   {
     "path": "src/ui/afis.css",
@@ -1386,13 +1386,13 @@
   },
   {
     "path": "src/ui/flight-chart.css",
-    "bytes": 1703,
-    "sha256": "39a72492715f10c58274a8c424d86a28c3327d6ceebbe4eeca5bf81c2703fcd5"
+    "bytes": 2367,
+    "sha256": "18aa5c950297bd1af2ebcbf087f26ef27cc898aa5f5f5debd9297204d5c9112f"
   },
   {
     "path": "src/ui/flight-chart.js",
-    "bytes": 9130,
-    "sha256": "f77f19cafe1a243433e594810e14e70c1ffbbfe3c4ea645fbf47a50ef19a12a9"
+    "bytes": 13653,
+    "sha256": "0cc84cc58c0ec0cf9baaa27498a803f20381974c2afd592c7ee0e59b74eb4750"
   },
   {
     "path": "src/ui/hud.js",
@@ -1430,14 +1430,19 @@
     "sha256": "6acfbbedb6fe4868860943c8bf1e94c1a9821a398bac7ceae56e76a8bbb74b5a"
   },
   {
+    "path": "tests/analog-airspeed-prop-sound.mjs",
+    "bytes": 2256,
+    "sha256": "1d70ec1aeba48449df44608266c8ab9d045c890d9b51670bf9b80f88d5a856c4"
+  },
+  {
     "path": "tests/android-controls-contracts.mjs",
     "bytes": 5842,
     "sha256": "d8228c49252618953ba9133909c146fafa261a115c746dc5ad3e051f49e5a570"
   },
   {
     "path": "tests/android-controls-production.py",
-    "bytes": 9857,
-    "sha256": "c455b0439ead6d34f02b87384c55dfb83899874df489dac343d7389ab05def5a"
+    "bytes": 10314,
+    "sha256": "fc7047f84a5b77287f259ae51b5456699cfbf74dedbfa70d7076ebde55f3696d"
   },
   {
     "path": "tests/android-input-browser.py",
@@ -1451,8 +1456,8 @@
   },
   {
     "path": "tests/attitude-production.py",
-    "bytes": 5652,
-    "sha256": "41fe7dfc68bae4446fa96c8fcb90e425e060c1643a184777babb53cd3ce68720"
+    "bytes": 5686,
+    "sha256": "4d5b29282ea4dd6f71c950e001bcdf04dbaf64c33af0c2ffd17282ec50c80b8e"
   },
   {
     "path": "tests/browser-smoke.cjs",
@@ -1486,8 +1491,8 @@
   },
   {
     "path": "tests/chart-orientation.mjs",
-    "bytes": 3899,
-    "sha256": "4d7acbea10027b508f06e5405d7002c1997f078810825486aef225d9d05cfbde"
+    "bytes": 6749,
+    "sha256": "42b77ff465b103611f90e1eafd1bd58c134f532df89db4c3ceb06e502c902401"
   },
   {
     "path": "tests/core-contracts.mjs",
