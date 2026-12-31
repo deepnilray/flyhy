@@ -10,6 +10,7 @@ import {createFlightAudio} from '../source-v19/flight-audio.js';
 import {createFlightChart} from './ui/flight-chart.js';
 import {createAFIS} from './ui/afis.js';
 import {createRadioDucker} from './ui/afis-voice.js';
+import {createLandscapePresentation} from './ui/landscape-presentation.js';
 const hud=createHUD();
 const flight=makeFlightRelease();
 const query=new URLSearchParams(location.search);
@@ -48,15 +49,12 @@ async function boot(){
  const input=createInput(document,{onAction:action=>{session?.cancelFlightAssist();audio.cue(action)}});
  session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:play.observe,audio,chart,flightAssist:createFreeFlightAssist(flight),onFlightAssistChange:showAssist});
  assistButton.addEventListener('click',()=>session.toggleFlightAssist());
- window.engineRebuildStatus=()=>({...session.snapshot(),...play.snapshot(),afisVoice:afis.voiceInfo()});
+ window.engineRebuildStatus=()=>({...session.snapshot(),...play.snapshot(),afisVoice:afis.voiceInfo(),presentation:presentation.info()});
  play.attachSession(session);
  const look=document.querySelector('#look-view');
  const setLook=current=>{look.textContent=({wide:'WIDE',clear:'CLEAR',panel:'PANEL'})[current];look.setAttribute('aria-label',({wide:'Wide cockpit view. Switch to clear view.',clear:'Clear forward view. Switch to instrument panel.',panel:'Instrument panel. Switch to wide cockpit.'})[current]);};
  setLook(session.snapshot().state.cockpitView);look.addEventListener('click',()=>setLook(session.cycleCockpitView()));
- const full=document.querySelector('#fullscreen');
- const updateFull=()=>{full.hidden=!document.fullscreenEnabled;full.textContent=document.fullscreenElement?'EXIT FULLSCREEN':'FULLSCREEN';};
- full.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{}updateFull()});
- document.addEventListener('fullscreenchange',updateFull);updateFull();
+ const presentation=createLandscapePresentation({launchButtons:[document.querySelector('#start')]});
 
  const sound=document.createElement('button');sound.type='button';sound.id='sound-toggle';sound.textContent='SOUND';sound.setAttribute('aria-label','Mute audio');sound.setAttribute('aria-pressed','true');
  document.querySelector('.flight-chart').prepend(sound);

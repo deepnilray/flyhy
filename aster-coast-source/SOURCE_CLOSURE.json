@@ -21,8 +21,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 2721,
-    "sha256": "0b91a51f77f65b134be9900f230581c1a14d21effd2a97db69af309e30e44667"
+    "bytes": 2762,
+    "sha256": "a3960268690fbe22239bd682ccec4fe5a41b83284b25e4b600fe10b56df790bc"
   },
   {
     "path": "public/assets/README.md",
@@ -971,8 +971,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 7210,
-    "sha256": "fbee3dc93c194fa3954112f0817a18515ca9bc53c834663d47c32130e251a571"
+    "bytes": 7257,
+    "sha256": "79ac2b7a3e5cf65b757d524f52c60da494af7d96d5f53c4f4b00ced5b7e4f22f"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1946,13 +1946,13 @@
   },
   {
     "path": "src/landing-tutorial.js",
-    "bytes": 7825,
-    "sha256": "af5574df50d4c7a53c18a76061ae162bfe9e52b429c6d861cc82ada6e7f2072e"
+    "bytes": 7667,
+    "sha256": "34488ad85d8467f79abcff8e0b5d1f0148a0e3ff4d3ac746d01500834ace3e00"
   },
   {
     "path": "src/main.js",
-    "bytes": 6505,
-    "sha256": "441a58b829e25ab126ac64712bb1159650e13a708a7b30df790e163a3046d44b"
+    "bytes": 6264,
+    "sha256": "b8f717b764d453a6c2343d6e4ca8b4f0f0d0301196ff2b92c88c350fc98c04f1"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -2043,6 +2043,16 @@
     "path": "src/ui/landing-tutorial.css",
     "bytes": 2776,
     "sha256": "4161bfe4780d6144993e7c93b1f297a61164c5ec6d4643d028ddf7ed5303a622"
+  },
+  {
+    "path": "src/ui/landscape-presentation.css",
+    "bytes": 1157,
+    "sha256": "54e4fc5b525da9e3b80f68d92a548db7616057476163699cdc96cad527fcfbd7"
+  },
+  {
+    "path": "src/ui/landscape-presentation.js",
+    "bytes": 4605,
+    "sha256": "8697eac7de23191b1a24b3e401946a9596e7c92960a451a9affbdd323da61d00"
   },
   {
     "path": "src/ui/offline-story.css",
@@ -2268,6 +2278,11 @@
     "path": "tests/landing-practice-session.mjs",
     "bytes": 3199,
     "sha256": "4f3d52bfdd92858da4ddf49c2599e8dee787976ae0787b72ca1c9ef8bb7836a1"
+  },
+  {
+    "path": "tests/landscape-presentation.mjs",
+    "bytes": 1252,
+    "sha256": "bddf681e37778952af5efe4c6b201f726fc5049df5ad3aeb11f4913bdbfa770d"
   },
   {
     "path": "tests/last-light-contracts.mjs",

@@ -8,6 +8,7 @@ import {createSession} from './core/session.js';
 import {createLandingPracticeAssist} from './core/landing-practice-assist.js';
 import {createFlightAudio} from '../source-v19/flight-audio.js';
 import {createFlightChart} from './ui/flight-chart.js';
+import {createLandscapePresentation} from './ui/landscape-presentation.js';
 const hud=createHUD(),flight=makeFlightRelease(),query=new URLSearchParams(location.search),$=id=>document.getElementById(id);
 const opts=Object.freeze({departure:'approach-leknes',aircraft:'prop',mode:'full',fdm:'jsbsim',weather:'clear',light:'day'}),env=Object.freeze({weather:'clear',light:'day'});
 document.body.dataset.playMode='free';
@@ -37,7 +38,7 @@ async function boot(){
  flight.setCampaignSurface(view.surfaceHeight);
  const map=createFlightChart({view,flight,route:()=>null}),chart={update(s,ms){map.update(s,ms)},reset(){map.reset()},dispose(){map.dispose()}},input=createInput(document,{onAction:action=>{session?.cancelFlightAssist();audio.cue(action)}});
  session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:(s,t,c)=>updateLesson(s,t,c,ap),audio,chart,flightAssist:ap});session.suspendPresentation(true);
- window.engineRebuildStatus=()=>({...session.snapshot(),tutorial:{...lessonState,autopilot:ap.enabled,phase:ap.phase,used:ap.used},runtime:flight.runtimeInfo()});
+ window.engineRebuildStatus=()=>({...session.snapshot(),tutorial:{...lessonState,autopilot:ap.enabled,phase:ap.phase,used:ap.used},runtime:flight.runtimeInfo(),presentation:presentation.info()});
  async function begin(mode){
   if(lessonState.busy||session.snapshot().running)return;
   lessonState.busy=true;lessonState.mode=mode;lessonState.result=null;$('start').disabled=$('tutorial-manual').disabled=true;$('tutorial-result').hidden=true;void audio.unlock();
@@ -60,7 +61,7 @@ async function boot(){
  $('tutorial-exit').addEventListener('click',()=>{if(confirmation!=='exit'){setMenu('exit');return}closeMenu();session.cancelFlightAssist();session.stop();location.assign('./index.html?play=free')});
  $('tutorial-takeover').addEventListener('click',()=>{session.cancelFlightAssist();if(lessonState.mode==='demo')label($('tutorial-phase'),'MANUAL CONTROL')});
  $('look-view').addEventListener('click',()=>label($('look-view'),session.cycleCockpitView().toUpperCase()));$('camera').addEventListener('click',()=>session.toggleCamera());
- $('fullscreen').hidden=!document.fullscreenEnabled;$('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}});document.addEventListener('fullscreenchange',()=>label($('fullscreen'),document.fullscreenElement?'EXIT FULLSCREEN':'FULLSCREEN'));
+ const presentation=createLandscapePresentation({launchButtons:[$('start'),$('tutorial-manual')]});
  $('retry').addEventListener('click',()=>location.reload());hud.setRunning(false);hud.ready();$('tutorial-manual').disabled=false;
 }
 boot().catch(e=>hud.fail(e));

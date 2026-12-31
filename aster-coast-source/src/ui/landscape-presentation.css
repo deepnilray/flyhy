@@ -1,0 +1,11 @@
+.landscape-hint[hidden]{display:none!important}
+.landscape-hint{border:1px solid #829ba4;background:#112b37;padding:8px 10px;border-radius:5px;margin:6px 0;color:#edf5f7;text-align:left}
+.landscape-hint strong{font:700 11px/1.2 ui-monospace,monospace;letter-spacing:.07em;color:#e9d9ad}
+.landscape-hint p{font:500 12px/1.35 system-ui,sans-serif;margin:4px 0 7px;color:#d8e5e9}
+.landscape-hint-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.landscape-hint-actions button{width:100%;min-height:44px;padding:4px;font-size:10px;line-height:1.2;white-space:normal}
+.landscape-hint-actions button:first-child{background:#c5edf4;color:#102a36;border-color:#c5edf4}
+.landscape-hint-status{font:500 10px/1.35 system-ui,sans-serif;margin-top:5px;color:#f1dcb0;letter-spacing:0}
+.landscape-hint-status[hidden],.landscape-hint-actions button[hidden]{display:none!important}
+body[data-running=true] .landscape-hint{position:fixed;left:50%;top:42dvh;transform:translateX(-50%);width:min(260px,88vw);box-sizing:border-box;z-index:22;box-shadow:0 6px 24px #0008;margin:0}
+@media(orientation:landscape){.landscape-hint{display:none!important}}
