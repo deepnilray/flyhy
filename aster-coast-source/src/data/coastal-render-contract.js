@@ -3,6 +3,7 @@
 // duplicate renderer, no replacement mesh, no DEM or physics mutation.
 import * as T from '../../source-v19/vendor/three.module.min.js';
 import {FRAME,toProjected} from './world-frame.js';
+import {encodeByteRuns,installImmutableTexelBacking,immutableTexelLength,copyTexelRows} from '../../source-v19/immutable-texel-backing.js';
 const G=Object.freeze({width:2760,height:2000,minE:415200,maxN:7588200,step:30,size:5520000});
 const L=Object.freeze({width:2280,height:2300,minE:439000,maxN:7558100,step:5,size:5244000});
 const CODES=Object.freeze({UNKNOWN:0,UNCERTAIN:32,LAKE:64,DRY:128,SEA:255});
@@ -131,6 +132,28 @@ function packDistanceShader(shader){
  return shader.slice(0,start)+DIST+shader.slice(end+2);
 }
 function replaceChecked(text,hook,replacement){if(!text.includes(hook))throw Error('Coastal shader integration hook absent: '+hook);return text.replace(hook,replacement)}
+// Build the exact existing packed R8 texture with an independent compact CPU
+// classification mask. The byte reconstruction is exposed for deterministic tests.
+export function makePackedCoastTexture(eastTexture,westTexture,prepared,width,height,maskY,maskStart){
+ const east=eastTexture.image,west=westTexture.image,westX=east.width;
+ const cpuMask=new Uint8Array(MASK_BYTES);
+ for(const [data,offset] of [[prepared.g,0],[prepared.l,G.size/2]])for(let i=0;i<data.byteLength;i+=2)cpuMask[offset+i/2]=nibble(data[i])*16+nibble(data[i+1]);
+ const reineDistanceReady=prepared.reineDistance?.length===1000000&&east.width>=2000&&east.height+501<=maskY;
+ const reineCodec=reineDistanceReady?encodeByteRuns(prepared.reineDistance):null;
+ prepared.g=prepared.l=prepared.reineDistance=null;
+ function buildAtlas(){
+  const packed=new Uint8Array(width*height);
+  copyTexelRows(eastTexture,packed,width,east.width,0,0,0,east.height);
+  copyTexelRows(westTexture,packed,width,west.width,westX,0,0,west.height);
+  // Reine uses the exact original two 1000×501 bands and shared seam rows.
+  if(reineDistanceReady){reineCodec.copyRows(packed,width,1000,0,east.height,0,501);reineCodec.copyRows(packed,width,1000,1000,east.height,499,501);}
+  packed.set(cpuMask,maskStart);return packed;
+ }
+ const mask=new T.DataTexture(null,width,height,T.RedFormat,T.UnsignedByteType);
+ installImmutableTexelBacking(mask,buildAtlas,{byteLength:width*height,packedBytes:cpuMask.byteLength+(reineCodec?.bytes||0),label:'coastal packed atlas'});
+ mask.colorSpace=T.NoColorSpace;mask.minFilter=mask.magFilter=T.LinearFilter;mask.generateMipmaps=false;mask.unpackAlignment=1;mask.needsUpdate=true;
+ return Object.freeze({texture:mask,reineDistanceReady,sampleNibble(i){const q=cpuMask[Math.floor(i/2)];return i%2?q%16:Math.floor(q/16);}});
+}
 export function installCoastalRenderContract(view,prepared,terrain,{enabled=true}={}){
  const max=view.renderer.capabilities.maxTextureSize;
  // One R8 texture places both original distance maps into separate
@@ -138,8 +161,9 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
  // The distance coordinates clamp to texel centers at each rectangle
  // edge, so original hardware LINEAR filtering cannot bleed. Mask lookups
  // hit exact texel centers and round to byte. No additional sampler slots.
- const east=view.atmo.water.material.uniforms.uCoastDistance.value.image,west=view.atmo.water.material.uniforms.uWestCoastDistance.value.image;
- if(east.data.length!==east.width*east.height||west.data.length!==west.width*west.height)throw Error('Measured distance raster dimensions invalid');
+ const eastTexture=view.atmo.water.material.uniforms.uCoastDistance.value,westTexture=view.atmo.water.material.uniforms.uWestCoastDistance.value,east=eastTexture.image,west=westTexture.image;
+ const eastBytes=immutableTexelLength(eastTexture),westBytes=immutableTexelLength(westTexture);
+ if(eastBytes!==east.width*east.height||westBytes!==west.width*west.height)throw Error('Measured distance raster dimensions invalid');
  const width=Math.min(4096,max),westX=east.width,maskY=Math.max(east.height,west.height),maskStart=maskY*width,height=maskY+Math.ceil(MASK_BYTES/width);
  if(width<east.width+west.width||height>max||width*height>=16777216){
   // Guaranteed WebGL2 texture limits may be 2048. Never prevent flight or
@@ -153,17 +177,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
   return Object.freeze({sampleCode,surfaceHeight(x,z){const old=view.surfaceHeight(x,z);if(!enabled||sampleCode(x,z)!==CODES.SEA)return old;if(terrain.rawHeight(x,z)>0.001){sourceConflicts++;return old;}if(old>0.001)collisionCorrections++;return Math.max(0,view.coastalRoofHeight?.(x,z)??-Infinity);},
    info:()=>({model:'guarded N50 CPU mask + original visible geography',enabled:false,visualFallback:true,reason:'GPU texture dimension budget',gpuMaxTextureSize:max,signedNibbleBytes:cpu.byteLength,collisionCorrections,sourceConflicts}),dispose(){}}); 
  }
- const packed=new Uint8Array(width*height);
- for(const [data,offset] of [[prepared.g,maskStart],[prepared.l,maskStart+G.size/2]])for(let i=0;i<data.byteLength;i+=2)packed[offset+i/2]=nibble(data[i])*16+nibble(data[i+1]);
- for(let y=0;y<east.height;y++)packed.set(east.data.subarray(y*east.width,(y+1)*east.width),y*width);
- for(let y=0;y<west.height;y++)packed.set(west.data.subarray(y*west.width,(y+1)*west.width),y*width+westX);
- // No new GPU bytes: old atlas leaves 2048×701 below the shorter east
- // rectangle. Use two 1000×501 bands with the same two seam rows.
- const reineDistanceReady=prepared.reineDistance?.length===1000000&&east.width>=2000&&east.height+501<=maskY;
- if(reineDistanceReady){const d=prepared.reineDistance;for(let y=0;y<=500;y++){packed.set(d.subarray(y*1000,(y+1)*1000),(east.height+y)*width);packed.set(d.subarray((499+y)*1000,(500+y)*1000),(east.height+y)*width+1000);}}
- prepared.g=prepared.l=prepared.reineDistance=null;
- const mask=new T.DataTexture(packed,width,height,T.RedFormat,T.UnsignedByteType);
- mask.colorSpace=T.NoColorSpace;mask.minFilter=mask.magFilter=T.LinearFilter;mask.generateMipmaps=false;mask.unpackAlignment=1;mask.needsUpdate=true;
+ const atlas=makePackedCoastTexture(eastTexture,westTexture,prepared,width,height,maskY,maskStart),mask=atlas.texture,reineDistanceReady=atlas.reineDistanceReady;
  const photoAnisotropy=(key,size)=>key==='reine'&&size>=1600?Math.min(4,view.renderer.capabilities.getMaxAnisotropy?.()||1):1;
  const makePhotoTexture=(bitmap,key,size)=>{const t=new T.Texture(bitmap);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=photoAnisotropy(key,size);t.needsUpdate=true;return t;};
  let photoKey=prepared.photoKey||'leknes',photoBitmap=prepared.bitmap,photoSize=prepared.size,photoBlob=prepared.photoBlob||null,photo=makePhotoTexture(photoBitmap,photoKey,photoSize),photoPending=null,photoRetryBlob=null,photoRetryAt=0,photoDisposed=false,photoSwitches=0,photoTierSwitches=0;
@@ -311,7 +325,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
  let collisionCorrections=0,sourceConflicts=0;
  const sampleCode=(x,z)=>{const {east,north}=toProjected(x,z);let i=index(east,north,L);
   if(i>=0)i+=G.size;else i=index(east,north,G);if(i<0)return CODES.UNKNOWN;
-  const q=packed[maskStart+Math.floor(i/2)],n=i%2?q%16:Math.floor(q/16);return COAST_CODES[n];
+  return COAST_CODES[atlas.sampleNibble(i)];
  };
  return Object.freeze({
   sampleCode,
@@ -326,7 +340,7 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
    if(old>0.001)collisionCorrections++;
    return Math.max(0,view.coastalRoofHeight?.(x,z)??-Infinity);
   },
-  info:()=>({model:'guarded N50 shared signed coastline',enabled,texture:[width,height],atlasBytes:packed.byteLength,localReineDistance:reineDistanceReady?{step:10,atlasBytesAdded:0,source:'Kartverket N50 Kystkontur'}:null,photoRegion:photoKey,photoSwitches,photoTierSwitches,photoLoading:!!photoPending,photoNative:[currentSpec().native,currentSpec().native],photoTier:[photoSize,photoSize],photoAnisotropy:photo.anisotropy,photoGPUEstimatedBytes:Math.ceil(photoSize*photoSize*4*4/3),netSamplerChange:{terrain:0,sea:-1},packedDistanceBytes:east.data.length+west.data.length,signedNibbleBytes:MASK_BYTES,gpuMaxFragmentSamplers:view.renderer.capabilities.maxTextures,collisionCorrections,sourceConflicts}),
+  info:()=>({model:'guarded N50 shared signed coastline',enabled,texture:[width,height],atlasBytes:width*height,localReineDistance:reineDistanceReady?{step:10,atlasBytesAdded:0,source:'Kartverket N50 Kystkontur'}:null,photoRegion:photoKey,photoSwitches,photoTierSwitches,photoLoading:!!photoPending,photoNative:[currentSpec().native,currentSpec().native],photoTier:[photoSize,photoSize],photoAnisotropy:photo.anisotropy,photoGPUEstimatedBytes:Math.ceil(photoSize*photoSize*4*4/3),netSamplerChange:{terrain:0,sea:-1},packedDistanceBytes:eastBytes+westBytes,texelBacking:{atlas:mask.userData.immutableTexels?.stats??null,east:eastTexture.userData?.immutableTexels?.stats??null,west:westTexture.userData?.immutableTexels?.stats??null},signedNibbleBytes:MASK_BYTES,gpuMaxFragmentSamplers:view.renderer.capabilities.maxTextures,collisionCorrections,sourceConflicts}),
   dispose(){land.onBeforeCompile=originalHook;land.customProgramCacheKey=originalKey;land.needsUpdate=true;sea.fragmentShader=originalSea;for(const key of Object.keys(uniform))delete sea.uniforms[key];sea.needsUpdate=true;mask.dispose();photoDisposed=true;photo.dispose();photoBitmap.close();photoBlob=photoRetryBlob=null;}
  });
 }

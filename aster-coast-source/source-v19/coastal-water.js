@@ -1,16 +1,22 @@
 import {decodeGeoBytes} from './decode-geodata.js';
+import {encodeByteRuns,installImmutableTexelBacking} from './immutable-texel-backing.js';
 // Shared real marine shoreline distance + periodic derivative normal texture.
 // N50 is actual dry-land coastline, not seabed depth/bathymetry. The distance
 // bake excludes polygon cell boundaries and the artificial inland 220m limit.
 import * as T from './vendor/three.module.min.js';
 import {COAST_DISTANCE_META,COAST_DISTANCE_GZIP} from './coast-distance-data.js';
 import {WEST_COAST_META,WEST_COAST_GZIP} from './west-coast-distance-data.js';
-const raw=decodeGeoBytes(COAST_DISTANCE_GZIP);
-const coastBytes=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-if(coastBytes.length!==COAST_DISTANCE_META.width*COAST_DISTANCE_META.height)throw Error('Invalid N50 shore distance field');
-const westPacked=decodeGeoBytes(WEST_COAST_GZIP);
-const westBytes=new Uint8Array(await new Response(new Blob([westPacked]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-if(westBytes.length!==WEST_COAST_META.width*WEST_COAST_META.height)throw Error('Invalid west N50 distance field');
+async function prepareCoastDistance(encoded,meta){
+ const raw=new Uint8Array(await new Response(new Blob([decodeGeoBytes(encoded)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ if(raw.length!==meta.width*meta.height)throw Error('Invalid N50 shore distance field');
+ return encodeByteRuns(raw);
+}
+const [eastBacking,westBacking]=await Promise.all([prepareCoastDistance(COAST_DISTANCE_GZIP,COAST_DISTANCE_META),prepareCoastDistance(WEST_COAST_GZIP,WEST_COAST_META)]);
+function distanceTexture(codec,meta,label){
+ const t=new T.DataTexture(null,meta.width,meta.height,T.RedFormat,T.UnsignedByteType);
+ installImmutableTexelBacking(t,()=>codec.decode(),{byteLength:codec.length,packedBytes:codec.bytes,copyRows:codec.copyRows,label});
+ t.colorSpace=T.NoColorSpace;t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;return t;
+}
 export {COAST_DISTANCE_META};
 export const COAST_DISTANCE_GLSL=`
 uniform sampler2D uCoastDistance,uWestCoastDistance;uniform vec4 uCoastBounds,uWestCoastBounds;uniform vec2 uCoastCS;
@@ -42,7 +48,7 @@ export function makeRippleNormal(){
 let shared=null;
 export function makeCoastalWaterUniforms(){
  if(shared)return shared;
- const m=COAST_DISTANCE_META,t=new T.DataTexture(coastBytes,m.width,m.height,T.RedFormat,T.UnsignedByteType);t.colorSpace=T.NoColorSpace;t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;const normal=makeRippleNormal(),w=WEST_COAST_META,west=new T.DataTexture(westBytes,w.width,w.height,T.RedFormat,T.UnsignedByteType);west.colorSpace=T.NoColorSpace;west.minFilter=west.magFilter=T.LinearFilter;west.generateMipmaps=false;west.needsUpdate=true;
+ const m=COAST_DISTANCE_META,w=WEST_COAST_META,t=distanceTexture(eastBacking,m,'east coastline'),west=distanceTexture(westBacking,w,'west coastline'),normal=makeRippleNormal();
  shared={uniforms:{uCoastDistance:{value:t},uWestCoastDistance:{value:west},uWestCoastBounds:{value:new T.Vector4(w.minE,w.minN,w.maxE-w.minE,w.maxN-w.minN)},uCoastBounds:{value:new T.Vector4(m.minE,m.minN,m.maxE-m.minE,m.maxN-m.minN)},uCoastCS:{value:new T.Vector2(Math.cos(.223133453),Math.sin(.223133453))},uRippleNormal:{value:normal.texture}},stats:{shore:m,westShore:w,ripple:normal.stats}};return shared;
 }
 export const RIPPLE_NORMAL_GLSL=`

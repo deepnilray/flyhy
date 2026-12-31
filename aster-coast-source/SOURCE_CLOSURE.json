@@ -1171,8 +1171,8 @@
   },
   {
     "path": "source-v19/coastal-water.js",
-    "bytes": 5249,
-    "sha256": "82d4ff9de37aa213f9ac30876bc76cacc5b995532ca44e4bba528203270e4009"
+    "bytes": 5301,
+    "sha256": "733e50b5679e965561c5e909d3310854c6f491b373acd168d7ed9d9dbaf3a0f1"
   },
   {
     "path": "source-v19/cockpit-camera-rig.js",
@@ -1313,6 +1313,11 @@
     "path": "source-v19/immutable-render-backing.js",
     "bytes": 4487,
     "sha256": "a6d6838bde32f2acee75df7e5d1da33553037cbb4d6ca62656dcbba922c7c204"
+  },
+  {
+    "path": "source-v19/immutable-texel-backing.js",
+    "bytes": 3984,
+    "sha256": "75c1d9965573842945173fdd60189a650ef6b545f55fcdcef6a03e2981df2e62"
   },
   {
     "path": "source-v19/indirect-lighting.js",
@@ -1891,8 +1896,8 @@
   },
   {
     "path": "src/data/coastal-render-contract.js",
-    "bytes": 26506,
-    "sha256": "2e3b92529766ebad9189a776ba5bbed954bb3279bfa3fc06a8b4038ed80d54a1"
+    "bytes": 27666,
+    "sha256": "dda8548f13af22b16bd9e0240130622f676b72805a1cb1db0166801361220288"
   },
   {
     "path": "src/data/fdt2.js",
