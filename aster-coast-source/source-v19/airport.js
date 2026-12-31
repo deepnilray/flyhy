@@ -1,4 +1,5 @@
 // Svolvær Helle runway: real mapped alignment and simplified grade, shared in world.js.
+import {runwayLighting} from './rain-lighting.js';
 import * as T from './vendor/three.module.min.js';
 import {AIRFIELD, noise} from './world.js';
 
@@ -108,21 +109,22 @@ export function makeAirport(A=AIRFIELD){
  lamps.forEach((points,i)=>points.forEach(p=>{let color=new T.Color(colors[i]);halo.setMatrixAt(nn,mx.makeTranslation(p[0],p[1]+.16,p[2]));halo.setColorAt(nn,color);streak.setMatrixAt(nn,mx.makeTranslation(p[0],.109,p[2]));streak.setColorAt(nn,color);nn++;}));
  halo.computeBoundingSphere();streak.computeBoundingSphere();halo.renderOrder=3;streak.renderOrder=2;halo.visible=false;streak.visible=false;lightFX.add(halo,streak);root.add(lightFX);
  root.userData.effectInfo={runwayWeather:true,wetAsphaltRoughness:[.28,.435],wetPaintRoughness:.43,dryPaintRoughness:.64,dryAsphaltRoughness:.88,wetNormalFlattening:true,reflectivePaint:true,wetPatchGrunge:true,polishedTyreTracks:true,fogHalo:true,wetLampStreak:true,actualLights:all.length};
- root.userData.update=(camera,detail='low',wet=0,light='day',fogDensity=.000045,pixelHeight=280)=>{
+ root.userData.update=(camera,detail='low',wet=0,light='day',fogDensity=.000045,pixelHeight=280,rain=0)=>{
   wetU.value=Math.max(0,Math.min(1,Number(wet)||0));let dark=['night','dusk','polar'].includes(light),pos=camera.position||camera,dist=Math.max(0,pos.distanceTo(root.position)-A.runwayLength*.50),range=detail==='high'?2200:1350,mist=Math.max(0,Math.min(1.2,(fogDensity-.000043)*3700));
-  for(const m of lampMats)m.emissiveIntensity=dark?1.32:.065;
-  for(const glow of groundGlows){glow.visible=dark&&dist<range;glow.material.opacity=(.28+.18*wetU.value+.14*mist)*Math.max(.15,1-dist/range);}
+  const lamps=runwayLighting(rain,fogDensity,dark),boost=lamps.compensation,lit=dark||boost>.015;
+  for(const m of lampMats)m.emissiveIntensity=lamps.intensity;
+  for(const glow of groundGlows){glow.visible=lit&&dist<range;glow.material.opacity=(dark?1:boost)*(.28+.18*wetU.value+.14*mist)*Math.max(.15,1-dist/range);}
   // All emitters remain at the true modeled runway locations and depth-tested.
   // Only the image footprint of distant existing lights changes, not a mesh or navigation marker.
   const fade01=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
   const distant=fade01((dist-350)/350),farRange=1-fade01((dist-5000)/1500);
-  const nearOpacity=(.45+.23*mist)*Math.max(.10,1-dist/(detail==='high'?1550:780));
-  const farOpacity=(dark?.55:wetU.value>.12?.42:.36)*Math.exp(-Math.max(.00007,fogDensity)*dist*.8)*farRange;
-  haloPixels.value=distant*(dark?2:1.5);haloHeight.value=Math.max(1,pixelHeight||280);haloScale.value=1+.68*mist;
-  haloMat.opacity=(dark?nearOpacity*(1-distant):0)+farOpacity*distant;
-  halo.visible=haloMat.opacity>.005&&(dark||distant>.001)&&dist<6500;
-  streak.visible=dark&&wetU.value>.12&&dist<(detail==='high'?1200:650);streakMat.opacity=.36*wetU.value*Math.max(.12,1-dist/(detail==='high'?1200:650));
-  root.userData.effectInfo.wetness=wetU.value;root.userData.effectInfo.haloVisible=halo.visible;root.userData.effectInfo.haloPixels=haloPixels.value;root.userData.effectInfo.haloOpacity=haloMat.opacity;root.userData.effectInfo.streakVisible=streak.visible;
+  const nearOpacity=(dark?.48:0)+boost*(dark?.46:.94);
+  const farOpacity=lamps.opacity*Math.exp(-Math.max(.00007,fogDensity)*dist*.30)*farRange;
+  haloPixels.value=lamps.pixels*Math.max(distant,boost);haloHeight.value=Math.max(1,pixelHeight||280);haloScale.value=.8+.55*mist;
+  haloMat.opacity=nearOpacity*(1-distant)+farOpacity*distant;
+  halo.visible=haloMat.opacity>.005&&(lit||distant>.001)&&dist<6500;
+  streak.visible=lit&&wetU.value>.12&&dist<(detail==='high'?1200:650);streakMat.opacity=((dark?.36:0)+.48*boost)*wetU.value*Math.max(.12,1-dist/(detail==='high'?1200:650));
+  root.userData.effectInfo.lampIntensity=lamps.intensity;root.userData.effectInfo.wetness=wetU.value;root.userData.effectInfo.haloVisible=halo.visible;root.userData.effectInfo.haloPixels=haloPixels.value;root.userData.effectInfo.haloOpacity=haloMat.opacity;root.userData.effectInfo.streakVisible=streak.visible;
  };
  // Merge procedural primitives per material instead of one draw call per stripe.
  for(const [mat,gs]of mats){const pos=[],normal=[],uv=[],ix=[];let n=0;for(const g of gs){pos.push(...g.attributes.position.array);normal.push(...g.attributes.normal.array);uv.push(...g.attributes.uv.array);for(let i=0;i<g.index.count;i++)ix.push(n+g.index.getX(i));n+=g.attributes.position.count;g.dispose();}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(normal,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeBoundingSphere();root.add(new T.Mesh(g,mat));}

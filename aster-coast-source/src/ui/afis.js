@@ -2,22 +2,23 @@ import {trafficReport} from '../core/traffic.js';
 import {coastalWind} from '../core/coastal-weather.js';
 import {FRAME} from '../data/world-frame.js';
 import './afis.css';
+import {createRadioVoice} from './radio-voice.js';
 const GROUND=new Set(['parked','taxi','takeoff','landed']);
-const WEATHER={clear:'Clear',overcast:'Overcast',rain:'Rain',snow:'Snow',maritime:'Maritime conditions',storm:'Storm conditions'};
+const WEATHER={clear:'Clear',overcast:'Overcast',rain:'Rain',snow:'Snow',maritime:'Maritime conditions',storm:'Heavy rain. Gusty wind. Runway lights at high intensity'};
 const angular=(v)=>((v%360)+360)%360;
 export function selectInformationAirport(state,airfields,missionRoute){
  if(!state||!Array.isArray(airfields))return null;
  const nearest=()=>airfields.reduce((best,a)=>!best||Math.hypot(a.x-state.x,a.z-state.z)<Math.hypot(best.x-state.x,best.z-state.z)?a:best,null);
  return !GROUND.has(state.phase)&&missionRoute?.destination?airfields.find(a=>a.id===missionRoute.destination)??nearest():nearest();
 }
-// For the native and Full simulations only, these are the same published
+// Native, Full and Accessible simulations use the same published
 // game presets and oscillation frequencies used by the current flight solver.
 // Maritime conditions use the exact shared spatial weather function instead.
-const PRESET={clear:[0,0,0,0],overcast:[3,0,-1.5,.5],rain:[5,.1,-3,1],snow:[4,-.1,-2,.8]};
+const PRESET={clear:[0,0,0,0],overcast:[3,0,-1.5,.5],rain:[5,.1,-3,1],storm:[10,0,-6,3.2],snow:[4,-.1,-2,.8]};
 export function informationWind(state,airport,weather,maritimeWeather){
  let w=null;
  if(weather==='maritime'&&typeof maritimeWeather==='function')w=maritimeWeather({...state,x:airport.x,z:airport.z})?.wind;
- else if((state.fdmModel==='ac07-jsbsim'||state.physicsMode==='full')&&PRESET[weather]){
+ else if(PRESET[weather]){
   const [wx,,wz,amp]=PRESET[weather],t=Number(state.time)||0;
   w={x:wx+amp*Math.sin(.37*t+airport.x*.0009),z:wz+.7*amp*Math.sin(.53*t+airport.z*.0006)};
  }
@@ -40,13 +41,19 @@ export function informationReport(state,airfields,missionRoute,environment,marit
  const response=['Aster Coast, '+service+'.',environment?.source,WEATHER[weather]?WEATHER[weather]+'.':null,windText,Number.isFinite(a.runwayLength)?'Runway length '+Math.round(a.runwayLength)+' metres.':null].filter(Boolean).join(' ');
  return {airport:a.id,service,pilot,response,weather,wind};
 }
-export function createAFIS({flight,missionRoute,chartPanel=document.querySelector('.flight-chart')}){
+export function createAFIS({flight,missionRoute,cue,chartPanel=document.querySelector('.flight-chart')}){
  const mapToggle=chartPanel?.querySelector('button[aria-label="Open flight chart"]');
  if(!chartPanel||!mapToggle)throw Error('AFIS needs the existing chart controls');
- const toggle=document.createElement('button');toggle.type='button';toggle.textContent='INFO';toggle.setAttribute('aria-label','Contact simulated aerodrome Information');toggle.setAttribute('aria-expanded','false');
+ const toggle=document.createElement('button');toggle.type='button';toggle.textContent='ATC';toggle.setAttribute('aria-label','Contact simulated aerodrome Information');toggle.setAttribute('aria-expanded','false');toggle.title='ATC radio and traffic';
  const panel=document.createElement('aside');panel.className='chart-body afis-panel';panel.hidden=true;panel.setAttribute('aria-label','Simulated aerodrome information');
  const title=document.createElement('strong'),pilot=document.createElement('p'),info=document.createElement('p'),request=document.createElement('button'),notice=document.createElement('small');
- title.textContent='AERODROME INFO';info.textContent='Request current information.';info.setAttribute('aria-live','polite');request.type='button';request.textContent='REQUEST';request.setAttribute('aria-label','Request updated aerodrome information');request.title='Requests are limited to one every five seconds';notice.textContent='SIMULATED RADIO';
+ title.textContent='AERODROME INFO';info.textContent='Request current information.';info.setAttribute('aria-live','polite');request.type='button';request.textContent='REQUEST';request.setAttribute('aria-label','Request updated aerodrome information');request.title='Requests are limited to one every five seconds';const radio=createRadioVoice({cue,status:s=>{notice.textContent='SIM · '+s}});
+ radio.stop();
+ function visibility(){if(document.hidden)radio.stop()}
+ document.addEventListener('visibilitychange',visibility);
+ const replay=document.createElement('button');replay.type='button';replay.textContent='REPLAY';replay.setAttribute('aria-label','Replay last radio response');
+ const receive=()=>radio.play(info.textContent);
+ replay.addEventListener('click',receive);
  const traffic=document.createElement('button'),reply=document.createElement('button');
  traffic.type=reply.type='button';traffic.textContent='TRAFFIC';reply.textContent='REPORT IN SIGHT';reply.hidden=true;
  let contact=null;
@@ -54,7 +61,7 @@ export function createAFIS({flight,missionRoute,chartPanel=document.querySelecto
   if(!contact)return;
   pilot.textContent='PILOT: '+contact.id+' in sight.';
   info.textContent='COAST CONTROL: Aster Coast, roger. Report any change.';
-  reply.hidden=true;contact=null;
+  reply.hidden=true;contact=null;receive();
  }
  function advisory(){
   if(!state)return;
@@ -64,19 +71,20 @@ export function createAFIS({flight,missionRoute,chartPanel=document.querySelecto
   const report=trafficReport(state,field);
   title.textContent='COAST CONTROL';pilot.textContent='PILOT: Request local traffic.';
   info.textContent=report.distance<11000?'CONTROL: '+report.text:'CONTROL: No simulated traffic within local coverage.';
-  contact=report.distance<11000?report.other:null;reply.hidden=!contact;
+  contact=report.distance<11000?report.other:null;reply.hidden=!contact;receive();
  }
  traffic.addEventListener('click',advisory);reply.addEventListener('click',acknowledge);
- panel.append(title,notice,request,traffic,pilot,info,reply);chartPanel.insertBefore(toggle,mapToggle);chartPanel.append(panel);
+ panel.append(title,notice,request,traffic,replay,pilot,info,reply);chartPanel.insertBefore(toggle,mapToggle);chartPanel.append(panel);
  let state=null,environment=null,opened=false,last=-Infinity;
- function close(){opened=false;panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='INFO'}
+ function close(){radio.stop();opened=false;panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='ATC'}
  function transmit(){
-  if(!state||performance.now()-last<5000)return;
+  if(!state)return;
+  if(performance.now()-last<5000){receive();return}
   const r=informationReport(state,flight.airfields,missionRoute?.(),environment,flight.maritimeWeather?.bind(flight));
-  if(!r)return;contact=null;reply.hidden=true;last=performance.now();title.textContent=r.service;pilot.textContent='PILOT: '+r.pilot;info.textContent=r.response;
+  if(!r)return;contact=null;reply.hidden=true;last=performance.now();title.textContent=r.service;pilot.textContent='PILOT: '+r.pilot;info.textContent=r.response;receive();
  }
  function clicked(){if(opened){close();return}if(mapToggle.getAttribute('aria-expanded')==='true')mapToggle.click();opened=true;panel.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.textContent='CLOSE';transmit()}
  function mapClicked(){if(mapToggle.getAttribute('aria-expanded')==='true')close()}
  toggle.addEventListener('click',clicked);request.addEventListener('click',transmit);mapToggle.addEventListener('click',mapClicked);
- return{update(next,ms,env){state=next;environment=env},reset(){close();contact=null;reply.hidden=true;state=null;environment=null;last=-Infinity;title.textContent='AERODROME INFO';pilot.textContent='';info.textContent='Request current information.'},dispose(){traffic.removeEventListener('click',advisory);reply.removeEventListener('click',acknowledge);mapToggle.removeEventListener('click',mapClicked);toggle.remove();panel.remove()}};
+ return{setEnabled:radio.setEnabled,update(next,ms,env){state=next;environment=env},reset(){close();contact=null;reply.hidden=true;state=null;environment=null;last=-Infinity;title.textContent='AERODROME INFO';pilot.textContent='';info.textContent='Request current information.'},dispose(){radio.stop();document.removeEventListener('visibilitychange',visibility);traffic.removeEventListener('click',advisory);reply.removeEventListener('click',acknowledge);mapToggle.removeEventListener('click',mapClicked);toggle.remove();panel.remove()}};
 }

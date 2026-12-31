@@ -292,6 +292,7 @@ for(const a of rotor.userData.ailerons||[]){const target=a.tail?clamp(f.controlP
 for(const boot of rotor.userData.suspension||[]){let target=wheeled?.85:1;boot.scale.y+= (target-boot.scale.y)*Math.min(1,Math.max(0,dt)*8);}
 if(rotor.userData.propeller){rotor.userData.propeller.visible=f.rpm<550;rotor.visible=f.rpm>=550}}
 
+import {propRain} from './jet-optics.js';
 export function makeCockpit(){let group=new T.Group(),{mesh,tube,sphere}=builder(group),dark=std(0x253038,.83,.10,pbrMaps('metal',.08)),trim=std(0x697780,.45,.55),cream=new T.MeshBasicMaterial({color:0xf0dec2}),red=varnish(0xf1ede1,.68,.14),black=new T.MeshBasicMaterial({color:0x111a20});sphere([0,.56,-2.47],[.43,.22,1.39],red);// Rounded instrument console and anti-glare brow, no false flat black rectangle.
  const shape=new T.Shape();shape.moveTo(-.45,-.25);shape.quadraticCurveTo(-.50,-.25,-.50,-.19);shape.lineTo(-.50,.17);shape.quadraticCurveTo(-.50,.245,-.42,.25);shape.lineTo(.42,.25);shape.quadraticCurveTo(.50,.245,.50,.17);shape.lineTo(.50,-.19);shape.quadraticCurveTo(.50,-.25,.45,-.25);shape.closePath();
  mesh(new T.ExtrudeGeometry(shape,{depth:.10,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:2,curveSegments:8}),dark,[0,.73,-1.035]);
@@ -301,7 +302,7 @@ export function makeCockpit(){let group=new T.Group(),{mesh,tube,sphere}=builder
  // Sidewall structure, vents and throttle/radio knobs stay within cockpit.
  for(let s of[-1,1]){mesh(new T.BoxGeometry(.09,.30,.96),dark,[s*.49,.49,-.48]);mesh(new T.BoxGeometry(.083,.09,.43),trim,[s*.435,.47,-.36]);for(let j=0;j<3;j++){let knob=mesh(new T.CylinderGeometry(.020,.020,.022,12),black,[s*.415,.65+j*.048,-.901]);knob.rotation.x=Math.PI/2;}}for(let s of[-1,1]){tube([s*.43,.81,-1.10],[s*.41,1.38,-.49],.014,trim);tube([s*.45,.81,-1.1],[s*.55,.54,.23],.02,dark)}let arch=new T.CatmullRomCurve3([new T.Vector3(-.41,1.38,-.49),new T.Vector3(-.21,1.50,-.50),new T.Vector3(0,1.54,-.50),new T.Vector3(.21,1.50,-.50),new T.Vector3(.41,1.38,-.49)]);mesh(new T.TubeGeometry(arch,32,.013,6,false),trim);
  // Original transparent windscreen with physical sky reflection, no refraction pass.
- const windshield=new T.BufferGeometry(),wp=[],wi=[];for(let j=0;j<=12;j++){let u=j/12;for(let i=0;i<=16;i++){let t=i/16,x=(t-.5)*(.86-.04*u),y=.81+u*(.60+.13*Math.sin(t*Math.PI)),z=-1.1+.61*u;wp.push(x,y,z);}}for(let j=0;j<12;j++)for(let i=0;i<16;i++){let a=j*17+i,b=a+17;wi.push(a,a+1,b,a+1,b+1,b);}windshield.setAttribute('position',new T.Float32BufferAttribute(wp,3));windshield.setIndex(wi);let wu=[];for(let j=0;j<=12;j++)for(let i=0;i<=16;i++)wu.push(i/16,j/12);windshield.setAttribute('uv',new T.Float32BufferAttribute(wu,2));windshield.computeVertexNormals();const wind=mesh(windshield,new T.MeshPhysicalMaterial({color:0xa6c0cc,roughness:.07,metalness:0,clearcoat:.05,clearcoatRoughness:.16,transparent:true,opacity:.065,depthWrite:false,side:T.DoubleSide,envMapIntensity:.7,...componentMaps('glass',.025)}));wind.renderOrder=5;
+ const windshield=new T.BufferGeometry(),wp=[],wi=[];for(let j=0;j<=12;j++){let u=j/12;for(let i=0;i<=16;i++){let t=i/16,x=(t-.5)*(.86-.04*u),y=.81+u*(.60+.13*Math.sin(t*Math.PI)),z=-1.1+.61*u;wp.push(x,y,z);}}for(let j=0;j<12;j++)for(let i=0;i<16;i++){let a=j*17+i,b=a+17;wi.push(a,a+1,b,a+1,b+1,b);}windshield.setAttribute('position',new T.Float32BufferAttribute(wp,3));windshield.setIndex(wi);let wu=[];for(let j=0;j<=12;j++)for(let i=0;i<=16;i++)wu.push(i/16,j/12);windshield.setAttribute('uv',new T.Float32BufferAttribute(wu,2));windshield.computeVertexNormals();const wind=mesh(windshield,new T.MeshPhysicalMaterial({color:0xa6c0cc,roughness:.07,metalness:0,clearcoat:.05,clearcoatRoughness:.16,transparent:true,opacity:.065,depthWrite:false,side:T.DoubleSide,envMapIntensity:.7,...componentMaps('glass',.025)}));wind.renderOrder=5;const updateRain=propRain(wind);
  
 let rotor=makeRotor();rotor.position.set(0,.20,-4.06);group.add(rotor);
 let control=new T.Group(),cb=builder(control),sleeve=std(0x39413d,.94,0,componentMaps('cloth',.24)),cuff=std(0x282e2c,.94,0,componentMaps('cloth',.23)),hand=std(0x454843,.56,0,componentMaps('leather',.25)),grip=std(0x232b30,.76,0,componentMaps('rubber',.20));
@@ -388,4 +389,4 @@ function update(f,dt){
  });
  tex.needsUpdate=true;
 }
-merge(group);return{group,update}}
+merge(group);return{group,update,updateRain}}

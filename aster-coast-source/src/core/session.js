@@ -25,7 +25,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
   onStep:(committed,tick,command)=>{if(priorPhase!=='airborne'&&committed.phase==='airborne')departedAt=committed.time;if(committed.phase!=='airborne')departedAt=null;priorPhase=committed.phase;onStep(committed,tick,command)}
  });
  function fail(e,ms=performance.now()){
-  if(failed)return;failed=true;running=false;paused=true;clock.setPaused(true,ms);if(state.fdmModel==='ac07-jsbsim')flight.disposeState?.(state);input.releaseAll();cancelAnimationFrame(raf);audio?.pause(true);hud.setRunning(false);onError(e);
+  if(failed)return;failed=true;chart?.reset?.();running=false;paused=true;clock.setPaused(true,ms);if(state.fdmModel==='ac07-jsbsim')flight.disposeState?.(state);input.releaseAll();cancelAnimationFrame(raf);audio?.pause(true);hud.setRunning(false);onError(e);
  }
  function frame(ms){
   if(failed||presentationSuspended)return;frameCallbacks++;
@@ -107,7 +107,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
   },
   start(){if(running||failed||presentationSuspended)return;running=true;hud.setRunning(true);setPaused(false)},
   togglePause(){if(running)setPaused(!paused)},
-  stop(){if(failed)return;running=false;setPaused(true);if(state.fdmModel==='ac07-jsbsim')flight.disposeState?.(state);hud.setRunning(false);dirty=true;input.releaseAll()},
+  stop(){if(failed)return;chart?.reset?.();running=false;setPaused(true);if(state.fdmModel==='ac07-jsbsim')flight.disposeState?.(state);hud.setRunning(false);dirty=true;input.releaseAll()},
   setEnvironment(next){if(failed||presentationSuspended)return;environment={...next};view.setEnvironment?.(environment);dirty=true},
   cycleCockpitView(){if(failed||!running)return cockpitView;cockpitView=views[(views.indexOf(cockpitView)+1)%views.length];state.cockpitView=cockpitView;try{globalThis.localStorage?.setItem('aster-coast-cockpit-view',cockpitView)}catch{}state.cam='cockpit';dirty=true;try{presentationFrames++;view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}return cockpitView},
   toggleCamera(){if(failed||!running)return;try{state.cam=state.cam==="cockpit"?"chase":"cockpit";hudDirty=true;presentationFrames++;view.draw(state,0,true,flight.instruments(state))}catch(e){fail(e)}},

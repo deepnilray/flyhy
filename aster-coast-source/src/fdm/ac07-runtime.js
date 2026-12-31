@@ -15,7 +15,7 @@ async function load(){
 }
 
 const D=Math.PI/180,wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
-const winds={overcast:[3,0,-1.5,.5],rain:[5,.1,-3,1],snow:[4,-.1,-2,.8],maritime:[6,0,-4,1.8],clear:[0,0,0,0]};
+const winds={overcast:[3,0,-1.5,.5],rain:[5,.1,-3,1],storm:[10,0,-6,3.2],snow:[4,-.1,-2,.8],maritime:[6,0,-4,1.8],clear:[0,0,0,0]};
 // AC-07 XML structural locations (right,up,aft) in metres, not the legacy mesh.
 const contacts=[[-5.34,1.57,-.85],[5.34,1.57,-.85],[0,.13,-4.35],[0,.12,3.95]],wheels=[[-.89,-1.255,-.5],[.89,-1.255,-.5],[0,-.515,3.32]];
 const inside=(x,z)=>{const p=toProjected(x,z);return p.east>=415200&&p.east<498000&&p.north>=7528200&&p.north<7588200};

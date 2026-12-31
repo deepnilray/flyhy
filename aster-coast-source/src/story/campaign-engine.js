@@ -305,18 +305,18 @@ export function createCampaignEngine(world) {
             "airport",
             "Replacement supplies and regional support team",
             "jet",
-            "clear",
+            "storm",
             "golden",
             [1],
             !1,
             {
               dispatcher: "Elias",
               story:
-                "Patients have reached Leknes and medical staff are taking Anders and Henrik’s mother onward to Gravdal. Replacement supplies and a support team are ready for the return to Helle. Elias insists the final flight record includes every wait and decision.",
+                "Patients have reached Leknes and medical staff are taking Anders and Henrik’s mother onward to Gravdal. A squall has closed over the sound. The support team and supplies are aboard at Leknes. Helle has turned up the runway lights. Elias leaves the time column blank for you.",
               arrival:
                 "Replacement supplies and the support team return to Helle. The regional response continues; the recorded decisions and times are signed.",
               dispatch:
-                "“The patients are with the medical team. One more leg to Helle; whatever happens, we report exactly what happened.”",
+                "“Helle reports heavy rain and gusts. If you lose the lights, go around. I’ll put the delay in the log myself.”",
               decision:
                 "Log Svolv\xE6r if conditions allow, or fly directly home to Helle. There is no reward for risking the arrival.",
               via: "Svolv\xE6r goes into the logbook beside your eighth receipt.",

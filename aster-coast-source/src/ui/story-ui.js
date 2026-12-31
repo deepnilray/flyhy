@@ -69,7 +69,7 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
   const complete=['day-complete','leg-complete','finished'].includes(s.status);
   put(day,'DAY '+m.day+' / '+m.totalDays+'  ·  LEG '+m.legNumber+' / '+m.legCount+'  ·  '+s.completed.length+' / '+engine.legs.length+' delivered');
   put(title,m.title);put(route,m.from.icao+'  →  '+m.to.icao+'  ·  '+Math.round(m.distance/1000)+' KM');
-  put(cargo,m.cargo+' · '+m.weather.toUpperCase());
+  cargo.dataset.weather=m.weather;put(cargo,m.cargo+' · '+(m.weather==='storm'?'STORM · DOWNPOUR':m.weather.toUpperCase()));
   teaser.hidden=complete;put(teaser,complete?'':m.dispatcher+' · '+m.dispatch);
   put(scene,complete?m.arrival:m.story);
   put(dispatch,complete?m.handoverWho+': '+m.handoverLine:m.dispatcher+': '+m.dispatch);

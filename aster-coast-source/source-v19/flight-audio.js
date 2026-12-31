@@ -60,7 +60,8 @@ export function flightSoundFrame(state,f={},o={}){
   windGain:(Math.pow(wind,1.37)*.158*(.88+gust+flowNoise))*windInside*air*(crashed?0:1),windHz:mix(430,1350,wind),
   buffetGain:(!onGround&&!crashed?clamp(gust+flowNoise+((f.stall)? .16:0))*.053:0)*windInside,
   rollGain:rollNoise*.105*(cockpit?.62:1)*(crashed?0:1),rollHz:mix(75,240,rollNoise),brakeGain:braking*.047*(cockpit?.72:1),
-  rainGain:rain*(cockpit?.064:.042)*(crashed?.4:1),rainHz:cockpit?1730:3150,
+  rainGain:rain*(cockpit?.064:.042)*(crashed?.4:1)*(storm?1.42+.13*Math.sin(num(f.time)*1.6):1),
+  rainHz:cockpit?(storm?1350+wind*620:1730):3150,
   gearGain:gearMotion*.045*(cockpit?.75:1),gearHz:mix(77,115,gearMotion),
   cabinHz:jet?mix(37,63,spool):Math.max(12,shaftHz),
   cabinGain:cockpit&&!crashed?(jet?.005+.013*power:(.014+.025*prop)*propLoad):0,
@@ -136,6 +137,7 @@ export function createFlightAudioGraph(ctx,{destination=ctx.destination,seed=170
   for(const e of v.events||[])playEvent(e,t);last=v;
  }
  function cue(action){
+  if(action==='radio'){eventNoise('bandpass',1750,.09,.105,ctx.currentTime,1.1);return}
   const frequencies={powerUp:[480,660],powerDown:[660,480],gear:[215,140],flaps:[335,270],brake:[145,105],pitchUp:[410,500],pitchDown:[500,410],rollLeft:[320,390],rollRight:[390,320],rudderLeft:[260,320],rudderRight:[320,260],stick:[365,285],pause:[410,255],start:[255,475],reset:[545,330],camera:[580,420],select:[475,380]};
   const [a,b]=frequencies[action]??[390,305],now=ctx.currentTime;
   eventTone(a,.065,.035,now,b,'triangle',false,true);
