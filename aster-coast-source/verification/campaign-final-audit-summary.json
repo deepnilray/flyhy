@@ -1,0 +1,95 @@
+{
+  "base": "f1af3b98e0e2fe9413762ac5bcbb6cc12ff32c60",
+  "freshSolverReceipts": [
+    {
+      "id": "letters-1",
+      "weather": "maritime",
+      "aircraft": "prop",
+      "backend": "native WASM full",
+      "takeoffSeconds": 30.78,
+      "flightSeconds": 1596.75,
+      "landingSinkMps": 1.97,
+      "finalStatus": "day-complete",
+      "route": "airport \u2192 leknes"
+    },
+    {
+      "id": "cooler-1",
+      "weather": "overcast",
+      "aircraft": "prop",
+      "backend": "native WASM full",
+      "takeoffSeconds": 34.62,
+      "flightSeconds": 1361.53,
+      "landingSinkMps": 2.14,
+      "finalStatus": "day-complete",
+      "route": "leknes \u2192 airport"
+    },
+    {
+      "id": "classroom-1",
+      "weather": "maritime",
+      "aircraft": "jet",
+      "backend": "J-12 accessible solver",
+      "takeoffSeconds": 20.02,
+      "flightSeconds": 1021.75,
+      "landingSinkMps": 1.73,
+      "finalStatus": "day-complete",
+      "route": "airport \u2192 leknes"
+    },
+    {
+      "id": "catch-1",
+      "weather": "snow",
+      "aircraft": "prop",
+      "backend": "native WASM full",
+      "takeoffSeconds": 35.97,
+      "flightSeconds": 1345,
+      "landingSinkMps": 1.73,
+      "finalStatus": "day-complete",
+      "route": "leknes \u2192 airport"
+    },
+    {
+      "id": "ferry-1",
+      "weather": "rain",
+      "aircraft": "prop",
+      "backend": "native WASM full",
+      "takeoffSeconds": 31.67,
+      "flightSeconds": 1553.05,
+      "landingSinkMps": 1.95,
+      "finalStatus": "day-complete",
+      "route": "airport \u2192 leknes"
+    },
+    {
+      "id": "repair-1",
+      "weather": "overcast",
+      "aircraft": "prop",
+      "backend": "native WASM full",
+      "takeoffSeconds": 34.62,
+      "flightSeconds": 1361.53,
+      "landingSinkMps": 2.14,
+      "finalStatus": "day-complete",
+      "route": "leknes \u2192 airport"
+    },
+    {
+      "id": "harbour-1",
+      "weather": "maritime",
+      "aircraft": "prop",
+      "backend": "native WASM full",
+      "takeoffSeconds": 30.78,
+      "flightSeconds": 1596.75,
+      "landingSinkMps": 1.97,
+      "finalStatus": "leg-complete",
+      "route": "airport \u2192 leknes"
+    },
+    {
+      "id": "harbour-2",
+      "weather": "clear",
+      "aircraft": "jet",
+      "backend": "J-12 accessible solver",
+      "takeoffSeconds": 20.02,
+      "flightSeconds": 665.1,
+      "landingSinkMps": 1.77,
+      "finalStatus": "finished",
+      "route": "leknes \u2192 airport"
+    }
+  ],
+  "sourceHarnessOnly": true,
+  "independentLegsSeedPriorReceipts": true
+}

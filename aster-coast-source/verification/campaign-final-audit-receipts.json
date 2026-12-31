@@ -1,0 +1,120 @@
+{
+  "story": {
+    "completed": [
+      {
+        "id": "letters-1",
+        "day": 1,
+        "leg": 0,
+        "from": "airport",
+        "to": "leknes",
+        "aircraft": "prop",
+        "time": 1596.75,
+        "distance": 64875,
+        "airborneTime": 1549.72,
+        "sinkRate": 1.97,
+        "mapScale": 1,
+        "optionalWaypoints": []
+      },
+      {
+        "id": "cooler-1",
+        "day": 2,
+        "leg": 0,
+        "from": "leknes",
+        "to": "airport",
+        "aircraft": "prop",
+        "time": 1361.53,
+        "distance": 64589,
+        "airborneTime": 1313.1,
+        "sinkRate": 2.14,
+        "mapScale": 1,
+        "optionalWaypoints": []
+      },
+      {
+        "id": "classroom-1",
+        "day": 3,
+        "leg": 0,
+        "from": "airport",
+        "to": "leknes",
+        "aircraft": "jet",
+        "time": 1021.75,
+        "distance": 109201.4,
+        "airborneTime": 998.08,
+        "sinkRate": 1.73,
+        "mapScale": 1,
+        "optionalWaypoints": []
+      },
+      {
+        "id": "catch-1",
+        "day": 4,
+        "leg": 0,
+        "from": "leknes",
+        "to": "airport",
+        "aircraft": "prop",
+        "time": 1345,
+        "distance": 64529.4,
+        "airborneTime": 1295.08,
+        "sinkRate": 1.73,
+        "mapScale": 1,
+        "optionalWaypoints": []
+      },
+      {
+        "id": "ferry-1",
+        "day": 5,
+        "leg": 0,
+        "from": "airport",
+        "to": "leknes",
+        "aircraft": "prop",
+        "time": 1553.05,
+        "distance": 64656.6,
+        "airborneTime": 1506.23,
+        "sinkRate": 1.95,
+        "mapScale": 1,
+        "optionalWaypoints": []
+      },
+      {
+        "id": "repair-1",
+        "day": 6,
+        "leg": 0,
+        "from": "leknes",
+        "to": "airport",
+        "aircraft": "prop",
+        "time": 1361.53,
+        "distance": 64589,
+        "airborneTime": 1313.1,
+        "sinkRate": 2.14,
+        "mapScale": 1,
+        "optionalWaypoints": []
+      },
+      {
+        "id": "harbour-1",
+        "day": 7,
+        "leg": 0,
+        "from": "airport",
+        "to": "leknes",
+        "aircraft": "prop",
+        "time": 1596.75,
+        "distance": 64875,
+        "airborneTime": 1549.72,
+        "sinkRate": 1.97,
+        "mapScale": 1,
+        "optionalWaypoints": [
+          3
+        ]
+      },
+      {
+        "id": "harbour-2",
+        "day": 7,
+        "leg": 1,
+        "from": "leknes",
+        "to": "airport",
+        "aircraft": "jet",
+        "time": 665.1,
+        "distance": 70735.4,
+        "airborneTime": 644.57,
+        "sinkRate": 1.77,
+        "mapScale": 1,
+        "optionalWaypoints": []
+      }
+    ]
+  }
+}
