@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "actual approved film unmuted, frozen simulation",
+    "approved Day1 choice and native flight",
+    {
+      "actual chart modes": [
+        "LOCAL \u00b7 10 KM \u00b7 N",
+        "ROUTE \u00b7 70 KM \u00b7 N",
+        "REGION \u00b7 85 KM \u00b7 N",
+        "FINAL \u00b7 3 KM \u00b7 N"
+      ],
+      "navigation": "ENLK \u00b7 258\u00b0 \u00b7 24.2 NM"
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

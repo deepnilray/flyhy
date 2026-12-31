@@ -1,0 +1,1336 @@
+{
+  "checks": [
+    {
+      "name": "actual native full AC-07",
+      "value": {
+        "tick": 15,
+        "phase": "airborne",
+        "model": "ac07-jsbsim",
+        "mode": "full",
+        "power": 0.8241190679186629,
+        "trim": 0.3459317387241373,
+        "flaps": 0,
+        "target": 0,
+        "brake": 0,
+        "pitch": 0,
+        "roll": -0.0,
+        "rudder": 0,
+        "y": 360.00001267625396,
+        "speed": 48.15215326733928,
+        "failed": false,
+        "paused": false,
+        "view": "wide",
+        "play": "free",
+        "renderer": "WebGL2"
+      }
+    },
+    {
+      "name": "native Full trim/flap actual controls; fixed gear hidden",
+      "value": true
+    },
+    {
+      "name": "clear first-person view keeps controls reachable",
+      "value": true
+    },
+    {
+      "name": "small landscape chart open leaves primary controls touchable",
+      "value": true
+    },
+    {
+      "name": "full brake hit area clear of expanded chart",
+      "value": {
+        "chart": {
+          "x": 291,
+          "y": 80,
+          "width": 110,
+          "height": 176.6875
+        },
+        "brake": {
+          "x": 390,
+          "y": 266,
+          "width": 44,
+          "height": 44
+        }
+      }
+    },
+    {
+      "name": "paused layout/camera/chart checks do not advance simulation",
+      "value": 20
+    },
+    {
+      "name": "two touch: independent stick+absolute throttle, reverse roll while dragging, cancellation neutral and throttle latched",
+      "value": {
+        "start": {
+          "tick": 40,
+          "phase": "airborne",
+          "model": "ac07-jsbsim",
+          "mode": "full",
+          "power": 0.6600000481856497,
+          "trim": 0.3459317387241373,
+          "flaps": 0,
+          "target": 0,
+          "brake": 0,
+          "pitch": 0.6425316826768573,
+          "roll": -0.48832402823180293,
+          "rudder": 0,
+          "y": 360.00816114213467,
+          "speed": 48.13447276295154,
+          "failed": false,
+          "paused": false,
+          "view": "clear",
+          "play": "free",
+          "renderer": "WebGL2"
+        },
+        "move": {
+          "tick": 56,
+          "phase": "airborne",
+          "model": "ac07-jsbsim",
+          "mode": "full",
+          "power": 0.3599999411064282,
+          "trim": 0.3459317387241373,
+          "flaps": 0,
+          "target": 0,
+          "brake": 0,
+          "pitch": 0.5591833834103738,
+          "roll": 0.161675971768197,
+          "rudder": 0,
+          "y": 360.1430903778166,
+          "speed": 47.99993036052632,
+          "failed": false,
+          "paused": false,
+          "view": "clear",
+          "play": "free",
+          "renderer": "WebGL2"
+        },
+        "end": {
+          "tick": 69,
+          "phase": "airborne",
+          "model": "ac07-jsbsim",
+          "mode": "full",
+          "power": 0.3599999411064282,
+          "trim": 0.3459317387241373,
+          "flaps": 0,
+          "target": 0,
+          "brake": 0,
+          "pitch": 0,
+          "roll": -0.0,
+          "rudder": 0,
+          "y": 360.5048689220757,
+          "speed": 47.7456464042888,
+          "failed": false,
+          "paused": false,
+          "view": "clear",
+          "play": "free",
+          "renderer": "WebGL2"
+        }
+      }
+    },
+    {
+      "name": "three independent true touches: stick+rudder+brake",
+      "value": {
+        "tick": 96,
+        "phase": "airborne",
+        "model": "ac07-jsbsim",
+        "mode": "full",
+        "power": 0.3599999411064282,
+        "trim": 0.3459317387241373,
+        "flaps": 0,
+        "target": 0,
+        "brake": 1,
+        "pitch": 0.5614032497092972,
+        "roll": -0.0,
+        "rudder": 0.8936172918225012,
+        "y": 362.1057621482939,
+        "speed": 46.982441073090015,
+        "failed": false,
+        "paused": false,
+        "view": "clear",
+        "play": "free",
+        "renderer": "WebGL2"
+      }
+    },
+    {
+      "name": "cancel all momentary axes/brake and keep throttle",
+      "value": {
+        "tick": 186,
+        "phase": "airborne",
+        "model": "ac07-jsbsim",
+        "mode": "full",
+        "power": 0.3599999411064282,
+        "trim": 0.3459317387241373,
+        "flaps": 0,
+        "target": 0,
+        "brake": 0,
+        "pitch": 0,
+        "roll": -0.0,
+        "rudder": 0,
+        "y": 373.63360052931904,
+        "speed": 42.50939780775007,
+        "failed": false,
+        "paused": false,
+        "view": "clear",
+        "play": "free",
+        "renderer": "WebGL2"
+      }
+    },
+    {
+      "name": "touch flap detent exactly once",
+      "value": 0.5
+    }
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "w": 568,
+      "h": 320,
+      "items": [
+        {
+          "selector": "[data-joystick]",
+          "x": 10,
+          "y": 186,
+          "w": 124,
+          "h": 124,
+          "hit": true,
+          "class": "stick"
+        },
+        {
+          "selector": "[data-throttle]",
+          "x": 504,
+          "y": 147,
+          "w": 54,
+          "h": 114,
+          "hit": true,
+          "class": "throttle-lever"
+        },
+        {
+          "selector": "[data-rudder]",
+          "x": 438,
+          "y": 266,
+          "w": 120,
+          "h": 44,
+          "hit": true,
+          "class": "rudder-slider"
+        },
+        {
+          "selector": "[data-control=powerUp]",
+          "x": 457,
+          "y": 147,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=powerDown]",
+          "x": 457,
+          "y": 217,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=brake]",
+          "x": 390,
+          "y": 266,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=flaps]",
+          "x": 10,
+          "y": 134,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=trimUp]",
+          "x": 58,
+          "y": 134,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=trimDown]",
+          "x": 106,
+          "y": 134,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#pause",
+          "x": 9,
+          "y": 53,
+          "w": 54.125,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#look-view",
+          "x": 67.125,
+          "y": 53,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-secondary summary",
+          "x": 115.125,
+          "y": 53,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-chart button[aria-label=\"Open flight chart\"]",
+          "x": 515,
+          "y": 7,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-chart button[aria-label=\"Contact simulated aerodrome Information\"]",
+          "x": 471,
+          "y": 7,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#sound-toggle",
+          "x": 421.640625,
+          "y": 7,
+          "w": 49.359375,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#story-return",
+          "x": 163.125,
+          "y": 53,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        }
+      ],
+      "overlaps": [],
+      "instrument": {
+        "x": 141.4140625,
+        "y": 7,
+        "w": 285.171875,
+        "h": 40.1875
+      },
+      "trim": "+35%",
+      "manual": "true",
+      "centerVisible": true,
+      "scroll": [
+        568,
+        320
+      ]
+    },
+    {
+      "w": 667,
+      "h": 375,
+      "items": [
+        {
+          "selector": "[data-joystick]",
+          "x": 10,
+          "y": 233,
+          "w": 132,
+          "h": 132,
+          "hit": true,
+          "class": "stick"
+        },
+        {
+          "selector": "[data-throttle]",
+          "x": 603,
+          "y": 181,
+          "w": 54,
+          "h": 135,
+          "hit": true,
+          "class": "throttle-lever"
+        },
+        {
+          "selector": "[data-rudder]",
+          "x": 523.609375,
+          "y": 321,
+          "w": 133.390625,
+          "h": 44,
+          "hit": true,
+          "class": "rudder-slider"
+        },
+        {
+          "selector": "[data-control=powerUp]",
+          "x": 556,
+          "y": 181,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=powerDown]",
+          "x": 556,
+          "y": 272,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=brake]",
+          "x": 475.609375,
+          "y": 321,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=flaps]",
+          "x": 10,
+          "y": 181,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=trimUp]",
+          "x": 58,
+          "y": 181,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=trimDown]",
+          "x": 106,
+          "y": 181,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#pause",
+          "x": 9,
+          "y": 53,
+          "w": 54.125,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#look-view",
+          "x": 67.125,
+          "y": 53,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-secondary summary",
+          "x": 115.125,
+          "y": 53,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-chart button[aria-label=\"Open flight chart\"]",
+          "x": 614,
+          "y": 7,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-chart button[aria-label=\"Contact simulated aerodrome Information\"]",
+          "x": 570,
+          "y": 7,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#sound-toggle",
+          "x": 520.640625,
+          "y": 7,
+          "w": 49.359375,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#story-return",
+          "x": 163.125,
+          "y": 53,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        }
+      ],
+      "overlaps": [],
+      "instrument": {
+        "x": 172.40625,
+        "y": 7,
+        "w": 322.1875,
+        "h": 41.390625
+      },
+      "trim": "+35%",
+      "manual": "true",
+      "centerVisible": true,
+      "scroll": [
+        667,
+        375
+      ]
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "items": [
+        {
+          "selector": "[data-joystick]",
+          "x": 10,
+          "y": 236.53125,
+          "w": 143.46875,
+          "h": 143.46875,
+          "hit": true,
+          "class": "stick"
+        },
+        {
+          "selector": "[data-throttle]",
+          "x": 780,
+          "y": 190.609375,
+          "w": 54,
+          "h": 140.390625,
+          "hit": true,
+          "class": "throttle-lever"
+        },
+        {
+          "selector": "[data-rudder]",
+          "x": 668,
+          "y": 336,
+          "w": 166,
+          "h": 44,
+          "hit": true,
+          "class": "rudder-slider"
+        },
+        {
+          "selector": "[data-control=powerUp]",
+          "x": 733,
+          "y": 190.609375,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=powerDown]",
+          "x": 733,
+          "y": 287,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=brake]",
+          "x": 620,
+          "y": 336,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=flaps]",
+          "x": 10,
+          "y": 184.53125,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=trimUp]",
+          "x": 58,
+          "y": 184.53125,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=trimDown]",
+          "x": 106,
+          "y": 184.53125,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#pause",
+          "x": 9,
+          "y": 54,
+          "w": 54.125,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#look-view",
+          "x": 67.125,
+          "y": 54,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-secondary summary",
+          "x": 115.125,
+          "y": 54,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-chart button[aria-label=\"Open flight chart\"]",
+          "x": 791,
+          "y": 7,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-chart button[aria-label=\"Contact simulated aerodrome Information\"]",
+          "x": 747,
+          "y": 7,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#sound-toggle",
+          "x": 697.640625,
+          "y": 7,
+          "w": 49.359375,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#story-return",
+          "x": 163.125,
+          "y": 54,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        }
+      ],
+      "overlaps": [],
+      "instrument": {
+        "x": 232.8984375,
+        "y": 7,
+        "w": 378.203125,
+        "h": 46.796875
+      },
+      "trim": "+35%",
+      "manual": "true",
+      "centerVisible": true,
+      "scroll": [
+        844,
+        390
+      ]
+    },
+    {
+      "w": 924,
+      "h": 366,
+      "items": [
+        {
+          "selector": "[data-joystick]",
+          "x": 10,
+          "y": 198.921875,
+          "w": 157.078125,
+          "h": 157.078125,
+          "hit": true,
+          "class": "stick"
+        },
+        {
+          "selector": "[data-throttle]",
+          "x": 860,
+          "y": 175.25,
+          "w": 54,
+          "h": 131.75,
+          "hit": true,
+          "class": "throttle-lever"
+        },
+        {
+          "selector": "[data-rudder]",
+          "x": 748,
+          "y": 312,
+          "w": 166,
+          "h": 44,
+          "hit": true,
+          "class": "rudder-slider"
+        },
+        {
+          "selector": "[data-control=powerUp]",
+          "x": 813,
+          "y": 175.25,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=powerDown]",
+          "x": 813,
+          "y": 263,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=brake]",
+          "x": 700,
+          "y": 312,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=flaps]",
+          "x": 10,
+          "y": 146.921875,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=trimUp]",
+          "x": 58,
+          "y": 146.921875,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=trimDown]",
+          "x": 106,
+          "y": 146.921875,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#pause",
+          "x": 9,
+          "y": 54,
+          "w": 54.125,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#look-view",
+          "x": 67.125,
+          "y": 54,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-secondary summary",
+          "x": 115.125,
+          "y": 54,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-chart button[aria-label=\"Open flight chart\"]",
+          "x": 871,
+          "y": 7,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-chart button[aria-label=\"Contact simulated aerodrome Information\"]",
+          "x": 827,
+          "y": 7,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#sound-toggle",
+          "x": 777.640625,
+          "y": 7,
+          "w": 49.359375,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#story-return",
+          "x": 163.125,
+          "y": 54,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        }
+      ],
+      "overlaps": [],
+      "instrument": {
+        "x": 272.8984375,
+        "y": 7,
+        "w": 378.203125,
+        "h": 46.796875
+      },
+      "trim": "+35%",
+      "manual": "true",
+      "centerVisible": true,
+      "scroll": [
+        924,
+        366
+      ]
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "items": [
+        {
+          "selector": "[data-joystick]",
+          "x": 10,
+          "y": 667.609375,
+          "w": 122.390625,
+          "h": 122.390625,
+          "hit": true,
+          "class": "stick"
+        },
+        {
+          "selector": "[data-throttle]",
+          "x": 296,
+          "y": 567,
+          "w": 54,
+          "h": 174,
+          "hit": true,
+          "class": "throttle-lever"
+        },
+        {
+          "selector": "[data-rudder]",
+          "x": 230,
+          "y": 746,
+          "w": 120,
+          "h": 44,
+          "hit": true,
+          "class": "rudder-slider"
+        },
+        {
+          "selector": "[data-control=powerUp]",
+          "x": 249,
+          "y": 567,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=powerDown]",
+          "x": 249,
+          "y": 697,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=brake]",
+          "x": 182,
+          "y": 746,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=flaps]",
+          "x": 10,
+          "y": 567.609375,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=trimUp]",
+          "x": 58,
+          "y": 567.609375,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=trimDown]",
+          "x": 10,
+          "y": 615.609375,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#pause",
+          "x": 8,
+          "y": 113,
+          "w": 54.125,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#look-view",
+          "x": 66.125,
+          "y": 113,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-secondary summary",
+          "x": 114.125,
+          "y": 113,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-chart button[aria-label=\"Open flight chart\"]",
+          "x": 307,
+          "y": 63,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-chart button[aria-label=\"Contact simulated aerodrome Information\"]",
+          "x": 263,
+          "y": 63,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#sound-toggle",
+          "x": 213.640625,
+          "y": 63,
+          "w": 49.359375,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#story-return",
+          "x": 162.125,
+          "y": 113,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        }
+      ],
+      "overlaps": [],
+      "instrument": {
+        "x": 10,
+        "y": 8,
+        "w": 340,
+        "h": 42.1875
+      },
+      "trim": "+35%",
+      "manual": "true",
+      "centerVisible": true,
+      "scroll": [
+        360,
+        800
+      ]
+    },
+    {
+      "w": 320,
+      "h": 640,
+      "items": [
+        {
+          "selector": "[data-joystick]",
+          "x": 10,
+          "y": 518,
+          "w": 112,
+          "h": 112,
+          "hit": true,
+          "class": "stick"
+        },
+        {
+          "selector": "[data-throttle]",
+          "x": 256,
+          "y": 427.40625,
+          "w": 54,
+          "h": 153.59375,
+          "hit": true,
+          "class": "throttle-lever"
+        },
+        {
+          "selector": "[data-rudder]",
+          "x": 190,
+          "y": 586,
+          "w": 120,
+          "h": 44,
+          "hit": true,
+          "class": "rudder-slider"
+        },
+        {
+          "selector": "[data-control=powerUp]",
+          "x": 209,
+          "y": 427.40625,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=powerDown]",
+          "x": 209,
+          "y": 537,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=brake]",
+          "x": 142,
+          "y": 586,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=flaps]",
+          "x": 10,
+          "y": 418,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=trimUp]",
+          "x": 58,
+          "y": 418,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "[data-control=trimDown]",
+          "x": 10,
+          "y": 466,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#pause",
+          "x": 8,
+          "y": 113,
+          "w": 54.125,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#look-view",
+          "x": 66.125,
+          "y": 113,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-secondary summary",
+          "x": 114.125,
+          "y": 113,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-chart button[aria-label=\"Open flight chart\"]",
+          "x": 267,
+          "y": 63,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": ".flight-chart button[aria-label=\"Contact simulated aerodrome Information\"]",
+          "x": 223,
+          "y": 63,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#sound-toggle",
+          "x": 173.640625,
+          "y": 63,
+          "w": 49.359375,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        },
+        {
+          "selector": "#story-return",
+          "x": 162.125,
+          "y": 113,
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "class": ""
+        }
+      ],
+      "overlaps": [],
+      "instrument": {
+        "x": 10,
+        "y": 8,
+        "w": 300,
+        "h": 42.1875
+      },
+      "trim": "+35%",
+      "manual": "true",
+      "centerVisible": true,
+      "scroll": [
+        320,
+        640
+      ]
+    },
+    {
+      "chartOpen": {
+        "w": 568,
+        "h": 320,
+        "items": [
+          {
+            "selector": "[data-joystick]",
+            "x": 10,
+            "y": 186,
+            "w": 124,
+            "h": 124,
+            "hit": true,
+            "class": "stick"
+          },
+          {
+            "selector": "[data-throttle]",
+            "x": 504,
+            "y": 147,
+            "w": 54,
+            "h": 114,
+            "hit": true,
+            "class": "throttle-lever"
+          },
+          {
+            "selector": "[data-rudder]",
+            "x": 438,
+            "y": 266,
+            "w": 120,
+            "h": 44,
+            "hit": true,
+            "class": "rudder-slider"
+          },
+          {
+            "selector": "[data-control=powerUp]",
+            "x": 457,
+            "y": 147,
+            "w": 44,
+            "h": 44,
+            "hit": true,
+            "class": ""
+          },
+          {
+            "selector": "[data-control=powerDown]",
+            "x": 457,
+            "y": 217,
+            "w": 44,
+            "h": 44,
+            "hit": true,
+            "class": ""
+          },
+          {
+            "selector": "[data-control=brake]",
+            "x": 390,
+            "y": 266,
+            "w": 44,
+            "h": 44,
+            "hit": true,
+            "class": ""
+          },
+          {
+            "selector": "[data-control=flaps]",
+            "x": 10,
+            "y": 134,
+            "w": 44,
+            "h": 44,
+            "hit": true,
+            "class": ""
+          },
+          {
+            "selector": "[data-control=trimUp]",
+            "x": 58,
+            "y": 134,
+            "w": 44,
+            "h": 44,
+            "hit": true,
+            "class": ""
+          },
+          {
+            "selector": "[data-control=trimDown]",
+            "x": 106,
+            "y": 134,
+            "w": 44,
+            "h": 44,
+            "hit": true,
+            "class": ""
+          },
+          {
+            "selector": "#pause",
+            "x": 9,
+            "y": 53,
+            "w": 54.125,
+            "h": 44,
+            "hit": true,
+            "class": ""
+          },
+          {
+            "selector": "#look-view",
+            "x": 67.125,
+            "y": 53,
+            "w": 48.109375,
+            "h": 44,
+            "hit": true,
+            "class": ""
+          },
+          {
+            "selector": ".flight-secondary summary",
+            "x": 119.234375,
+            "y": 53,
+            "w": 44,
+            "h": 44,
+            "hit": true,
+            "class": ""
+          },
+          {
+            "selector": ".flight-chart button[aria-label=\"Open flight chart\"]",
+            "x": 515,
+            "y": 7,
+            "w": 44,
+            "h": 44,
+            "hit": true,
+            "class": ""
+          },
+          {
+            "selector": ".flight-chart button[aria-label=\"Contact simulated aerodrome Information\"]",
+            "x": 471,
+            "y": 7,
+            "w": 44,
+            "h": 44,
+            "hit": true,
+            "class": ""
+          },
+          {
+            "selector": "#sound-toggle",
+            "x": 421.640625,
+            "y": 7,
+            "w": 49.359375,
+            "h": 44,
+            "hit": true,
+            "class": ""
+          },
+          {
+            "selector": "#story-return",
+            "x": 167.234375,
+            "y": 53,
+            "w": 44,
+            "h": 44,
+            "hit": true,
+            "class": ""
+          }
+        ],
+        "overlaps": [],
+        "instrument": {
+          "x": 141.4140625,
+          "y": 7,
+          "w": 285.171875,
+          "h": 40.1875
+        },
+        "trim": "+35%",
+        "manual": "true",
+        "centerVisible": true,
+        "scroll": [
+          568,
+          320
+        ]
+      }
+    }
+  ],
+  "status": {},
+  "pass": true
+}
