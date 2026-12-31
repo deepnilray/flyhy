@@ -287,9 +287,10 @@ export function installCoastalRenderContract(view,prepared,terrain,{enabled=true
   // Water optics retain original shared atmosphere, detailed ripples,
   // rain response, measured bathymetry and solar/planar reflectance.
   Object.assign(sea.uniforms,uniform);
-  sea.fragmentShader=replaceChecked(DECL+'\n'+packDistanceShader(originalSea),'void main(){',`void main(){
+  sea.fragmentShader=replaceChecked(DECL+'\n'+packDistanceShader(originalSea),'vec3 delta=cameraPosition-vWorld;',`
    float mappedCoastCode=coastalCode(vWorld.xz);
    if(abs(mappedCoastCode-128.)<.25||abs(mappedCoastCode-64.)<.25)discard;
+   vec3 delta=cameraPosition-vWorld;
   `);
   // Bounded absorption coefficient on body only; reflected sky and
   // naturally bright low-angle Fresnel remain physically motivated.

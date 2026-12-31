@@ -21,5 +21,7 @@ for(const [w,h,ox,oy] of [[840,480,0,0],[1920,1080,12,33],[480,840,0,0],[1260,72
  }
 }
 assert.match(src,/this.water.onBeforeRender=\(renderer,_,camera\)=>\{renderer.getCurrentViewport\(waterVP\)/);
+const coast=readFileSync(new URL('../src/data/coastal-render-contract.js',import.meta.url),'utf8');
+assert.ok(coast.includes("'vec3 delta=cameraPosition-vWorld;'")&&coast.includes('float mappedCoastCode=coastalCode(vWorld.xz);'));
 assert.match(src,/uLakeSurface<\.5&&abs\(cameraPosition.y\)>\.01/);
 console.log('PASS actual Three.js projection ray basis, shifted viewports, portrait, TAA projection offsets, close/far ocean plane points',count,'max direction delta',maxDelta);

@@ -1266,8 +1266,8 @@
   },
   {
     "path": "src/data/coastal-render-contract.js",
-    "bytes": 26460,
-    "sha256": "60254e30ee4bce4d7d3f5c78afd60c4fbf4fa197fb6832cc7931f94b069e6697"
+    "bytes": 26506,
+    "sha256": "2e3b92529766ebad9189a776ba5bbed954bb3279bfa3fc06a8b4038ed80d54a1"
   },
   {
     "path": "src/data/fdt2.js",
@@ -1746,8 +1746,8 @@
   },
   {
     "path": "tests/water-ray-basis.mjs",
-    "bytes": 2037,
-    "sha256": "e5828d361a6713d45d9953c91e53f3cb36b31484001e5929e4c10ff104b11b50"
+    "bytes": 2268,
+    "sha256": "02bf39a9744138077cd4948b6db408a63e8bc602b05ed01626c1b96afa88836a"
   },
   {
     "path": "verification/campaign-actual-solver-results.json",
