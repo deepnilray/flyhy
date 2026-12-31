@@ -13,8 +13,8 @@ export function createOfflineStory(root,history){
  const next=el('button','offline-next','Continue'),back=el('button','offline-back','Back to menu'),skip=el('button','offline-skip','Skip scene');for(const b of [next,back,skip])b.type='button';actions.append(next,skip,back);footer.append(speaker,line,choices,actions);panel.append(still,heading,footer);root.body.append(panel);
  let phase='idle',mission=null,entries=[],i=0,callback=null,oldFocus=null,locked=[],choice=null,stillKey=null,session=null,sequence=0;
  function modeLabel(){return phase==='epilogue'?'EPILOGUE · WEEKS LATER':phase==='arrival'&&mission.id==='ferry-1'?'LEKNES MEETING':phase==='arrival'?'ARRIVAL · '+mission.to.icao:'DAY '+mission.day+' · '+mission.from.name}
- function setStill(key){stillKey=key;still.hidden=true;still.removeAttribute('src');delete panel.dataset.still;const asset=sceneStills[key];kicker.textContent=modeLabel()+' · STORY TRANSCRIPT';if(asset){still.alt=asset.alt;still.src=new URL(asset.src,root.baseURI).href;still.hidden=false;panel.dataset.still='true';kicker.textContent=modeLabel()+' · STORY STILL'}}
- still.addEventListener('error',()=>{still.hidden=true;still.removeAttribute('src');delete panel.dataset.still;if(phase!=='idle')kicker.textContent=modeLabel()+' · STORY TRANSCRIPT'});
+ function setStill(key){stillKey=key;still.hidden=true;still.removeAttribute('src');delete panel.dataset.still;const asset=sceneStills[key];kicker.textContent=modeLabel()+' · DIALOGUE';if(asset){still.alt=asset.alt;still.src=new URL(asset.src,root.baseURI).href;still.hidden=false;panel.dataset.still='true';kicker.textContent=modeLabel()+' · ILLUSTRATED SCENE'}}
+ still.addEventListener('error',()=>{still.hidden=true;still.removeAttribute('src');delete panel.dataset.still;if(phase!=='idle')kicker.textContent=modeLabel()+' · DIALOGUE'});
  // A completed film never repeats. A skipped/missing film becomes its exact
  // approved dialogue transcript, not an unapproved replacement or still.
  function resolveEntry(){

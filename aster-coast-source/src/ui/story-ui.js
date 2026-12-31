@@ -1,4 +1,5 @@
 import './story-ui.css';
+import {playerNotice} from './player-copy.js';
 
 function el(tag, attrs={}, text=''){
  const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==='class')n.className=v;else n.setAttribute(k,v)}
@@ -23,13 +24,13 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
  const returnButton=el('button',{type:'button',id:'story-return'},'MENU');
  root.querySelector('.flight-actions').append(returnButton);
  const pauseMenu=el('dialog',{class:'flight-pause-menu',id:'flight-pause-menu','aria-labelledby':'flight-pause-title'});
- const pauseTitle=el('h2',{id:'flight-pause-title'},'FLIGHT PAUSED'),pauseInfo=el('p',{},'Your current flight is held here.');
+ const pauseTitle=el('h2',{id:'flight-pause-title'},'FLIGHT PAUSED'),pauseInfo=el('p',{},'Flight progress is retained.');
  const resume=el('button',{type:'button',id:'resume-flight'},'RESUME FLIGHT'),restart=el('button',{type:'button',id:'restart-flight'},'RESTART FLIGHT'),abandon=el('button',{type:'button',id:'abandon-flight'},'RETURN TO TITLE');
  pauseMenu.append(pauseTitle,pauseInfo,resume,restart,abandon);root.body.append(pauseMenu);
  let confirmAction=null;
  function setPauseMenu(on,action=null){
   confirmAction=action;
-  put(pauseInfo,action==='restart'?'Restart from departure? Your current flight progress will be lost.':action==='abandon'?'Return to title? Your current flight progress will be lost.':'Your current flight is held here.');
+  put(pauseInfo,action==='restart'?'Restart from departure? Current flight progress will be lost.':action==='abandon'?'Return to title? Current flight progress will be lost.':'Flight progress is retained.');
   put(resume,'RESUME FLIGHT');put(restart,action==='restart'?'CONFIRM RESTART':'RESTART FLIGHT');put(abandon,action==='abandon'?'CONFIRM RETURN':'RETURN TO TITLE');
   if(on){if(!pauseMenu.open)pauseMenu.showModal();resume.focus()}else if(pauseMenu.open)pauseMenu.close();
  }
@@ -58,12 +59,12 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
   }
   concordeConfigured=concorde;
   departure.disabled=concorde;simulation.disabled=concorde;
-  departure.title=concorde?'Concorde starts airborne':'';
-  simulation.title=concorde?'Concorde uses the arcade flight profile':'';
+  departure.title=concorde?'Concorde departs from an airborne start':'';
+  simulation.title=concorde?'Concorde is available in Arcade mode only':'';
   accessibleOption.textContent=concorde?'Arcade':accessibleLabel;
  }
 
- function notice(message){put(saveStatus,message);saveStatus.hidden=!message}
+ function notice(message){put(saveStatus,playerNotice(message));saveStatus.hidden=!message}
  function setMode(next,notify=true){
   if(running)return;
   if(next&&!story)preferredFree={departure:departure.value,aircraft:aircraft.value};
@@ -83,9 +84,9 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
   const s=store.state,m=engine.currentMission(s);
   if(!m)return;
   const complete=['day-complete','leg-complete','finished'].includes(s.status);
-  put(day,'DAY '+m.day+' / '+m.totalDays+'  ·  LEG '+m.legNumber+' / '+m.legCount+'  ·  '+s.completed.length+' / '+engine.legs.length+' delivered');
+  put(day,'DAY '+m.day+' / '+m.totalDays+'  ·  LEG '+m.legNumber+' / '+m.legCount+'  ·  '+s.completed.length+' / '+engine.legs.length+' deliveries');
   put(title,m.title);put(route,m.from.icao+'  →  '+m.to.icao+'  ·  '+Math.round(m.distance/1000)+' KM');
-  put(cargo,m.cargo+' · '+m.weather.toUpperCase());
+  put(cargo,m.cargo+' · '+({maritime:'COASTAL WEATHER',overcast:'OVERCAST',clear:'CLEAR',rain:'RAIN',snow:'SNOW',storm:'STORM'}[m.weather]??m.weather.toUpperCase()));
   teaser.hidden=complete;put(teaser,complete?'':m.dispatcher+' · '+m.dispatch);
   put(scene,complete?m.arrival:m.story);
   put(dispatch,complete?m.handoverWho+': '+m.handoverLine:m.dispatcher+': '+m.dispatch);
@@ -93,7 +94,7 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
   memory.hidden=!m.memory;decision.hidden=!decision.textContent;
   handover.hidden=!complete;put(handover,complete?m.handoverWho+' · '+m.handoverLine:'');
   const msg=s.status==='failed'?s.reason:s.resumeNotice;
-  reason.hidden=!msg;put(reason,msg);
+  reason.hidden=!msg;put(reason,playerNotice(msg));
   detailSummary.textContent=complete?'Handover':'Full briefing';
   if(m.id!==lastMission){detail.open=false;aircraft.value=m.recommendedAircraft;lastMission=m.id}
   aircraft.disabled=complete;

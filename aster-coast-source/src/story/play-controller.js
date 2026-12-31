@@ -95,7 +95,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   try{
    if(!ui.story){
     const opts=freeChoice(),key=choiceKey();let next=null,prepared=false;
-    launchProgress('Preparing selected aircraft');await paintProgress();
+    launchProgress('Preparing aircraft');await paintProgress();
     try{
      next=await makeState(opts);
      if(choiceKey()!==key){retryPreview=true;return}
@@ -150,11 +150,11 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    if(s.status==='active')engine.resetSortie(s);
    // The recommendation changes only with mission identity, not a retry.
    ui.updateMenu();
-   const opts=missionChoice(),key=choiceKey();launchProgress('Preparing selected aircraft');await paintProgress();await session.prepareAircraft(opts.aircraft);if(choiceKey()!==key){store.relinquish();retryPreview=true;return}const launch=engine.startSortie(s,{aircraft:opts.aircraft});
+   const opts=missionChoice(),key=choiceKey();launchProgress('Preparing aircraft');await paintProgress();await session.prepareAircraft(opts.aircraft);if(choiceKey()!==key){store.relinquish();retryPreview=true;return}const launch=engine.startSortie(s,{aircraft:opts.aircraft});
    if(!launch){store.relinquish();return}
    // A newly spawned FDM is not session-owned until the launch is committed.
    // Keep it local so a rejected sortie or failed save cannot orphan the native instance.
-   launchProgress('Preparing the aircraft');
+   launchProgress('Preparing aircraft');
    let next=await makeState({...opts,...launch,mode:opts.mode}),prepared=false;
    try{
     const observed=engine.updateSortie(s,next);

@@ -1,0 +1,789 @@
+{
+  "source": "Original game dialogue synthesized offline with pinned Piper Alba Scottish voice, plus original generated radio squelch; no external recording, music or runtime speech service.",
+  "model_revision": "cf910fb",
+  "model_sha256": "1f9da809b6da1ef4190bb5dd6cce4f4af803274539e9cf9e0693085150bac3d7",
+  "config_sha256": "6214603a0dd60e9dcd05502e23ef07fbe3d9af36d3189c8cc3eb129e1a099d6f",
+  "model_card_sha256": "0190e1016a03c46c23f8e920f395a83fc82705ed1b49ba1ded185d7d8357dd6a",
+  "codec": "MP3 24 kHz mono, 24 kbps, 430\u20132350 Hz coarse radio EQ, compression, mild noise, peak limited",
+  "phrases": [
+    {
+      "file": "station-airport.mp3",
+      "text": "Aster Coast, Helle Information.",
+      "bytes": 7652,
+      "sha256": "7fe43a3e41c5497d2ab4e906399a0c9c5455c02d7fe21fcc6cdb6d895dec0c24",
+      "seconds": 2.472,
+      "phonemes": "\u02c8\u0251\u02d0st\u0250 k\u02c8\u0259\u028ast, h\u02c8\u025bl\u0259 \u02cc\u026anf\u0259m\u02c8e\u026a\u0283\u0259n."
+    },
+    {
+      "file": "station-leknes.mp3",
+      "text": "Aster Coast, Leknes Information.",
+      "bytes": 8660,
+      "sha256": "064b7240d8adb6f137e43c26aad62fbcc4a7e78749e8803348c8cd637c06845c",
+      "seconds": 2.808,
+      "phonemes": "\u02c8\u0251\u02d0st\u0250 k\u02c8\u0259\u028ast, l\u02c8\u025bkn\u025bs \u02cc\u026anf\u0259m\u02c8e\u026a\u0283\u0259n."
+    },
+    {
+      "file": "weather-clear.mp3",
+      "text": "Clear.",
+      "bytes": 3260,
+      "sha256": "a20ce75c0c41dfcbdb1cf26e2de0295f98cc53f90ecf03e095cc76c8e7c2d439",
+      "seconds": 1.008
+    },
+    {
+      "file": "weather-overcast.mp3",
+      "text": "Overcast.",
+      "bytes": 4340,
+      "sha256": "c52c853447e517f2e21409611dd1b8fa23920d0dad193b157fc8f6343cd10932",
+      "seconds": 1.368
+    },
+    {
+      "file": "weather-rain.mp3",
+      "text": "Rain.",
+      "bytes": 3260,
+      "sha256": "0230f7c6fa0d4b622eecd542ccf297874abc18f4dfdcf9483cb8d25d25916e4e",
+      "seconds": 1.008
+    },
+    {
+      "file": "weather-snow.mp3",
+      "text": "Snow.",
+      "bytes": 2684,
+      "sha256": "3d4a70badd9d0bce2c4dbbd40876a4a7c227cdeb996be840453cd7c8b42550b7",
+      "seconds": 0.816
+    },
+    {
+      "file": "weather-maritime.mp3",
+      "text": "Maritime conditions.",
+      "bytes": 6140,
+      "sha256": "4641b8513bf4d4ad059069f118c46c4da303344bf9da54f70f63ea3bfa1a8984",
+      "seconds": 1.968
+    },
+    {
+      "file": "weather-storm.mp3",
+      "text": "Storm conditions.",
+      "bytes": 4772,
+      "sha256": "9d17790cebde44963a1efe94b4392bdc3a9a2c30ee675c6137d84ae84d9bbb5f",
+      "seconds": 1.512
+    },
+    {
+      "file": "wind-calm.mp3",
+      "text": "Wind calm.",
+      "bytes": 4124,
+      "sha256": "773922ddb4280227d7bc0098f4b890935d7eeaa01041a57607de180b94d097bf",
+      "seconds": 1.296
+    },
+    {
+      "file": "wind-display.mp3",
+      "text": "Wind details are on screen.",
+      "bytes": 7004,
+      "sha256": "272a2d7273a863dab32a3d926d8cb0851fa190db35feac95eca69d31b1511717",
+      "seconds": 2.256
+    },
+    {
+      "file": "runway-949.mp3",
+      "text": "Runway length nine hundred and forty nine metres.",
+      "bytes": 10964,
+      "sha256": "8df6e9db8921a85d78fef89dfc7cc229ce58d537a8c309b82f57202b27abe43e",
+      "seconds": 3.576
+    },
+    {
+      "file": "runway-1071.mp3",
+      "text": "Runway length one thousand and seventy one metres.",
+      "bytes": 10892,
+      "sha256": "eb986a27231db18fad6c76c99ad1f252b4e1bf5e9528981c85a1721f954ef624",
+      "seconds": 3.552
+    },
+    {
+      "file": "runway-display.mp3",
+      "text": "Runway information is on screen.",
+      "bytes": 7940,
+      "sha256": "9711b21686b9e65c13fe02e7f65fccac3f83cbd25b6c6dda6d5e6606d4c8a501",
+      "seconds": 2.568
+    },
+    {
+      "file": "wind-from-0.mp3",
+      "text": "Wind approximately from three six zero degrees.",
+      "bytes": 10028,
+      "sha256": "44c5296643d0b95d0eb29ddcdb6880cbebbc0da49cf4b9cfda3268e73274deea",
+      "seconds": 3.264
+    },
+    {
+      "file": "wind-from-10.mp3",
+      "text": "Wind approximately from zero one zero degrees.",
+      "bytes": 10100,
+      "sha256": "bf0a7cb544ba18662938afad4c5e346081e6972aa84193bed554df326f7245d8",
+      "seconds": 3.288
+    },
+    {
+      "file": "wind-from-20.mp3",
+      "text": "Wind approximately from zero two zero degrees.",
+      "bytes": 10460,
+      "sha256": "9c1efeca98e845fcb2593538b8520c9955ce38fe581aaee8dae0513b52362e14",
+      "seconds": 3.408
+    },
+    {
+      "file": "wind-from-30.mp3",
+      "text": "Wind approximately from zero three zero degrees.",
+      "bytes": 10460,
+      "sha256": "38dc858333cdb13758d3c2befdab8cba16ab57fb93ebeeb1d6ac7b768b3f4825",
+      "seconds": 3.408
+    },
+    {
+      "file": "wind-from-40.mp3",
+      "text": "Wind approximately from zero four zero degrees.",
+      "bytes": 10244,
+      "sha256": "7809f9bb1151a25187959d7513d6fed9d750319b1fbca95d66b5a15e070fe953",
+      "seconds": 3.336
+    },
+    {
+      "file": "wind-from-50.mp3",
+      "text": "Wind approximately from zero five zero degrees.",
+      "bytes": 10028,
+      "sha256": "080c8a9125ae7c98f9ef337472190f6db0870078d3e9ced27649ef780b60f725",
+      "seconds": 3.264
+    },
+    {
+      "file": "wind-from-60.mp3",
+      "text": "Wind approximately from zero six zero degrees.",
+      "bytes": 9596,
+      "sha256": "a61fe8253924ddd6eee969e113d70dedd2ae6d261299585b4c501be0160ec19c",
+      "seconds": 3.12
+    },
+    {
+      "file": "wind-from-70.mp3",
+      "text": "Wind approximately from zero seven zero degrees.",
+      "bytes": 10820,
+      "sha256": "2d2ed385d8f4a7962ae9502483e7b3b06290fd0da56d83f89e172db35e448d75",
+      "seconds": 3.528
+    },
+    {
+      "file": "wind-from-80.mp3",
+      "text": "Wind approximately from zero eight zero degrees.",
+      "bytes": 10028,
+      "sha256": "f6a5d25cab518613fa350766389d774c961b4a1651f11fbd9387e9128d0b800e",
+      "seconds": 3.264
+    },
+    {
+      "file": "wind-from-90.mp3",
+      "text": "Wind approximately from zero nine zero degrees.",
+      "bytes": 10316,
+      "sha256": "db7f99026a671de55fc0a77ddef338b459b277374235ff1280f7bda2077fd495",
+      "seconds": 3.36
+    },
+    {
+      "file": "wind-from-100.mp3",
+      "text": "Wind approximately from one zero zero degrees.",
+      "bytes": 10100,
+      "sha256": "fd2015d2902bf861dbe57062d182747291426218d4d01eb4cf703647c544730f",
+      "seconds": 3.288
+    },
+    {
+      "file": "wind-from-110.mp3",
+      "text": "Wind approximately from one one zero degrees.",
+      "bytes": 9740,
+      "sha256": "0a58560a9cc73683f264166597619897b3635354d153e440c6b65d99e64f4267",
+      "seconds": 3.168
+    },
+    {
+      "file": "wind-from-120.mp3",
+      "text": "Wind approximately from one two zero degrees.",
+      "bytes": 10244,
+      "sha256": "cadad0d9fe086f14903ff90e708da21b397f517b0212c50fafba174d9d1bfcab",
+      "seconds": 3.336
+    },
+    {
+      "file": "wind-from-130.mp3",
+      "text": "Wind approximately from one three zero degrees.",
+      "bytes": 10028,
+      "sha256": "367f387134499cf65946f1d2e36db875e22c11f16252cadd00457564d97f5bd4",
+      "seconds": 3.264
+    },
+    {
+      "file": "wind-from-140.mp3",
+      "text": "Wind approximately from one four zero degrees.",
+      "bytes": 10172,
+      "sha256": "b61d16747e774c7679b9fcb9fce9061497674bb01f695d5c0799bbf824973044",
+      "seconds": 3.312
+    },
+    {
+      "file": "wind-from-150.mp3",
+      "text": "Wind approximately from one five zero degrees.",
+      "bytes": 10388,
+      "sha256": "c114a3fc74dea57a5ff6125e3166f9c11e4734858cd17f8e31e007e4091447fd",
+      "seconds": 3.384
+    },
+    {
+      "file": "wind-from-160.mp3",
+      "text": "Wind approximately from one six zero degrees.",
+      "bytes": 9668,
+      "sha256": "c83d4500541a6a36a4ac24264181483fdc08ded129dd83de6e2f533c53335381",
+      "seconds": 3.144
+    },
+    {
+      "file": "wind-from-170.mp3",
+      "text": "Wind approximately from one seven zero degrees.",
+      "bytes": 10244,
+      "sha256": "a5e8af5f1a7bbe500c11377a49bf178afc61948fe58f23e4e938e19f7f2d085f",
+      "seconds": 3.336
+    },
+    {
+      "file": "wind-from-180.mp3",
+      "text": "Wind approximately from one eight zero degrees.",
+      "bytes": 9308,
+      "sha256": "c89e2926ba027427580a77665bed29ec0173e478bf44de376a44761678d818bf",
+      "seconds": 3.024
+    },
+    {
+      "file": "wind-from-190.mp3",
+      "text": "Wind approximately from one nine zero degrees.",
+      "bytes": 9596,
+      "sha256": "888ccf0eff8e219c832b6e4168c53a7fc6328e5fe191535bd62e3b60b7261af5",
+      "seconds": 3.12
+    },
+    {
+      "file": "wind-from-200.mp3",
+      "text": "Wind approximately from two zero zero degrees.",
+      "bytes": 10532,
+      "sha256": "93ab1f5ef5ffac35646d7939c4c94d95ebc9388362682863f1d9d76667613c2b",
+      "seconds": 3.432
+    },
+    {
+      "file": "wind-from-210.mp3",
+      "text": "Wind approximately from two one zero degrees.",
+      "bytes": 9740,
+      "sha256": "381df7ef96b0af3b22a671e5192356495e9c58c17a9dc47f5807e883376a5d41",
+      "seconds": 3.168
+    },
+    {
+      "file": "wind-from-220.mp3",
+      "text": "Wind approximately from two two zero degrees.",
+      "bytes": 10532,
+      "sha256": "78970b9eeae7b9bfaab5a991a5dac2642d4b05dd44508852fbb7af676ffc798c",
+      "seconds": 3.432
+    },
+    {
+      "file": "wind-from-230.mp3",
+      "text": "Wind approximately from two three zero degrees.",
+      "bytes": 10316,
+      "sha256": "20b5f82563c116c4ad6b49e1d3249169a0b30ce8dbb59de4bc567834bf45d2ca",
+      "seconds": 3.36
+    },
+    {
+      "file": "wind-from-240.mp3",
+      "text": "Wind approximately from two four zero degrees.",
+      "bytes": 10028,
+      "sha256": "1beddd5501321df5171d76f24046b0e486f81fd319aaf99437cf66524dafa8c6",
+      "seconds": 3.264
+    },
+    {
+      "file": "wind-from-250.mp3",
+      "text": "Wind approximately from two five zero degrees.",
+      "bytes": 10676,
+      "sha256": "c785fad3b23d4f0200c3a1e4145f148ba7135a1df8d0bf5bf58acbb7b6f11914",
+      "seconds": 3.48
+    },
+    {
+      "file": "wind-from-260.mp3",
+      "text": "Wind approximately from two six zero degrees.",
+      "bytes": 9740,
+      "sha256": "811d3fa90267402ced9ab6d0daf63ee386795aa3587681fb4e21bfef0c4881d2",
+      "seconds": 3.168
+    },
+    {
+      "file": "wind-from-270.mp3",
+      "text": "Wind approximately from two seven zero degrees.",
+      "bytes": 10532,
+      "sha256": "6f0e581b16db23eee8a6cc008b3d1d17e8bc657984d17994c1eb456596ca9ac5",
+      "seconds": 3.432
+    },
+    {
+      "file": "wind-from-280.mp3",
+      "text": "Wind approximately from two eight zero degrees.",
+      "bytes": 9812,
+      "sha256": "e3c7218ecf0d4a761febcd64e374af91b904bf556a8eba185282f4ae5fb68c1c",
+      "seconds": 3.192
+    },
+    {
+      "file": "wind-from-290.mp3",
+      "text": "Wind approximately from two nine zero degrees.",
+      "bytes": 9596,
+      "sha256": "46940a0c66beeec2a9c3d5b1d586a59eb93af82a98e00c337025ea7b0870466a",
+      "seconds": 3.12
+    },
+    {
+      "file": "wind-from-300.mp3",
+      "text": "Wind approximately from three zero zero degrees.",
+      "bytes": 10244,
+      "sha256": "e912e32c01ae9be02ff5cc73c4b78c3f3eafba921ac33291a3589079d50ccf6e",
+      "seconds": 3.336
+    },
+    {
+      "file": "wind-from-310.mp3",
+      "text": "Wind approximately from three one zero degrees.",
+      "bytes": 10100,
+      "sha256": "d8c21f6739e830285b1643ae66c5e331b843281efd85934969fdb26cd02a7275",
+      "seconds": 3.288
+    },
+    {
+      "file": "wind-from-320.mp3",
+      "text": "Wind approximately from three two zero degrees.",
+      "bytes": 10244,
+      "sha256": "2a152da9db0ae3873b44bb09ee4dc134ec29953a74e1d0863fc06d5ae28266ce",
+      "seconds": 3.336
+    },
+    {
+      "file": "wind-from-330.mp3",
+      "text": "Wind approximately from three three zero degrees.",
+      "bytes": 10460,
+      "sha256": "9c271b3655863fa3bd14ae735b464b05123face51a10a815616bfe1d65086509",
+      "seconds": 3.408
+    },
+    {
+      "file": "wind-from-340.mp3",
+      "text": "Wind approximately from three four zero degrees.",
+      "bytes": 10748,
+      "sha256": "cf9076bcddcf10099e16bd9b09fed6e3776e70cdb4d66611586288e5a68d3075",
+      "seconds": 3.504
+    },
+    {
+      "file": "wind-from-350.mp3",
+      "text": "Wind approximately from three five zero degrees.",
+      "bytes": 10460,
+      "sha256": "a4672b60357d2718485e72eebd1dabf768faed8a7a46ebf079951d37f0a1d16f",
+      "seconds": 3.408
+    },
+    {
+      "file": "wind-speed-1.mp3",
+      "text": "one knot.",
+      "bytes": 4124,
+      "sha256": "4dce132c1470817972344bb30326112b479a45261bbb8cab1cddf69332a5ac4b",
+      "seconds": 1.296
+    },
+    {
+      "file": "wind-speed-2.mp3",
+      "text": "two knots.",
+      "bytes": 3836,
+      "sha256": "d2f66fb071934bd1c01dde6c3eff2479799471d8e9860856659a340b3cefc01b",
+      "seconds": 1.2
+    },
+    {
+      "file": "wind-speed-3.mp3",
+      "text": "three knots.",
+      "bytes": 3980,
+      "sha256": "d91f0fd8ae614ea2212b964bbd0a8649d754800c938d571a8e70eae27c10c6a9",
+      "seconds": 1.248
+    },
+    {
+      "file": "wind-speed-4.mp3",
+      "text": "four knots.",
+      "bytes": 3980,
+      "sha256": "9594818df451aedac3aa5b299697a82ea37a1f48ccfda444f3783132514322a8",
+      "seconds": 1.248
+    },
+    {
+      "file": "wind-speed-5.mp3",
+      "text": "five knots.",
+      "bytes": 4268,
+      "sha256": "56435e68794e81bb97a55c54cf489b9a8eaafdd25bdbcb73dd9cd76e04de369f",
+      "seconds": 1.344
+    },
+    {
+      "file": "wind-speed-6.mp3",
+      "text": "six knots.",
+      "bytes": 4124,
+      "sha256": "7d267f92a9d827fcd70436c75360ff875f469b5d757f9030458ca312e06638fe",
+      "seconds": 1.296
+    },
+    {
+      "file": "wind-speed-7.mp3",
+      "text": "seven knots.",
+      "bytes": 4412,
+      "sha256": "0cc361032d7fd56045ab8630b53acddbc6ab2a0d277c65ac5e32ad0331dc63ff",
+      "seconds": 1.392
+    },
+    {
+      "file": "wind-speed-8.mp3",
+      "text": "eight knots.",
+      "bytes": 4052,
+      "sha256": "c3392b9a35382bda4a41a75e1c7eb01022145fc5b481534802c0c277049b49b0",
+      "seconds": 1.272
+    },
+    {
+      "file": "wind-speed-9.mp3",
+      "text": "nine knots.",
+      "bytes": 4628,
+      "sha256": "58f67791c723811d6fe294a4b9b4c0534fa1d38b4c4b3b251a0b4573e0d7b9ac",
+      "seconds": 1.464
+    },
+    {
+      "file": "wind-speed-10.mp3",
+      "text": "ten knots.",
+      "bytes": 3980,
+      "sha256": "fb4e16f0f6d02f363582f51b28907e9e4b3a167a80b14eee130a4e84a0130833",
+      "seconds": 1.248
+    },
+    {
+      "file": "wind-speed-11.mp3",
+      "text": "eleven knots.",
+      "bytes": 4628,
+      "sha256": "b769d428b9408f803b9c1a7320b430ea2621dd372af6c78a57376ae43288c5dc",
+      "seconds": 1.464
+    },
+    {
+      "file": "wind-speed-12.mp3",
+      "text": "twelve knots.",
+      "bytes": 4340,
+      "sha256": "f09b5ed7f3e78ae17f5277403c6de1420cfd5b19def46cde6f0f68295cafe4ac",
+      "seconds": 1.368
+    },
+    {
+      "file": "wind-speed-13.mp3",
+      "text": "thirteen knots.",
+      "bytes": 4628,
+      "sha256": "3074e10aae324d08bbbcc5031b18125cd20919d6387ee7a810318c4e1878204b",
+      "seconds": 1.464
+    },
+    {
+      "file": "wind-speed-14.mp3",
+      "text": "fourteen knots.",
+      "bytes": 4412,
+      "sha256": "3cf6bd572e54d66dda4ec95a9986794078a7e4c63ed18090268485da32acb8ea",
+      "seconds": 1.392
+    },
+    {
+      "file": "wind-speed-15.mp3",
+      "text": "fifteen knots.",
+      "bytes": 4628,
+      "sha256": "7cdec031d6b5947212e5344781d9f085ede1b5aba6278cd16ac67e935422131a",
+      "seconds": 1.464
+    },
+    {
+      "file": "wind-speed-16.mp3",
+      "text": "sixteen knots.",
+      "bytes": 4844,
+      "sha256": "443ee92092e5ac0d43e2f47dfadf29e74c867d6ad72d57e976fa018a65f5a27e",
+      "seconds": 1.536
+    },
+    {
+      "file": "wind-speed-17.mp3",
+      "text": "seventeen knots.",
+      "bytes": 5276,
+      "sha256": "5f2a0d6ec244fb4eb3634232161a549572614b1ec477578defbfa9d693ed75b5",
+      "seconds": 1.68
+    },
+    {
+      "file": "wind-speed-18.mp3",
+      "text": "eighteen knots.",
+      "bytes": 4628,
+      "sha256": "6fee1f55a674b907c7d35ef6617621526937c5dacd1a4b923592262919c8b37a",
+      "seconds": 1.464
+    },
+    {
+      "file": "wind-speed-19.mp3",
+      "text": "nineteen knots.",
+      "bytes": 4988,
+      "sha256": "97d67b93ab645f801028197c7c001caef2fe9394426d8cef9fe6a9211fbc6fcf",
+      "seconds": 1.584
+    },
+    {
+      "file": "wind-speed-20.mp3",
+      "text": "twenty knots.",
+      "bytes": 4412,
+      "sha256": "12278381abdb06f98d1e8f9bf64f12c3fe337f42919101e7bcca61de9017e7b2",
+      "seconds": 1.392
+    },
+    {
+      "file": "wind-speed-21.mp3",
+      "text": "twenty one knots.",
+      "bytes": 4988,
+      "sha256": "594b441fc593da97b5d1d2eff7e1ca8e86687da77e8f3ef640d45b2f297be4de",
+      "seconds": 1.584
+    },
+    {
+      "file": "wind-speed-22.mp3",
+      "text": "twenty two knots.",
+      "bytes": 5852,
+      "sha256": "bcfde03892739c919a84291a04f188c1d0bdeb5a9531a004ca44a46d0d101b0e",
+      "seconds": 1.872
+    },
+    {
+      "file": "wind-speed-23.mp3",
+      "text": "twenty three knots.",
+      "bytes": 5276,
+      "sha256": "958458590623da4f9936ebd410817731edcc6ae286dabc6e2c69503653593ef4",
+      "seconds": 1.68
+    },
+    {
+      "file": "wind-speed-24.mp3",
+      "text": "twenty four knots.",
+      "bytes": 5492,
+      "sha256": "d55365e56bd02cc836cc9aefd3f7496e5cbdbe0e60baf58f91f02afa63a9fc4f",
+      "seconds": 1.752
+    },
+    {
+      "file": "wind-speed-25.mp3",
+      "text": "twenty five knots.",
+      "bytes": 5492,
+      "sha256": "04891dcbe65d1646f894ed85c8bad0986a72578b53af39507a9481fcc93aa751",
+      "seconds": 1.752
+    },
+    {
+      "file": "wind-speed-26.mp3",
+      "text": "twenty six knots.",
+      "bytes": 5420,
+      "sha256": "6f92c5e86c284141fb461440570f45c6626d3bf8a5b92c95db7f179aff1d4ea9",
+      "seconds": 1.728
+    },
+    {
+      "file": "wind-speed-27.mp3",
+      "text": "twenty seven knots.",
+      "bytes": 5708,
+      "sha256": "6b4d67bc730303f9fe39549c4cb67a63e75d0a9d09cbee081344a6ac93f3c9e3",
+      "seconds": 1.824
+    },
+    {
+      "file": "wind-speed-28.mp3",
+      "text": "twenty eight knots.",
+      "bytes": 5060,
+      "sha256": "09a4bbf85ab147706dd88d7c091219148c20753f614a59e58990749fdaceddc9",
+      "seconds": 1.608
+    },
+    {
+      "file": "wind-speed-29.mp3",
+      "text": "twenty nine knots.",
+      "bytes": 5348,
+      "sha256": "715f2dfa4d2456e1d11e4851462a2eebd223c8c8dd48e7e96729ce09cb48e97d",
+      "seconds": 1.704
+    },
+    {
+      "file": "wind-speed-30.mp3",
+      "text": "thirty knots.",
+      "bytes": 4484,
+      "sha256": "851e1bff91b4c9771ce97b7f7aac4c8d3fa641610e302b4edbf9f33b504b96cd",
+      "seconds": 1.416
+    },
+    {
+      "file": "wind-speed-31.mp3",
+      "text": "thirty one knots.",
+      "bytes": 5060,
+      "sha256": "ae665dd4b78fef38b3152c7c390bd5365f67b1c8be0a1aeeb86f75276d972736",
+      "seconds": 1.608
+    },
+    {
+      "file": "wind-speed-32.mp3",
+      "text": "thirty two knots.",
+      "bytes": 5636,
+      "sha256": "abfa62c34efd8ec09d039e258ecb92dd961c717085fb86639a976e0c1a2ac1c3",
+      "seconds": 1.8
+    },
+    {
+      "file": "wind-speed-33.mp3",
+      "text": "thirty three knots.",
+      "bytes": 5276,
+      "sha256": "6c9712c73a43a87949d002a921bc73870737ed9a99cd18cea708fe64351cd9a3",
+      "seconds": 1.68
+    },
+    {
+      "file": "wind-speed-34.mp3",
+      "text": "thirty four knots.",
+      "bytes": 5564,
+      "sha256": "5ca2fe42ae634e907f9335d64a24d4905e545a1440bc3dcc46a96e3398eff470",
+      "seconds": 1.776
+    },
+    {
+      "file": "wind-speed-35.mp3",
+      "text": "thirty five knots.",
+      "bytes": 5492,
+      "sha256": "63f90c13e71797d14a083c431b6df562f2884c3822b55d8ce3e05ce3f6a494b7",
+      "seconds": 1.752
+    },
+    {
+      "file": "wind-speed-36.mp3",
+      "text": "thirty six knots.",
+      "bytes": 5492,
+      "sha256": "37c36bbd19028b97137e8fe76318f79d38599d44373b2f937db83aaee4644d2c",
+      "seconds": 1.752
+    },
+    {
+      "file": "wind-speed-37.mp3",
+      "text": "thirty seven knots.",
+      "bytes": 5564,
+      "sha256": "326e473af97e66361b614493ce182f35feb17fdd6b6720c47698d8c5dae00d93",
+      "seconds": 1.776
+    },
+    {
+      "file": "wind-speed-38.mp3",
+      "text": "thirty eight knots.",
+      "bytes": 5348,
+      "sha256": "6a7c4bdc92d802846191c441598774971ff79ea4f99f24e1a22c355a7629c976",
+      "seconds": 1.704
+    },
+    {
+      "file": "wind-speed-39.mp3",
+      "text": "thirty nine knots.",
+      "bytes": 5204,
+      "sha256": "d79d5bc847b037a51a7223a78bbc63c92bdc43ed8335a98ea29f66ff5df67084",
+      "seconds": 1.656
+    },
+    {
+      "file": "wind-speed-40.mp3",
+      "text": "forty knots.",
+      "bytes": 4124,
+      "sha256": "2dbb53160a121ae9c982ee50847bae23653d6dd2365701ac53fb3e75d55f4ed7",
+      "seconds": 1.296
+    },
+    {
+      "file": "wind-speed-41.mp3",
+      "text": "forty one knots.",
+      "bytes": 4772,
+      "sha256": "cac223a7b9ec58bb89d91ec01107d6747dcc49fe148bdfe30437e07527875434",
+      "seconds": 1.512
+    },
+    {
+      "file": "wind-speed-42.mp3",
+      "text": "forty two knots.",
+      "bytes": 5564,
+      "sha256": "eafe6df1575c454fcbf7d65c4074533c162928d05b012dc81a19226a0d0ace3b",
+      "seconds": 1.776
+    },
+    {
+      "file": "wind-speed-43.mp3",
+      "text": "forty three knots.",
+      "bytes": 5132,
+      "sha256": "3ec89bbf9facbe43624aca342de61a44ba65a6a00fb7dc5909e7033ae437a4d7",
+      "seconds": 1.632
+    },
+    {
+      "file": "wind-speed-44.mp3",
+      "text": "forty four knots.",
+      "bytes": 5060,
+      "sha256": "7154e0896e9e8e4376a42c5863071aeb6f30523dc398c8945d5b4dbe84cb3d58",
+      "seconds": 1.608
+    },
+    {
+      "file": "wind-speed-45.mp3",
+      "text": "forty five knots.",
+      "bytes": 5348,
+      "sha256": "fc1ab7530952248f5e35d783c7031a5e8323edcb936e3ec5817025a82d1d589e",
+      "seconds": 1.704
+    },
+    {
+      "file": "wind-speed-46.mp3",
+      "text": "forty six knots.",
+      "bytes": 5348,
+      "sha256": "4b88c2cbdf36ec91e426c5f04b815382f7e2d06caa36b743bce538bae1176889",
+      "seconds": 1.704
+    },
+    {
+      "file": "wind-speed-47.mp3",
+      "text": "forty seven knots.",
+      "bytes": 5420,
+      "sha256": "136c71c039d3c945cf5c2758c812a62273e86b7d41470e022e1386d325098d91",
+      "seconds": 1.728
+    },
+    {
+      "file": "wind-speed-48.mp3",
+      "text": "forty eight knots.",
+      "bytes": 5204,
+      "sha256": "45abffa310bf0bc407ee7661f1b67d908e0f995ab4eaccf371833150410b57ba",
+      "seconds": 1.656
+    },
+    {
+      "file": "wind-speed-49.mp3",
+      "text": "forty nine knots.",
+      "bytes": 5276,
+      "sha256": "b2ae9944014993f8c10c4c20cf032b0e3b0437f4e5dce5bcaac429f401486a6c",
+      "seconds": 1.68
+    },
+    {
+      "file": "wind-speed-50.mp3",
+      "text": "fifty knots.",
+      "bytes": 4556,
+      "sha256": "b72f77b3ecd62bb8860443bfaa8cc3bfa3b3d6fce99bcbfe2ba7817629eceadb",
+      "seconds": 1.44
+    },
+    {
+      "file": "wind-speed-51.mp3",
+      "text": "fifty one knots.",
+      "bytes": 5060,
+      "sha256": "ef8ec3f3283c52bab7d119478a61955ed91f102ebedae62211e2da565cd287e6",
+      "seconds": 1.608
+    },
+    {
+      "file": "wind-speed-52.mp3",
+      "text": "fifty two knots.",
+      "bytes": 5348,
+      "sha256": "d98083086f689480c88f38c2cd3caea3dcfb5bf04bde191ac3dcd45ab9e89b0d",
+      "seconds": 1.704
+    },
+    {
+      "file": "wind-speed-53.mp3",
+      "text": "fifty three knots.",
+      "bytes": 5348,
+      "sha256": "19a9e461794fbd41389222232728e2873b6a28085a58adf8493d4f5a33454f6c",
+      "seconds": 1.704
+    },
+    {
+      "file": "wind-speed-54.mp3",
+      "text": "fifty four knots.",
+      "bytes": 5420,
+      "sha256": "d3a395c38e7359b83d82edd243e6113e7a25089097fabaf0f4a89c1d37e9de96",
+      "seconds": 1.728
+    },
+    {
+      "file": "wind-speed-55.mp3",
+      "text": "fifty five knots.",
+      "bytes": 5492,
+      "sha256": "1434ba734dbdd29a543278b10f148ca964a80e2329635ae431e360553143756a",
+      "seconds": 1.752
+    },
+    {
+      "file": "wind-speed-56.mp3",
+      "text": "fifty six knots.",
+      "bytes": 5420,
+      "sha256": "fb87fa7ae862d1a59e2b3415ea2e321c7d033449d306431e1bfe1b09be891c4f",
+      "seconds": 1.728
+    },
+    {
+      "file": "wind-speed-57.mp3",
+      "text": "fifty seven knots.",
+      "bytes": 5708,
+      "sha256": "d7d02f6d48e87d6ab82d94a1b8b6b94677b8029901d3df74aedaa4f3b1da1fd2",
+      "seconds": 1.824
+    },
+    {
+      "file": "wind-speed-58.mp3",
+      "text": "fifty eight knots.",
+      "bytes": 5492,
+      "sha256": "91bdfd583d232c6c38b1ae998dc14fed86fd0a02ddf1dca4837700bc1a7a86f1",
+      "seconds": 1.752
+    },
+    {
+      "file": "wind-speed-59.mp3",
+      "text": "fifty nine knots.",
+      "bytes": 5492,
+      "sha256": "36c4e9bee1169277b680a32e61e7d27e2ba43c07d4d2100ee63b53730d47a88d",
+      "seconds": 1.752
+    },
+    {
+      "file": "wind-speed-60.mp3",
+      "text": "sixty knots.",
+      "bytes": 4700,
+      "sha256": "8428fb46ee4830ae0bf89a1519aa8af1a8b3e6db5481ec145d10395f5903bf5a",
+      "seconds": 1.488
+    },
+    {
+      "file": "squelch-open.mp3",
+      "text": "Original short radio squelch",
+      "bytes": 668,
+      "sha256": "b123f338af9adbc055269f405bf267dde18fb82837719102359d5df8b00a17bc",
+      "seconds": 0.144
+    },
+    {
+      "file": "squelch-close.mp3",
+      "text": "Original short radio squelch",
+      "bytes": 740,
+      "sha256": "084eb4aaa3b481f88d8ea9b41929198e4ba8f3dc62d211c493eb23b3bbbe0676",
+      "seconds": 0.168
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import {FRAME} from '../data/world-frame.js';
 import './afis.css';
+import {createAFISVoice} from './afis-voice.js';
 const GROUND=new Set(['parked','taxi','takeoff','landed']);
 const WEATHER={clear:'Clear',overcast:'Overcast',rain:'Rain',snow:'Snow',maritime:'Maritime conditions',storm:'Storm conditions'};
 const angular=(v)=>((v%360)+360)%360;
@@ -36,25 +37,28 @@ export function informationReport(state,airfields,missionRoute,environment,marit
  const position=GROUND.has(state.phase)?'on the ground':Math.hypot(state.x-a.x,state.z-a.z)/1852<.1?'overhead':(Math.hypot(state.x-a.x,state.z-a.z)/1852).toFixed(1)+' NM away';
  const pilot=service+', Aster Coast, '+position+', request information.';
  const response=['Aster Coast, '+service+'.',WEATHER[weather]?WEATHER[weather]+'.':null,windText,Number.isFinite(a.runwayLength)?'Runway length '+Math.round(a.runwayLength)+' metres.':null].filter(Boolean).join(' ');
- return {airport:a.id,service,pilot,response,weather,wind};
+ return {airport:a.id,service,pilot,response,weather,wind,runwayLength:Number.isFinite(a.runwayLength)?Math.round(a.runwayLength):null};
 }
-export function createAFIS({flight,missionRoute,chartPanel=document.querySelector('.flight-chart')}){
+export function createAFIS({flight,missionRoute,onVoiceStatus=()=>{},chartPanel=document.querySelector('.flight-chart')}){
  const mapToggle=chartPanel?.querySelector('button[aria-label="Open flight chart"]');
  if(!chartPanel||!mapToggle)throw Error('AFIS needs the existing chart controls');
- const toggle=document.createElement('button');toggle.type='button';toggle.textContent='INFO';toggle.setAttribute('aria-label','Contact simulated aerodrome Information');toggle.setAttribute('aria-expanded','false');
+ const toggle=document.createElement('button');toggle.type='button';toggle.textContent='INFO';toggle.setAttribute('aria-label','Contact simulated aerodrome information');toggle.setAttribute('aria-expanded','false');
  const panel=document.createElement('aside');panel.className='chart-body afis-panel';panel.hidden=true;panel.setAttribute('aria-label','Simulated aerodrome information');
- const title=document.createElement('strong'),pilot=document.createElement('p'),info=document.createElement('p'),request=document.createElement('button'),notice=document.createElement('small');
- title.textContent='AERODROME INFO';info.textContent='Request current information.';info.setAttribute('aria-live','polite');request.type='button';request.textContent='REQUEST';request.setAttribute('aria-label','Request updated aerodrome information');request.title='Requests are limited to one every five seconds';notice.textContent='SIMULATION · TRAFFIC NOT MODELED';
- panel.append(title,notice,request,pilot,info);chartPanel.insertBefore(toggle,mapToggle);chartPanel.append(panel);
- let state=null,environment=null,opened=false,last=-Infinity;
- function close(){opened=false;panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='INFO'}
+ const title=document.createElement('strong'),pilot=document.createElement('p'),info=document.createElement('p'),request=document.createElement('button'),notice=document.createElement('small'),voiceSelect=document.createElement('select'),voiceStatus=document.createElement('small'),actions=document.createElement('div');
+ title.textContent='AERODROME INFO';info.textContent='Request aerodrome conditions.';info.setAttribute('aria-live','polite');request.type='button';request.textContent='REQUEST';request.setAttribute('aria-label','Request updated aerodrome information');request.title='Update interval: five seconds';notice.textContent='SIMULATED INFORMATION · TRAFFIC UNAVAILABLE';
+ voiceSelect.setAttribute('aria-label','Simulated radio voice');voiceSelect.title='RADIO: Scottish radio voice. DEVICE: installed local voice without radio effects.';for(const [key,label]of [['off','VOICE OFF'],['radio','RADIO'],['device','DEVICE']]){const option=document.createElement('option');option.value=key;option.textContent=label;voiceSelect.append(option)}voiceStatus.hidden=true;voiceStatus.setAttribute('role','status');
+ actions.className='afis-actions';actions.append(request,voiceSelect);panel.append(title,notice,actions,voiceStatus,pilot,info);chartPanel.insertBefore(toggle,mapToggle);chartPanel.append(panel);
+ let state=null,environment=null,opened=false,last=-Infinity,currentReport=null;
+ const voice=createAFISVoice({onStatus:status=>{onVoiceStatus(status==='speaking');voiceStatus.hidden=status!=='unavailable';voiceStatus.textContent=status==='unavailable'?'VOICE UNAVAILABLE · TEXT AVAILABLE':''}});
+ function toggleVoice(){const mode=voiceSelect.value;if(mode==='off'){voice.setEnabled(false);return}voice.setMode(mode);voice.setEnabled(true);if(opened&&currentReport)voice.speak(currentReport)}
+ function close(){opened=false;voice.cancel();panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='INFO'}
  function transmit(){
   if(!state||performance.now()-last<5000)return;
   const r=informationReport(state,flight.airfields,missionRoute?.(),environment,flight.maritimeWeather?.bind(flight));
-  if(!r)return;last=performance.now();title.textContent=r.service;pilot.textContent='PILOT: '+r.pilot;info.textContent=r.response;
+  if(!r)return;last=performance.now();currentReport=r;title.textContent=r.service;pilot.textContent='PILOT: '+r.pilot;info.textContent=r.response;voice.speak(r);
  }
  function clicked(){if(opened){close();return}if(mapToggle.getAttribute('aria-expanded')==='true')mapToggle.click();opened=true;panel.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.textContent='CLOSE';transmit()}
  function mapClicked(){if(mapToggle.getAttribute('aria-expanded')==='true')close()}
- toggle.addEventListener('click',clicked);request.addEventListener('click',transmit);mapToggle.addEventListener('click',mapClicked);
- return{update(next,ms,env){state=next;environment=env},reset(){close();state=null;environment=null;last=-Infinity;title.textContent='AERODROME INFO';pilot.textContent='';info.textContent='Request current information.'},dispose(){mapToggle.removeEventListener('click',mapClicked);toggle.remove();panel.remove()}};
+ toggle.addEventListener('click',clicked);request.addEventListener('click',transmit);voiceSelect.addEventListener('change',toggleVoice);mapToggle.addEventListener('click',mapClicked);
+ return{update(next,ms,env,{active=true}={}){state=next;environment=env;voice.setActive(active)},pause(){voice.setActive(false)},setSoundEnabled(enabled){voice.setAudible(enabled)},voiceInfo(){return voice.info()},reset(){close();voice.setActive(false);state=null;environment=null;currentReport=null;last=-Infinity;title.textContent='AERODROME INFO';pilot.textContent='';info.textContent='Request aerodrome conditions.'},dispose(){voice.dispose();mapToggle.removeEventListener('click',mapClicked);toggle.remove();panel.remove()}};
 }

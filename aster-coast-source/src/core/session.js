@@ -37,7 +37,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
   onStep:(committed,tick,command)=>{if(priorPhase!=='airborne'&&committed.phase==='airborne')departedAt=committed.time;if(committed.phase!=='airborne')departedAt=null;priorPhase=committed.phase;onStep(committed,tick,command);if(flightAssistAllowed)reportAssist()}
  });
  function fail(e,ms=performance.now()){
-  if(failed)return;allowAssist(false);failed=true;running=false;paused=true;clock.setPaused(true,ms);if(state.fdmModel==='ac07-jsbsim')flight.disposeState?.(state);input.releaseAll();cancelAnimationFrame(raf);audio?.pause(true);hud.setRunning(false);onError(e);
+  if(failed)return;allowAssist(false);failed=true;running=false;paused=true;clock.setPaused(true,ms);if(state.fdmModel==='ac07-jsbsim')flight.disposeState?.(state);input.releaseAll();cancelAnimationFrame(raf);audio?.pause(true);chart?.pause?.();hud.setRunning(false);onError(e);
  }
  function frame(ms){
   if(failed||presentationSuspended)return;frameCallbacks++;
@@ -58,7 +58,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
     if(updateHud){hud.update(state,metrics,clock.telemetry(),{departureAdvisory:departureAdvisory(state,view,departedAt)});hudDirty=false}
    }
    audio?.update(state,{dt:frameDt,active:running&&!paused||!!groundScene,storyGround:groundScene,hidden:document.hidden,weather:environment.weather,rainStrength:environment.weather==='maritime'?flight.maritimeWeather?.(state)?.rain:undefined,gear:state.physicsMode==="full"?state.gear:null});
-   if(running)chart?.update(state,ms,environment);
+   if(running)chart?.update(state,ms,environment,{active:!paused&&!groundScene&&!document.hidden});
    if(!presentationSuspended)raf=requestAnimationFrame(frame);
   }catch(e){fail(e,ms);}
  }
@@ -84,17 +84,17 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
   try{
    if(!canContinue())throw Error('Flight preparation interrupted');
    next.cam='cockpit';next.cockpitView=cockpitView;input.releaseAll();
-   onProgress('Preparing flight instruments and departure view');
+   onProgress('Preparing flight instruments');
    view.setEnvironment?.(stage.environment);view.prepareSafety?.(next,0,true);
    presentationFrames++;view.draw(next,0,true,flight.instruments(next));
    const warm=await view.warmDeparture?.({onProgress,canContinue,maxMs:5500});
    if(!canContinue())throw Error('Flight preparation interrupted');
-   if(warm?.changed){onProgress('Finalizing departure view');presentationFrames++;view.draw(next,0,true,flight.instruments(next))}
+   if(warm?.changed){onProgress('Preparing departure area');presentationFrames++;view.draw(next,0,true,flight.instruments(next))}
    stage.ready=true;return warm??{steps:0,changed:false,pending:0};
   }catch(e){try{cancelPreparedSortie()}catch{}throw e;}
  }
  function setPaused(value,now=performance.now()){
-  value=Boolean(value);if(value)cancelAssist();if(!value&&(document.hidden||focusLost||menuOpen))return false;if(value===paused)return true;paused=value;dirty=true;clock.setPaused(value,now);input.releaseAll();if(value)audio?.pause();reportAssist();
+  value=Boolean(value);if(value)cancelAssist();if(!value&&(document.hidden||focusLost||menuOpen))return false;if(value===paused)return true;paused=value;dirty=true;clock.setPaused(value,now);input.releaseAll();if(value){audio?.pause();chart?.pause?.()}reportAssist();
  }
  // Visibility pauses simulation without catching up elapsed hidden wall time.
  const blur=()=>{cancelAssist();focusLost=true;input.releaseAll();if(running)setPaused(true)};
@@ -112,13 +112,13 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
   prepareSortie,cancelPreparedSortie,
   groundAvailable:()=>view.groundAvailable?.(),
   groundValid:(x,z)=>view.groundValid?.(x,z),
-  setGroundScene(next){if(!groundScene!==!next){if(next)allowAssist(false);dirty=true;input.releaseAll()}else if(next&&['x','z','yaw','pitch','bob','action','character','collected','walking'].some(k=>next[k]!==groundScene[k]))groundChanged=true;groundScene=next},
+  setGroundScene(next){if(!groundScene!==!next){if(next){allowAssist(false);chart?.pause?.()}dirty=true;input.releaseAll()}else if(next&&['x','z','yaw','pitch','bob','action','character','collected','walking'].some(k=>next[k]!==groundScene[k]))groundChanged=true;groundScene=next},
   setGroundUpdate(fn){groundUpdate=fn},
   suspendPresentation(value){
-   value=!!value;if(value===presentationSuspended){if(value)audio?.pause(true);return true;}
+   value=!!value;if(value===presentationSuspended){if(value){audio?.pause(true);chart?.pause?.()}return true;}
    if(failed||running||!paused||groundScene)return false;
    presentationSuspended=value;if(value)allowAssist(false);input.releaseAll();
-   if(value){cancelAnimationFrame(raf);audio?.pause(true);clock.setPaused(true,performance.now());}
+   if(value){cancelAnimationFrame(raf);audio?.pause(true);chart?.pause?.();clock.setPaused(true,performance.now());}
    else{lastFrame=performance.now();clock.setPaused(true,lastFrame);dirty=true;hudDirty=true;raf=requestAnimationFrame(frame);}
    return true;
   },

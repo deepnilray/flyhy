@@ -1,0 +1,11 @@
+Aster Coast simulated aerodrome information radio speech.
+Original game dialogue; voice synthesized offline using the Piper 1.9.3 engine, pinned en_GB-alba-medium voice (revision cf910fb, SHA-256 1f9da809b6da1ef4190bb5dd6cce4f4af803274539e9cf9e0693085150bac3d7). Only the rendered MP3 speech and original generated radio squelch are distributed; the Piper executable, ONNX runtime, and voice model are not included. The MP3s are modified with narrow-band radio EQ, compression, and mild static. The game is fictional, not an actual aerodrome service.
+
+Voice model card: https://huggingface.co/rhasspy/piper-voices/blob/cf910fb/en/en_GB/alba/medium/MODEL_CARD
+Piper licensing and commercial-use documentation: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md
+
+Training dataset attributions (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/):
+Cassia Valentini-Botinhao and Junichi Yamagishi (2019), Alba speech corpus, University of Edinburgh, DOI 10.7488/ds/2506, https://datashare.ed.ac.uk/handle/10283/3270.
+Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg and Yang Zhang (2021), Hi-Fi Multi-Speaker English TTS Dataset (speaker 92 as the base training corpus), OpenSLR resource 109, https://www.openslr.org/109/, arXiv:2104.01497.
+
+Piper software: https://github.com/OHF-Voice/piper1-gpl (GPL-3.0; used only as an offline build-time synthesizer). The original generated speech is not a recording of the dataset speakers' words or a real radio transmission. Reproduction script: scripts/build-afis-voice.py.

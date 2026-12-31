@@ -9,6 +9,7 @@ import {createPlayController} from './story/play-controller.js';
 import {createFlightAudio} from '../source-v19/flight-audio.js';
 import {createFlightChart} from './ui/flight-chart.js';
 import {createAFIS} from './ui/afis.js';
+import {createRadioDucker} from './ui/afis-voice.js';
 const hud=createHUD();
 const flight=makeFlightRelease();
 const query=new URLSearchParams(location.search);
@@ -27,7 +28,7 @@ document.querySelector('#retry').addEventListener('click',()=>location.reload())
 let session=null;
 async function boot(){
  hud.status('Preparing Lofoten…');
- await flight.prepare({onProgress:p=>hud.status('Preparing Lofoten terrain…',p)});
+ await flight.prepare({onProgress:p=>hud.status('Loading Lofoten…',p)});
  const audio=createFlightAudio({onError:()=>{}});
  const play=createPlayController({flight,query,onStart:()=>{void audio.unlock()}});
  const initial=await play.initialState();
@@ -39,27 +40,27 @@ async function boot(){
  let view;try{view=await createRenderer({canvas:document.querySelector('#scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:allowed(query.get('quality'),['auto','low','medium','high'],'auto'),...play.initialEnvironment()}})}finally{flight.disposeState(initial)}
  flight.setCampaignSurface(view.surfaceHeight);
  const map=createFlightChart({view,flight,route:()=>play.navigation()});
- const afis=createAFIS({flight,missionRoute:()=>play.informationRoute()});
- const chart={update(state,ms,environment){map.update(state,ms);afis.update(state,ms,environment)},reset(){afis.reset();map.reset()},dispose(){afis.dispose();map.dispose()}};
- const assistButton=document.createElement('button');assistButton.type='button';assistButton.id='free-flight-assist';assistButton.hidden=true;assistButton.disabled=true;assistButton.textContent='AP';assistButton.setAttribute('aria-label','Optional AC-07 demonstration autopilot');
+ const afis=createAFIS({flight,missionRoute:()=>play.informationRoute(),onVoiceStatus:createRadioDucker(audio)});
+ const chart={update(state,ms,environment,activity){map.update(state,ms);afis.update(state,ms,environment,activity)},pause(){afis.pause()},reset(){afis.reset();map.reset()},dispose(){afis.dispose();map.dispose()}};
+ const assistButton=document.createElement('button');assistButton.type='button';assistButton.id='free-flight-assist';assistButton.hidden=true;assistButton.disabled=true;assistButton.textContent='AP';assistButton.setAttribute('aria-label','AC-07 demonstration autopilot');
  document.querySelector('.flight-actions').append(assistButton);
- const showAssist=info=>{assistButton.hidden=!info.allowed;assistButton.disabled=!info.enabled&&!info.available;assistButton.textContent=info.enabled?'AP ON':info.phase==='complete'?'AP DONE':info.available?'AP DEMO':'AP N/A';assistButton.setAttribute('aria-pressed',String(info.enabled));assistButton.title=info.enabled?'Disengage demonstration autopilot. Any flight control also disengages.':'Demo flight: AC-07, Full physics, Clear weather, before takeoff at Helle. Restart if unavailable. No story access.';assistButton.setAttribute('aria-label',assistButton.title)};
+ const showAssist=info=>{assistButton.hidden=!info.allowed;assistButton.disabled=!info.enabled&&!info.available;assistButton.textContent=info.enabled?'AP ON':info.phase==='complete'?'AP DONE':info.available?'AP DEMO':'AP N/A';assistButton.setAttribute('aria-pressed',String(info.enabled));assistButton.title=info.enabled?'Disengage autopilot. Manual flight input also disengages it.':'Demonstration available in Free Flight only: AC-07, Full physics, clear weather, before departure at Helle. Restart the flight if unavailable.';assistButton.setAttribute('aria-label',assistButton.title)};
  const input=createInput(document,{onAction:action=>{session?.cancelFlightAssist();audio.cue(action)}});
  session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:play.observe,audio,chart,flightAssist:createFreeFlightAssist(flight),onFlightAssistChange:showAssist});
  assistButton.addEventListener('click',()=>session.toggleFlightAssist());
- window.engineRebuildStatus=()=>({...session.snapshot(),...play.snapshot()});
+ window.engineRebuildStatus=()=>({...session.snapshot(),...play.snapshot(),afisVoice:afis.voiceInfo()});
  play.attachSession(session);
  const look=document.querySelector('#look-view');
- const setLook=current=>{look.textContent=({wide:'WIDE',clear:'CLEAR',panel:'PANEL'})[current];look.setAttribute('aria-label',({wide:'Wide cockpit. Switch to clear forward view',clear:'Clear forward view. Switch to instrument panel',panel:'Instrument panel. Switch to wide cockpit'})[current]);};
+ const setLook=current=>{look.textContent=({wide:'WIDE',clear:'CLEAR',panel:'PANEL'})[current];look.setAttribute('aria-label',({wide:'Wide cockpit view. Switch to clear view.',clear:'Clear forward view. Switch to instrument panel.',panel:'Instrument panel. Switch to wide cockpit.'})[current]);};
  setLook(session.snapshot().state.cockpitView);look.addEventListener('click',()=>setLook(session.cycleCockpitView()));
  const full=document.querySelector('#fullscreen');
  const updateFull=()=>{full.hidden=!document.fullscreenEnabled;full.textContent=document.fullscreenElement?'EXIT FULLSCREEN':'FULLSCREEN';};
  full.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{}updateFull()});
  document.addEventListener('fullscreenchange',updateFull);updateFull();
 
- const sound=document.createElement('button');sound.type='button';sound.id='sound-toggle';sound.textContent='SOUND';sound.setAttribute('aria-label','Mute game audio');sound.setAttribute('aria-pressed','true');
+ const sound=document.createElement('button');sound.type='button';sound.id='sound-toggle';sound.textContent='SOUND';sound.setAttribute('aria-label','Mute audio');sound.setAttribute('aria-pressed','true');
  document.querySelector('.flight-chart').prepend(sound);
- sound.addEventListener('click',()=>{const enabled=!audio.info().enabled;audio.setEnabled(enabled);sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?'SOUND':'MUTED';sound.setAttribute('aria-label',enabled?'Mute game audio':'Unmute game audio');if(enabled)void audio.unlock()});
+ sound.addEventListener('click',()=>{const enabled=!audio.info().enabled;audio.setEnabled(enabled);afis.setSoundEnabled(enabled);sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?'SOUND':'MUTED';sound.setAttribute('aria-label',enabled?'Mute audio':'Unmute audio');if(enabled)void audio.unlock()});
  document.querySelector('.flight-actions').addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('button')?.id)audio.cue(e.target.closest('button').id.replace('story-return','reset'))},{capture:true});
 
  hud.setRunning(false);hud.ready();

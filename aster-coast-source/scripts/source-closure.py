@@ -17,7 +17,7 @@ starts += ['tests/campaign-narrative-transaction.mjs','tests/campaign-narrative-
 starts += ['tests/water-local-recenter.mjs','tests/water-ray-basis.mjs','tests/panel-runway-visibility.mjs']
 starts += ['tests/free-field-native-gate.mjs','verification/native-fdm/accessible-bank-climb-control-gate.mjs','tests/flight-pause-menu.mjs','tests/flight-pause-menu-browser.cjs']
 starts += ['tests/free-flight-assist.mjs']
-starts += ['src/landing-tutorial.js','verification/native-fdm/landing-tutorial-audit.mjs','tests/landing-practice-session.mjs']
+starts += ['src/landing-tutorial.js','verification/native-fdm/landing-tutorial-audit.mjs','tests/landing-practice-session.mjs','tests/player-copy.mjs','tests/afis-voice.mjs']
 pattern=re.compile(r'''(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)['"]([.][^'"]+)['"]''')
 seen=set();pending=[root/x for x in starts]
 while pending:
@@ -33,7 +33,7 @@ while pending:
    else:raise FileNotFoundError((str(p),ref))
 # Build metadata, explicit data pack references and model provenance;
 # current terrain payload and model binary required by browser runtime.
-extra=['scripts/pack_lossless_webp.py','scripts/pack-photo-materials.py','source-v19/assets/materials/PROVENANCE.json','index.html','package.json','package-lock.json','vite.config.js','vite.landing.config.js','landing-tutorial.html','src/ui/landing-tutorial.css','README.md','scripts/source-closure.py','scripts/extract-current-terrain.mjs','scripts/externalize-assets.py','public/lofoten10m.fdtpack','public/loading-v38.css','public/loading-relief-v38.webp','public/loading-cinema-bridge.js','public/assets/fonts/Tektur-variable.woff','public/assets/fonts/Tektur-OFL.txt','public/assets/fonts/B612-Bold.woff2','public/assets/fonts/B612Mono-Bold.woff2','public/assets/fonts/B612-OFL.txt','public/assets/fonts/B612-PROVENANCE.txt','public/data/FULL_TERRAIN_PROVENANCE.md','public/data/full-terrain-manifest.json','public/data/full-terrain-errors.json','public/data/ridge-residual-manifest.json','public/data/ridge-residual.gz']
+extra=['scripts/build-afis-voice.py','scripts/pack_lossless_webp.py','scripts/pack-photo-materials.py','source-v19/assets/materials/PROVENANCE.json','index.html','package.json','package-lock.json','vite.config.js','vite.landing.config.js','landing-tutorial.html','src/ui/landing-tutorial.css','README.md','scripts/source-closure.py','scripts/extract-current-terrain.mjs','scripts/externalize-assets.py','public/lofoten10m.fdtpack','public/loading-v38.css','public/loading-relief-v38.webp','public/loading-cinema-bridge.js','public/assets/fonts/Tektur-variable.woff','public/assets/fonts/Tektur-OFL.txt','public/assets/fonts/B612-Bold.woff2','public/assets/fonts/B612Mono-Bold.woff2','public/assets/fonts/B612-OFL.txt','public/assets/fonts/B612-PROVENANCE.txt','public/data/FULL_TERRAIN_PROVENANCE.md','public/data/full-terrain-manifest.json','public/data/full-terrain-errors.json','public/data/ridge-residual-manifest.json','public/data/ridge-residual.gz']
 for name in extra:
  p=root/name
  if p.is_file():seen.add(p.resolve())
@@ -46,7 +46,7 @@ for name,marker,end in [('flyhy-assets.js','export const assetManifest=',';\nexp
   seen.add(p.resolve())
 # Preserve third-party license, corresponding aircraft source and notices, and
 # asset source/provenance records (not required for execution but needed legally).
-for base in ['public/assets/aircraft','src/adapters/release-physics/licenses','src/data/coast-assets','public/assets/scenery']:
+for base in ['public/assets/aircraft','src/adapters/release-physics/licenses','src/data/coast-assets','public/assets/scenery','public/assets/afis-voice']:
  for p in (root/base).rglob('*'):
   if p.is_file() and p.suffix.lower()!='.glb':seen.add(p.resolve())
 for p in (root/'source-v19/vendor').rglob('*'):

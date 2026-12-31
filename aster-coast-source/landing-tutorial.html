@@ -8,7 +8,7 @@
 <script defer src="./loading-cinema-bridge.js"></script>
 </head>
 <body>
-<canvas id="scene" aria-label="First person real-terrain cockpit"></canvas>
+<canvas id="scene" aria-label="Flight cockpit"></canvas>
 <header class="instruments" aria-label="Primary instruments">
  <div><small id="speed-kind">SPD · KT</small><strong id="ias">—</strong></div>
  <div><small id="heading-kind">HDG · °</small><strong id="hdg">—</strong></div>
@@ -16,18 +16,18 @@
  <div><small>V/S · FPM</small><strong id="vs">—</strong></div>
  <div class="trim-instrument"><small>TRIM</small><strong id="trim-state">—</strong></div>
 </header>
-<div class="attitude-status" aria-label="Actual aircraft pitch and bank"><span>PITCH <b id="pitch-readout">—</b></span><span>BANK <b id="bank-readout">—</b></span></div>
+<div class="attitude-status" aria-label="Aircraft pitch and bank"><span>PITCH <b id="pitch-readout">—</b></span><span>BANK <b id="bank-readout">—</b></span></div>
 <div class="phase" id="phase">PREFLIGHT</div>
 <div id="warning" class="warning" role="status" hidden></div>
 <div id="pilot-cue" class="pilot-cue" hidden></div>
 <input type="checkbox" id="cockpit-controls-visible" class="control-toggle" aria-label="Show touch flight controls"><label for="cockpit-controls-visible" class="control-visibility" aria-hidden="true"></label>
 <div class="keyboard-power-status" aria-label="Throttle power"><small>POWER</small><output id="keyboard-power" aria-live="off">0%</output></div>
 <section class="input-bank left" aria-label="Primary flight controls">
- <div class="stick" data-joystick aria-label="Pitch and bank stick. Pull back to raise the nose. Push forward to lower it. Keyboard W S A D or arrow keys." role="group"><i></i></div>
- <div class="digital-flight" aria-label="Alternative keyboard controls">
- <button data-control="pitchDown" aria-label="Push forward, nose down">↑</button>
+ <div class="stick" data-joystick aria-label="Flight stick: pitch and bank. Keyboard: W, S, A, D or arrow keys." role="group"><i></i></div>
+ <div class="digital-flight" aria-label="Alternative flight controls">
+ <button data-control="pitchDown" aria-label="Pitch down">↑</button>
  <div class="roll-buttons"><button data-control="rollLeft" aria-label="Roll left">←</button><button data-control="rollRight" aria-label="Roll right">→</button></div>
- <button data-control="pitchUp" aria-label="Pull back, nose up">↓</button>
+ <button data-control="pitchUp" aria-label="Pitch up">↓</button>
  <div class="rudder-buttons"><button data-control="rudderLeft" aria-label="Rudder left">YAW L</button><button data-control="rudderRight" aria-label="Rudder right">YAW R</button></div>
  </div>
 </section>
@@ -37,23 +37,23 @@
   <div class="power-adjust"><button data-control="powerUp" aria-label="Increase throttle by five percent">+</button><button data-control="powerDown" aria-label="Decrease throttle by five percent">−</button></div>
   <div class="throttle-lever" data-throttle role="slider" tabindex="0" aria-label="Throttle power" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="throttle-fill"></span><span class="throttle-handle"></span></div>
  </div>
- <div class="rudder-row"><button data-control="brake" aria-label="Hold wheel brakes; release to disengage">BRK <output id="brake-state">OFF</output></button><div class="rudder-slider" data-rudder role="slider" tabindex="0" aria-label="Rudder, hold left or right; springs to center on release" aria-orientation="horizontal" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Centered"><span class="rudder-track"></span><span class="rudder-knob"></span></div></div>
+ <div class="rudder-row"><button data-control="brake" aria-label="Wheel brakes; hold to apply">BRK <output id="brake-state">OFF</output></button><div class="rudder-slider" data-rudder role="slider" tabindex="0" aria-label="Rudder control; centred when released" aria-orientation="horizontal" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Centered"><span class="rudder-track"></span><span class="rudder-knob"></span></div></div>
 </section>
 <section class="input-bank config-bank" aria-label="Aircraft configuration">
  <div class="configuration-bank">
-  <button data-control="gear" aria-label="Toggle gear">GEAR <output id="gear-state">DN</output></button>
-  <button data-control="flaps" aria-label="Cycle flaps">FLAP <output id="flap-state">0%</output></button>
-  <button data-control="trimUp" aria-label="Hold nose up trim">TRIM+</button><button data-control="trimDown" aria-label="Hold nose down trim">TRIM−</button>
+  <button data-control="gear" aria-label="Toggle landing gear">GEAR <output id="gear-state">DN</output></button>
+  <button data-control="flaps" aria-label="Select flap position">FLAP <output id="flap-state">0%</output></button>
+  <button data-control="trimUp" aria-label="Nose-up trim">TRIM+</button><button data-control="trimDown" aria-label="Nose-down trim">TRIM−</button>
  </div>
 </section>
 <section class="launch" aria-label="Flight setup">
  <div class="eyebrow">ASTER COAST · LANDING PRACTICE</div>
- <h1 class="tutorial-title">Watch. Then try.</h1><p class="tutorial-intro">A short in-game demonstration at Leknes in the Touring Prop. Observe the controls, take over whenever you want, or restart from the same position. This practice does not affect your story.</p><p id="tutorial-result" role="status" hidden></p>
+ <h1 class="tutorial-title">Landing Demonstration</h1><p class="tutorial-intro">Leknes · Touring Prop. Observe the demonstration or practise the approach manually. Campaign progress is unaffected.</p><p id="tutorial-result" role="status" hidden></p>
  <div class="setup" hidden>
-  <label><span>DEPARTURE</span><select id="departure"><option value="coast">Coast • airborne</option><option value="airport">Svolvær Helle</option><option value="leknes">Leknes</option><option data-ac07-approach value="approach-helle" hidden disabled>Helle · final approach</option><option data-ac07-approach value="approach-leknes" hidden disabled>Leknes · final approach</option></select></label>
-  <label><span>AIRCRAFT</span><select id="aircraft"><option value="jet">J-12</option><option value="prop">Touring prop</option><option value="concorde">Concorde</option></select></label>
+  <label><span>DEPARTURE</span><select id="departure"><option value="coast">Coast · airborne</option><option value="airport">Svolvær · Helle</option><option value="leknes">Leknes</option><option data-ac07-approach value="approach-helle" hidden disabled>Helle · final approach</option><option data-ac07-approach value="approach-leknes" hidden disabled>Leknes · final approach</option></select></label>
+  <label><span>AIRCRAFT</span><select id="aircraft"><option value="jet">J-12</option><option value="prop">Touring Prop</option><option value="concorde">Concorde</option></select></label>
   <label><span>SIMULATION</span><select id="flight-mode"><option value="accessible">Accessible</option><option value="full">Full physics</option></select></label>
-  <label id="fdm-choice" hidden><span>FLIGHT ENGINE</span><select id="fdm-engine" disabled><option value="standard">Standard</option><option value="jsbsim">AC-07 flight model (beta)</option></select></label>
+  <label id="fdm-choice" hidden><span>FLIGHT ENGINE</span><select id="fdm-engine" disabled><option value="standard">Standard</option><option value="jsbsim">AC-07 · Field beta</option></select></label>
   <label id="weather-choice"><span>WEATHER</span><select id="weather-select"><option value="clear">Clear</option><option value="maritime">Variable coastal</option><option value="overcast">Overcast</option><option value="rain">Rain</option></select></label>
   <label id="light-choice"><span>TIME</span><select id="light-select"><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
  </div>
@@ -63,16 +63,16 @@
    <label>Stick response<select id="stick-response"><option value="precise">Fine control</option><option selected value="linear">Linear</option><option value="quick">Quick</option></select></label>
    <label>Center dead zone<select id="stick-dead"><option value="0.05">5%</option><option selected value="0.1">10%</option><option value="0.15">15%</option><option value="0.2">20%</option></select></label>
   </div>
-  <p>Touch: main flight stick on the left; separate right throttle and rudder. Controller left stick: pitch and bank. Triggers: power. Bumpers: rudder. Bottom face button (A/Cross): brake. Right face (B/Circle): gear. Left face (X/Square): flaps. D-pad up/down: trim. Release all controller inputs to neutral before resuming from pause or reconnecting.</p>
-  <p>Keyboard: W / ↑ nose down; S / ↓ nose up; A / ← bank left; D / → bank right; Q / E rudder left/right; Shift / + power up; Ctrl / − power down; Space / B brake; F flaps; G gear (where available); [ / ] trim down/up.</p>
+  <p>Touch: flight stick on the left; throttle and rudder on the right. Gamepad: left stick for pitch and bank; triggers for throttle; bumpers for rudder; A/Cross for brakes; B/Circle for gear; X/Square for flaps; D-pad up/down for trim. Centre the controls before resuming or reconnecting.</p>
+  <p>Keyboard: W / ↑ pitch down; S / ↓ pitch up; A / ← bank left; D / → bank right; Q / E rudder; Shift / + increase throttle; Ctrl / − reduce throttle; Space / B brakes; F flaps; G landing gear (where available); [ / ] trim down/up.</p>
  </details>
- <button id="start" disabled>WATCH DEMO</button><button id="tutorial-manual" type="button" disabled>TRY YOURSELF</button>
+ <button id="start" disabled>WATCH DEMONSTRATION</button><button id="tutorial-manual" type="button" disabled>PRACTICE LANDING</button>
  <a class="tutorial-return" href="./index.html?play=free">BACK TO FREE FLIGHT</a>
  <button id="fullscreen" type="button" hidden>FULLSCREEN</button>
  <div class="flight-actions"><button id="pause" disabled>PAUSE</button><button id="look-view" aria-label="Wide cockpit. Switch to clear forward view">WIDE</button><button type="button" id="tutorial-menu">MENU</button><details class="flight-secondary"><summary aria-label="More flight controls">•••</summary><div class="flight-extra"><button id="reset" disabled>RESET</button><button id="camera">VIEW</button></div></details></div>
 </section>
 <dialog id="tutorial-pause-menu" class="tutorial-pause-menu" aria-labelledby="tutorial-pause-title">
- <h2 id="tutorial-pause-title">PRACTICE PAUSED</h2><p id="tutorial-pause-info">Your current practice is held here.</p>
+ <h2 id="tutorial-pause-title">PRACTICE PAUSED</h2><p id="tutorial-pause-info">Practice progress is retained.</p>
  <button type="button" id="tutorial-resume">RESUME MANUAL FLIGHT</button>
  <button type="button" id="tutorial-restart">RESTART PRACTICE</button>
  <button type="button" id="tutorial-exit">BACK TO FREE FLIGHT</button>
@@ -104,7 +104,7 @@
  <div class="load-content">
   <div class="load-brand"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M1 28 17 4h7L13 21h11l12-17h7L27 28H1Z" fill="currentColor"/><path d="M5 21h7l-5 7H0Z" fill="#e7eadc"/></svg>FLYHY</div>
   <div class="load-center"><p class="load-kicker">NORWAY · 68° N</p><h1><span>ASTER</span><span>COAST</span></h1><p class="load-subtitle">THE LAST LIGHT</p></div>
-  <div class="load-footer"><div class="load-stage"><span class="load-stage-label">INITIALIZING</span><span class="load-count"></span></div><div class="loading-line" role="progressbar" aria-label="Terrain validation progress"><i></i></div><p id="loading-text" class="loading-status" role="status" aria-live="polite">Preparing Lofoten…</p><button type="button" id="retry" class="loading-retry" hidden>RELOAD</button></div>
+  <div class="load-footer"><div class="load-stage"><span class="load-stage-label">PREPARING FLIGHT</span><span class="load-count"></span></div><div class="loading-line" role="progressbar" aria-label="Loading progress"><i></i></div><p id="loading-text" class="loading-status" role="status" aria-live="polite">Loading Lofoten…</p><button type="button" id="retry" class="loading-retry" hidden>RELOAD</button></div>
  </div>
  <div class="load-credit" aria-hidden="true">KARTVERKET · NHM DTM · CC BY 4.0</div>
 </section>

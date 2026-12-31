@@ -6,13 +6,13 @@
   },
   {
     "path": "index.html",
-    "bytes": 10573,
-    "sha256": "e36a9cd3d77f9969ccaffa942fb2c54a7a1f5ac7d8158c7f9eebcccaa7494d37"
+    "bytes": 10389,
+    "sha256": "3cc47d13e19d4d9cfa49a4f3b44735b8a1856a4c3b0dd50df529551ea568a270"
   },
   {
     "path": "landing-tutorial.html",
-    "bytes": 11707,
-    "sha256": "6d15012f31c704d40709a2255df854c40d82630d4fbb4b77a34ad68cddd78075"
+    "bytes": 11470,
+    "sha256": "3e55dfd386d2ece70293fafe746d43bdaf36e1cc222695eeaae8b3936a4541e7"
   },
   {
     "path": "package-lock.json",
@@ -21,13 +21,583 @@
   },
   {
     "path": "package.json",
-    "bytes": 2620,
-    "sha256": "91e9b886780a42fbcf9a2e01dadd6eaea97cb512982eefc74529b7a228c7e892"
+    "bytes": 2679,
+    "sha256": "82f65e681f652af83d6f2302cb881f0ef04978827f8ac6b193e55c6c9ff9c454"
   },
   {
     "path": "public/assets/README.md",
-    "bytes": 614,
-    "sha256": "b2e0c349b45bd3a40fd7c7450e6ba406565ebe5fe11566d08c5a293b0b3befbd"
+    "bytes": 967,
+    "sha256": "a83244d3f3116c69feebf4e1c10cc8c263c6f95f9e3a30eb511f6f638c844ba1"
+  },
+  {
+    "path": "public/assets/afis-voice/MODEL_CARD.txt",
+    "bytes": 501,
+    "sha256": "0190e1016a03c46c23f8e920f395a83fc82705ed1b49ba1ded185d7d8357dd6a"
+  },
+  {
+    "path": "public/assets/afis-voice/PROVENANCE.txt",
+    "bytes": 1544,
+    "sha256": "9592ef555332c76ec4fae9bd0bc1a39bb0a62749717dd53a9aea1d48d8c8a5a1"
+  },
+  {
+    "path": "public/assets/afis-voice/manifest.json",
+    "bytes": 25384,
+    "sha256": "d2b61d08e52a07f7afb1920e18e624bce50b6f3d2ad8ed1302df0a866ccf791f"
+  },
+  {
+    "path": "public/assets/afis-voice/runway-1071.mp3",
+    "bytes": 10892,
+    "sha256": "eb986a27231db18fad6c76c99ad1f252b4e1bf5e9528981c85a1721f954ef624"
+  },
+  {
+    "path": "public/assets/afis-voice/runway-949.mp3",
+    "bytes": 10964,
+    "sha256": "8df6e9db8921a85d78fef89dfc7cc229ce58d537a8c309b82f57202b27abe43e"
+  },
+  {
+    "path": "public/assets/afis-voice/runway-display.mp3",
+    "bytes": 7940,
+    "sha256": "9711b21686b9e65c13fe02e7f65fccac3f83cbd25b6c6dda6d5e6606d4c8a501"
+  },
+  {
+    "path": "public/assets/afis-voice/squelch-close.mp3",
+    "bytes": 740,
+    "sha256": "084eb4aaa3b481f88d8ea9b41929198e4ba8f3dc62d211c493eb23b3bbbe0676"
+  },
+  {
+    "path": "public/assets/afis-voice/squelch-open.mp3",
+    "bytes": 668,
+    "sha256": "b123f338af9adbc055269f405bf267dde18fb82837719102359d5df8b00a17bc"
+  },
+  {
+    "path": "public/assets/afis-voice/station-airport.mp3",
+    "bytes": 7652,
+    "sha256": "7fe43a3e41c5497d2ab4e906399a0c9c5455c02d7fe21fcc6cdb6d895dec0c24"
+  },
+  {
+    "path": "public/assets/afis-voice/station-leknes.mp3",
+    "bytes": 8660,
+    "sha256": "064b7240d8adb6f137e43c26aad62fbcc4a7e78749e8803348c8cd637c06845c"
+  },
+  {
+    "path": "public/assets/afis-voice/weather-clear.mp3",
+    "bytes": 3260,
+    "sha256": "a20ce75c0c41dfcbdb1cf26e2de0295f98cc53f90ecf03e095cc76c8e7c2d439"
+  },
+  {
+    "path": "public/assets/afis-voice/weather-maritime.mp3",
+    "bytes": 6140,
+    "sha256": "4641b8513bf4d4ad059069f118c46c4da303344bf9da54f70f63ea3bfa1a8984"
+  },
+  {
+    "path": "public/assets/afis-voice/weather-overcast.mp3",
+    "bytes": 4340,
+    "sha256": "c52c853447e517f2e21409611dd1b8fa23920d0dad193b157fc8f6343cd10932"
+  },
+  {
+    "path": "public/assets/afis-voice/weather-rain.mp3",
+    "bytes": 3260,
+    "sha256": "0230f7c6fa0d4b622eecd542ccf297874abc18f4dfdcf9483cb8d25d25916e4e"
+  },
+  {
+    "path": "public/assets/afis-voice/weather-snow.mp3",
+    "bytes": 2684,
+    "sha256": "3d4a70badd9d0bce2c4dbbd40876a4a7c227cdeb996be840453cd7c8b42550b7"
+  },
+  {
+    "path": "public/assets/afis-voice/weather-storm.mp3",
+    "bytes": 4772,
+    "sha256": "9d17790cebde44963a1efe94b4392bdc3a9a2c30ee675c6137d84ae84d9bbb5f"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-calm.mp3",
+    "bytes": 4124,
+    "sha256": "773922ddb4280227d7bc0098f4b890935d7eeaa01041a57607de180b94d097bf"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-display.mp3",
+    "bytes": 7004,
+    "sha256": "272a2d7273a863dab32a3d926d8cb0851fa190db35feac95eca69d31b1511717"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-0.mp3",
+    "bytes": 10028,
+    "sha256": "44c5296643d0b95d0eb29ddcdb6880cbebbc0da49cf4b9cfda3268e73274deea"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-10.mp3",
+    "bytes": 10100,
+    "sha256": "bf0a7cb544ba18662938afad4c5e346081e6972aa84193bed554df326f7245d8"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-100.mp3",
+    "bytes": 10100,
+    "sha256": "fd2015d2902bf861dbe57062d182747291426218d4d01eb4cf703647c544730f"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-110.mp3",
+    "bytes": 9740,
+    "sha256": "0a58560a9cc73683f264166597619897b3635354d153e440c6b65d99e64f4267"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-120.mp3",
+    "bytes": 10244,
+    "sha256": "cadad0d9fe086f14903ff90e708da21b397f517b0212c50fafba174d9d1bfcab"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-130.mp3",
+    "bytes": 10028,
+    "sha256": "367f387134499cf65946f1d2e36db875e22c11f16252cadd00457564d97f5bd4"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-140.mp3",
+    "bytes": 10172,
+    "sha256": "b61d16747e774c7679b9fcb9fce9061497674bb01f695d5c0799bbf824973044"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-150.mp3",
+    "bytes": 10388,
+    "sha256": "c114a3fc74dea57a5ff6125e3166f9c11e4734858cd17f8e31e007e4091447fd"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-160.mp3",
+    "bytes": 9668,
+    "sha256": "c83d4500541a6a36a4ac24264181483fdc08ded129dd83de6e2f533c53335381"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-170.mp3",
+    "bytes": 10244,
+    "sha256": "a5e8af5f1a7bbe500c11377a49bf178afc61948fe58f23e4e938e19f7f2d085f"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-180.mp3",
+    "bytes": 9308,
+    "sha256": "c89e2926ba027427580a77665bed29ec0173e478bf44de376a44761678d818bf"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-190.mp3",
+    "bytes": 9596,
+    "sha256": "888ccf0eff8e219c832b6e4168c53a7fc6328e5fe191535bd62e3b60b7261af5"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-20.mp3",
+    "bytes": 10460,
+    "sha256": "9c1efeca98e845fcb2593538b8520c9955ce38fe581aaee8dae0513b52362e14"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-200.mp3",
+    "bytes": 10532,
+    "sha256": "93ab1f5ef5ffac35646d7939c4c94d95ebc9388362682863f1d9d76667613c2b"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-210.mp3",
+    "bytes": 9740,
+    "sha256": "381df7ef96b0af3b22a671e5192356495e9c58c17a9dc47f5807e883376a5d41"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-220.mp3",
+    "bytes": 10532,
+    "sha256": "78970b9eeae7b9bfaab5a991a5dac2642d4b05dd44508852fbb7af676ffc798c"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-230.mp3",
+    "bytes": 10316,
+    "sha256": "20b5f82563c116c4ad6b49e1d3249169a0b30ce8dbb59de4bc567834bf45d2ca"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-240.mp3",
+    "bytes": 10028,
+    "sha256": "1beddd5501321df5171d76f24046b0e486f81fd319aaf99437cf66524dafa8c6"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-250.mp3",
+    "bytes": 10676,
+    "sha256": "c785fad3b23d4f0200c3a1e4145f148ba7135a1df8d0bf5bf58acbb7b6f11914"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-260.mp3",
+    "bytes": 9740,
+    "sha256": "811d3fa90267402ced9ab6d0daf63ee386795aa3587681fb4e21bfef0c4881d2"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-270.mp3",
+    "bytes": 10532,
+    "sha256": "6f0e581b16db23eee8a6cc008b3d1d17e8bc657984d17994c1eb456596ca9ac5"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-280.mp3",
+    "bytes": 9812,
+    "sha256": "e3c7218ecf0d4a761febcd64e374af91b904bf556a8eba185282f4ae5fb68c1c"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-290.mp3",
+    "bytes": 9596,
+    "sha256": "46940a0c66beeec2a9c3d5b1d586a59eb93af82a98e00c337025ea7b0870466a"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-30.mp3",
+    "bytes": 10460,
+    "sha256": "38dc858333cdb13758d3c2befdab8cba16ab57fb93ebeeb1d6ac7b768b3f4825"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-300.mp3",
+    "bytes": 10244,
+    "sha256": "e912e32c01ae9be02ff5cc73c4b78c3f3eafba921ac33291a3589079d50ccf6e"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-310.mp3",
+    "bytes": 10100,
+    "sha256": "d8c21f6739e830285b1643ae66c5e331b843281efd85934969fdb26cd02a7275"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-320.mp3",
+    "bytes": 10244,
+    "sha256": "2a152da9db0ae3873b44bb09ee4dc134ec29953a74e1d0863fc06d5ae28266ce"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-330.mp3",
+    "bytes": 10460,
+    "sha256": "9c271b3655863fa3bd14ae735b464b05123face51a10a815616bfe1d65086509"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-340.mp3",
+    "bytes": 10748,
+    "sha256": "cf9076bcddcf10099e16bd9b09fed6e3776e70cdb4d66611586288e5a68d3075"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-350.mp3",
+    "bytes": 10460,
+    "sha256": "a4672b60357d2718485e72eebd1dabf768faed8a7a46ebf079951d37f0a1d16f"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-40.mp3",
+    "bytes": 10244,
+    "sha256": "7809f9bb1151a25187959d7513d6fed9d750319b1fbca95d66b5a15e070fe953"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-50.mp3",
+    "bytes": 10028,
+    "sha256": "080c8a9125ae7c98f9ef337472190f6db0870078d3e9ced27649ef780b60f725"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-60.mp3",
+    "bytes": 9596,
+    "sha256": "a61fe8253924ddd6eee969e113d70dedd2ae6d261299585b4c501be0160ec19c"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-70.mp3",
+    "bytes": 10820,
+    "sha256": "2d2ed385d8f4a7962ae9502483e7b3b06290fd0da56d83f89e172db35e448d75"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-80.mp3",
+    "bytes": 10028,
+    "sha256": "f6a5d25cab518613fa350766389d774c961b4a1651f11fbd9387e9128d0b800e"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-from-90.mp3",
+    "bytes": 10316,
+    "sha256": "db7f99026a671de55fc0a77ddef338b459b277374235ff1280f7bda2077fd495"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-1.mp3",
+    "bytes": 4124,
+    "sha256": "4dce132c1470817972344bb30326112b479a45261bbb8cab1cddf69332a5ac4b"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-10.mp3",
+    "bytes": 3980,
+    "sha256": "fb4e16f0f6d02f363582f51b28907e9e4b3a167a80b14eee130a4e84a0130833"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-11.mp3",
+    "bytes": 4628,
+    "sha256": "b769d428b9408f803b9c1a7320b430ea2621dd372af6c78a57376ae43288c5dc"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-12.mp3",
+    "bytes": 4340,
+    "sha256": "f09b5ed7f3e78ae17f5277403c6de1420cfd5b19def46cde6f0f68295cafe4ac"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-13.mp3",
+    "bytes": 4628,
+    "sha256": "3074e10aae324d08bbbcc5031b18125cd20919d6387ee7a810318c4e1878204b"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-14.mp3",
+    "bytes": 4412,
+    "sha256": "3cf6bd572e54d66dda4ec95a9986794078a7e4c63ed18090268485da32acb8ea"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-15.mp3",
+    "bytes": 4628,
+    "sha256": "7cdec031d6b5947212e5344781d9f085ede1b5aba6278cd16ac67e935422131a"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-16.mp3",
+    "bytes": 4844,
+    "sha256": "443ee92092e5ac0d43e2f47dfadf29e74c867d6ad72d57e976fa018a65f5a27e"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-17.mp3",
+    "bytes": 5276,
+    "sha256": "5f2a0d6ec244fb4eb3634232161a549572614b1ec477578defbfa9d693ed75b5"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-18.mp3",
+    "bytes": 4628,
+    "sha256": "6fee1f55a674b907c7d35ef6617621526937c5dacd1a4b923592262919c8b37a"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-19.mp3",
+    "bytes": 4988,
+    "sha256": "97d67b93ab645f801028197c7c001caef2fe9394426d8cef9fe6a9211fbc6fcf"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-2.mp3",
+    "bytes": 3836,
+    "sha256": "d2f66fb071934bd1c01dde6c3eff2479799471d8e9860856659a340b3cefc01b"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-20.mp3",
+    "bytes": 4412,
+    "sha256": "12278381abdb06f98d1e8f9bf64f12c3fe337f42919101e7bcca61de9017e7b2"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-21.mp3",
+    "bytes": 4988,
+    "sha256": "594b441fc593da97b5d1d2eff7e1ca8e86687da77e8f3ef640d45b2f297be4de"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-22.mp3",
+    "bytes": 5852,
+    "sha256": "bcfde03892739c919a84291a04f188c1d0bdeb5a9531a004ca44a46d0d101b0e"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-23.mp3",
+    "bytes": 5276,
+    "sha256": "958458590623da4f9936ebd410817731edcc6ae286dabc6e2c69503653593ef4"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-24.mp3",
+    "bytes": 5492,
+    "sha256": "d55365e56bd02cc836cc9aefd3f7496e5cbdbe0e60baf58f91f02afa63a9fc4f"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-25.mp3",
+    "bytes": 5492,
+    "sha256": "04891dcbe65d1646f894ed85c8bad0986a72578b53af39507a9481fcc93aa751"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-26.mp3",
+    "bytes": 5420,
+    "sha256": "6f92c5e86c284141fb461440570f45c6626d3bf8a5b92c95db7f179aff1d4ea9"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-27.mp3",
+    "bytes": 5708,
+    "sha256": "6b4d67bc730303f9fe39549c4cb67a63e75d0a9d09cbee081344a6ac93f3c9e3"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-28.mp3",
+    "bytes": 5060,
+    "sha256": "09a4bbf85ab147706dd88d7c091219148c20753f614a59e58990749fdaceddc9"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-29.mp3",
+    "bytes": 5348,
+    "sha256": "715f2dfa4d2456e1d11e4851462a2eebd223c8c8dd48e7e96729ce09cb48e97d"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-3.mp3",
+    "bytes": 3980,
+    "sha256": "d91f0fd8ae614ea2212b964bbd0a8649d754800c938d571a8e70eae27c10c6a9"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-30.mp3",
+    "bytes": 4484,
+    "sha256": "851e1bff91b4c9771ce97b7f7aac4c8d3fa641610e302b4edbf9f33b504b96cd"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-31.mp3",
+    "bytes": 5060,
+    "sha256": "ae665dd4b78fef38b3152c7c390bd5365f67b1c8be0a1aeeb86f75276d972736"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-32.mp3",
+    "bytes": 5636,
+    "sha256": "abfa62c34efd8ec09d039e258ecb92dd961c717085fb86639a976e0c1a2ac1c3"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-33.mp3",
+    "bytes": 5276,
+    "sha256": "6c9712c73a43a87949d002a921bc73870737ed9a99cd18cea708fe64351cd9a3"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-34.mp3",
+    "bytes": 5564,
+    "sha256": "5ca2fe42ae634e907f9335d64a24d4905e545a1440bc3dcc46a96e3398eff470"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-35.mp3",
+    "bytes": 5492,
+    "sha256": "63f90c13e71797d14a083c431b6df562f2884c3822b55d8ce3e05ce3f6a494b7"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-36.mp3",
+    "bytes": 5492,
+    "sha256": "37c36bbd19028b97137e8fe76318f79d38599d44373b2f937db83aaee4644d2c"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-37.mp3",
+    "bytes": 5564,
+    "sha256": "326e473af97e66361b614493ce182f35feb17fdd6b6720c47698d8c5dae00d93"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-38.mp3",
+    "bytes": 5348,
+    "sha256": "6a7c4bdc92d802846191c441598774971ff79ea4f99f24e1a22c355a7629c976"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-39.mp3",
+    "bytes": 5204,
+    "sha256": "d79d5bc847b037a51a7223a78bbc63c92bdc43ed8335a98ea29f66ff5df67084"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-4.mp3",
+    "bytes": 3980,
+    "sha256": "9594818df451aedac3aa5b299697a82ea37a1f48ccfda444f3783132514322a8"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-40.mp3",
+    "bytes": 4124,
+    "sha256": "2dbb53160a121ae9c982ee50847bae23653d6dd2365701ac53fb3e75d55f4ed7"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-41.mp3",
+    "bytes": 4772,
+    "sha256": "cac223a7b9ec58bb89d91ec01107d6747dcc49fe148bdfe30437e07527875434"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-42.mp3",
+    "bytes": 5564,
+    "sha256": "eafe6df1575c454fcbf7d65c4074533c162928d05b012dc81a19226a0d0ace3b"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-43.mp3",
+    "bytes": 5132,
+    "sha256": "3ec89bbf9facbe43624aca342de61a44ba65a6a00fb7dc5909e7033ae437a4d7"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-44.mp3",
+    "bytes": 5060,
+    "sha256": "7154e0896e9e8e4376a42c5863071aeb6f30523dc398c8945d5b4dbe84cb3d58"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-45.mp3",
+    "bytes": 5348,
+    "sha256": "fc1ab7530952248f5e35d783c7031a5e8323edcb936e3ec5817025a82d1d589e"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-46.mp3",
+    "bytes": 5348,
+    "sha256": "4b88c2cbdf36ec91e426c5f04b815382f7e2d06caa36b743bce538bae1176889"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-47.mp3",
+    "bytes": 5420,
+    "sha256": "136c71c039d3c945cf5c2758c812a62273e86b7d41470e022e1386d325098d91"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-48.mp3",
+    "bytes": 5204,
+    "sha256": "45abffa310bf0bc407ee7661f1b67d908e0f995ab4eaccf371833150410b57ba"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-49.mp3",
+    "bytes": 5276,
+    "sha256": "b2ae9944014993f8c10c4c20cf032b0e3b0437f4e5dce5bcaac429f401486a6c"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-5.mp3",
+    "bytes": 4268,
+    "sha256": "56435e68794e81bb97a55c54cf489b9a8eaafdd25bdbcb73dd9cd76e04de369f"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-50.mp3",
+    "bytes": 4556,
+    "sha256": "b72f77b3ecd62bb8860443bfaa8cc3bfa3b3d6fce99bcbfe2ba7817629eceadb"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-51.mp3",
+    "bytes": 5060,
+    "sha256": "ef8ec3f3283c52bab7d119478a61955ed91f102ebedae62211e2da565cd287e6"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-52.mp3",
+    "bytes": 5348,
+    "sha256": "d98083086f689480c88f38c2cd3caea3dcfb5bf04bde191ac3dcd45ab9e89b0d"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-53.mp3",
+    "bytes": 5348,
+    "sha256": "19a9e461794fbd41389222232728e2873b6a28085a58adf8493d4f5a33454f6c"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-54.mp3",
+    "bytes": 5420,
+    "sha256": "d3a395c38e7359b83d82edd243e6113e7a25089097fabaf0f4a89c1d37e9de96"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-55.mp3",
+    "bytes": 5492,
+    "sha256": "1434ba734dbdd29a543278b10f148ca964a80e2329635ae431e360553143756a"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-56.mp3",
+    "bytes": 5420,
+    "sha256": "fb87fa7ae862d1a59e2b3415ea2e321c7d033449d306431e1bfe1b09be891c4f"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-57.mp3",
+    "bytes": 5708,
+    "sha256": "d7d02f6d48e87d6ab82d94a1b8b6b94677b8029901d3df74aedaa4f3b1da1fd2"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-58.mp3",
+    "bytes": 5492,
+    "sha256": "91bdfd583d232c6c38b1ae998dc14fed86fd0a02ddf1dca4837700bc1a7a86f1"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-59.mp3",
+    "bytes": 5492,
+    "sha256": "36c4e9bee1169277b680a32e61e7d27e2ba43c07d4d2100ee63b53730d47a88d"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-6.mp3",
+    "bytes": 4124,
+    "sha256": "7d267f92a9d827fcd70436c75360ff875f469b5d757f9030458ca312e06638fe"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-60.mp3",
+    "bytes": 4700,
+    "sha256": "8428fb46ee4830ae0bf89a1519aa8af1a8b3e6db5481ec145d10395f5903bf5a"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-7.mp3",
+    "bytes": 4412,
+    "sha256": "0cc361032d7fd56045ab8630b53acddbc6ab2a0d277c65ac5e32ad0331dc63ff"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-8.mp3",
+    "bytes": 4052,
+    "sha256": "c3392b9a35382bda4a41a75e1c7eb01022145fc5b481534802c0c277049b49b0"
+  },
+  {
+    "path": "public/assets/afis-voice/wind-speed-9.mp3",
+    "bytes": 4628,
+    "sha256": "58f67791c723811d6fe294a4b9b4c0534fa1d38b4c4b3b251a0b4573e0d7b9ac"
   },
   {
     "path": "public/assets/aircraft/CITATION_COCKPIT_NOTICE.txt",
@@ -356,8 +926,8 @@
   },
   {
     "path": "public/loading-cinema-bridge.js",
-    "bytes": 2478,
-    "sha256": "d7b5b702855a8fe077548582db426cf8075f19e49370b5b0a4a938bf08ef6c70"
+    "bytes": 2495,
+    "sha256": "e3f311649a32bd2c857355d8986f986068b49c9bd5020e26c376609b3535abb8"
   },
   {
     "path": "public/loading-relief-v38.webp",
@@ -373,6 +943,11 @@
     "path": "public/lofoten10m.fdtpack",
     "bytes": 7543543,
     "sha256": "fd249ba4eceb7ee0d9f5e9e1f73a819bc1c79b8bcc9b13db01aaa214a1148ce0"
+  },
+  {
+    "path": "scripts/build-afis-voice.py",
+    "bytes": 5732,
+    "sha256": "e551ef159f3a43c2fdebc517c39d19e61e96fa6bec340f55a3d44971ac06d7e0"
   },
   {
     "path": "scripts/externalize-assets.py",
@@ -396,8 +971,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 7058,
-    "sha256": "11ac0b3d1cc159d0cc83b66970b235605d73433a24ac05ab9b6aa7f6e49d4f3d"
+    "bytes": 7162,
+    "sha256": "e6f8b810857272d9af7cd92ca574465c95a80074c3642f6f6dc34886cd943144"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1221,8 +1796,8 @@
   },
   {
     "path": "src/core/launch-readiness.js",
-    "bytes": 1891,
-    "sha256": "41b7ca1df5b3efbdb3ff1077236f8fea1909e5543e75a1446ed13419b826d082"
+    "bytes": 1883,
+    "sha256": "6876ca7590ccaf736345e2e6ed7491f1f743ec501785694ef201f0035f4ee127"
   },
   {
     "path": "src/core/pilot-command.js",
@@ -1236,8 +1811,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 13250,
-    "sha256": "9212830dbb229b769f80f7c75a84c14e71467662d8a7ab141a14b0cc8a7c0f60"
+    "bytes": 13367,
+    "sha256": "ac3c48b08a666b5b745d675b35b70ffd5160b32e5efda41f64fb38ccffaeb0a1"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -1366,13 +1941,13 @@
   },
   {
     "path": "src/landing-tutorial.js",
-    "bytes": 7819,
-    "sha256": "3edb2d679ce4d50b595e415158b63b6fbfcbf972310f23575b66187593c26920"
+    "bytes": 7825,
+    "sha256": "af5574df50d4c7a53c18a76061ae162bfe9e52b429c6d861cc82ada6e7f2072e"
   },
   {
     "path": "src/main.js",
-    "bytes": 6331,
-    "sha256": "ffb13d38cb89dc527ce7c9cc514dc02e52e2fac64c076ccd463e83b751d8d8cc"
+    "bytes": 6505,
+    "sha256": "441a58b829e25ab126ac64712bb1159650e13a708a7b30df790e163a3046d44b"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -1406,13 +1981,13 @@
   },
   {
     "path": "src/story/offline-story.js",
-    "bytes": 7926,
-    "sha256": "df07615fb76caced442bf8f3c018c8e03175c7eb6dcca11e70f8d475319fea1d"
+    "bytes": 7916,
+    "sha256": "4a2b0d9ce9c852f1294e450cbe9a59999fda9070b3cac4ccf7a4860475d3f5aa"
   },
   {
     "path": "src/story/opening-film.js",
-    "bytes": 8785,
-    "sha256": "8e060319a59b481cf8f8dfebada7362d59f6899b39f47b3e8b3f0867d852957c"
+    "bytes": 8771,
+    "sha256": "a7504ec8263bced075152ab8b58014e5f45d96bf1bd130cd2d30a01ae0b3de69"
   },
   {
     "path": "src/story/pilot-journal-events.js",
@@ -1421,8 +1996,8 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 17449,
-    "sha256": "0e0701cff88d6d6fc8a062b38aa5f8c718c3e6fd9590c7ac15860cdd939e08c8"
+    "bytes": 17427,
+    "sha256": "b85a73c83564ce5c2986e2381cb79f260111d07f7947c72cc4b73c585a5b8f05"
   },
   {
     "path": "src/style.css",
@@ -1430,14 +2005,19 @@
     "sha256": "5840f2c1d921848162045bec316c6839aea434565f24b379bea0fdd77351a02f"
   },
   {
+    "path": "src/ui/afis-voice.js",
+    "bytes": 4296,
+    "sha256": "adf4043c048de961703c606670b96f37ec11f09dfaafbda6eb764c7bcb89b9a9"
+  },
+  {
     "path": "src/ui/afis.css",
-    "bytes": 698,
-    "sha256": "5802986aeddb6c8318a4a7c1835a1d78f8dbc11a5efd601763a78141022be03f"
+    "bytes": 1078,
+    "sha256": "a153c17df91d159ed872bc8d57fa4852556bb77ec6af4539a678b20f3a86f121"
   },
   {
     "path": "src/ui/afis.js",
-    "bytes": 5716,
-    "sha256": "b4e8e38d24db9de21f97ae0d72a9f0c82b7671326aadf9c9637fe6ff292bac3d"
+    "bytes": 7246,
+    "sha256": "8e5a2704009bd94ccf93a3a4c1e1e96169fc0d07787098add4852fe1b573ace4"
   },
   {
     "path": "src/ui/flight-chart.css",
@@ -1446,13 +2026,13 @@
   },
   {
     "path": "src/ui/flight-chart.js",
-    "bytes": 14389,
-    "sha256": "d05825d7a823d28deb8ec81511ed6899da766e24c1d3a91186f7686eb1333dc4"
+    "bytes": 14338,
+    "sha256": "fdcf8c86b09548e3d9b67ce2ffeb80c3a72b27f497b8a7365acd41ea989cb348"
   },
   {
     "path": "src/ui/hud.js",
-    "bytes": 5950,
-    "sha256": "779e6eb13870701d01d30188a8ee5f749bd0cf64241165e5590f8c2edf34a1ea"
+    "bytes": 5907,
+    "sha256": "2ad2bbc7a10ae012cb2290ffb0146ad8b54bd8ebe0a90150990fa9b9c5856e26"
   },
   {
     "path": "src/ui/landing-tutorial.css",
@@ -1465,14 +2045,19 @@
     "sha256": "e39ba83c34af3fe3f8a8d8e82ea568130082e71c3e0848433f6e2b529f846c2e"
   },
   {
+    "path": "src/ui/player-copy.js",
+    "bytes": 7544,
+    "sha256": "d08b00cb64d1c207f0b9105be7f2b579f7a6a421c2fced00f029a853adc6192d"
+  },
+  {
     "path": "src/ui/story-ui.css",
     "bytes": 4327,
     "sha256": "363018ae87499f439a80a3d87e12ea4fda2fa68ef00aee75adb640da75986a49"
   },
   {
     "path": "src/ui/story-ui.js",
-    "bytes": 8995,
-    "sha256": "1a79032b662b26b12403467fae0b3ff2fb21dc9dc887e175cd99541e858f35fc"
+    "bytes": 9183,
+    "sha256": "7b9e2238fa9fd10fc0c100f3cd84d2be2bb3d6446f1ccf64fc1b12dbf1163e52"
   },
   {
     "path": "tests/absolute-throttle-contract.mjs",
@@ -1490,6 +2075,11 @@
     "sha256": "6acfbbedb6fe4868860943c8bf1e94c1a9821a398bac7ceae56e76a8bbb74b5a"
   },
   {
+    "path": "tests/afis-voice.mjs",
+    "bytes": 5002,
+    "sha256": "a2a3a0a2e8da6c8c2c87a2a133f3e731955dcf8862d9fde558970b311aeadce9"
+  },
+  {
     "path": "tests/analog-airspeed-prop-sound.mjs",
     "bytes": 2256,
     "sha256": "1d70ec1aeba48449df44608266c8ab9d045c890d9b51670bf9b80f88d5a856c4"
@@ -1502,7 +2092,7 @@
   {
     "path": "tests/android-controls-production.py",
     "bytes": 10314,
-    "sha256": "fc7047f84a5b77287f259ae51b5456699cfbf74dedbfa70d7076ebde55f3696d"
+    "sha256": "6b4e50fe61f06168e0989a6ae6e0a1781562278b7d14126fcdb99b2a4118521a"
   },
   {
     "path": "tests/android-input-browser.py",
@@ -1711,8 +2301,8 @@
   },
   {
     "path": "tests/offline-story-browser.cjs",
-    "bytes": 3659,
-    "sha256": "1a504e84135f5132bde7f62ba1a3c989bb4818cd5fa6adc718803c6779032aac"
+    "bytes": 3651,
+    "sha256": "173b23a3f09ec816ac11675d24126aafd9b05123cab60c640215297e4501cc51"
   },
   {
     "path": "tests/offline-story-ui-browser.cjs",
@@ -1750,14 +2340,19 @@
     "sha256": "afec948d98780d16b7058219c1514e6fc569a825e954353849ee17c74a5e77cf"
   },
   {
+    "path": "tests/player-copy.mjs",
+    "bytes": 1756,
+    "sha256": "a37a457c1e3bd3c113dcaff5045991b9cb1fca6802c193cf3877b14fb90737ce"
+  },
+  {
     "path": "tests/reunion-film-browser.cjs",
     "bytes": 4903,
     "sha256": "3ca8be5d4c81d90eb7d2652d80d5c32f8b3123fd4ef39e4f20db9862c034f9f4"
   },
   {
     "path": "tests/reunion-production-browser.cjs",
-    "bytes": 11414,
-    "sha256": "dda711c9d1ca22ff6ce05b4b481a4dab90583df16b6493406709ead9079117ae"
+    "bytes": 11406,
+    "sha256": "5924af3eab993ad519902d6b4918965dd6c43cb2291428b32a235346800bbfc0"
   },
   {
     "path": "tests/runway-view-contract.mjs",
