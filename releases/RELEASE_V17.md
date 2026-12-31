@@ -15,4 +15,3 @@ V17 preserves the real geography, existing game routes, flight handling and V16 
 - Startup menu idle terrain streaming adds bounded CPU work before takeoff; coarse coverage remains resident, no extra work during active play. Effect Max explicitly selects High post, compatible SSR and TAA unless the user chooses alternative settings. Settings now include real last-rendered status of reflection/lighting/weather/LOD, not a fake tick list.
 
 ## Scope and testing
-Full 413-effect audit at releases/Flyhy_V17_413_Effect_Audit.csv. It distinguishes direct landscape and crosscutting effects, actual code evidence, conditional and alternative methods, partial approximations, absent/unsupported/context-inappropriate features, and outside-landscape effects. Not every effect can be active simultaneously or is useful with this game. Real WebGL2 software fixture and full-game tests are evidence of compatibility and visual changes, not measured hardware 60 FPS.

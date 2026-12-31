@@ -1,27 +1,12 @@
-# Aster Coast — ground gameplay and AC-07 response
+# Aster Coast
 
-- Added an interactive first-person departure at the mapped Svolvær Helle apron: walk, speak with Ingrid, inspect the parcels, confirm the load, speak with Eirik, then board. Manual touch/keyboard walking and optional guided walking are supported. Flight stays paused throughout.
-- Departures adapt their dispatch and cargo to the current mission; at Leknes the dispatch occurs from the parked cockpit instead of inventing an unverified ground area. Delivery acceptance still follows the campaign solver, and the handover is shown before the menu advances. Optional ground assets fail open to the cockpit dispatch. Skip and Escape remain available.
-- These are gameplay scenes and subtitle interactions, not separately directed cinematic films. No reused instructor welcome-wave in story gameplay, no extra camera render, no new artificial character light, no aircraft engine sound while walking; ambient wind, weather and footsteps use the existing bounded audio graph.
-- The original fictional civilian prop's Accessible lift loading is recalibrated without increasing thrust or removing stall/terrain checks. Full-mode prop RPM now follows the existing computed prop solution; flight forces remain unchanged. Full terrain climb caution is audible at the same anti-flicker cadence.
-- Existing Android portable terrain, emergency fallback, 954 surveyed land tiles, and raised runway view remain in place. Existing open-source asset licenses and measured terrain provenance remain intact.
+A civilian flying adventure across Lofoten, Norway.
 
-- Visible ordinary road and paint quads follow actual displayed terrain triangles during stream/LOD changes without additional draw objects. Bridges, piers, airport surfaces and collision heights are untouched. Emergency terrain failure is now checked on every submitted frame. Independent measured-route and actual 16-unit WebGL before/after tests qualify the repair; sub-quad residual alignment is not claimed perfect.
-- Verified combined production mobile-like spot: skip/boarding restores cockpit, all four controls individually reachable at ≥44 CSS px, real touch throttle 98.34% and taxi, 954/954 terrain coverage, no shader errors. Full ground interaction/boarding and complete deterministic campaign flight separately pass. Exact physical device FPS and separately voiced cinematic films remain unverified/not included.
+- Story missions, briefings, deliveries and persistent campaign progress.
+- Free Flight with selectable aircraft, weather and graphics settings.
+- Keyboard, gamepad and touch controls.
+- Mapped Norwegian terrain, coastline, airfields and settlements.
 
-## Native AC-07 story flight dynamics
+[Play Aster Coast](https://deepnilray.github.io/flyhy/aster-coast/) · [Source](https://github.com/deepnilray/flyhy/tree/main/aster-coast-source) · [Terrain attribution](data/FULL_TERRAIN_PROVENANCE.md)
 
-- The white civilian Touring prop now uses the actual open-source JSBSim WASM flight dynamics in Story, in both Accessible and Full modes. Full maps the existing controls to native control surfaces; Accessible adds bounded surface-control assistance without posing, force overrides, autopilot or automatic throttle. Free Flight retains the Standard engine and separately selectable experimental JSBSim engine. Other aircraft retain their established solvers.
-- Original fictional AC-07 XML directional stiffness recalibrated using pinned upstream JSBSim civilian C182/C172/PA28 comparator data. No FlightGear application or proprietary aircraft art copied, and no aircraft certification claimed. Authored maritime weather, existing measured terrain and original licensed native binary are unchanged.
-- Native runway contact, analog brakes and campaign Boolean brake state are tied to actual native events. Measured structural footprint and boundary checks remain active; paved final approaches are distinguished from true projected conflicts. Scalar wheel terrain reaction remains a limitation.
-- Independent continuous Helle–Leknes fixed-60Hz checks completed Day1 with three pilots/conditions (Full clear, Full authored maritime, Accessible authored maritime), actual touchdown 63–65kt IAS, sink 0.68–1.81m/s, correct destination and real braking. A safer Accessible track-hold test also completed with a 6.52m lateral touchdown and no approach PULL UP. Four clear runway landing/stop tests, controls, native stall/recovery, genuine hazard and map-boundary tests passed.
-- Actual Low software WebGL at 844×390 mobile-touch emulation: default Story native Accessible, native Full toggle, launch, physical 92% throttle and taxi; separately Standard/JSBSim Free Flight engine scope, native Full start/pause/reset all passed. Software rendering lag is not physical smartphone FPS. No physical-device or human-pilot certification.
-- Existing live visuals, loading screen, assets and notices remain intact. Independent native evidence and reproducible Node test pilots are in `aster-coast-source/verification/native-fdm/`.
-
-## Film-first story presentation and approved reunion
-
-- Story dialogue, choices and the finale now use offline presentation, not live procedural actors. The world renderer, fixed-step clock and game audio pause throughout a scene; actual native JSBSim flight resumes on launch. All eight persistent dialogue choices and every delivery receipt remain intact.
-- **Only the approved reunion** is registered: original, unaltered 11.861111-second H.264/AAC film, SHA-256 `2dd1f477d0ecb0e60b3509245406f44a40a0b47ad7d14393e38293c4345dee97`, with exact dialogue-timed English WebVTT and its original room/ceramic foley, no score. Media is local and lazy-loaded on Play. Other scenes remain explicitly labeled transcripts, never unapproved films or stills.
-- The finale supports default subtitles/CC, pause, skip, exact transcript fallback, Back/resume, natural completion and persistent one-shot playback. Validated old completed campaigns automatically expose the finale once without replaying delivered missions. The existing campaign lease covers the finale, including cached-page closure/resume.
-- Actual mobile-emulated 924×366 portable WebGL: native Story title/transcript zero frames/RAF/ticks, first dialogue touch and real native cockpit launch, 92% touch throttle, frozen menu; Standard/native Full Free scope and native pause/reset; old completed-save recovery, exact reunion playing unmuted with game audio inactive and world/ticks frozen, Back/resume, browser lifecycle event path and actual ended completion. Independent source, storage, clock and lease checks passed. Software renderer and test-only completed-save fixture; no physical-phone FPS or extra flights claimed.
-- Native solver, terrain, loading and prior visual assets remain byte-identical. The full original approved reunion reconstruction is preserved in the [source checkpoint](https://github.com/deepnilray/flyhy/tree/2789781dca25c7d156c395241d062baf168c8718/checkpoints/reunion-holistic-20261229). Further films are not included.
+For entertainment only; not a certified flight-training or aviation navigation system.

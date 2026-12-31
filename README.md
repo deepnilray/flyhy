@@ -1,18 +1,17 @@
-# Flyhy — Lofoten
-An original browser civilian free-flight game by Deepnil Ray. Explore mapped Norwegian terrain, fly the default J-12 light jet or selectable high-wing prop, use real-world scenery, camera modes, and optional advanced effects.
+# Aster Coast
 
-**[Play Flyhy](https://deepnilray.github.io/flyhy/)** · [V11 rollback](https://deepnilray.github.io/flyhy/releases/aster-v11.html) · [V10 rollback](https://deepnilray.github.io/flyhy/releases/aster-v10.html)
+A story-driven browser flying game by Deepnil Ray, set among the islands and mountains of Lofoten, Norway. Explore the coast, fly civilian aircraft, and complete the island lifeline campaign.
 
-## Controls
-W/S pitch, A/D bank, Q/E rudder, Shift/Ctrl throttle, B brake, C camera, [ and ] zoom. Mobile touch controls available. Select aircraft and weather before departure. High-altitude cruise displays condition-dependent contrails. Auto/Low prioritize playability. High, Ultra and **EFFECT MAX** progressively enable heavier compatible effects. Separately select GI and hybrid deferred experiments; optional path tracing is a photo-mode renderer, not the real-time flight pipeline.
+**[Play Aster Coast](https://deepnilray.github.io/flyhy/aster-coast/)**
 
-## V12
-Original crossed-card grass and wind/interaction, distant measured-DEM layered cardboard skyline, optional local scene-derived global-illumination experiments, hybrid deferred lighting and order-independent particle transparency, three real shadow cascades, true screen-space reflections and SMAA, depth-masked skin diffusion and hair strands, actual BVH path-traced photographs with selectable accumulation and denoising.
+## Playing
+- Use the in-game controls and settings for keyboard, gamepad or touch input.
+- Story provides scheduled missions and briefings; Free Flight allows independent exploration.
+- Select graphics quality to suit your device. WebGL2 is required for the main 3D experience.
 
-- [V12 release and QA evidence](docs/RELEASE_V12.md)
-- [Full 413-technique ledger](docs/Flyhy_V12_413_Effect_Ledger.csv)
-- [Rendering acceptance standard](RENDERING_STANDARD.md)
+## Source and attribution
+Editable source and build instructions are in [aster-coast-source](aster-coast-source/README.md). See [dependency and asset licenses](FLYHY_DEPENDENCY_LICENSES.md) and [terrain provenance](aster-coast/data/FULL_TERRAIN_PROVENANCE.md).
 
-This is an entertainment development preview, not real aviation navigation or flight training. Far from Gangtok is separate and unchanged. Physical phone GPU performance is unverified. Experimental alternatives and approximations are documented rather than presented as production-equivalent techniques.
+Geographic sources include Kartverket N50 and measured terrain, Copernicus DEM and Sentinel imagery, OpenStreetMap contributors (ODbL), OpenFreeMap/OpenMapTiles, and the Bright Star Catalogue. Third-party licenses and asset notices are retained with their corresponding files.
 
-Geographic sources: Copernicus GLO-30 and Sentinel-2, Kartverket N50, OSM contributors (ODbL), OpenFreeMap / OpenMapTiles. Bright Star Catalogue (VizieR V/50 and NASA HEASARC cross-check). Three.js and its matching addons and Astronomy Engine are MIT licensed, notices preserved. Grass atlas and skyline representation are original game assets; not copied from Slow Roads.
+Aster Coast is entertainment software, not a certified aviation navigation or flight-training system.
