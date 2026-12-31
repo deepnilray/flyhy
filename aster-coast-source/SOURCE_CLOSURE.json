@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 2188,
-    "sha256": "785f16b78f9676a4fbc57a57338d4acb5b0e253ac1687b8006be16c28a2f721b"
+    "bytes": 2343,
+    "sha256": "c0518cc6291fabcd8f1990a22b8b5932b30059611a51d6ef790462f9555df46b"
   },
   {
     "path": "public/assets/README.md",
@@ -391,8 +391,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 6449,
-    "sha256": "e5f35a1548d2b8b93c3fae7c4f66c6be8d6b136eabcf15bec1981e3f8794cee4"
+    "bytes": 6592,
+    "sha256": "4f85ed1a2237f2b147557eb22d350567a9e84f541c157b5605c56268a9c45d2f"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -511,8 +511,8 @@
   },
   {
     "path": "source-v19/bathymetry.js",
-    "bytes": 1320,
-    "sha256": "7f5a19590eb035ccc2b3606320868121d3a7827acbd2bbad86a807dc3f9b5fae"
+    "bytes": 1346,
+    "sha256": "46577ada2824bb59ed14e83f8bb3faedc1e66ad5d0c18b6bd3c905f575180b55"
   },
   {
     "path": "source-v19/camera-bank.js",
@@ -592,7 +592,7 @@
   {
     "path": "source-v19/coastal-water.js",
     "bytes": 5249,
-    "sha256": "4e93acbb1990fd54d287f43d386446c9487c257c0c94b66560a0707964196b7b"
+    "sha256": "82d4ff9de37aa213f9ac30876bc76cacc5b995532ca44e4bba528203270e4009"
   },
   {
     "path": "source-v19/cockpit-camera-rig.js",
@@ -725,6 +725,11 @@
     "sha256": "b6f8d26c20069f985d84456a97d2e8a606a26c010c27ae9bef76ff7249fcb4e8"
   },
   {
+    "path": "source-v19/immutable-geo-backing.js",
+    "bytes": 4800,
+    "sha256": "57548671cbae6adcfef0372c1c342855dff0d026fa15639043ba4380c374afbf"
+  },
+  {
     "path": "source-v19/indirect-lighting.js",
     "bytes": 16845,
     "sha256": "36b62f8548d12ebb19aeb0ce3fee03eaa511656bf1b0c8163e6ccd83d8e15013"
@@ -776,13 +781,13 @@
   },
   {
     "path": "source-v19/lofoten-forest.js",
-    "bytes": 30993,
-    "sha256": "65f99720aa2f70b9ae0b8a81ae74e787b7096bf02b2627172f1f3d3797deb0ca"
+    "bytes": 31019,
+    "sha256": "a072f28f7c938b7596e8201b39b9aa7a00dc47cee89ad7afe51842513e010695"
   },
   {
     "path": "source-v19/lofoten-horizons-region-blended.js",
-    "bytes": 938871,
-    "sha256": "c8817f11167aae6d1991d85671e26bde6890c89ca818660997b416920b079819"
+    "bytes": 938897,
+    "sha256": "6b9096df12c178377a51073512e2b1c38463a66502deea922fa5057ce3b7f4f0"
   },
   {
     "path": "source-v19/lofoten-imagery.js",
@@ -806,8 +811,8 @@
   },
   {
     "path": "source-v19/lofoten-scenery.js",
-    "bytes": 52758,
-    "sha256": "03eb24fbe226e5dc74c5ac96b1ba5843d230220b6e9bbc65abe66663694ad13e"
+    "bytes": 54662,
+    "sha256": "faeacb4d3af4e455958e6101199a0dafb1a6b05916d57a0846eff6b49e9f5931"
   },
   {
     "path": "source-v19/lofoten-terrain.js",
@@ -1560,6 +1565,16 @@
     "sha256": "f758795ca09a58ad4cae4202ad941bef74c5c4a8ba15a8139cbd9bc69d79db1b"
   },
   {
+    "path": "tests/geo-attribute-prune.mjs",
+    "bytes": 5999,
+    "sha256": "be1a0154df45900cf69fd4a969fb9dc7725ac3992aa8a0b45f06bda7046ef4bd"
+  },
+  {
+    "path": "tests/geo-memory-combined.mjs",
+    "bytes": 9241,
+    "sha256": "48bc0135aaf789aa2ad0eee978fb1d43b8e01a584dd93c09648095b6ac0e00e9"
+  },
+  {
     "path": "tests/geojson-decode-exact.mjs",
     "bytes": 1419,
     "sha256": "68df7e0bbe282f114307f2b172ad51a4ac321756a0c215a1b1440e28ccb9e66d"
@@ -1578,6 +1593,11 @@
     "path": "tests/hud-labels.mjs",
     "bytes": 2654,
     "sha256": "061c2eb97a9fd222bd6deaa8431685e022f27f27f3ff4a16d930f54b6a40b8a4"
+  },
+  {
+    "path": "tests/immutable-geo-backing.mjs",
+    "bytes": 9021,
+    "sha256": "98ed015525600dd096da9cc5b57aaa7f8d689dfa7f7c4f42516b099d1caa413b"
   },
   {
     "path": "tests/input-regression.cjs",
@@ -1753,6 +1773,11 @@
     "path": "tests/two-tone-lighting-contracts.mjs",
     "bytes": 1604,
     "sha256": "288b81d7720ad7b7155c551a43eb304805271120ce5ebb2d022769ed484f89e9"
+  },
+  {
+    "path": "tests/visual-base64-decode.mjs",
+    "bytes": 1852,
+    "sha256": "dbf1f05190ad0f942987b01d3c283b7b999d707ca91b7e548ae1d4fedcbc5e74"
   },
   {
     "path": "tests/warm-shade-contracts.mjs",

@@ -1,0 +1,96 @@
+{
+  "pass": true,
+  "bytes": 1318808,
+  "data": [
+    {
+      "name": "bathymetry",
+      "encodedBytes": 168234,
+      "rawBytes": 781952,
+      "inputHash": "08400dc277fdc8d5861ad6746bcea7fe1b43c47e124acf1223dcec57d4ca3c9e",
+      "rawHash": "da4f8a247dde35a38afe8309eeef8f6ebac7d3a2b52f2ff6bb0635096b8fa840"
+    },
+    {
+      "name": "coast",
+      "encodedBytes": 156456,
+      "rawBytes": 2621440,
+      "inputHash": "018cf4bd4109f827b664d63d52c64cd92e41c73ee8650d287cfec4dc6964b88d",
+      "rawHash": "75d10cfcaba4097b740806bb29fd537fc9ad22aa974c1c765e6e3e096f171c79"
+    },
+    {
+      "name": "west coast",
+      "encodedBytes": 225004,
+      "rawBytes": 3967943,
+      "inputHash": "e613e0b85e32fa30a5447068398b39d0d7ea8e241ee31fe86d2f1aa2f3bbe205",
+      "rawHash": "0ff31b796f0fb6a13a2df957ab8d20d4d06526960650bfe55828f94f70615b0d"
+    },
+    {
+      "name": "foliage",
+      "encodedBytes": 65536,
+      "rawBytes": 65536,
+      "inputHash": "94b84345960b29f4ad818d60a8b98492f9ec9036a5fc44568b76702de273ebb3",
+      "rawHash": "94b84345960b29f4ad818d60a8b98492f9ec9036a5fc44568b76702de273ebb3"
+    },
+    {
+      "name": "horizon 0",
+      "encodedBytes": 358014,
+      "rawBytes": 883200,
+      "inputHash": "cc802cdf480abe1a3181a0848733ef2ff5d4a22643c2bdf1c3e8d63615826843",
+      "rawHash": "bec679b43b6929e982825ef62ffd760af99c80f55193e7cda66eb4fc996e49f2"
+    },
+    {
+      "name": "horizon 1",
+      "encodedBytes": 345564,
+      "rawBytes": 883200,
+      "inputHash": "3ae041ee54bef0b8321ecc000b4624729cd940ca0d91e7fc5523232c844928b0",
+      "rawHash": "393cd443df390a719fff8dce06a31037b61301bcff8dc7a23e1bd689b6d03afa"
+    }
+  ],
+  "medianBeforeMs": 82.91204200000004,
+  "medianAfterMs": 2.3663010000000213,
+  "samples": [
+    {
+      "before": 92.65441000000004,
+      "after": 2.380302000000029
+    },
+    {
+      "after": 2.372349999999983,
+      "before": 84.57992200000001
+    },
+    {
+      "before": 80.60518100000002,
+      "after": 2.3663010000000213
+    },
+    {
+      "after": 2.325198999999998,
+      "before": 84.833575
+    },
+    {
+      "before": 82.91204200000004,
+      "after": 2.5538030000000163
+    },
+    {
+      "after": 2.1972059999999374,
+      "before": 79.07845300000008
+    },
+    {
+      "before": 81.89006499999994,
+      "after": 2.4632870000000366
+    },
+    {
+      "after": 2.392861000000039,
+      "before": 79.90306499999997
+    },
+    {
+      "before": 86.10935400000005,
+      "after": 2.2505069999999705
+    },
+    {
+      "after": 2.1261890000000676,
+      "before": 81.1090079999999
+    },
+    {
+      "before": 82.96692600000006,
+      "after": 2.2895250000001397
+    }
+  ]
+}

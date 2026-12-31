@@ -1,3 +1,4 @@
+import {decodeGeoBytes} from './decode-geodata.js';
 import {makeAuthoredForest} from './environment-assets.js';
 import {FOLIAGE_ATLAS_SIZE,FOLIAGE_ATLAS_B64} from './forest-foliage-atlas.js';
 import {AERIAL_PERSPECTIVE} from './atmosphere.js';
@@ -26,7 +27,7 @@ function makeRoadClearance(){
  return (x,z)=>{for(const a of index.get(key(Math.floor(x/cell),Math.floor(z/cell)))||[]){let t=Math.max(0,Math.min(1,((x-a.x)*a.dx+(z-a.z)*a.dz)/a.l2));if((x-a.x-a.dx*t)**2+(z-a.z-a.dz*t)**2<a.width*a.width)return false;}return true;};
 }
 // Shared cutout foliage and true tapered branch geometry: no solid candy-shaped crowns.
-const leafPixels=Uint8Array.from(atob(FOLIAGE_ATLAS_B64),c=>c.charCodeAt(0));
+const leafPixels=decodeGeoBytes(FOLIAGE_ATLAS_B64);
 const leafAtlas=new T.DataTexture(leafPixels,FOLIAGE_ATLAS_SIZE,FOLIAGE_ATLAS_SIZE,T.RGBAFormat);
 leafAtlas.colorSpace=T.SRGBColorSpace;leafAtlas.generateMipmaps=true;leafAtlas.minFilter=T.LinearMipmapLinearFilter;leafAtlas.magFilter=T.LinearFilter;leafAtlas.needsUpdate=true;
 const WHITE=[.992,.008],PATCHES=[[.0235,.5235,.4765,.9765],[.5235,.5235,.9765,.9765],[.0235,.0235,.4765,.4765]];

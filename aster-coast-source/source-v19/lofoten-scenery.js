@@ -3,6 +3,7 @@ import {prepareJetty,fitJetty} from './environment-assets.js';
 import {makeRoadFollowers,syncRoadFollowers} from './road-follow.js';
 // Original renderer for actual OSM-derived geometry. Data is separate ODbL-1.0.
 import * as T from './vendor/three.module.min.js';
+import {compactImmutableGeoBacking,makeGeoBackingStats} from './immutable-geo-backing.js';
 import {terrainHeight,terrainColor,inAirfield,mappedSurface} from './world.js';
 import {makeTownLighting} from './town-lighting.js';
 import {LofotenOSM} from './lofoten-osm-data.js';
@@ -165,7 +166,22 @@ function batch(){let p=[],c=[],uv=[],kinds=[],roads=[],facades=[],idx=[],followe
  function axis(a,b,d){let u=b.map((v,i)=>v-a[i]),v=d.map((x,i)=>x-a[i]),x=Math.abs(u[1]*v[2]-u[2]*v[1]),y=Math.abs(u[2]*v[0]-u[0]*v[2]),z=Math.abs(u[0]*v[1]-u[1]*v[0]);return y>=x&&y>=z?1:x>z?0:2}
  const tri=(a,b,d,k,kind=0)=>{let e=axis(a,b,d),v=Array.isArray(k)?k:[k,k,k];idx.push(add(a,v[0],kind,e),add(b,v[1],kind,e),add(d,v[2],kind,e));};
  const quad=(a,b,d,e,k,kind=0,road=null,face=null,followOffset=null)=>{let x=axis(a,b,d),v=Array.isArray(k)?k:[k,k,k,k],i=add(a,v[0],kind,x),j=add(b,v[1],kind,x),l=add(d,v[2],kind,x),m=add(e,v[3],kind,x);if(road){for(const [ix,rj] of [[i,0],[j,1],[l,2],[m,3]]){roads[ix*2]=road[rj];roads[ix*2+1]=1;}}if(face){let [w,h,y0=0,y1=h]=face;for(const [ix,u,y]of[[i,0,y0],[j,w,y0],[l,w,y1],[m,0,y1]]){facades[ix*4]=u;facades[ix*4+1]=y;facades[ix*4+2]=w;facades[ix*4+3]=h;}}idx.push(i,j,l,i,l,m);if(followOffset!==null)followers.push(i,followOffset);};
- function mesh(mat){if(!idx.length)return null;let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('geoKind',exactStaticFloatAttribute(kinds,1));g.setAttribute('geoRoad',exactStaticFloatAttribute(roads,2));if(mat.userData?.wet)g.setAttribute('geoFacade',exactStaticFloatAttribute(facades,4));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();let m=new T.Mesh(g,mat);m.frustumCulled=true;m.userData.roadFollowers=makeRoadFollowers(g,followers);followers=[];builtCount=idx.length/3;p=[];c=[];uv=[];kinds=[];roads=[];facades=[];idx=[];return m}
+ function mesh(mat){if(!idx.length)return null;let g=new T.BufferGeometry();
+ // The three non-atlas material roles have known attribute contracts. This
+ // keeps all positions/colors/indices, road-normal updates, and night onset
+ // values intact. Unused attributes otherwise upload even to programs that
+ // do not declare them. Fail open if a role ever acquires a mapped shader.
+ const role=mat.userData.geoAttributeRole,prune=mat.userData.geoAttributePrune===true;
+ const mapFree=!mat.map&&!mat.alphaMap&&!mat.normalMap&&!mat.roughnessMap&&!mat.metalnessMap&&!mat.bumpMap&&!mat.aoMap&&!mat.lightMap&&!mat.displacementMap&&!mat.emissiveMap&&!mat.envMap;
+ const far=prune&&mapFree&&role==='far'&&mat.isMeshStandardMaterial;
+ const ao=prune&&mapFree&&role==='ao'&&mat.isMeshBasicMaterial&&mat.transparent&&!followers.length;
+ const night=prune&&mapFree&&role==='night'&&mat.isMeshBasicMaterial&&!followers.length;
+ g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));
+ if(!far&&!ao&&!night)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+ if(!far&&!ao)g.setAttribute('geoKind',exactStaticFloatAttribute(kinds,1));
+ if(!far&&!ao&&!night)g.setAttribute('geoRoad',exactStaticFloatAttribute(roads,2));
+ if(mat.userData?.wet)g.setAttribute('geoFacade',exactStaticFloatAttribute(facades,4));
+ g.setIndex(idx);if(!ao&&!night)g.computeVertexNormals();g.computeBoundingSphere();let m=new T.Mesh(g,mat);m.frustumCulled=true;m.userData.roadFollowers=makeRoadFollowers(g,followers);followers=[];builtCount=idx.length/3;p=[];c=[];uv=[];kinds=[];roads=[];facades=[];idx=[];return m}
  return{tri,quad,mesh,count:()=>builtCount||idx.length/3};}
 const point=(p,y)=>[p[0],y,p[1]];
 const hash=id=>{let h=0;for(let ch of String(id))h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
@@ -348,6 +364,8 @@ function mappedCabinFit(ring,box,base,roof,id){
 export function makeGeographicScenery({height=terrainHeight,land=defaultLand,registry=null,roadShoreFloor=()=>-Infinity}={}){
  const root=new T.Group();root.name='Lofoten real OpenStreetMap geometry';
  const mat=makeGeoMaterial(),aoMat=makeContactMaterial(),farMat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.91,metalness:0}),nightMat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
+ const pruneAttributes=new URLSearchParams(globalThis.location?.search||'').get('geoAttributePrune')!=='off';
+ for(const [role,material] of [['ao',aoMat],['far',farMat],['night',nightMat]])Object.assign(material.userData,{geoAttributeRole:role,geoAttributePrune:pruneAttributes});
  const nightPhase={value:0};nightMat.onBeforeCompile=shader=>{shader.uniforms.uNightPhase=nightPhase;shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute float geoKind; varying float vGeoOnset;').replace('#include <begin_vertex>','#include <begin_vertex>\nvGeoOnset=geoKind;');shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform float uNightPhase; varying float vGeoOnset;').replace('#include <color_fragment>','#include <color_fragment>\nif(vGeoOnset>uNightPhase)discard;');};nightMat.customProgramCacheKey=()=> 'lofoten-night-onset-v1';
  const sectors=new Map(),obstacles=[],index=new Map(),counts={footprints:LofotenOSM.buildings.length,buildings:0,skipped:0,roadSegments:0,piers:0,airway:0,waterPolygons:LofotenOSM.water.length,shoreMismatch:0,groundEstimate:'dry perimeter quantile',farMesh:true,contactStrips:0,terrainAnchoredPlinths:0,inferredEaves:0,framedWindows:0,mappedConcreteAprons:0,aoDecal:'alpha-faded terrain/apron-grounding strips, actual barycentric apron heights',pbrAtlas:'256x192 shared color/normal/roughness',materialKinds:11,proceduralFloorWindows:true,facadeWindowDetail:'all walls shader-local frames; physical reveal/trim limited to mapped courtyard and central hillside district',roadTracks:true,wetSpecular:true,puddlePattern:true,rainSplashRings:true,windowDepthApproximation:true,concreteWorldJoints:true,wetPavementRoofRoughness:[.12,.235],wetNormalFlattening:true,dryPolishedRoadTracks:true,glassDielectricRoughness:.10,threeVisualTiers:true,lodHysteresis:true,mappedLandmarks:{football:0,bridge:[],rorbuStyle:0,pierSupports:0,dryingRackLocations:0}};
  // Optional preloaded library, safe fallback to the unchanged original
@@ -487,6 +505,13 @@ export function makeGeographicScenery({height=terrainHeight,land=defaultLand,reg
  // Use actual apron polygons, but don't overlap authoritative runway geometry.
  for(const {bounds,tris}of apronMeshes){let s=bucket(bounds.x,bounds.z);for(const tri of tris){s.b.tri(...tri,0x92928b,G_KIND.concrete);s.f.tri(...tri,0x92928b,G_KIND.concrete)}counts.airway++;counts.mappedConcreteAprons++}
  for(const s of sectors.values()){s.m=s.b.mesh(mat);s.fm=s.f.mesh(farMat);s.dm=s.d.mesh(mat);s.am=s.a.mesh(aoMat);if(s.am)s.am.renderOrder=1;s.nm=s.n.mesh(nightMat);if(s.cottages.length){s.cm=registry.instances(cabinId,s.cottages,{castShadow:false,receiveShadow:true,name:'Mapped waterfront cottage instances'});counts.cabinAsset.batches++;s.cm.userData.triangles=0;s.cm.traverse(o=>{if(o.isInstancedMesh)s.cm.userData.triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*o.count;});counts.cabinAsset.instanceTriangles+=s.cm.userData.triangles;}for(let m of[s.m,s.fm,s.dm,s.am,s.nm,s.cm])if(m){m.visible=false;root.add(m)}}
+ // These atlas shader attributes are immutable: road following changes only
+ // position/normal, and the authored models keep ordinary BufferAttributes.
+ // Default enabled after exact paired browser/context restoration; off remains a diagnostic switch.
+ if(new URLSearchParams(globalThis.location?.search||'').get('geoSparseBacking')!=='off'){
+  const backing=makeGeoBackingStats();for(const s of sectors.values())for(const mesh of [s.m,s.dm])if(mesh)for(const name of ['geoFacade','geoRoad','geoKind'])compactImmutableGeoBacking(mesh.geometry.attributes[name],backing);
+  root.userData.geoBacking=backing;
+ }
  for(const [s,list] of jettyBuckets){s.jm=registry.instances(jettySource.id,list,{castShadow:false,receiveShadow:true,name:'Authored jetty on mapped pier'});s.jm.userData.triangles=0;s.jm.traverse(o=>{if(o.isInstancedMesh)s.jm.userData.triangles+=o.count*(o.geometry.index?.count||o.geometry.attributes.position.count)/3;});s.jm.userData.placements=list.length;counts.jettyAsset.batches++;counts.jettyAsset.triangles+=s.jm.userData.triangles;s.jm.visible=false;root.add(s.jm);}
  root.userData.jettyPlacements=jettyPlacements;
  const lighting=makeTownLighting(lampSectors,height);root.add(lighting);counts.inferredStreetLamps=lighting.userData.stats.inferredLamps;counts.lighting=lighting.userData.stats;

@@ -1,13 +1,14 @@
+import {decodeGeoBytes} from './decode-geodata.js';
 // Shared real marine shoreline distance + periodic derivative normal texture.
 // N50 is actual dry-land coastline, not seabed depth/bathymetry. The distance
 // bake excludes polygon cell boundaries and the artificial inland 220m limit.
 import * as T from './vendor/three.module.min.js';
 import {COAST_DISTANCE_META,COAST_DISTANCE_GZIP} from './coast-distance-data.js';
 import {WEST_COAST_META,WEST_COAST_GZIP} from './west-coast-distance-data.js';
-const raw=Uint8Array.from(atob(COAST_DISTANCE_GZIP),c=>c.charCodeAt(0));
+const raw=decodeGeoBytes(COAST_DISTANCE_GZIP);
 const coastBytes=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 if(coastBytes.length!==COAST_DISTANCE_META.width*COAST_DISTANCE_META.height)throw Error('Invalid N50 shore distance field');
-const westPacked=Uint8Array.from(atob(WEST_COAST_GZIP),c=>c.charCodeAt(0));
+const westPacked=decodeGeoBytes(WEST_COAST_GZIP);
 const westBytes=new Uint8Array(await new Response(new Blob([westPacked]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 if(westBytes.length!==WEST_COAST_META.width*WEST_COAST_META.height)throw Error('Invalid west N50 distance field');
 export {COAST_DISTANCE_META};

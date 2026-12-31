@@ -1,0 +1,253 @@
+{
+  "pass": true,
+  "source": "Actual full bound FDT and OSM scenery. No authored registry in CPU fixture. All retained vertex/index arrays, bounds, road follower records and visible updates exact; GPU visual gate pending.",
+  "meshes": 1090,
+  "vertices": 2634588,
+  "triangles": 1266244,
+  "roadQuads": 109159,
+  "checks": 7664,
+  "savedBytes": 13731141,
+  "removed": {
+    "far.uv": 4049400,
+    "far.geoKind": 506175,
+    "far.geoRoad": 1012350,
+    "ao.uv": 3737472,
+    "ao.geoKind": 467184,
+    "ao.geoRoad": 934368,
+    "ao.normal": 2975352,
+    "night.uv": 17760,
+    "night.geoRoad": 4440,
+    "night.normal": 26640
+  },
+  "counts": {
+    "full": 474,
+    "far": 448,
+    "ao": 160,
+    "night": 8
+  },
+  "buildMs": 3420.56416,
+  "oldPacked": {
+    "geometry": 1094,
+    "vertices": 2427841,
+    "bytesBefore": 58268184,
+    "bytesAfter": 29134092,
+    "bytesSaved": 29134092,
+    "converted": 618
+  },
+  "newPacked": {
+    "geometry": 1094,
+    "vertices": 2427841,
+    "bytesBefore": 53006472,
+    "bytesAfter": 26503236,
+    "bytesSaved": 26503236,
+    "converted": 540
+  },
+  "frames": [
+    {
+      "loc": [
+        486288,
+        7569949
+      ],
+      "quality": "low",
+      "light": "day",
+      "visible": 24,
+      "triangles": 42555,
+      "roads": {
+        "changedGroups": 61,
+        "sampled": 16224,
+        "changedQuads": 4045,
+        "uploadScalars": 100224
+      }
+    },
+    {
+      "loc": [
+        486288,
+        7569949
+      ],
+      "quality": "low",
+      "light": "night",
+      "visible": 25,
+      "triangles": 42605,
+      "roads": {}
+    },
+    {
+      "loc": [
+        486288,
+        7569949
+      ],
+      "quality": "high",
+      "light": "day",
+      "visible": 47,
+      "triangles": 77398,
+      "roads": {
+        "changedGroups": 74,
+        "sampled": 18100,
+        "changedQuads": 4525,
+        "uploadScalars": 109680
+      }
+    },
+    {
+      "loc": [
+        486288,
+        7569949
+      ],
+      "quality": "high",
+      "light": "night",
+      "visible": 49,
+      "triangles": 77654,
+      "roads": {}
+    },
+    {
+      "loc": [
+        438000,
+        7560000
+      ],
+      "quality": "low",
+      "light": "day",
+      "visible": 67,
+      "triangles": 92206,
+      "roads": {
+        "changedGroups": 212,
+        "sampled": 42864,
+        "changedQuads": 10691,
+        "uploadScalars": 258768
+      }
+    },
+    {
+      "loc": [
+        438000,
+        7560000
+      ],
+      "quality": "low",
+      "light": "night",
+      "visible": 70,
+      "triangles": 93628,
+      "roads": {}
+    },
+    {
+      "loc": [
+        438000,
+        7560000
+      ],
+      "quality": "high",
+      "light": "day",
+      "visible": 141,
+      "triangles": 134808,
+      "roads": {
+        "changedGroups": 223,
+        "sampled": 31000,
+        "changedQuads": 7715,
+        "uploadScalars": 186048
+      }
+    },
+    {
+      "loc": [
+        438000,
+        7560000
+      ],
+      "quality": "high",
+      "light": "night",
+      "visible": 144,
+      "triangles": 136496,
+      "roads": {}
+    },
+    {
+      "loc": [
+        421000,
+        7539000
+      ],
+      "quality": "low",
+      "light": "day",
+      "visible": 21,
+      "triangles": 14546,
+      "roads": {
+        "changedGroups": 45,
+        "sampled": 7856,
+        "changedQuads": 1906,
+        "uploadScalars": 48552
+      }
+    },
+    {
+      "loc": [
+        421000,
+        7539000
+      ],
+      "quality": "low",
+      "light": "night",
+      "visible": 22,
+      "triangles": 14586,
+      "roads": {}
+    },
+    {
+      "loc": [
+        421000,
+        7539000
+      ],
+      "quality": "high",
+      "light": "day",
+      "visible": 46,
+      "triangles": 39148,
+      "roads": {
+        "changedGroups": 55,
+        "sampled": 9284,
+        "changedQuads": 2224,
+        "uploadScalars": 57768
+      }
+    },
+    {
+      "loc": [
+        421000,
+        7539000
+      ],
+      "quality": "high",
+      "light": "night",
+      "visible": 51,
+      "triangles": 45554,
+      "roads": {}
+    },
+    {
+      "loc": [
+        490000,
+        7586000
+      ],
+      "quality": "low",
+      "light": "day",
+      "visible": 0,
+      "triangles": 0,
+      "roads": {}
+    },
+    {
+      "loc": [
+        490000,
+        7586000
+      ],
+      "quality": "low",
+      "light": "night",
+      "visible": 0,
+      "triangles": 0,
+      "roads": {}
+    },
+    {
+      "loc": [
+        490000,
+        7586000
+      ],
+      "quality": "high",
+      "light": "day",
+      "visible": 0,
+      "triangles": 0,
+      "roads": {}
+    },
+    {
+      "loc": [
+        490000,
+        7586000
+      ],
+      "quality": "high",
+      "light": "night",
+      "visible": 0,
+      "triangles": 0,
+      "roads": {}
+    }
+  ]
+}
