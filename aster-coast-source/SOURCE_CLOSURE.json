@@ -6,8 +6,13 @@
   },
   {
     "path": "index.html",
-    "bytes": 10143,
-    "sha256": "f8e004cfc97821e82cea07c1f961fc216aa553f55a178ab4d6c6b2768b32b940"
+    "bytes": 10573,
+    "sha256": "e36a9cd3d77f9969ccaffa942fb2c54a7a1f5ac7d8158c7f9eebcccaa7494d37"
+  },
+  {
+    "path": "landing-tutorial.html",
+    "bytes": 11707,
+    "sha256": "6d15012f31c704d40709a2255df854c40d82630d4fbb4b77a34ad68cddd78075"
   },
   {
     "path": "package-lock.json",
@@ -16,8 +21,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 2420,
-    "sha256": "35b243fcc90d4961b6d3eaa6eb20efc3f0e7658f900b8d367acee4d37015f2b9"
+    "bytes": 2620,
+    "sha256": "91e9b886780a42fbcf9a2e01dadd6eaea97cb512982eefc74529b7a228c7e892"
   },
   {
     "path": "public/assets/README.md",
@@ -391,8 +396,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 6808,
-    "sha256": "5219aea7d2805d6783596a7f399698557c3046df1fb0bc335c67b27673f8ee1f"
+    "bytes": 7058,
+    "sha256": "11ac0b3d1cc159d0cc83b66970b235605d73433a24ac05ab9b6aa7f6e49d4f3d"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1185,6 +1190,11 @@
     "sha256": "79b70203422d8fceaacd6393c0ed9f030eb8f4ae4268806be195dc447ec1237d"
   },
   {
+    "path": "src/core/free-flight-assist.js",
+    "bytes": 5389,
+    "sha256": "37806c837c4fd9a5781237618a9249c2294e805abc88eaf3c571b9e10592275d"
+  },
+  {
     "path": "src/core/full-flight-dynamics.js",
     "bytes": 49515,
     "sha256": "817d8bc9a2b1a9e556a1d5da1dfc264edb65935523ad1732fd6c29c19cab5b9d"
@@ -1198,6 +1208,11 @@
     "path": "src/core/instruments.js",
     "bytes": 1661,
     "sha256": "006adea0d1ee1e2eeadbff4a2ded69dd76246e6737aa80843b94fed091fb96bc"
+  },
+  {
+    "path": "src/core/landing-practice-assist.js",
+    "bytes": 2844,
+    "sha256": "a61b321b5c0f20129f2b9d93149e1b031bebfac0a52164d11e7ae7342d7ef988"
   },
   {
     "path": "src/core/launch-readiness.js",
@@ -1216,8 +1231,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 11250,
-    "sha256": "6785005cc5cb91418fca04d2ee152d5a4b7ead1c2c8ae24b63acd760dd4a4322"
+    "bytes": 13250,
+    "sha256": "9212830dbb229b769f80f7c75a84c14e71467662d8a7ab141a14b0cc8a7c0f60"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -1345,9 +1360,14 @@
     "sha256": "1daa997afae3058c56cce5d5fae655162e2864506682ce63379fd8eef0a91b6a"
   },
   {
+    "path": "src/landing-tutorial.js",
+    "bytes": 7819,
+    "sha256": "3edb2d679ce4d50b595e415158b63b6fbfcbf972310f23575b66187593c26920"
+  },
+  {
     "path": "src/main.js",
-    "bytes": 5162,
-    "sha256": "33550e3d63fb08dd883db1fac7ab26ee53117a03fc631aeacf23ad2edd09606f"
+    "bytes": 6331,
+    "sha256": "ffb13d38cb89dc527ce7c9cc514dc02e52e2fac64c076ccd463e83b751d8d8cc"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -1396,8 +1416,8 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 17316,
-    "sha256": "d37137ac234c4749486d6529bdff36f39cfd19e212e5b458ee17c84ef2f7ede3"
+    "bytes": 17449,
+    "sha256": "0e0701cff88d6d6fc8a062b38aa5f8c718c3e6fd9590c7ac15860cdd939e08c8"
   },
   {
     "path": "src/style.css",
@@ -1428,6 +1448,11 @@
     "path": "src/ui/hud.js",
     "bytes": 5950,
     "sha256": "779e6eb13870701d01d30188a8ee5f749bd0cf64241165e5590f8c2edf34a1ea"
+  },
+  {
+    "path": "src/ui/landing-tutorial.css",
+    "bytes": 2776,
+    "sha256": "4161bfe4780d6144993e7c93b1f297a61164c5ec6d4643d028ddf7ed5303a622"
   },
   {
     "path": "src/ui/offline-story.css",
@@ -1571,8 +1596,8 @@
   },
   {
     "path": "tests/flight-pause-menu.mjs",
-    "bytes": 6049,
-    "sha256": "cf48bb26a78deb8f86697ea073335ab2dd518c8c0ef04fb31bc9fc36fb135efc"
+    "bytes": 6186,
+    "sha256": "2676f51b0cd205516de8113c55b78916bd2d95e4b7a52509d7118085729f910e"
   },
   {
     "path": "tests/forward-terrain-cull.mjs",
@@ -1583,6 +1608,11 @@
     "path": "tests/free-field-native-gate.mjs",
     "bytes": 5449,
     "sha256": "281d4f82b90c22f68ee3d0722215e30290a3460622ab6d647ff6e25297b9445d"
+  },
+  {
+    "path": "tests/free-flight-assist.mjs",
+    "bytes": 5251,
+    "sha256": "490512fd4d21e10ffa1dee8656e0157fc024cd7c75c245dea81e656bb8da7831"
   },
   {
     "path": "tests/gamepad-rearm.mjs",
@@ -1628,6 +1658,11 @@
     "path": "tests/input-regression.cjs",
     "bytes": 9434,
     "sha256": "f54e8458c429aa163579af58a68a7414ca6c1e1fcf0bb1092cbae19feff9357f"
+  },
+  {
+    "path": "tests/landing-practice-session.mjs",
+    "bytes": 3199,
+    "sha256": "4f3d52bfdd92858da4ddf49c2599e8dee787976ae0787b72ca1c9ef8bb7836a1"
   },
   {
     "path": "tests/last-light-contracts.mjs",
@@ -1835,6 +1870,11 @@
     "sha256": "155e74d52eaba46c6a7742777e5b0411538c6ca4bd8e5fd993ba5fdc49776edd"
   },
   {
+    "path": "verification/native-fdm/landing-tutorial-audit.mjs",
+    "bytes": 1495,
+    "sha256": "136c425b84a85efb11210a795d984efe971f2a5d0ddd7267f76f827c030edc25"
+  },
+  {
     "path": "verification/native-fdm/native-harness.mjs",
     "bytes": 1324,
     "sha256": "8f4ee120b22c0bf822f85e9424e979cc8849c48be6021b20a108082dbf36bcc1"
@@ -1843,5 +1883,10 @@
     "path": "vite.config.js",
     "bytes": 218,
     "sha256": "2c29fa34ede971003bc8f72b62285a4849093e5a064f459e02ecd9c13c57585a"
+  },
+  {
+    "path": "vite.landing.config.js",
+    "bytes": 279,
+    "sha256": "93099d50dbfc98918e1b9888ebc77d69bc3e57223aea8e60d25e5fb540c50fb2"
   }
 ]

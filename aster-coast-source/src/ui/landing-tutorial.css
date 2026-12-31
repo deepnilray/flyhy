@@ -1,0 +1,21 @@
+.tutorial-title{font-size:clamp(20px,4vw,30px);margin:6px 0;color:#f3eadc;font-weight:700}
+.tutorial-intro,#tutorial-result{font-size:12px;line-height:1.45;margin:6px 0 12px;color:#d6e2e8}
+#tutorial-result{color:#a3e5c4;font-weight:600}
+body[data-running=true] .tutorial-title,body[data-running=true] .tutorial-intro,body[data-running=true] #tutorial-result,body[data-running=true] #tutorial-manual{display:none!important}
+#tutorial-manual{margin-top:6px;background:#182b31;color:#e6f1ed;border:1px solid #6e918d;min-height:42px}
+#tutorial-live{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:25;max-width:min(430px,65vw);background:#0c1822de;border:1px solid #91b6b4;border-radius:5px;color:#e8f1e9;padding:8px 12px;font:11px/1.35 system-ui;pointer-events:none}
+#tutorial-live[hidden]{display:none!important}
+#tutorial-phase{color:#b4e8cb;display:block;letter-spacing:.06em;margin-bottom:5px}
+.tutorial-values{display:grid;grid-template-columns:repeat(3,minmax(55px,1fr));gap:4px 8px}
+.tutorial-values span{white-space:nowrap;color:#c0d0d2}.tutorial-values b{color:#fff;font-weight:600}
+#tutorial-takeover{pointer-events:auto;margin-top:6px;min-height:34px;font-size:10px;color:#f3eadc;background:#18323a;border:1px solid #a9c1c1;border-radius:3px;padding:3px 8px}
+@media(max-width:700px){#tutorial-live{bottom:max(5px,env(safe-area-inset-bottom));padding:5px 7px;max-width:52vw;font-size:9px}.tutorial-values{grid-template-columns:repeat(2,minmax(55px,1fr));gap:2px 6px}#tutorial-takeover{min-height:28px;margin-top:4px}}
+@media(orientation:portrait){#tutorial-live{bottom:34vh;max-width:85vw}}
+@media(max-width:700px) and (orientation:landscape){#tutorial-live{width:min(42vw,calc(100vw - 380px));min-width:170px;box-sizing:border-box}.tutorial-values span{white-space:normal}}
+
+.tutorial-return{display:flex;justify-content:center;align-items:center;min-height:44px;color:#c5edf4;text-decoration:none;border:1px solid #8fbcc4;border-radius:6px;font-size:12px;letter-spacing:.05em;margin-top:6px}
+body[data-running=true] .tutorial-return{display:none!important}
+.tutorial-values b{font-family:inherit}
+
+.tutorial-pause-menu{color:#e7f6fa;background:#112633;max-width:min(340px,calc(100vw - 30px));max-height:calc(100dvh - 30px);border:1px solid #8fbcc4;border-radius:10px;padding:20px;box-shadow:0 14px 42px #0009;overflow:auto}
+.tutorial-pause-menu::backdrop{background:#071019b0}.tutorial-pause-menu h2{font-size:18px;letter-spacing:.08em;margin:0 0 10px}.tutorial-pause-menu p{font-size:13px;line-height:1.4;margin:0 0 14px}.tutorial-pause-menu button{display:block;width:100%;min-height:44px;margin:8px 0 0}.tutorial-pause-menu #tutorial-resume{background:#c5edf4;color:#102a36;border-color:#c5edf4}.tutorial-pause-menu:not([open]){display:none}

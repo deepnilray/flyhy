@@ -23,7 +23,7 @@ session.stop();assert.equal(disposed,1);assert.equal(session.snapshot().menuOpen
 console.log('PASS exact state, native object ownership, solver tick continuity, no catch-up, hidden/unfocused resume rejection and explicit return');
 const src=readFileSync(new URL('../src/story/play-controller.js',import.meta.url),'utf8').replace(/^import (\{[^}]+\}) from '[^']+';$/gm,'const $1=globalThis.__playTestMocks;');
 for(const story of [false,true]){
- let state={status:'ready',attempts:0},saves=0,resets=0,stops=0,launches=0,finalized=0,menu=false,locked=false,pause=false,ui;
+ let state={status:'ready',attempts:0},saves=0,resets=0,stops=0,launches=0,finalized=0,assistAllowed=[],menu=false,locked=false,pause=false,ui;
  const mission={id:'other-leg',allowedAircraft:['prop'],recommendedAircraft:'prop',departure:'airport'};
  const store={state,get owned(){return locked},acquire(){locked=true;return true},check(){return true},save(){saves++;return true},relinquish(){locked=false}};
  globalThis.__playTestMocks={createOfflineStory:()=>({active:false,opening:()=>false,snapshot:()=>({})}),createLastLightHistory:()=>({snapshot:()=>({})}),createOpeningFilm(){},openingFilm:null,
@@ -32,10 +32,10 @@ for(const story of [false,true]){
  globalThis.addEventListener=()=>{};
  const els=new Map(),root={getElementById(id){if(!els.has(id))els.set(id,{value:id==='aircraft'?'prop':'full',querySelectorAll:()=>[],addEventListener(k,cb){this[k]=cb}});return els.get(id)}};
  const flight={campaignWorld:()=>({}),points:()=>[],spawnAc07:async()=>({phase:'parked'}),spawn:()=>({phase:'parked'}),disposeState(){}};
- const ss={prepareAircraft(){},suspendPresentation(){return true},setEnvironment(){},reset(){return true},start(){launches++},stop(){stops++},openPauseMenu(){pause=true;return true},resumePauseMenu(){pause=false;return true},closePauseMenu(){},snapshot(){return {paused:pause}}};
+ const ss={setFreeFlightAssistAllowed(value){assistAllowed.push(value)},prepareAircraft(){},suspendPresentation(){return true},setEnvironment(){},reset(){return true},start(){launches++},stop(){stops++},openPauseMenu(){pause=true;return true},resumePauseMenu(){pause=false;return true},closePauseMenu(){},snapshot(){return {paused:pause}}};
  const {createPlayController}=await import('data:text/javascript;base64,'+Buffer.from(src+'\n//'+story).toString('base64'));
  const c=createPlayController({flight,root,query:new URLSearchParams(story?'play=story':'play=free')});await c.initialState();c.attachSession(ss);root.getElementById('start').click();await new Promise(r=>setImmediate(r));
- assert.equal(c.snapshot().active,true);assert.equal(launches,1);const saveCount=saves,attempts=state.attempts;
+ assert.equal(c.snapshot().active,true);assert.equal(launches,1);assert.deepEqual(assistAllowed,story?[false]:[false,true]);const saveCount=saves,attempts=state.attempts;
  ui.onReturn();assert(menu&&pause&&c.snapshot().menuOpen);assert(c.snapshot().active);assert.equal(stops,0);assert.equal(resets,0);assert.equal(finalized,0);assert.equal(saves,saveCount);assert.equal(state.attempts,attempts);if(story)assert(locked);
  ui.onResume();assert(!menu&&!pause&&!c.snapshot().menuOpen);assert(c.snapshot().active);assert.equal(launches,1);assert.equal(stops,0);if(story)assert(locked);
  root.getElementById('reset').click();assert(menu&&pause);assert.equal(stops,0);assert.equal(resets,0);ui.onResume();assert(!menu);

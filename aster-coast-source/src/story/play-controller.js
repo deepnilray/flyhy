@@ -84,6 +84,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  }
  async function start(){
   if(!session||active||busy||pageHiding||scenes.active||film?.active)return;
+  session.setFreeFlightAssistAllowed?.(false);
   // Unlock aircraft audio only on the actual flight-launch gesture, not
   // title/story/film/next-day/epilogue clicks. Keep the gesture synchronous
   // before Web Locks; the approved film has its own native video audio.
@@ -104,7 +105,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
      if(!prepared)session.setEnvironment(env(opts));
      if(session.reset(next,{prepared})===false)throw Error('Flight state could not be adopted');current=next;next=null;
      if(session.snapshot?.().failed)throw Error('Flight presentation failed');
-     journal.start();active=true;ui.setRunning(true);session.start();return
+     journal.start();active=true;ui.setRunning(true);session.setFreeFlightAssistAllowed?.(true);session.start();return
     }finally{if(next){try{if(prepared)session.cancelPreparedSortie?.()}finally{flight.disposeState(next)}}}
    }
    // Every opening choice, resumed handover and epilogue uses the same
@@ -207,7 +208,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   if(!active||busy)return;
   closeFlightMenu();
   if(ui.story){campaignReturn();void start()}
-  else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);if(session.snapshot().paused)session.togglePause()}catch(e){console.error('Flight reset failed:',e);notice('Unable to restart the flight. Try again from the menu.')}finally{busy=false}}
+  else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);session.setFreeFlightAssistAllowed?.(true);if(session.snapshot().paused)session.togglePause()}catch(e){console.error('Flight reset failed:',e);notice('Unable to restart the flight. Try again from the menu.')}finally{busy=false}}
  }
  const defaultStory=query.get('play')==='story'||(!query.has('play')&&!query.has('departure')&&!query.has('aircraft')&&!query.has('mode'));
  ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{scenePlayed=null;resetDay1Briefing();restartArmed=false;ui.updateMenu();preview()},onReturn:()=>showFlightMenu(),onResume:resumeFlightMenu,onRestart:reset,onAbandon:campaignReturn});
