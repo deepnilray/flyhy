@@ -5,7 +5,7 @@ function el(tag, attrs={}, text=''){
  if(text)n.textContent=text;return n
 }
 const put=(node,value)=>{const next=String(value??'');if(node.textContent!==next)node.textContent=next};
-export function createStoryUI({engine,store,flight,root=document,defaultStory=true,onMode=()=>{},onReturn=()=>{}}){
+export function createStoryUI({engine,store,flight,root=document,defaultStory=true,onMode=()=>{},onReturn=()=>{},onResume=()=>{},onRestart=()=>{},onAbandon=()=>{}}){
  const launch=root.querySelector('.launch'), start=root.querySelector('#start'), setup=root.querySelector('.setup');
  const aircraft=root.querySelector('#aircraft'),departure=root.querySelector('#departure');
  const view=root.querySelector('#camera');
@@ -22,6 +22,22 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
  launch.insertBefore(mode,setup);launch.insertBefore(briefing,setup);launch.insertBefore(saveStatus,setup);
  const returnButton=el('button',{type:'button',id:'story-return'},'MENU');
  root.querySelector('.flight-actions').append(returnButton);
+ const pauseMenu=el('dialog',{class:'flight-pause-menu',id:'flight-pause-menu','aria-labelledby':'flight-pause-title'});
+ const pauseTitle=el('h2',{id:'flight-pause-title'},'FLIGHT PAUSED'),pauseInfo=el('p',{},'Your current flight is held here.');
+ const resume=el('button',{type:'button',id:'resume-flight'},'RESUME FLIGHT'),restart=el('button',{type:'button',id:'restart-flight'},'RESTART FLIGHT'),abandon=el('button',{type:'button',id:'abandon-flight'},'RETURN TO TITLE');
+ pauseMenu.append(pauseTitle,pauseInfo,resume,restart,abandon);root.body.append(pauseMenu);
+ let confirmAction=null;
+ function setPauseMenu(on,action=null){
+  confirmAction=action;
+  put(pauseInfo,action==='restart'?'Restart from departure? Your current flight progress will be lost.':action==='abandon'?'Return to title? Your current flight progress will be lost.':'Your current flight is held here.');
+  put(resume,'RESUME FLIGHT');put(restart,action==='restart'?'CONFIRM RESTART':'RESTART FLIGHT');put(abandon,action==='abandon'?'CONFIRM RETURN':'RETURN TO TITLE');
+  if(on){if(!pauseMenu.open)pauseMenu.showModal();resume.focus()}else if(pauseMenu.open)pauseMenu.close();
+ }
+ resume.addEventListener('click',()=>onResume());
+ restart.addEventListener('click',()=>{if(confirmAction==='restart')onRestart();else setPauseMenu(true,'restart')});
+ abandon.addEventListener('click',()=>{if(confirmAction==='abandon')onAbandon();else setPauseMenu(true,'abandon')});
+ pauseMenu.addEventListener('cancel',e=>{e.preventDefault();onResume()});
+
  const cue=el('aside',{class:'story-cue',id:'story-cue','aria-label':'Mission navigation'});
  const cueLine=el('strong',{id:'story-cue-route'}),cueInfo=el('span',{id:'story-cue-info'});
  cue.append(cueLine,cueInfo);root.body.append(cue);cue.hidden=true;
@@ -105,5 +121,5 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
  storyButton.addEventListener('click',()=>setMode(true));freeButton.addEventListener('click',()=>setMode(false));
  returnButton.addEventListener('click',()=>onReturn());
  setMode(defaultStory,false);
- return Object.freeze({get story(){return story},setMode,notice,updateMenu,setRunning,observe});
+ return Object.freeze({get story(){return story},setMode,notice,updateMenu,setRunning,observe,setPauseMenu});
 }

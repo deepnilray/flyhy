@@ -10,7 +10,7 @@ import {createStoryUI} from '../ui/story-ui.js';
 export function createPlayController({flight,root=document,query=new URLSearchParams(location.search),onStart=()=>{}}){
  const engine=createCampaignEngine(flight.campaignWorld());
  let scenePlayed=null;
- let ui,session,current=null,active=false,restartArmed=false,busy=false,pageHiding=false,pendingNotice='';
+ let ui,session,current=null,active=false,restartArmed=false,busy=false,pageHiding=false,menuOpen=false,pendingNotice='';
  const notice=m=>{pendingNotice=m;ui?.notice(m)};
  const local=(()=>{try{return globalThis.localStorage}catch{return null}})();
  const store=createCampaignStore({engine,storage:local,onNotice:notice});
@@ -59,7 +59,21 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  }
  function stop(outcome='ended'){
   if(current&&active)journal.finalize(current,outcome);
-  active=false;session?.stop();freeze();ui.setRunning(false);
+  menuOpen=false;ui.setPauseMenu?.(false);session?.closePauseMenu?.();active=false;session?.stop();freeze();ui.setRunning(false);
+ }
+ function showFlightMenu(confirm=null){
+  if(!active||busy||pageHiding)return;
+  if(!menuOpen){if(!session.openPauseMenu())return;menuOpen=true}
+  ui.setPauseMenu(true,confirm);
+ }
+ function resumeFlightMenu(){
+  if(!active||busy||!menuOpen||pageHiding)return;
+  if(ui.story&&(!store.owned||!store.check())){stop();store.relinquish();ui.updateMenu();void preview();return}
+  if(!session.resumePauseMenu())return;
+  menuOpen=false;ui.setPauseMenu(false);
+ }
+ function closeFlightMenu(){
+  if(!menuOpen)return;menuOpen=false;ui.setPauseMenu(false);session.closePauseMenu();
  }
  function campaignReturn(){
   if(!active)return;
@@ -191,11 +205,12 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  }
  async function reset(){
   if(!active||busy)return;
+  closeFlightMenu();
   if(ui.story){campaignReturn();void start()}
-  else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);if(!wasPaused)session.togglePause()}catch(e){console.error('Flight reset failed:',e);notice('Unable to restart the flight. Try again from the menu.')}finally{busy=false}}
+  else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);if(session.snapshot().paused)session.togglePause()}catch(e){console.error('Flight reset failed:',e);notice('Unable to restart the flight. Try again from the menu.')}finally{busy=false}}
  }
  const defaultStory=query.get('play')==='story'||(!query.has('play')&&!query.has('departure')&&!query.has('aircraft')&&!query.has('mode'));
- ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{scenePlayed=null;resetDay1Briefing();restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});
+ ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{scenePlayed=null;resetDay1Briefing();restartArmed=false;ui.updateMenu();preview()},onReturn:()=>showFlightMenu(),onResume:resumeFlightMenu,onRestart:reset,onAbandon:campaignReturn});
  if(pendingNotice)ui.notice(pendingNotice);else ui.notice('');
  const changed=()=>{
   // Web Locks covers cooperative clients. A manual or older client can
@@ -211,6 +226,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  globalThis.addEventListener('storage',e=>{if(e.key===null||e.key==='flyhy-island-link-campaign-v2-scale100'||e.key==='flyhy-island-link-campaign-v2-scale060')changed()});
  globalThis.addEventListener('pagehide',()=>{
   pageHiding=true;
+  closeFlightMenu();
   if(active&&current)journal.finalize(current);
   // A cached/restored page must never keep a film open after releasing
   // the exclusive campaign lease. Closing is a resumable menu exit.
@@ -228,7 +244,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   attachSession(next){
    session=next;freeze(); // No world animation or NPC loading on title/story screens.
    $('start').addEventListener('click',()=>void start());
-   $('reset').addEventListener('click',reset);
+   $('reset').addEventListener('click',()=>showFlightMenu('restart'));
    $('pause').addEventListener('click',()=>session.togglePause());
    $('camera').addEventListener('click',()=>{if(!ui.story)session.toggleCamera()});
    for(const id of ['departure','aircraft','flight-mode','fdm-engine','weather-select','light-select'])$(id)?.addEventListener('change',preview);
@@ -237,6 +253,6 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   observe,
   navigation:()=>ui.story&&current?engine.navigationTarget(store.state,current):null,
   informationRoute(){const mission=ui.story&&active?engine.currentMission(store.state):null;return mission?Object.freeze({departure:mission.departure,destination:mission.destination}):null},
-  snapshot:()=>({playMode:ui.story?'story':'free',active,mission:engine.currentMission(store.state),campaign:structuredClone(store.state),journal:journal.snapshot(),storyLock:store.owned,pendingHandover:store.pendingArrival?.()??null,storyScene:scenes.snapshot(),storyHistory:history.snapshot(),openingFilm:film?.snapshot()??null,storyPresentation:'offline'})
+  snapshot:()=>({menuOpen,playMode:ui.story?'story':'free',active,mission:engine.currentMission(store.state),campaign:structuredClone(store.state),journal:journal.snapshot(),storyLock:store.owned,pendingHandover:store.pendingArrival?.()??null,storyScene:scenes.snapshot(),storyHistory:history.snapshot(),openingFilm:film?.snapshot()??null,storyPresentation:'offline'})
  });
 }

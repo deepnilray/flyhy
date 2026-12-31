@@ -298,6 +298,20 @@ export function makeCockpit(){let group=new T.Group(),{mesh,tube,sphere}=builder
  sphere([0,.985,-1.10],[.51,.048,.16],dark);
  const bez=std(0x0c1319,.8);mesh(new T.BoxGeometry(.75,.162,.013),bez,[0,.59,-.913]);
  for(let s of[-1,1])for(let y of[.53,.93]){const screw=mesh(new T.CylinderGeometry(.014,.014,.007,12),trim,[s*.46,y,-.898]);screw.rotation.x=Math.PI/2;mesh(new T.BoxGeometry(.016,.0025,.002),bez,[s*.46,y,-.892]);}
+ // The exterior airframe is hidden in first-person view. Close the lower
+ // cabin with an interior floor, under-panel bulkhead, side walls and rear
+ // sill; retain the existing windshield, rails and instruments unchanged.
+ const lowerCabin=new T.BufferGeometry(),lp=[],li=[],lu=[];
+ const quad=(a,b,c,d)=>{const i=lp.length/3;lp.push(...a,...b,...c,...d);lu.push(0,0,1,0,1,1,0,1);li.push(i,i+1,i+2,i,i+2,i+3);};
+ const w=.53,y=.155,front=-1.24,back=.84,dash=-1.02;
+ quad([-w,y,front],[-w,y,back],[w,y,back],[w,y,front]);
+ quad([-w,y,front],[w,y,front],[w,.49,dash],[-w,.49,dash]);
+ quad([-w,y,front],[-w,.64,dash],[-w,.54,back],[-w,y,back]);
+ quad([w,y,front],[w,y,back],[w,.54,back],[w,.64,dash]);
+ quad([-w,y,back],[-w,.54,back],[w,.54,back],[w,y,back]);
+ lowerCabin.setAttribute('position',new T.Float32BufferAttribute(lp,3));
+ lowerCabin.setAttribute('uv',new T.Float32BufferAttribute(lu,2));lowerCabin.setIndex(li);lowerCabin.computeVertexNormals();
+ mesh(lowerCabin,dark);
  // Sidewall structure, vents and throttle/radio knobs stay within cockpit.
  for(let s of[-1,1]){mesh(new T.BoxGeometry(.09,.30,.96),dark,[s*.49,.49,-.48]);mesh(new T.BoxGeometry(.083,.09,.43),trim,[s*.435,.47,-.36]);for(let j=0;j<3;j++){let knob=mesh(new T.CylinderGeometry(.020,.020,.022,12),black,[s*.415,.65+j*.048,-.901]);knob.rotation.x=Math.PI/2;}}for(let s of[-1,1]){tube([s*.43,.81,-1.10],[s*.41,1.38,-.49],.014,trim);tube([s*.45,.81,-1.1],[s*.55,.54,.23],.02,dark)}let arch=new T.CatmullRomCurve3([new T.Vector3(-.41,1.38,-.49),new T.Vector3(-.21,1.50,-.50),new T.Vector3(0,1.54,-.50),new T.Vector3(.21,1.50,-.50),new T.Vector3(.41,1.38,-.49)]);mesh(new T.TubeGeometry(arch,32,.013,6,false),trim);
  // Original transparent windscreen with physical sky reflection, no refraction pass.
