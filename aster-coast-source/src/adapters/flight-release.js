@@ -1,3 +1,4 @@
+import {createConcordeControls} from '../core/concorde-controls.js';
 import {createFullFlightDynamics} from '../core/full-flight-dynamics.js';
 import {instrumentReadout} from "../core/instruments.js";
 // Transitional opaque V48 / FLY-017 solver; all callers see the named contract.
@@ -10,7 +11,7 @@ async function getJson(url){const r=await fetch(url);if(!r.ok)throw Error('Requi
 async function sha(b){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('')}
 export function makeFlightRelease(){
  if(MAP_SCALE!==1||release.a(1)!==1||release.b(1)!==1)throw Error('Solver coordinate contract mismatch');
- let initialized=false,campaignSurface=null;const fullFlight=createFullFlightDynamics(release);
+ let initialized=false,campaignSurface=null;const fullFlight=createFullFlightDynamics(release),concordeControls=createConcordeControls();
  const jsb=new WeakMap();let jsbModule,nativeCreated=0,nativeDisposed=0;
  const adapter={
   name:'Editable full-flight dynamics + V48 geometry/accessible bridge',
@@ -45,7 +46,7 @@ export function makeFlightRelease(){
   },
   disposeState(s){const r=jsb.get(s);if(r){r.dispose();jsb.delete(s);nativeDisposed++}},
   runtimeInfo:()=>({nativeCreated,nativeDisposed,nativeLive:nativeCreated-nativeDisposed}),
-  step(state,cmd,dt){if(jsb.has(state))return jsb.get(state).step(state,cmd,dt);if(state.fdmModel==='ac07-jsbsim')throw Error('Native flight state has no live runtime');if(!initialized)throw Error('Prepare terrain before stepping');return state.physicsMode==='full'?fullFlight.step(state,cmd,dt,release.geometryPolicy):release.P(state,cmd,dt);},
+  step(state,cmd,dt){if(jsb.has(state))return jsb.get(state).step(state,cmd,dt);if(state.fdmModel==='ac07-jsbsim')throw Error('Native flight state has no live runtime');if(!initialized)throw Error('Prepare terrain before stepping');return state.physicsMode==='full'?fullFlight.step(state,cmd,dt,release.geometryPolicy):release.P(state,concordeControls(state,cmd,dt),dt);},
   // Instruments read committed JSBSim fields, including a detached preview.
   // Never substitute legacy approximations for the same frozen state.
   instruments:state=>state.fdmModel==='ac07-jsbsim'?Object.freeze({...instrumentReadout({...state,physicsMode:'full'},{iasKnots:state.iasKnots,tasKnots:state.tasKnots,mach:state.mach}),headingDeg:state.trueHeadingDeg,trackDeg:state.trueTrackDeg,indicatedApproximate:false}):instrumentReadout(state,state.physicsMode==='full'?fullFlight.instruments(state.tas??state.speed,state.y):release.L(state)),

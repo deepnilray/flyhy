@@ -35,16 +35,19 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
  function syncAircraftChoices(){
   const concorde=!story&&aircraft.value==='concorde';
   if(concorde&&!concordeConfigured){
-   conventionalChoice={departure:departure.value,mode:simulation.value};
-   departure.value='coast';simulation.value='accessible';
+   conventionalChoice={departure:['high','cruise'].includes(departure.value)?'coast':departure.value,mode:simulation.value};
+   if(!['coast','high','cruise'].includes(departure.value))departure.value='coast';
+   simulation.value='accessible';
   }else if(!concorde&&concordeConfigured&&conventionalChoice){
    departure.value=conventionalChoice.departure;simulation.value=conventionalChoice.mode;
   }
   concordeConfigured=concorde;
-  departure.disabled=concorde;simulation.disabled=concorde;
-  departure.title=concorde?'Concorde starts airborne':'';
+  departure.disabled=false;simulation.disabled=concorde;
+  for(const o of departure.querySelectorAll('[data-concorde-start]')){o.hidden=!concorde;o.disabled=!concorde;}
+  for(const value of ['airport','leknes']){const o=departure.querySelector(`[value=${value}]`);if(o){o.hidden=concorde;o.disabled=concorde;}}
+  departure.title=concorde?'Concorde starts airborne: local runways too short':'';
   simulation.title=concorde?'Concorde uses the arcade flight profile':'';
-  accessibleOption.textContent=concorde?'Arcade':accessibleLabel;
+  accessibleOption.textContent=concorde?'Arcade · airborne only':accessibleLabel;
  }
 
  function notice(message){put(saveStatus,message);saveStatus.hidden=!message}

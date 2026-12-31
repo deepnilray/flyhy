@@ -16,7 +16,7 @@ function selected(){
  const departure=document.querySelector('#departure').value,aircraft=document.querySelector('#aircraft').value;
  return{departure,aircraft,mode:aircraft==='concorde'?'accessible':document.querySelector('#flight-mode').value};
 }
-document.querySelector('#departure').value=allowed(query.get('departure'),['airport','leknes','coast','approach-helle','approach-leknes'],'coast');
+document.querySelector('#departure').value=allowed(query.get('departure'),(query.get('aircraft')==='concorde'?['coast','high','cruise']:['airport','leknes','coast','approach-helle','approach-leknes']),'coast');
 document.querySelector('#aircraft').value=allowed(query.get('aircraft'),['jet','prop','concorde'],'jet');
 document.querySelector('#flight-mode').value=allowed(query.get('mode'),['accessible','full'],'accessible');
 document.querySelector('#fdm-engine').value=query.get('fdm')==='jsbsim'?'jsbsim':'standard';

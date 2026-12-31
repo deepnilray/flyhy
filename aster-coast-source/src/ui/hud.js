@@ -17,9 +17,9 @@ export function createHUD(root=document){
    const bank=Number.isFinite(metrics.bankDeg)?metrics.bankDeg:Number.isFinite(state.roll)?state.roll*180/Math.PI:null,pitch=Number.isFinite(metrics.pitchDeg)?metrics.pitchDeg:Number.isFinite(state.pitch)?state.pitch*180/Math.PI:null;
    const bankText=bank===null?'—':Math.abs(bank)<.5?'0°':(bank>0?'L':'R')+Math.round(Math.abs(bank))+'°';
    const pitchText=pitch===null?'—':(Math.round(pitch)>0?'+':'')+Math.round(pitch)+'°';text('bank-readout',bankText);text('pitch-readout',pitchText);
-   const native=state.fdmModel==='ac07-jsbsim',trim= native?state.trimNorm:state.trimAlpha;
-   const trimLabel=Number.isFinite(trim)?native?`${trim>0?'+':''}${Math.round(trim*100)}%`:`${trim>0?'+':''}${(trim*180/Math.PI).toFixed(1)}°`:'—';
-   text('trim-state',trimLabel);assign(f('trim-state'),'title',native?'Actual normalized elevator trim (percentage)':'Actual angular elevator trim');
+   const native=state.fdmModel==='ac07-jsbsim',concorde=state.aircraft==='concorde'&&state.physicsMode!=='full',normalized=native||concorde,trim=concorde?(state.trimNorm??0):native?state.trimNorm:state.trimAlpha;
+   const trimLabel=Number.isFinite(trim)?normalized?`${trim>0?'+':''}${Math.round(trim*100)}%`:`${trim>0?'+':''}${(trim*180/Math.PI).toFixed(1)}°`:'—';
+   text('trim-state',trimLabel);assign(f('trim-state'),'title',concorde?'Pilot-set Arcade pitch trim (percentage)':native?'Actual normalized elevator trim (percentage)':'Actual angular elevator trim');
    const powerText=Math.round(state.throttle*100)+'%';text('power',powerText);
    if(f('keyboard-power'))text('keyboard-power',powerText);
    if(brakeButton&&f('brake-state')){const brake=Math.max(0,Math.min(1,Number(state.brakePressure??(state.brake?1:0))||0));text('brake-state',brake>.005?Math.round(brake*100)+'%':'OFF');attr(brakeButton,'data-engaged',String(brake>.005));}
