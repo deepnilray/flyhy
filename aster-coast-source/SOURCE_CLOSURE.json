@@ -1156,8 +1156,8 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 5444,
-    "sha256": "298c8b4849070dd0656b6c2d4b53f6b3012cf30d9b2081ec967a663f7f0e68dc"
+    "bytes": 5502,
+    "sha256": "bd1344d6400eb3e0ba5ae722327da9b3a6ab4ae6399562ef868079784499f1d8"
   },
   {
     "path": "src/core/accessible-command.js",
@@ -1421,8 +1421,8 @@
   },
   {
     "path": "src/ui/flight-chart.js",
-    "bytes": 13653,
-    "sha256": "0cc84cc58c0ec0cf9baaa27498a803f20381974c2afd592c7ee0e59b74eb4750"
+    "bytes": 14389,
+    "sha256": "d05825d7a823d28deb8ec81511ed6899da766e24c1d3a91186f7686eb1333dc4"
   },
   {
     "path": "src/ui/hud.js",

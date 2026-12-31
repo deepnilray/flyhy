@@ -1,6 +1,14 @@
 import {toWorld,toProjected,projectionHeading,FRAME} from '../data/world-frame.js';
 import './flight-chart.css';
-const COLORS={0:[36,49,57],32:[53,78,76],64:[44,85,114],128:[69,96,68],255:[30,61,83]};
+// N50 code 32 is mixed/uncertain coastline, never a confirmed island.
+// Preserve that distinction, but show measured above-water terrain within
+// the mixed cell so genuine small skerries agree with the rendered DEM.
+const COLORS={0:[36,49,57],32:[34,65,87],64:[44,85,114],128:[69,96,68],255:[30,61,83]};
+const MEASURED_SKERRY=[78,109,85];
+export function chartTerrainColor(code,height,exactLand=false){
+ if(code===32&&(exactLand||(Number.isFinite(height)&&height>.001)))return MEASURED_SKERRY;
+ return COLORS[code]??COLORS[0];
+}
 const css='#d4e9ef';
 const create=(tag,attrs={})=>{let e=document.createElement(tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e};
 // Project through the same UTM grid basis as the coastline and airport data.
@@ -48,7 +56,7 @@ export function createFlightChart({view,flight,route=()=>null}){
  toggle.textContent='MAP';scaleButton.textContent='REGION';body.hidden=true;body.append(scaleButton,orientationButton,canvas,caption,nav);panel.append(toggle,body);document.body.append(panel);
  const ctx=canvas.getContext('2d',{alpha:false}),base=document.createElement('canvas');base.width=base.height=96;const bc=base.getContext('2d',{alpha:false}),W=192;let opened=false,mode='LOCAL',dirty=true,last=-Infinity,frame=null,state=null,headingUp=false;
  try{headingUp=localStorage.getItem('aster-coast-chart-heading-up')==='true'}catch{}
- const updateOrientation=()=>{orientationButton.textContent=headingUp?'N UP':'HDG UP';orientationButton.setAttribute('aria-pressed',String(headingUp));orientationButton.setAttribute('aria-label',headingUp?'Switch map to north-up':'Switch map to heading-up');canvas.setAttribute('aria-label',(headingUp?'Heading-up':'North-up')+' chart showing aircraft, actual terrain and airports')};updateOrientation();
+ const updateOrientation=()=>{orientationButton.textContent=headingUp?'N UP':'HDG UP';orientationButton.setAttribute('aria-pressed',String(headingUp));orientationButton.setAttribute('aria-label',headingUp?'Switch map to north-up':'Switch map to heading-up');canvas.setAttribute('aria-label',(headingUp?'Heading-up':'North-up')+' chart showing aircraft, actual terrain and airports. Green: measured or confirmed dry land. Blue-grey: uncertain mixed coastline.');canvas.setAttribute('title','Green: measured or confirmed dry land. Blue-grey: uncertain mixed coastline.')};updateOrientation();
  const regional={east:455000,north:7560000,range:85000};let raster=null;
  const detailed=()=>mode==='LOCAL'||mode==='FINAL';
  const sampleCount=()=>detailed()?192:160;
@@ -79,7 +87,7 @@ export function createFlightChart({view,flight,route=()=>null}){
      Math.max(Math.abs(frame.east-raster.east),Math.abs(frame.north-raster.north))<=(margin-1)*step)return;
   const f={east:Math.round(frame.east/step)*step,north:Math.round(frame.north/step)*step,range:frame.range};
   if(base.width!==pixels)base.width=base.height=pixels;const image=bc.createImageData(pixels,pixels);for(let y=0;y<pixels;y++)for(let x=0;x<pixels;x++){
-  const e=f.east+(x+.5-pixels/2)*f.range/samples,n=f.north-(y+.5-pixels/2)*f.range/samples,world=toWorld(e,n),code=view.coastCode(world.x,world.z),i=(y*pixels+x)*4,c=COLORS[code]??COLORS[0];image.data[i]=c[0];image.data[i+1]=c[1];image.data[i+2]=c[2];image.data[i+3]=255;
+  const e=f.east+(x+.5-pixels/2)*f.range/samples,n=f.north-(y+.5-pixels/2)*f.range/samples,world=toWorld(e,n),code=view.coastCode(world.x,world.z),i=(y*pixels+x)*4,c=chartTerrainColor(code,code===32?flight.rawHeight?.(world.x,world.z):undefined,code===32&&view.chartExactLand?.(world.x,world.z));image.data[i]=c[0];image.data[i+1]=c[1];image.data[i+2]=c[2];image.data[i+3]=255;
  }bc.putImageData(image,0,0);raster={...f,pixels};}
  const project=(obj,rotation)=>{const p=toProjected(obj.x,obj.z);return chartPoint(frame,p.east,p.north,W,rotation)};
  function draw(){

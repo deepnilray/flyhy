@@ -47,6 +47,7 @@ export async function createRenderer({canvas,state,terrain,baseURL=document.base
   groundValid:(x,z)=>view.campaignApron.valid(x,z),
   surfaceHeight:(x,z)=>coast.surfaceHeight(x,z),
   coastCode:(x,z)=>coast.sampleCode(x,z),
+  chartExactLand:(x,z)=>view.shoreQuery.isExactLand(x,z),
   prepareSafety:(state,dt,force=false)=>view.terrain.prepareSafety(state,dt,force),
   obstacleTop:(x,z)=>view.coastalRoofHeight?.(x,z)??-Infinity,
   setEnvironment:environment=>view.applySettings({...view.settings,...environment}),
