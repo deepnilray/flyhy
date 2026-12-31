@@ -288,3 +288,14 @@ body[data-ground-story=true] .attitude-status{display:none!important}
  body[data-running=true][data-play-mode] .launch{top:calc(max(8px,env(safe-area-inset-top)) + 105px)}
  body[data-running=true] .flight-chart .chart-body{top:98px}
 }
+
+/* Flight text uses the platform UI face. Tabular figures keep displays stable. */
+body[data-running=true] :is(.phase,.pilot-cue,.attitude-status,.flight-actions button,.flight-chart button,.instruments strong,.keyboard-power-status output),
+.setup select,.launch button{font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body[data-running=true] .instruments{background:#0a1928a8;border:1px solid #c3dbe538}
+body[data-running=true] .instruments strong{font-weight:650;letter-spacing:.015em}
+@media(min-width:820px) and (min-height:440px){
+ body[data-running=true] .instruments small{font-size:10px;letter-spacing:.065em}
+ body[data-running=true] .flight-chart>button,body[data-running=true] .flight-actions>button{font-size:12px;padding-inline:9px}
+ body[data-running=true] .phase,body[data-running=true] .pilot-cue{font-size:12px}
+}

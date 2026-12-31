@@ -128,7 +128,7 @@ void main(){
      vec3 aurora=mix(green,violet,smoothstep(.12,.44,h))*curtain+green*.30*second;
      col+=aurora*uAurora;
    }
- }else{float discTrans=1.;if(uShaftEnable>.5&&s>.98&&uSun.y>.014&&cameraPosition.y<2300.)discTrans=shaftTransmission(cameraPosition,uSun,uTime,uCloudCoverBias,uSkyDetail);col+=solar*(7.*solarDisc*discTrans+.36*pow(s,900.)*sqrt(discTrans)+.11*pow(s,50.));}
+ }else{float discTrans=1.;if(uShaftEnable>.5&&s>.98&&uSun.y>.014&&cameraPosition.y<2300.)discTrans=shaftTransmission(cameraPosition,uSun,uTime,uCloudCoverBias,uSkyDetail);col+=solar*(1.-.98*smoothstep(.71,.99,uWeatherCloud))*(7.*solarDisc*discTrans+.36*pow(s,900.)*sqrt(discTrans)+.11*pow(s,50.));}
  // Separate thin, high cirrus; two filtered volumetric-noise reads, no nested fBm.
  float cirrusMask=0.;
  if(d.y>.008){
@@ -363,21 +363,42 @@ vec3 brockenGlory(vec3 ray,vec3 sun,float opacity,float distance){
 // Effective second scattering order. Reuse the density and the direct
 // visibility already integrated along the solar ray, including on Low.
 const CLOUD_LIGHT=`
-uniform float uWeatherCloud;
+uniform float uWeatherCloud,uHazeDensity,uStormFlash;
+// A continuous stratus floor fills the gaps between individual convective
+// cells only in heavy weather. Both detail paths use the same height field.
+float rainDeck(float n,float variation){
+ float wet=smoothstep(.80,.99,uWeatherCloud);
+ return wet*(.20+.39*n+.09*variation);
+}
 vec3 suspendedLight(float density,float visibility,float height,float phase){
  float daylight=smoothstep(-.06,.16,uSun.y);
  float diffuse=sqrt(visibility)*(1.-visibility)*daylight;
  float ambient=mix(.48,.92,height);
- float transmitted=visibility*(.64+.12*height);
+ // Scatter less direct light into the dense underside. Edge droplets
+ // still catch light through the thinner portions of the same volume.
+ float ceiling=smoothstep(.62,1.,uWeatherCloud)*(1.-height);
+ float transmitted=visibility*(.62+.22*height)*(1.-.54*ceiling);
  float rim=min(.28,phase*.026)*(1.-density*.85)*visibility*daylight;
  vec3 base=mix(uShadow*ambient,uCloud,clamp(.055+transmitted+.14*height+.24*diffuse,0.,1.));
- return base+uCloud*rim;
+ return base*(1.-.22*ceiling*density)+uCloud*rim*(1.-.66*ceiling);
+}
+// Ragged bases and trailing scud use world coordinates, so they translate
+// with the lower cloud field rather than sliding when the pilot looks around.
+vec3 cloudBaseLight(vec3 col,vec3 ray,float distance){
+ if(uCloudLayer>.5||cameraPosition.y>840.)return col;
+ vec3 p=cameraPosition+ray*distance;
+ vec2 q=(p.xz+vec2(2.29,-1.43)*uTime)*.0026;
+ float a=n2(q),b=n2(q*2.34+vec2(.51*a,12.67)),c=n2(q*6.73+.72*b);
+ float billow=smoothstep(.18,.82,.53*a+.32*b+.15*c);
+ float relief=(billow-.5)*(.34+.50*uWeatherCloud);
+ float shadow=1.-smoothstep(5200.,12700.,distance);
+ return col*(1.+relief*shadow*(1.-smoothstep(480.,840.,cameraPosition.y)));
 }
 float cloudAerialMix(float metres){
  // Increase aerosol extinction in damp air and preserve visibility above it.
  float lower=1.-smoothstep(800.,3400.,cameraPosition.y);
  float extinction=mix(.000039,.000082+.000069*uWeatherCloud,lower);
- return .86*(1.-exp(-max(metres,0.)*extinction));
+ return .89*(1.-exp(-max(metres,0.)*max(extinction,uHazeDensity*.83)));
 }
 `;
 const cloudFrag=`
@@ -400,18 +421,18 @@ float upperCloud(vec3 p,bool detail){
 }
 float broadCloud(vec3 p,bool detail){if(uCloudLayer>.5)return upperCloud(p,detail);
  vec2 q=p.xz*.00105+vec2(uTime*.0024,-uTime*.0015)+vec2((p.y-655.)*.00073,-(p.y-655.)*.00042);
- float cover=smoothstep(.42+uCloudCoverBias,.55+uCloudCoverBias,n2(q*.34+vec2(33.,27.)));if(cover<.001)return 0.;
+ float cover=smoothstep(.42+uCloudCoverBias,.55+uCloudCoverBias,n2(q*.34+vec2(33.,27.)));if(cover<.001&&uWeatherCloud<=.80)return 0.;
  float c,variation=n2(q*.29+11.7);
  if(detail)c=cn(q+vec2(n2(q*.43+6.2)*.8,n2(q*.51+19.2)*.8));
  else c=cn(q);
- float shell=smoothstep(498.+54.*variation,585.+22.*variation,p.y)*(1.-smoothstep(711.+40.*variation,845.,p.y));
+ float shell=smoothstep(475.+83.*variation,576.+31.*variation,p.y)*(1.-smoothstep(711.+40.*variation,845.,p.y));
  float b=smoothstep(.43,.68,c+.19*(variation-.45));
  if(detail){
    float turb=texture(uCloudNoise,p*.0053+vec3(uTime*.0043,0.,-uTime*.0033)).r;
    float fine=texture(uCloudNoise,p*.0147+vec3(uTime*.009,-.31,-uTime*.0063)).r;
    b=smoothstep(.07,.94,b+(turb-.50)*.32+(fine-.5)*.12);
  }
- return b*shell*cover;
+ return shell*max(b*cover,rainDeck(c,variation));
 }
 void main(){
  vec3 ray=normalize(vRay);float t0,t1;if(!asterCloudInterval(ray,t0,t1))discard;
@@ -445,13 +466,14 @@ void main(){
    }
    float vertical=uCloudLayer>.5?smoothstep(1420.,2300.,p.y):smoothstep(510.,845.,p.y);
    vec3 color=suspendedLight(density,sunlight,vertical,phase);
+   color+=uStormFlash*vec3(.30,.37,.48)*exp(-length(p.xz-vec2(1400.,-2300.))*.00017)*density;
    float sa=1.-exp(-density*len*(uCloudLayer>.5?.0028:.0059)),weight=(1.-opacity)*sa;
    accum+=weight*color;weighted+=weight*t;opacity+=weight;
    if(opacity>.983)break;
  }
  if(opacity*fade<.004)discard;
  float meanT=weighted/max(.001,opacity),fog=cloudAerialMix(meanT);
- vec3 col=mix(accum/max(opacity,.001),asterAirColor(ray,uHorizon,uZenith,uSun,uScatter),fog);col=max(vec3(0.),col+brockenGlory(ray,uSun,opacity,meanT));
+ vec3 col=mix(cloudBaseLight(accum/max(opacity,.001),ray,meanT),asterAirColor(ray,uHorizon,uZenith,uSun,uScatter),fog);col=max(vec3(0.),col+brockenGlory(ray,uSun,opacity,meanT));
  // Depth is the real world-space entry surface. No driver-dependent gl_FragDepth.
  gl_FragColor=vec4(col,min(uCloudLayer>.5?.78:.96,opacity*fade));${output}
 }`;
@@ -466,10 +488,10 @@ float simpleDensity(vec3 p,out float n){
  if(uCloudLayer>.5){vec2 q=p.xz*.00038+vec2(uTime*.0014,-uTime*.0008)+vec2(p.y*.00023,-p.y*.00012);float h=n2(q*.64+vec2(40.4,17.9));n=.59*n2(q)+.30*n2(q*2.23+14.7)+.11*n2(q*4.43-9.7);float top=1770.+500.*n2(q*.31+7.2);return smoothstep(.52+uCloudCoverBias*.75,.73+uCloudCoverBias*.75,h)*smoothstep(.44,.74,n+.12*(h-.5))*smoothstep(1260.,1500.,p.y)*(1.-smoothstep(top-270.,top,p.y))*.50;}
  vec2 q=p.xz*.00105+vec2(uTime*.0024,-uTime*.0015)+vec2((p.y-655.)*.00073,-(p.y-655.)*.00042);
  float cover=smoothstep(.42+uCloudCoverBias,.55+uCloudCoverBias,n2(q*.34+vec2(33.,27.)));
- if(cover<.001){n=0.;return 0.;}
+ if(cover<.001&&uWeatherCloud<=.80){n=0.;return 0.;}
  n=.56*n2(q)+.29*n2(q*2.08+17.2)+.15*n2(q*4.13+vec2(8.2,14.7));
- float variation=n2(q*.29+11.7),shell=smoothstep(498.+54.*variation,585.+22.*variation,p.y)*(1.-smoothstep(711.+40.*variation,845.,p.y));
- return smoothstep(.43,.68,n+.19*(variation-.45))*shell*cover;
+ float variation=n2(q*.29+11.7),shell=smoothstep(475.+83.*variation,576.+31.*variation,p.y)*(1.-smoothstep(711.+40.*variation,845.,p.y));
+ return shell*max(smoothstep(.43,.68,n+.19*(variation-.45))*cover,rainDeck(n,variation));
 }
 void main(){
  vec3 ray=normalize(vRay);float t0,t1;if(!asterCloudInterval(ray,t0,t1))discard;
@@ -491,13 +513,14 @@ void main(){
    float sunlight=uSun.y>.02?exp(-(.25*density+.75*d)*lightPath*(uCloudLayer>.5?.0038:.006)):exp(-d*1.46);
    float vertical=uCloudLayer>.5?smoothstep(1420.,2300.,p.y):smoothstep(510.,845.,p.y);
    vec3 color=suspendedLight(density,sunlight,vertical,phase);
+   color+=uStormFlash*vec3(.30,.37,.48)*exp(-length(p.xz-vec2(1400.,-2300.))*.00017)*density;
    float sa=1.-exp(-density*len*(uCloudLayer>.5?.0028:.0059)),weight=(1.-opacity)*sa;
    accum+=weight*color;weighted+=weight*t;opacity+=weight;
    if(opacity>.985)break;
  }
  if(opacity*fade<.004)discard;
  float distance=weighted/max(.001,opacity);
- vec3 col=mix(accum/max(.001,opacity),asterAirColor(ray,uHorizon,uZenith,uSun,uScatter),cloudAerialMix(distance));
+ vec3 col=mix(cloudBaseLight(accum/max(.001,opacity),ray,distance),asterAirColor(ray,uHorizon,uZenith,uSun,uScatter),cloudAerialMix(distance));
  col=max(vec3(0.),col+brockenGlory(ray,uSun,opacity,distance));
  gl_FragColor=vec4(col,min(uCloudLayer>.5?.86:.98,opacity*fade));${output}
 }
@@ -510,8 +533,8 @@ const pf=`varying float vAlpha,vLight;void main(){float r=length(gl_PointCoord-.
 const precipitationVertex=`attribute vec3 seed;attribute float endPoint;uniform vec3 uPrecipCamera;uniform float uTime,uPrecipAmount,uSnow,uPixelRatio;varying float vAlpha,vEnd;${TERRAIN_SAMPLE}
 void main(){vec3 volume=vec3(115.,84.,115.);float snow=uSnow;vec3 flow=mix(vec3(3.5,-18.,1.6),vec3(.84,-2.0,.40),snow);vec3 p=(fract(seed+uTime*flow/volume-uPrecipCamera/volume)-.5)*volume+uPrecipCamera;p.xz+=snow*vec2(sin(uTime*.9+seed.x*34.),cos(uTime*.71+seed.z*29.))*.8;vec3 land=localTerrainAt(p.xz);float floorHeight=mix(0.,max(0.,land.x),land.z);vec4 mv=viewMatrix*vec4(p,1.);float dist=length(mv.xyz);float fade=smoothstep(4.,12.,dist)*(1.-smoothstep(40.,67.,dist))*smoothstep(floorHeight+.2,floorHeight+3.,p.y)*step(.35,-mv.z);float edge=1.-smoothstep(.40,.49,max(max(abs(p.x-uPrecipCamera.x)/volume.x,abs(p.y-uPrecipCamera.y)/volume.y),abs(p.z-uPrecipCamera.z)/volume.z));vAlpha=fade*edge*uPrecipAmount*mix(.33,.72,snow)*(.45+.55*seed.x);vEnd=endPoint;p+=normalize(flow)*(.42+.8*seed.y)*endPoint*(1.-snow);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);gl_PointSize=clamp((.055+.09*seed.y)*680./max(4.,dist),.8,6.)*uPixelRatio;}`;
 const rainStreakVertex=`
-attribute vec3 seed;uniform vec3 uPrecipCamera,uObserverVelocity;uniform float uTime,uPrecipAmount,uRainShutter;uniform vec2 uPrecipViewport;varying float vAlpha;varying vec2 vStreak;${TERRAIN_SAMPLE}
-void main(){vec3 volume=vec3(115.,84.,115.),flow=vec3(3.5,-18.,1.6);vec3 p=(fract(seed+uTime*flow/volume-uPrecipCamera/volume)-.5)*volume+uPrecipCamera;
+attribute vec3 seed;uniform vec3 uPrecipCamera,uObserverVelocity,uRainWind;uniform float uDownpour;uniform float uTime,uPrecipAmount,uRainShutter;uniform vec2 uPrecipViewport;varying float vAlpha;varying vec2 vStreak;${TERRAIN_SAMPLE}
+void main(){vec3 volume=vec3(115.,84.,115.),flow=uRainWind+vec3(0.,-6.-4.*seed.z,0.);volume*=mix(1.,.68,uDownpour*step(.46,fract(seed.y*173.)));vec3 p=(fract(seed+uTime*flow/volume-uPrecipCamera/volume)-.5)*volume+uPrecipCamera;
  vec3 land=localTerrainAt(p.xz);float floorHeight=mix(0.,max(0.,land.x),land.z);vec4 mv=viewMatrix*vec4(p,1.);float dist=length(mv.xyz);
  float fade=smoothstep(3.,10.,dist)*(1.-smoothstep(42.,68.,dist))*smoothstep(floorHeight+.2,floorHeight+3.,p.y)*step(.7,-mv.z);
  float edge=1.-smoothstep(.40,.49,max(max(abs(p.x-uPrecipCamera.x)/volume.x,abs(p.y-uPrecipCamera.y)/volume.y),abs(p.z-uPrecipCamera.z)/volume.z));
@@ -522,12 +545,12 @@ void main(){vec3 volume=vec3(115.,84.,115.),flow=vec3(3.5,-18.,1.6);vec3 p=(frac
  vec2 screenDir=(b.xy/max(.001,b.w)-a.xy/max(.001,a.w))*uPrecipViewport*.5;float screenLen=length(screenDir);vec2 along=screenLen>.01?screenDir/screenLen:vec2(.12,-.992),side=vec2(-along.y,along.x);
  // Cap rare near-lens blur to 32px; retain physically oriented feathered streak.
  if(screenLen>32.){vec4 center=(a+b)*.5;a=mix(center,a,32./screenLen);b=mix(center,b,32./screenLen);}
- float width=clamp(.55+1.1*seed.x,.55,1.65);vec4 clip=mix(a,b,position.y);clip.xy+=side*position.x*width*2./uPrecipViewport*clip.w;
+ float width=(.57+.65*seed.x)*mix(1.19,.73,smoothstep(9.,51.,dist));vec4 clip=mix(a,b,position.y);clip.xy+=side*position.x*width*2./uPrecipViewport*clip.w;
  vStreak=vec2(position.x,position.y);vAlpha=fade*edge*uPrecipAmount*(.27+.36*seed.x)*clamp(sqrt(1.5/max(.40,m)),.40,1.);
  if(vAlpha<.001||a.w<.06||b.w<.06)clip=vec4(2.,2.,2.,1.);gl_Position=clip;
 }`;
 const rainFragment=`varying float vAlpha;varying vec2 vStreak;uniform vec3 uRainColor;
-void main(){float core=exp(-vStreak.x*vStreak.x*3.6),tip=smoothstep(0.,.13,vStreak.y)*(1.-smoothstep(.61,1.,vStreak.y));float alpha=vAlpha*core*tip;if(alpha<.002)discard;vec3 c=mix(vec3(.41,.51,.59),uRainColor,.42);gl_FragColor=vec4(c,alpha);}`;
+void main(){float core=exp(-vStreak.x*vStreak.x*3.6),tip=smoothstep(0.,.13,vStreak.y)*(1.-smoothstep(.61,1.,vStreak.y));float alpha=vAlpha*core*tip;if(alpha<.002)discard;vec3 c=.12+uRainColor*1.15;gl_FragColor=vec4(c,alpha);${output}}`;
 const snowFragment=`varying float vAlpha;void main(){float a=1.-smoothstep(.20,.52,length(gl_PointCoord-.5));gl_FragColor=vec4(vec3(.86,.91,.97),a*vAlpha);}`;
 // Representative solar-time samples, in local ENU: x east, y up, z south.
 // Solar altitude/azimuth are calculated from latitude, declination and hour angle;
@@ -543,9 +566,9 @@ function arcticPalette(base,key){
  if(key==='polar')return {...base,sun:arcticSolar(68.2,-23.44,12),top:[.013,.036,.101],horizon:[.27,.19,.24],fog:[.20,.26,.34],sunColor:0xffbb94,light:0,hemi:.90,cloud:[.50,.44,.51],shadow:[.095,.15,.27],water:[.011,.044,.076]};
  return {...base,sun:arcticSolar(68.2,0,18.60),top:[.007,.024,.078],horizon:[.28,.16,.21],fog:[.20,.26,.34],sunColor:0xffbbaa,light:0,hemi:.70,cloud:[.48,.35,.44],shadow:[.085,.12,.24],water:[.009,.029,.064]};
 }
-const WEATHER={maritime:{cloud:.68,wet:.66,snow:0,rain:.31,haze:.000077,bias:-.095,light:.69},clear:{cloud:0,wet:0,snow:0,rain:0,haze:0,bias:0,light:1},overcast:{cloud:.83,wet:0,snow:0,rain:0,haze:.000075,bias:-.12,light:.60},rain:{cloud:.93,wet:.85,snow:0,rain:.90,haze:.00018,bias:-.16,light:.42},snow:{cloud:.85,wet:.10,snow:.72,rain:0,haze:.00013,bias:-.11,light:.65},storm:{cloud:.98,wet:1,snow:0,rain:1,haze:.00025,bias:-.19,light:.25}};
+const WEATHER={maritime:{cloud:.68,wet:.66,snow:0,rain:.31,haze:.000077,bias:-.095,light:.69},clear:{cloud:0,wet:0,snow:0,rain:0,haze:0,bias:0,light:1},overcast:{cloud:.83,wet:0,snow:0,rain:0,haze:.000075,bias:-.12,light:.60},rain:{cloud:.93,wet:.85,snow:0,rain:.90,haze:.00018,bias:-.16,light:.42},snow:{cloud:.85,wet:.10,snow:.72,rain:0,haze:.00013,bias:-.11,light:.65},storm:{cloud:1,wet:1,snow:0,rain:1,haze:.00132,bias:-.32,light:.12}};
 function makePrecipitation(scene,shared,snow){
- const n=snow?1250:2200;let geo,obj;
+ const n=snow?1250:6600;let geo,obj;
  if(snow){const positions=new Float32Array(n*3),seeds=new Float32Array(n*3),end=new Float32Array(n);for(let i=0;i<n;i++){seeds[i*3]=hash3(i,31,77);seeds[i*3+1]=hash3(i,53,167);seeds[i*3+2]=hash3(i,113,43);}geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(positions,3));geo.setAttribute('seed',new T.BufferAttribute(seeds,3));geo.setAttribute('endPoint',new T.BufferAttribute(end,1));geo.setDrawRange(0,0);obj=new T.Points(geo,new T.ShaderMaterial({uniforms:shared,vertexShader:precipitationVertex,fragmentShader:snowFragment,transparent:true,depthWrite:false}));}
  else{const seeds=new Float32Array(n*3);for(let i=0;i<n;i++){seeds[i*3]=hash3(i,31,77);seeds[i*3+1]=hash3(i,53,167);seeds[i*3+2]=hash3(i,113,43);}geo=new T.InstancedBufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute([-1,0,0,1,0,0,1,1,0,-1,1,0],3));geo.setIndex([0,1,2,0,2,3]);geo.setAttribute('seed',new T.InstancedBufferAttribute(seeds,3));geo.instanceCount=0;obj=new T.Mesh(geo,new T.ShaderMaterial({uniforms:shared,vertexShader:rainStreakVertex,fragmentShader:rainFragment,transparent:true,depthWrite:false,side:T.DoubleSide}));obj.name='Camera-relative rain exposure streaks';}
  obj.frustumCulled=false;obj.visible=false;obj.renderOrder=8;scene.add(obj);return obj;
@@ -575,16 +598,16 @@ function makeCloudNoise(){
 // coverage. Earlier code applied the entire altitude slab's fog even in clear gaps.
 function hash2(x,y){x=fract(x*123.34);y=fract(y*456.21);let n=x*(x+45.32)+y*(y+45.32);return fract((x+n)*(y+n))}
 function n2JS(x,y){let a=Math.floor(x),b=Math.floor(y),u=fract(x),v=fract(y);u=u*u*(3-2*u);v=v*v*(3-2*v);return mix(mix(hash2(a,b),hash2(a+1,b),u),mix(hash2(a,b+1),hash2(a+1,b+1),u),v)}
-function localCloud(p,time,high,bias){
+function localCloud(p,time,high,bias,cloud){
  if(p.y>=1250&&p.y<=2300){const x=p.x*.00038+time*.0014+p.y*.00023,z=p.z*.00038-time*.0008-p.y*.00012,h=n2JS(x*.64+40.4,z*.64+17.9),n=.59*n2JS(x,z)+.30*n2JS(x*2.23+14.7,z*2.23+14.7)+.11*n2JS(x*4.43-9.7,z*4.43-9.7),top=1770+500*n2JS(x*.31+7.2,z*.31+7.2);return .50*smooth(.52+bias*.75,.73+bias*.75,h)*smooth(.44,.74,n+.12*(h-.5))*smooth(1260,1500,p.y)*(1-smooth(top-270,top,p.y));}
 
  const x=p.x*.00105+time*.0024+(p.y-655)*.00073,z=p.z*.00105-time*.0015-(p.y-655)*.00042;
- const variation=n2JS(x*.29+11.7,z*.29+11.7),shell=smooth(498+54*variation,585+22*variation,p.y)*(1-smooth(711+40*variation,845,p.y));
+ const variation=n2JS(x*.29+11.7,z*.29+11.7),shell=smooth(475+83*variation,576+31*variation,p.y)*(1-smooth(711+40*variation,845,p.y));
  if(shell<.001)return 0;
  const a=high?x+n2JS(x*.43+6.2,z*.43+6.2)*.8:x,b=high?z+n2JS(x*.51+19.2,z*.51+19.2)*.8:z;
  const n=.56*n2JS(a,b)+.29*n2JS(a*2.08+17.2,b*2.08+17.2)+.15*n2JS(a*4.13+8.2,b*4.13+14.7)+.19*(variation-.45);
  const cover=smooth(.42+bias,.55+bias,n2JS(x*.34+33,z*.34+27));
- return shell*cover*smooth(.43,.68,n);
+ return shell*Math.max(cover*smooth(.43,.68,n),smooth(.80,.99,cloud)*(.20+.39*(n-.19*(variation-.45))+.09*variation));
 }
 function linearSRGB(c){c=clamp(c);return c<=.0031308?12.92*c:1.055*Math.pow(c,1/2.4)-.055}
 function paletteEnvironment(p,alt=0){
@@ -612,13 +635,13 @@ constructor(scene){
  // Keep the historical fields public for diagnostics. One ray interval now covers BOTH
  // upper and lower cloud directions without seam or overlapping transparent layers.
  this.volume2=quad(cloudFrag,1);this.simple2=quad(simpleFrag,1);for(const c of [this.volume2,this.simple2]){c.renderOrder=2;c.frustumCulled=false;c.visible=false;scene.add(c)}
- let n=1500,positions=new Float32Array(n*3),seeds=new Float32Array(n*3);for(let i=0;i<n;i++){seeds[i*3]=noise(i*.73,17.2);seeds[i*3+1]=noise(i*.43,83.2);seeds[i*3+2]=noise(i*.93,187.4)}let geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(positions,3));geo.setAttribute('seed',new T.BufferAttribute(seeds,3));let pu={uTime:this.u.uTime,uSun:this.u.uSun,uCamera:{value:new T.Vector3()},uDensity:{value:0},uPixelRatio:{value:1}};this.particles=new T.Points(geo,new T.ShaderMaterial({uniforms:pu,vertexShader:pv,fragmentShader:pf,transparent:true,depthWrite:false}));this.particles.frustumCulled=false;this.particles.renderOrder=6;scene.add(this.particles);const shared={uTime:this.u.uTime,uLocalTerrain:this.u.uLocalTerrain,uLocalInfo:this.u.uLocalInfo,uPrecipCamera:{value:new T.Vector3()},uPrecipAmount:{value:0},uSnow:{value:0},uPixelRatio:{value:1},uObserverVelocity:{value:new T.Vector3()},uRainShutter:{value:.024},uPrecipViewport:{value:new T.Vector2(1,1)},uRainColor:this.u.uHorizon};this.rain=makePrecipitation(scene,shared,false);this.snow=makePrecipitation(scene,{...shared,uSnow:{value:1}},true);this.precipUniforms=shared;this.precipCount=0;this.rainStreakStats={observerSpeed:0,relativeSpeed:18.4,shutter:.024};
+ let n=1500,positions=new Float32Array(n*3),seeds=new Float32Array(n*3);for(let i=0;i<n;i++){seeds[i*3]=noise(i*.73,17.2);seeds[i*3+1]=noise(i*.43,83.2);seeds[i*3+2]=noise(i*.93,187.4)}let geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(positions,3));geo.setAttribute('seed',new T.BufferAttribute(seeds,3));let pu={uTime:this.u.uTime,uSun:this.u.uSun,uCamera:{value:new T.Vector3()},uDensity:{value:0},uPixelRatio:{value:1}};this.particles=new T.Points(geo,new T.ShaderMaterial({uniforms:pu,vertexShader:pv,fragmentShader:pf,transparent:true,depthWrite:false}));this.particles.frustumCulled=false;this.particles.renderOrder=6;scene.add(this.particles);const shared={uTime:this.u.uTime,uLocalTerrain:this.u.uLocalTerrain,uLocalInfo:this.u.uLocalInfo,uPrecipCamera:{value:new T.Vector3()},uPrecipAmount:{value:0},uSnow:{value:0},uPixelRatio:{value:1},uObserverVelocity:{value:new T.Vector3()},uDownpour:{value:0},uRainWind:{value:new T.Vector3()},uRainShutter:{value:.024},uPrecipViewport:{value:new T.Vector2(1,1)},uRainColor:this.u.uHorizon};this.rain=makePrecipitation(scene,shared,false);this.snow=makePrecipitation(scene,{...shared,uSnow:{value:1}},true);this.precipUniforms=shared;this.precipCount=0;this.rainStreakStats={observerSpeed:0,relativeSpeed:18.4,shutter:.024};
  scene.fog=new T.FogExp2(0xa4a4a0,.000048);this.hemi=new T.HemisphereLight(0xc2d8ed,0x766657,1.35);this.sun=new T.DirectionalLight(0xffbc76,2.1);this.fill=new T.DirectionalLight(0xfdf1dc,.68);this.fill.position.set(1200,2400,3200);scene.add(this.hemi,this.sun,this.fill);this.environments=new Map();this.mist=installValleyMist(scene,this);this.apply('golden');
 }
 apply(light,weather='clear',region='default'){let arctic=region==='lofoten',key=arctic&&light==='polar'?'polar':PAL[light]?light:'golden',mode=WEATHER[weather]?weather:'clear',w=WEATHER[mode],base=PAL[key==='polar'?'dusk':key],clear=arctic?arcticPalette(base,key):base,p=weatherPalette(clear,w,key==='night');this.clearPalette=clear;this.region=arctic?'lofoten':'default';this.u.uGeoWater.value=arctic?1:0;const theta=arctic?.223133453:0,c=Math.cos(theta),sn=Math.sin(theta);this.u.uGeoCS.value.set(c,sn);if(arctic){const [e,y,south]=p.sun;p={...p,sun:[c*e+sn*south,y,-sn*e+c*south]};}this.lightPreset=key;this.auroraTarget=arctic&&key==='night'&&mode==='clear'?1:0;this.u.uAurora.value=this.auroraTarget;this.weather=mode;this.weatherPreset=w;this.baseSun=p.light;this.clearSun=clear.light;this.u.uWetness.value=w.wet;this.u.uSnowCover.value=w.snow;this.u.uRainRate.value=w.rain;this.u.uWeatherCloud.value=w.cloud;this.u.uStormFlash.value=0;this.u.uSun.value.copy(vec(p.sun).normalize());this.u.uZenith.value.copy(vec(p.top));this.u.uHorizon.value.copy(vec(p.horizon));this.u.uCloud.value.copy(vec(p.cloud));this.u.uShadow.value.copy(vec(p.shadow));this.u.uWater.value.copy(vec(p.water));this.scene.fog.color.setRGB(...p.fog);this.sun.color.set(p.sunColor);if(key!=='night'&&p.sun[1]>.005){const tr=sunTransmission(p.sun[1]),max=Math.max(...tr);this.sun.color.multiply(new T.Color(...tr.map(v=>mix(1,v/max,.30))));const atten=mix(.80,1,Math.sqrt(max));this.baseSun*=atten;this.clearSun*=atten;}this.sun.intensity=this.baseSun;alignParallelLight(this.sun,this.u.uSun.value);this.hemi.intensity=p.hemi;this.u.uCloudCoverBias.value=(key==='day'?.095:key==='night'?.075:key==='dusk'?.055:.04)+w.bias;this.hemi.color.set(key==='night'?0x9dbfe9:0xc2d8ed);this.hemi.groundColor.set(key==='night'?0x344155:0x766657);this.fill.intensity=(key==='night'?.035:arctic&&(key==='dusk'||key==='polar')?.17:.68)*(w.cloud?(.45+w.light*.45):1);
  // The same palette and world sun direction drive the material environment at each light preset.
  // At most three small textures cached; no recursive scene renderer or reflection pass.
- this.envPalette={...clear,sun:p.sun,scatter:.63};this.envBaseKey=this.region+':'+key+':'+mode;this.envAlt=-1;this.updateSkyEnvironment(0);this.scene.environmentIntensity=(key==='night'?.31:.64)*(w.cloud?(.65+w.light*.30):1);this.baseHemi=this.hemi.intensity;this.baseFill=this.fill.intensity;this.baseEnvironment=this.scene.environmentIntensity;
+ this.envPalette={...p,sun:p.sun,scatter:.63};this.envBaseKey=this.region+':'+key+':'+mode;this.envAlt=-1;this.updateSkyEnvironment(0);this.scene.environmentIntensity=(key==='night'?.31:.64)*(w.cloud?(.65+w.light*.30):1);this.baseHemi=this.hemi.intensity;this.baseFill=this.fill.intensity;this.baseEnvironment=this.scene.environmentIntensity;
 }
 updateSkyEnvironment(y){
  const altitude=y<1800?0:y<5500?2800:y<10500?7500:13000;
@@ -682,6 +705,16 @@ update(f,camera,dt,detail,atmosphere,dpr,mistQuality='auto'){
    palette.cloud=this.clearPalette.cloud.map((v,i)=>mix(v,[.77,.75,.71][i],localOvercast*.66));
    palette.shadow=this.clearPalette.shadow.map((v,i)=>mix(v,[.19,.24,.30][i],localOvercast*.55));
  }
+ // A squall absorbs the beam and scatters the remaining sky light.
+ // Retain the warmer horizon at sunset and the dark adaptation at night.
+ const squall=this.weather==='storm'?localOvercast:0;
+ if(squall>0){
+  const energy=daylight?1:golden?.73:this.lightPreset==='night'?.052:.43;
+  for(const [name,tint] of Object.entries({
+   top:[.052,.081,.112],horizon:[.22,.27,.31],fog:[.20,.25,.29],
+   cloud:[.45,.52,.60],shadow:[.048,.073,.106],water:[.014,.037,.050]
+  }))palette[name]=palette[name].map((c,i)=>mix(c,tint[i]*energy,.91*squall));
+ }
  this.u.uZenith.value.set(...palette.top);this.u.uHorizon.value.set(...palette.horizon);this.u.uCloud.value.set(...palette.cloud);this.u.uShadow.value.set(...palette.shadow);this.u.uWater.value.set(...palette.water);this.scene.fog.color.setRGB(...palette.fog);
  this.u.uWetness.value=w.wet;this.u.uRainRate.value=w.rain;this.u.uWeatherCloud.value=localOvercast;
  // The same deterministic maritime breaks that remove rain also open gaps
@@ -697,17 +730,20 @@ update(f,camera,dt,detail,atmosphere,dpr,mistQuality='auto'){
  this.baseHemi=this.clearPalette.hemi*(readableDaylight?1+(golden?.22:.20)*localOvercast:(.85+.15*mix(w.light,1,aboveLower)));
  this.baseFill=(this.lightPreset==='night'?.035:this.region==='lofoten'&&(this.lightPreset==='dusk'||this.lightPreset==='polar')?.17:readableDaylight?.76:.68)*mix(readableDaylight?.80+.20*w.light:.48+.52*w.light,1,aboveLower);
  this.baseEnvironment=readableDaylight?.68+.08*localOvercast:(this.lightPreset==='night'?.31:.64)*mix(.65+.35*w.light,1,aboveLower);
+ this.baseHemi*=1-.34*squall;this.baseEnvironment*=1-.40*squall;this.baseFill*=1-.35*squall;
  this.u.uSkyDetail.value=high?1:0;this.u.uShaftEnable.value=atmosphere!=='off'&&new URLSearchParams(globalThis.location?.search||'').get('cloudShafts')!=='off'?1:0;this.u.uAurora.value=atmosphere==='off'?0:(this.auroraTarget||0)*(detail==='high'?1:.72);this.u.uScatter.value=(atmosphere==='off'?.25:.63)*(1.-localOvercast*.28);
- const local=atmosphere==='off'?0:localCloud(camera.position,this.u.uTime.value,high,this.u.uCloudCoverBias.value),inCloud=smooth(.045,.62,local);
+ const local=atmosphere==='off'?0:localCloud(camera.position,this.u.uTime.value,high,this.u.uCloudCoverBias.value,localOvercast),inCloud=smooth(.045,.62,local);
  this.u.uLocalFogCloud.value=inCloud;let weatherFog=w.haze*(readableDaylight?mix(.19,.41,smooth(0,.80,w.rain)): .56)*(1.-smooth(650,1800,cy))*(.89+.11*Math.sin(this.u.uTime.value*.091+camera.position.x*.0007+camera.position.z*.0005));
  this.scene.fog.density=(daylight?(high?.000015:.000013):golden?(high?.000018:.000016):(high?.000021:.000019))+.00105*inCloud+weatherFog;
  this.u.uHazeDensity.value=(daylight?(high?.000017:.000015):golden?(high?.000020:.000018):(high?.000023:.000021))+.00125*inCloud+weatherFog;
  // Gentle distant glow once per 47 seconds at most, only in explicitly selected storm.
  const flashT=this.u.uTime.value%47,flash=this.weather==='storm'?smooth(24,24.65,flashT)*(1.-smooth(24.65,26.4,flashT))*.38:0;this.u.uStormFlash.value=flash;const mistDetail=['low','medium','high'].includes(mistQuality)?mistQuality:detail;const vm=this.mist.update(camera,dt,mistDetail,atmosphere!=='off'&&this.region==='lofoten',this.weather,this.lightPreset);this.cloudAdapt=mix(this.cloudAdapt??inCloud,inCloud,1-Math.exp(-Math.max(0,dt)/(inCloud>(this.cloudAdapt??0)?1.35:2.7)));const dim=1-(1-vm.adapted)*(1-.82*this.cloudAdapt);this.mistExposure=1.02+.10*dim;this.sun.intensity=this.baseSun*(1-.52*dim)+flash*.45;this.hemi.intensity=this.baseHemi*(1-.20*Math.round(dim*20)/20);this.fill.intensity=this.baseFill*(1-.28*Math.round(dim*20)/20);this.scene.environmentIntensity=this.baseEnvironment*(1-.22*dim);
- const precipLayer=(1.-smooth(w.snow?950:790,w.snow?1300:1050,cy)),amt=precipLayer*Math.max(w.rain,w.snow>.001?.80:0)*(atmosphere==='off'?0:1);this.rain.visible=amt>.025&&w.rain>.001;this.snow.visible=amt>.025&&w.snow>.001;let count=this.rain.visible?(detail==='high'?2200:700):this.snow.visible?(detail==='high'?1250:440):0;this.precipCount=count;this.rain.geometry.instanceCount=this.rain.visible?count:0;this.snow.geometry.setDrawRange(0,this.snow.visible?count:0);this.precipUniforms.uPrecipCamera.value.copy(camera.position);this.precipUniforms.uPrecipAmount.value=amt;this.precipUniforms.uPixelRatio.value=dpr;
- const obsSpeed=Math.max(0,Math.min(300,Number(f.speed)||0)),hd=Number(f.heading)||0,gamma=Number(f.gamma)||0,horiz=obsSpeed*Math.cos(gamma),vertical=Number(f.vertical)||0;this.precipUniforms.uObserverVelocity.value.set(Math.sin(hd)*horiz,vertical,-Math.cos(hd)*horiz);this.precipUniforms.uRainShutter.value=detail==='high'?.028:.020;this.precipUniforms.uPrecipViewport.value.set(Math.max(1,(globalThis.innerWidth||1)*dpr),Math.max(1,(globalThis.innerHeight||1)*dpr));this.rainStreakStats={observerSpeed:obsSpeed,relativeSpeed:Math.hypot(3.5-this.precipUniforms.uObserverVelocity.value.x,-18-vertical,1.6-this.precipUniforms.uObserverVelocity.value.z),shutter:this.precipUniforms.uRainShutter.value};
+ const precipLayer=(1.-smooth(w.snow?950:790,w.snow?1300:1050,cy)),amt=precipLayer*Math.max(w.rain,w.snow>.001?.80:0)*(atmosphere==='off'?0:1);this.rain.visible=amt>.025&&w.rain>.001;this.snow.visible=amt>.025&&w.snow>.001;let count=this.rain.visible?(this.weather==='storm'?(high?6600:3600):(high?2900:1400)):this.snow.visible?(detail==='high'?1250:440):0;this.precipCount=count;this.rain.geometry.instanceCount=this.rain.visible?count:0;this.snow.geometry.setDrawRange(0,this.snow.visible?count:0);this.precipUniforms.uPrecipCamera.value.copy(camera.position);this.precipUniforms.uPrecipAmount.value=amt;this.precipUniforms.uPixelRatio.value=dpr;
+ const obsSpeed=Math.max(0,Math.min(300,Number(f.speed)||0)),hd=Number(f.heading)||0,gamma=Number(f.gamma)||0,horiz=obsSpeed*Math.cos(gamma),vertical=Number(f.vertical)||0;this.precipUniforms.uObserverVelocity.value.set(Math.sin(hd)*horiz,vertical,-Math.cos(hd)*horiz);const wind=w.wind??(this.weather==='storm'?{x:10,z:-6}:{x:5,z:-3});
+ this.precipUniforms.uDownpour.value=this.weather==='storm'?1:0;this.precipUniforms.uRainWind.value.set(wind.x,0,wind.z);
+ this.precipUniforms.uRainShutter.value=this.weather==='storm'?.061:high?.036:.032;this.precipUniforms.uPrecipViewport.value.set(Math.max(1,(globalThis.innerWidth||1)*dpr),Math.max(1,(globalThis.innerHeight||1)*dpr));this.rainStreakStats={observerSpeed:obsSpeed,relativeSpeed:Math.hypot(wind.x-this.precipUniforms.uObserverVelocity.value.x,-8-vertical,wind.z-this.precipUniforms.uObserverVelocity.value.z),shutter:this.precipUniforms.uRainShutter.value};
  // Primary rainbow needs rain AND a representative low/moderate direct sun; storm, night and snow do not permit it. Peak optical opacity bounded at .28.
- this.u.uRainbowAmount.value=this.weather==='rain'&&this.lightPreset!=='night'&&atmosphere!=='off'? .28*smooth(.006,.06,this.u.uSun.value.y)*(1.-smooth(.64,.84,this.u.uSun.value.y)):0;
+ this.u.uRainbowAmount.value=this.weather==='rain'&&this.lightPreset!=='night'&&atmosphere!=='off'? .065*smooth(.006,.06,this.u.uSun.value.y)*(1.-smooth(.64,.84,this.u.uSun.value.y)):0;
  this.u.uSteps.value=cinema?10:7;this.u.uShadowSteps.value=cinema?2:1;
  if(this.volume.visible||this.simple.visible){
    // At the outside of the volume, the real entry plane depth naturally rejects

@@ -20,7 +20,7 @@ document.querySelector('#departure').value=allowed(query.get('departure'),['airp
 document.querySelector('#aircraft').value=allowed(query.get('aircraft'),['jet','prop','concorde'],'jet');
 document.querySelector('#flight-mode').value=allowed(query.get('mode'),['accessible','full'],'accessible');
 document.querySelector('#fdm-engine').value=query.get('fdm')==='jsbsim'?'jsbsim':'standard';
-document.querySelector('#weather-select').value=allowed(query.get('weather'),['clear','maritime','overcast','rain','live'],'clear');
+document.querySelector('#weather-select').value=allowed(query.get('weather'),['clear','maritime','overcast','rain','storm','live'],'clear');
 document.querySelector('#light-select').value=allowed(query.get('light'),['day','dusk','night'],'day');
 document.querySelector('#retry').addEventListener('click',()=>location.reload());
 const wx=document.querySelector('#weather-select');
@@ -41,7 +41,7 @@ async function boot(){
  let view;try{view=await createRenderer({canvas:document.querySelector('#scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:allowed(query.get('quality'),['auto','low','medium','high'],'auto'),...play.initialEnvironment()}})}finally{flight.disposeState(initial)}
  flight.setCampaignSurface(view.surfaceHeight);
  const map=createFlightChart({view,flight,route:()=>play.navigation()});
- const afis=createAFIS({flight,missionRoute:()=>play.informationRoute()});
+ const afis=createAFIS({flight,cue:action=>audio.cue(action),missionRoute:()=>play.informationRoute()});
  const chart={update(state,ms,environment){map.update(state,ms);afis.update(state,ms,environment)},reset(){afis.reset();map.reset()},dispose(){afis.dispose();map.dispose()}};
  const input=createInput(document,{onAction:action=>audio.cue(action)});
  session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:play.observe,audio,chart});
@@ -57,7 +57,7 @@ async function boot(){
 
  const sound=document.createElement('button');sound.type='button';sound.id='sound-toggle';sound.textContent='SOUND';sound.setAttribute('aria-label','Mute game audio');sound.setAttribute('aria-pressed','true');
  document.querySelector('.flight-chart').prepend(sound);
- sound.addEventListener('click',()=>{const enabled=!audio.info().enabled;audio.setEnabled(enabled);sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?'SOUND':'MUTED';sound.setAttribute('aria-label',enabled?'Mute game audio':'Unmute game audio');if(enabled)void audio.unlock()});
+ sound.addEventListener('click',()=>{const enabled=!audio.info().enabled;audio.setEnabled(enabled);afis.setEnabled(enabled);sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?'SOUND':'MUTED';sound.setAttribute('aria-label',enabled?'Mute game audio':'Unmute game audio');if(enabled)void audio.unlock()});
  document.querySelector('.flight-actions').addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('button')?.id)audio.cue(e.target.closest('button').id.replace('story-return','reset'))},{capture:true});
 
  hud.setRunning(false);hud.ready();

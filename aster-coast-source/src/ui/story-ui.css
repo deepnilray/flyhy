@@ -37,3 +37,40 @@ body[data-running=true][data-play-mode=free] .flight-actions{grid-template-colum
 }
 @media(max-height:430px) and (orientation:landscape){.story-cue{right:120px}}
 @media(max-height:430px) and (orientation:landscape){.story-cue strong{font-size:12px;white-space:nowrap}.story-cue{max-width:144px}}
+
+/* Preflight shares the warm typography of the opening titles. Keep the
+   forward view open to the right at larger desktop sizes. */
+body[data-running=false] .launch{
+ background:linear-gradient(140deg,#102331f7,#08121dee);border:1px solid #8ca2af61;
+ border-top:2px solid #e3bf82;border-radius:7px;box-shadow:0 12px 36px #03091370;
+ scrollbar-color:#758994 #0a1824;scrollbar-width:thin;
+}
+body[data-running=false] .launch .eyebrow{color:#edcb91;font-size:12px;letter-spacing:.23em}
+body[data-running=false] .launch .eyebrow::after{content:'LOFOTEN  /  68° N';float:right;color:#9db3be;font-size:10px;letter-spacing:.13em}
+body[data-running=false] .story-mode-btn{background:transparent;border:0;border-radius:0;border-bottom:2px solid #364d59;color:#adc1cb;letter-spacing:.11em}
+body[data-running=false] .story-mode-btn[aria-pressed=true]{border-color:#ebc78d;color:#ffe2ad;background:#ddbb8110}
+body[data-running=false] .launch #start{background:#efce99;color:#101b23;border-color:#f5dbb0;font-weight:750;letter-spacing:.105em}
+body[data-running=false] .launch :is(button,select,summary):focus-visible{outline:2px solid #fbd998;outline-offset:-3px}
+body[data-running=false] .launch #start:hover{background:#ffe3b4}
+body[data-running=false] .launch select{background:#132735;border-color:#496170;font-size:13px}
+body[data-running=false] .story-briefing{scrollbar-color:#7e9199 transparent}
+body[data-running=false] .story-briefing h1{font:500 clamp(22px,3.8vh,31px)/1.08 Georgia,serif;color:#fff7e5;letter-spacing:-.018em}
+body[data-running=false] .story-briefing .story-cargo[data-weather=storm]{color:#ffcd83;font-weight:650}
+body[data-running=false] .story-day{font:650 11px/1.25 system-ui,sans-serif;letter-spacing:.07em;color:#b8ccd8}
+body[data-running=false] .story-teaser{border-left:2px solid #b19b75;padding-left:10px}
+.story-cue strong{white-space:nowrap;font:650 13px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+@media(min-width:980px) and (min-height:610px){
+ body[data-running=false] .launch{width:min(45vw,500px);left:4vw;bottom:5vh;max-height:90dvh;transform:none;padding:22px}
+ body[data-running=false] .launch .setup{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-running=false] .story-briefing p{font-size:14px}
+ body[data-running=false] .story-briefing{max-height:36dvh}
+}
+@media(max-height:565px) and (min-width:560px){
+ body[data-running=false] .launch #start{width:calc(100% - 128px)}
+ body[data-running=false] .launch #fullscreen{float:right;width:120px;margin-top:10px;min-height:44px}
+}
+/* Only the parent menu scrolls. A second scrolling region cut off the
+   Full briefing disclosure at 900 × 500 and hid it on touch screens. */
+body[data-running=false][data-play-mode=story] .launch .story-briefing{max-height:none;overflow:visible}
+body[data-running=false] .story-detail{margin:0}
+@media(max-width:530px){body[data-running=false] .launch .eyebrow::after{display:none}}
