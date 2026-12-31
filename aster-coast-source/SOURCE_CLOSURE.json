@@ -16,8 +16,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 2188,
-    "sha256": "785f16b78f9676a4fbc57a57338d4acb5b0e253ac1687b8006be16c28a2f721b"
+    "bytes": 2230,
+    "sha256": "7b4428ef42c7eb9031f00c322d64377acfe9b91422fd0b2d0eba872bbdc4d770"
   },
   {
     "path": "public/assets/README.md",
@@ -371,8 +371,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 6292,
-    "sha256": "c3dcc255fcea99c14961faba0ae891d2cdb0bf63037d7c4f573a18ba30388572"
+    "bytes": 6328,
+    "sha256": "f9410754bd97b1c691b0f3c3c36002537b44a839eadeb666d609b12a86ba46c6"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -581,8 +581,8 @@
   },
   {
     "path": "source-v19/cockpit-view.js",
-    "bytes": 2788,
-    "sha256": "369119c1cd7f7eab3084ebd37837c43159adf5b3f83c453c04a0f4f7ebb8d2e0"
+    "bytes": 3724,
+    "sha256": "8199d18973b6916535b5505bed0eb8396eb9f062001385b1665de0e3d80bd8a5"
   },
   {
     "path": "source-v19/compact-attributes.js",
@@ -1625,6 +1625,16 @@
     "sha256": "061a7dbb46db8cedd4b36d88ae75e6175b5ae15993b30f7fc1788fea8ee48b5c"
   },
   {
+    "path": "tests/panel-original-composition.mjs",
+    "bytes": 2876,
+    "sha256": "f95275038549f9b47591aa8ea26053f737ad04b01f681d88c46743c837b59fcf"
+  },
+  {
+    "path": "tests/panel-runway-visibility.mjs",
+    "bytes": 6172,
+    "sha256": "71b00c0ea95c594fc29deadd46ed867e65f78c9c0234a5752a7027e1641cb5a8"
+  },
+  {
     "path": "tests/parallel-sun-contracts.mjs",
     "bytes": 2962,
     "sha256": "634046be3d534befbbfb78c97f5b6a352b5498bd7f6de2b122b5a1c9d592f399"
@@ -1651,8 +1661,8 @@
   },
   {
     "path": "tests/runway-view-contract.mjs",
-    "bytes": 6052,
-    "sha256": "6e655956c6db0aa3e85f8388daeea3e1688561711d2f8b1850654a195de18e35"
+    "bytes": 6228,
+    "sha256": "27712d22b0dd9af69072f4582f79f64aaa8eff6ed0102400d1e6486a2844207e"
   },
   {
     "path": "tests/session-cadence.mjs",
