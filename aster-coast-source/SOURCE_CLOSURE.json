@@ -6,8 +6,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 10125,
-    "sha256": "9bed05a61dee3291bdad94f2f09380dbb9ad06f52bfd8dac862b450e4bedf6ac"
+    "bytes": 10123,
+    "sha256": "773df15600d07479bd06b669387717784dbe37704e48dce903b9fdcd5e09b232"
   },
   {
     "path": "package-lock.json",
@@ -93,6 +93,26 @@
     "path": "public/assets/aircraft/concorde-webp.glb",
     "bytes": 1340636,
     "sha256": "09b5a56992cfbe86a073ee2212e93daf77c07a093269c6583c79378363d1c5a4"
+  },
+  {
+    "path": "public/assets/fonts/B612-Bold.woff2",
+    "bytes": 17572,
+    "sha256": "a6a22582a347ac93052038649d9a750f9742ed5df4830d04d12b09e6f0debcdd"
+  },
+  {
+    "path": "public/assets/fonts/B612-OFL.txt",
+    "bytes": 4470,
+    "sha256": "a815f65bc72d90494b01842d3171f7cb0f9f935e023d9cc260904d221ef1064a"
+  },
+  {
+    "path": "public/assets/fonts/B612-PROVENANCE.txt",
+    "bytes": 985,
+    "sha256": "978f7dc2a7278d8e925b67ec080672bc11968e698a787ca6d5086be26403c2e1"
+  },
+  {
+    "path": "public/assets/fonts/B612Mono-Bold.woff2",
+    "bytes": 23832,
+    "sha256": "f9cabaeacb024334ceaf041d3f4f36b279f2c5d26fde251c2beebd9484d40dc9"
   },
   {
     "path": "public/assets/fonts/Tektur-OFL.txt",
@@ -331,8 +351,8 @@
   },
   {
     "path": "public/loading-cinema-bridge.js",
-    "bytes": 2438,
-    "sha256": "63a9db303e2c339bca39c01b3f7dbbae36eb39078bed096b6f8001b40991c4cc"
+    "bytes": 2478,
+    "sha256": "d7b5b702855a8fe077548582db426cf8075f19e49370b5b0a4a938bf08ef6c70"
   },
   {
     "path": "public/loading-relief-v38.webp",
@@ -371,8 +391,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 6292,
-    "sha256": "c3dcc255fcea99c14961faba0ae891d2cdb0bf63037d7c4f573a18ba30388572"
+    "bytes": 6449,
+    "sha256": "e5f35a1548d2b8b93c3fae7c4f66c6be8d6b136eabcf15bec1981e3f8794cee4"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1176,8 +1196,8 @@
   },
   {
     "path": "src/core/launch-readiness.js",
-    "bytes": 1908,
-    "sha256": "98ead988136ad2e9e3182cead536017d8b4ebc2b7ceae47a79631a130dc76583"
+    "bytes": 1891,
+    "sha256": "41b7ca1df5b3efbdb3ff1077236f8fea1909e5543e75a1446ed13419b826d082"
   },
   {
     "path": "src/core/pilot-command.js",
@@ -1316,18 +1336,18 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 5211,
-    "sha256": "186f7838cd7e40b86233b030cd8299c9fdca3863d9f349c570377a88b80bf34a"
+    "bytes": 5162,
+    "sha256": "33550e3d63fb08dd883db1fac7ab26ee53117a03fc631aeacf23ad2edd09606f"
   },
   {
     "path": "src/story/campaign-engine.js",
-    "bytes": 35883,
-    "sha256": "de17d473c3f57aae2d660557721c74ea0092d11f7722927d7eb31e9a2d6fe271"
+    "bytes": 35828,
+    "sha256": "82ea837b63aab9a6a33a8f49d7b98c4c9a3ab5ade15a93864c644dba1fcbcdd9"
   },
   {
     "path": "src/story/campaign-storage.js",
-    "bytes": 7897,
-    "sha256": "b6b019feca75c83757fb19c5907a2d15e321ad0113847b216550cea3a678670f"
+    "bytes": 7903,
+    "sha256": "4ddb1752c0ad8d92c518ff40d54bedd46859f5d4cc7ee01a3b2dfb626bf78444"
   },
   {
     "path": "src/story/ground-motion.js",
@@ -1366,13 +1386,13 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 16419,
-    "sha256": "5fdeed22cd870e18eda788d533e4d1b94eababdc459639ebd07d0194f154715e"
+    "bytes": 16470,
+    "sha256": "4905bf7a9e7ae4afa7c307d2d8667d171243dd24f9b03dd560840153ac627a1f"
   },
   {
     "path": "src/style.css",
-    "bytes": 29701,
-    "sha256": "28954cedeb7105eaee1167aeab42116c6fdcf25dbf1030a3ecf1b7286a5e6259"
+    "bytes": 32372,
+    "sha256": "91ed8162da81fbc3b06216ecdd85e84914cfa751ab2e33aeecd9214fdafbd60b"
   },
   {
     "path": "src/ui/afis.css",
@@ -1396,8 +1416,8 @@
   },
   {
     "path": "src/ui/hud.js",
-    "bytes": 5509,
-    "sha256": "70071c56c06947df69025fce9c92808a64a4a588f19726e919ed7e447647157d"
+    "bytes": 5950,
+    "sha256": "779e6eb13870701d01d30188a8ee5f749bd0cf64241165e5590f8c2edf34a1ea"
   },
   {
     "path": "src/ui/offline-story.css",
@@ -1556,8 +1576,8 @@
   },
   {
     "path": "tests/hud-labels.mjs",
-    "bytes": 1575,
-    "sha256": "293f713a34b0b5dcaddfb8109ee68821b87a7ce34be211f5cf282f06dd36fd0b"
+    "bytes": 2654,
+    "sha256": "061c2eb97a9fd222bd6deaa8431685e022f27f27f3ff4a16d930f54b6a40b8a4"
   },
   {
     "path": "tests/input-regression.cjs",

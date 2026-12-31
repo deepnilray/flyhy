@@ -139,7 +139,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    if(!launch){store.relinquish();return}
    // A newly spawned FDM is not session-owned until the launch is committed.
    // Keep it local so a rejected sortie or failed save cannot orphan the native instance.
-   launchProgress(opts.fdm==='jsbsim'?'Initializing native flight dynamics':'Initializing flight dynamics');
+   launchProgress('Preparing the aircraft');
    let next=await makeState({...opts,...launch,mode:opts.mode}),prepared=false;
    try{
     const observed=engine.updateSortie(s,next);
@@ -153,7 +153,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
     if(session.snapshot?.().failed)throw Error('Flight presentation failed');
     journal.start();active=true;ui.setRunning(true);ui.observe(current);session.start();
    }finally{if(next){try{if(prepared)session.cancelPreparedSortie?.()}finally{flight.disposeState?.(next)}}}
-  }catch(err){ui.notice('Sortie could not start: '+String(err?.message||err));if(active)stop();if(store.owned)store.relinquish()}
+  }catch(err){console.error('Sortie start failed:',err);ui.notice('Unable to start this flight. Try again from the menu.');if(active)stop();if(store.owned)store.relinquish()}
   finally{closeLaunchProgress();busy=false;$('start').disabled=false;if(!active&&(retryPreview||choiceKey()!==initialKey))void preview()}
  }
  function handoverDone(handover){
@@ -192,7 +192,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  async function reset(){
   if(!active||busy)return;
   if(ui.story){campaignReturn();void start()}
-  else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);if(!wasPaused)session.togglePause()}catch(e){notice('Reset failed: '+e.message)}finally{busy=false}}
+  else{busy=true;const old=current,wasPaused=session.snapshot().paused;if(!wasPaused)session.togglePause();try{const opts=freeChoice(),next=await makeState(opts);if(!active){flight.disposeState(next);return}journal.finalize(old);current=next;journal.start();session.reset(current);if(!wasPaused)session.togglePause()}catch(e){console.error('Flight reset failed:',e);notice('Unable to restart the flight. Try again from the menu.')}finally{busy=false}}
  }
  const defaultStory=query.get('play')==='story'||(!query.has('play')&&!query.has('departure')&&!query.has('aircraft')&&!query.has('mode'));
  ui=createStoryUI({engine,store,flight,root,defaultStory,onMode:()=>{scenePlayed=null;resetDay1Briefing();restartArmed=false;ui.updateMenu();preview()},onReturn:campaignReturn});

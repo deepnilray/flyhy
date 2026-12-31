@@ -80,7 +80,7 @@ export function createCampaignStore({engine,storage=globalThis.localStorage,lock
      owned=true;
      return new Promise(unlock=>{release=unlock;done(true)});
     }).catch(()=>{notice('Story could not acquire its save lock. Try again.');done(false)});
-   }catch{notice('Story save lock unavailable. Try again.');done(false)}
+   }catch{notice('Unable to access your saved story. Try again.');done(false)}
   });
  }
  function relinquish(){

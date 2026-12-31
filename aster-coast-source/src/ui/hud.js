@@ -7,9 +7,9 @@ export function createHUD(root=document){
  const text=(id,value)=>assign(f(id),'textContent',String(value));
  const hidden=(id,value)=>assign(f(id),'hidden',value);
  return Object.freeze({
-  status(message){text('loading-text',message)},
+  status(message,progress=null){const n=f('loading-text');if(progress&&Number.isFinite(progress.done)&&Number.isFinite(progress.total)&&progress.total>0){attr(n,'data-progress-now',String(progress.done));attr(n,'data-progress-total',String(progress.total))}else{n.removeAttribute('data-progress-now');n.removeAttribute('data-progress-total')}text('loading-text',message)},
   ready(){f('loading').hidden=true;f('start').disabled=false;},
-  fail(err){f('loading').hidden=false;text('loading-text',String(err?.message||err));f('retry').hidden=false;f('start').disabled=true;},
+  fail(err){console.error('Flight presentation failed:',err);f('loading').hidden=false;text('loading-text','Unable to prepare the flight. Reload to try again.');f('retry').hidden=false;f('start').disabled=true;},
   update(state,metrics,clock,{departureAdvisory=false}={}){
    text('speed-kind',metrics.speedKind+' · KT');assign(f('speed-kind'),'title',metrics.speedKind==='GS'?'Ground speed':metrics.speedKind==='IAS'?(metrics.indicatedApproximate?'Approximate indicated airspeed':'Indicated airspeed'):'True airspeed');text('ias',Math.round(metrics.speedKnots));text('alt',Math.round(metrics.altitudeFeet).toLocaleString('en-US'));text('hdg',String(Math.round(metrics.headingDeg)%360).padStart(3,'0'));text('vs',Math.round(metrics.verticalFpm).toLocaleString('en-US'));
    const trk=Math.round(metrics.trackDeg??metrics.headingDeg)%360,hdg=Math.round(metrics.headingDeg)%360,drift=Math.atan2(Math.sin((trk-hdg)*Math.PI/180),Math.cos((trk-hdg)*Math.PI/180))*180/Math.PI;
@@ -24,7 +24,7 @@ export function createHUD(root=document){
    if(f('keyboard-power'))text('keyboard-power',powerText);
    if(brakeButton&&f('brake-state')){const brake=Math.max(0,Math.min(1,Number(state.brakePressure??(state.brake?1:0))||0));text('brake-state',brake>.005?Math.round(brake*100)+'%':'OFF');attr(brakeButton,'data-engaged',String(brake>.005));}
    if(lever){const value=Math.max(0,Math.min(1,state.throttle||0)),power=String(Math.round(value*100));if(lever.style.getPropertyValue('--lever-power')!==String(value))lever.style.setProperty('--lever-power',String(value));attr(lever,'aria-valuenow',power);attr(lever,'aria-valuetext',power+' percent')}
-   assign(root.body.dataset,'manualConfig',String(state.physicsMode==='full'||native));text('phase',state.phase.toUpperCase().replace('-',' '));
+   assign(root.body.dataset,'manualConfig',String(state.physicsMode==='full'||native));text('phase',state.phase.toUpperCase().replace('-',' '));hidden('phase',state.phase==='airborne');
    // Brief pilot-facing cues derived from actual state. They never alter physics.
    const cue=f('pilot-cue');
    if(cue){
