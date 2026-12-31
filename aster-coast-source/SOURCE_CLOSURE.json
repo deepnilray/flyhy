@@ -735,6 +735,11 @@
     "sha256": "57548671cbae6adcfef0372c1c342855dff0d026fa15639043ba4380c374afbf"
   },
   {
+    "path": "source-v19/immutable-render-backing.js",
+    "bytes": 4487,
+    "sha256": "a6d6838bde32f2acee75df7e5d1da33553037cbb4d6ca62656dcbba922c7c204"
+  },
+  {
     "path": "source-v19/indirect-lighting.js",
     "bytes": 16845,
     "sha256": "36b62f8548d12ebb19aeb0ce3fee03eaa511656bf1b0c8163e6ccd83d8e15013"
@@ -1096,8 +1101,8 @@
   },
   {
     "path": "source-v19/visual.js",
-    "bytes": 40884,
-    "sha256": "6cb5a02a2d4edd11f92997a43ef42421f30d113c2a3a5e31ea5861845915ee40"
+    "bytes": 41146,
+    "sha256": "2ff3aacb08c176774b6825e864ae1b70b22f56865db85643f81ed7ebced93426"
   },
   {
     "path": "source-v19/west-coast-distance-data.js",
