@@ -262,10 +262,21 @@ void main(){
     float t=i==0?180.:i==1?440.:i==2?850.:i==3?1480.:i==4?2500.:i==5?4000.:6200.;
     vec3 dem=localTerrainAt(p+rd.xz*t);float expected=vWorld.y+4.+rd.y*t;
     float k=dem.z*smoothstep(-50.-t*.006,32.+t*.012,dem.x-expected)*smoothstep(vWorld.y+5.,vWorld.y+45.,dem.x);
-    if(k>occ){occ=k;hit=t;hitHeight=dem.x;}
+    // Accumulate near-to-far. A distant ridge may only fill the portion
+    // of the reflection that a closer shoreline has not already covered.
+    float weight=(1.-occ)*clamp(k,0.,1.);
+    hit+=t*weight;hitHeight+=dem.x*weight;occ+=weight;
+    if(occ>.998)break;
   }
+  float invCoverage=1./max(occ,.0001);
+  hit*=invCoverage;hitHeight*=invCoverage;
   vec3 reflectedLand=mix(vec3(.026,.042,.039),vec3(.080,.096,.095),smoothstep(320.,750.,hitHeight));
-  reflectedLand=mix(reflectedLand,uHorizon,1.-exp(-hit*.000074));refl=mix(refl,reflectedLand,occ*.88*(1.-smoothstep(6500.,9800.,dist)));
+  // Reflected rock takes the current time of day and local cloud shadow.
+  vec3 diffuseLight=(uSurfaceSky+uSurfaceSunColor*uSurfaceSunPower*max(0.,uSun.y)*shadow)*.31831;
+  reflectedLand*=clamp(diffuseLight,vec3(.07),vec3(1.45));
+  reflectedLand=mix(reflectedLand,uHorizon,1.-exp(-hit*(.000074+.00008*uWetness)));
+  float confidence=(1.-smoothstep(.42,.58,reflDir.y))*smoothstep(-.05,.025,reflDir.y);
+  refl=mix(refl,reflectedLand,occ*.88*confidence*(1.-smoothstep(6500.,9800.,dist)));
  }
  vec3 directBeam=max(vec3(0.),uSurfaceSunColor*uSurfaceSunPower);
  vec3 surfaceDiffuse=max(vec3(0.),uSurfaceSky+directBeam*max(0.,uSun.y))*.318309886;
