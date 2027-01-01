@@ -6,13 +6,13 @@
   },
   {
     "path": "index.html",
-    "bytes": 10389,
-    "sha256": "3cc47d13e19d4d9cfa49a4f3b44735b8a1856a4c3b0dd50df529551ea568a270"
+    "bytes": 10706,
+    "sha256": "00612ba64f753ea4205eabc87c7e88d7136fcb61fd78530858db5d0d6af81d60"
   },
   {
     "path": "landing-tutorial.html",
-    "bytes": 11470,
-    "sha256": "3e55dfd386d2ece70293fafe746d43bdaf36e1cc222695eeaae8b3936a4541e7"
+    "bytes": 11911,
+    "sha256": "153983a1100aa8cb0d23b9e4f47cc79d4735f24e948ed64306b7f8632c2791d8"
   },
   {
     "path": "package-lock.json",
@@ -1746,8 +1746,8 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 5502,
-    "sha256": "bd1344d6400eb3e0ba5ae722327da9b3a6ab4ae6399562ef868079784499f1d8"
+    "bytes": 5752,
+    "sha256": "c7a1c990154578671722b040eaed54ea6c3616b8838e73de1539b17fb64c97ae"
   },
   {
     "path": "src/core/accessible-command.js",
@@ -1821,8 +1821,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 13367,
-    "sha256": "ac3c48b08a666b5b745d675b35b70ffd5160b32e5efda41f64fb38ccffaeb0a1"
+    "bytes": 13541,
+    "sha256": "1f21f258df92422bb32a42bf54fd7281cbad45fec3f98b88936c56bbac8bf7bb"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -1951,13 +1951,13 @@
   },
   {
     "path": "src/landing-tutorial.js",
-    "bytes": 7667,
-    "sha256": "34488ad85d8467f79abcff8e0b5d1f0148a0e3ff4d3ac746d01500834ace3e00"
+    "bytes": 9165,
+    "sha256": "fb7a1c992526d9977d60ed1d965651a5e6bcd6d0ad03867ba24e569bc4b894a5"
   },
   {
     "path": "src/main.js",
-    "bytes": 6264,
-    "sha256": "b8f717b764d453a6c2343d6e4ca8b4f0f0d0301196ff2b92c88c350fc98c04f1"
+    "bytes": 7062,
+    "sha256": "fe6e29eb05d62ffca0fc9bd3eb7f1b9ed0b2b70a2d39a6a944e71e168b2534e1"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -2011,8 +2011,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 32731,
-    "sha256": "5840f2c1d921848162045bec316c6839aea434565f24b379bea0fdd77351a02f"
+    "bytes": 42464,
+    "sha256": "65f66e21d203f32a310781ecc963b912ba28874a3b56e7639659fea7c2228a4f"
   },
   {
     "path": "src/ui/afis-voice.js",
@@ -2021,8 +2021,8 @@
   },
   {
     "path": "src/ui/afis.css",
-    "bytes": 1078,
-    "sha256": "a153c17df91d159ed872bc8d57fa4852556bb77ec6af4539a678b20f3a86f121"
+    "bytes": 3179,
+    "sha256": "af72c358b3a4f90dcb41dccd77dcf212618e3d56dc75908b04d386cd77fd12cf"
   },
   {
     "path": "src/ui/afis.js",
@@ -2031,23 +2031,23 @@
   },
   {
     "path": "src/ui/flight-chart.css",
-    "bytes": 2367,
-    "sha256": "18aa5c950297bd1af2ebcbf087f26ef27cc898aa5f5f5debd9297204d5c9112f"
+    "bytes": 5645,
+    "sha256": "5b6b84b70e4464afb001a1ff9b7a9f4cadbebd472f30c5acbd397776d27aa924"
   },
   {
     "path": "src/ui/flight-chart.js",
-    "bytes": 14338,
-    "sha256": "fdcf8c86b09548e3d9b67ce2ffeb80c3a72b27f497b8a7365acd41ea989cb348"
+    "bytes": 14983,
+    "sha256": "12bc5f027c7a9bcd7ea43fa212ccaa1521adff6089d92574eb080be7a0a3c795"
   },
   {
     "path": "src/ui/hud.js",
-    "bytes": 5907,
-    "sha256": "2ad2bbc7a10ae012cb2290ffb0146ad8b54bd8ebe0a90150990fa9b9c5856e26"
+    "bytes": 7143,
+    "sha256": "7d97aabb2465e18ebe74ab2a05955aeea9b82823c62c049dff1f1e04c384d5de"
   },
   {
     "path": "src/ui/landing-tutorial.css",
-    "bytes": 2776,
-    "sha256": "4161bfe4780d6144993e7c93b1f297a61164c5ec6d4643d028ddf7ed5303a622"
+    "bytes": 4426,
+    "sha256": "723d2fa1cb9ee580f65bd521cca70a72f0bd199e2ba078e690f6f35006f2c7a1"
   },
   {
     "path": "src/ui/landscape-presentation.css",
@@ -2071,13 +2071,13 @@
   },
   {
     "path": "src/ui/story-ui.css",
-    "bytes": 4327,
-    "sha256": "363018ae87499f439a80a3d87e12ea4fda2fa68ef00aee75adb640da75986a49"
+    "bytes": 7554,
+    "sha256": "d9be14eb431d0a763a29f92bef9bb55633760753e185f8d07d098deb98ce4aba"
   },
   {
     "path": "src/ui/story-ui.js",
-    "bytes": 9183,
-    "sha256": "7b9e2238fa9fd10fc0c100f3cd84d2be2bb3d6446f1ccf64fc1b12dbf1163e52"
+    "bytes": 10457,
+    "sha256": "63f4efa50bace34a5c06c31672bbd55206123c77d3af169b15844ca9d1efcaf5"
   },
   {
     "path": "tests/absolute-throttle-contract.mjs",
@@ -2166,8 +2166,8 @@
   },
   {
     "path": "tests/chart-orientation.mjs",
-    "bytes": 6749,
-    "sha256": "42b77ff465b103611f90e1eafd1bd58c134f532df89db4c3ceb06e502c902401"
+    "bytes": 8916,
+    "sha256": "0953381c13ce4b58811721d9c952b517c47cb83a506427965b4287bbe2e34981"
   },
   {
     "path": "tests/control-cancellation-focus.mjs",
@@ -2261,8 +2261,8 @@
   },
   {
     "path": "tests/hud-labels.mjs",
-    "bytes": 2654,
-    "sha256": "061c2eb97a9fd222bd6deaa8431685e022f27f27f3ff4a16d930f54b6a40b8a4"
+    "bytes": 5759,
+    "sha256": "a614bc9f7ef82efe5daf6e9234c4639c4d45a9059b93fefd000576c6742113a3"
   },
   {
     "path": "tests/immutable-geo-backing.mjs",
@@ -2516,7 +2516,7 @@
   },
   {
     "path": "vite.landing.config.js",
-    "bytes": 279,
-    "sha256": "93099d50dbfc98918e1b9888ebc77d69bc3e57223aea8e60d25e5fb540c50fb2"
+    "bytes": 302,
+    "sha256": "47b43765083fce0df9a6b259df24b98b150fc390366d4ea8fcb2cbc39f6562d3"
   }
 ]

@@ -174,8 +174,21 @@ export function createFlightChart({view,flight,route=()=>null}){
   ctx.save();ctx.translate(ax,ay);ctx.rotate(angle);ctx.fillStyle='#fff';ctx.strokeStyle='#1b3039';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(4,5);ctx.lineTo(0,3);ctx.lineTo(-4,5);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
   const km=mode==='FINAL'?0.5:frame.range<=15000?2:frame.range<=30000?5:frame.range<=70000?10:20,w=km*1000*W/frame.range;ctx.strokeStyle='#e0f1f5';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(7,W-9);ctx.lineTo(7+w,W-9);ctx.moveTo(7,W-12);ctx.lineTo(7,W-6);ctx.moveTo(7+w,W-12);ctx.lineTo(7+w,W-6);ctx.stroke();ctx.fillStyle=css;label(km<1?'500 m':km+' km',7,W-18,css);caption.textContent=mode+' · '+(frame.range/1000)+' KM'+' · '+(headingUp?'HDG':'N');
  }
+ // The utility tray, chart and radio share screen space. Close through
+ // the existing toggles so map state and radio playback stay in sync.
+ const utilities=document.querySelector?.('.flight-secondary');
+ const summary=utilities?.querySelector('summary');
+ const closePanels=()=>{
+  if(!utilities.open)panel.querySelector('button[aria-expanded="true"]')?.click();
+ };
+ if(utilities){
+  summary?.addEventListener('click',closePanels);
+  panel.addEventListener('click',event=>{
+   if(event.target.closest('button[aria-expanded]'))utilities.open=false;
+  },true);
+ }
  toggle.addEventListener('click',()=>{opened=!opened;body.hidden=!opened;toggle.setAttribute('aria-expanded',String(opened));toggle.textContent=opened?'HIDE':'MAP';if(opened){dirty=true;draw()}});
  scaleButton.addEventListener('click',()=>{mode=nextMode(route());dirty=true;draw()});
  orientationButton.addEventListener('click',()=>{headingUp=!headingUp;try{localStorage.setItem('aster-coast-chart-heading-up',String(headingUp))}catch{}updateOrientation();dirty=true;draw()});
- return{reset(){state=null;dirty=true;last=-Infinity;mode='LOCAL';opened=false;body.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='MAP'},update(next,ms){state=next;if(!opened)return;if(dirty||ms-last>500){dirty=false;last=ms;draw()}},dispose(){panel.remove()}};
+ return{reset(){state=null;dirty=true;last=-Infinity;mode='LOCAL';opened=false;body.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='MAP'},update(next,ms,activity){state=next;if(!opened)return;if(activity?.refresh||dirty||ms-last>500){dirty=false;last=ms;draw()}},dispose(){summary?.removeEventListener('click',closePanels);panel.remove()}};
 }

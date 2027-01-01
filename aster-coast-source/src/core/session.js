@@ -58,7 +58,9 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
     if(updateHud){hud.update(state,metrics,clock.telemetry(),{departureAdvisory:departureAdvisory(state,view,departedAt)});hudDirty=false}
    }
    audio?.update(state,{dt:frameDt,active:running&&!paused||!!groundScene,storyGround:groundScene,hidden:document.hidden,weather:environment.weather,rainStrength:environment.weather==='maritime'?flight.maritimeWeather?.(state)?.rain:undefined,gear:state.physicsMode==="full"?state.gear:null});
-   if(running)chart?.update(state,ms,environment,{active:!paused&&!groundScene&&!document.hidden});
+   // Send the final pose on pause and refresh on resize. The chart's own
+   // range and orientation controls can still repaint it between frames.
+   if(running&&updateHud)chart?.update(state,ms,environment,{active:!paused&&!groundScene&&!document.hidden,refresh:paused});
    if(!presentationSuspended)raf=requestAnimationFrame(frame);
   }catch(e){fail(e,ms);}
  }

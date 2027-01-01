@@ -31,3 +31,86 @@ body[data-running=true] .flight-chart .chart-body button{padding-inline:1px;font
  body[data-running=true] .flight-chart .chart-body:not(.afis-panel){row-gap:2px;padding-block:3px}
  .chart-navigation{word-spacing:-2px;letter-spacing:-.3px}
 }
+
+/* Keep the chart below the attitude strip and clear of the rudder and brake. */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:430px) {
+ body[data-running=true]:has(#loading[hidden]) .flight-chart .chart-body {
+  position:fixed;
+  top:103px;
+  right:calc(max(10px,env(safe-area-inset-right)) + 60px + clamp(120px,20vw,166px));
+  max-height:calc(100dvh - 108px);
+  overflow:auto;
+ }
+ body[data-running=true]:has(.flight-chart [aria-expanded=true]) :is(.pilot-cue,.warning) {
+  top:103px;
+  left:max(10px,env(safe-area-inset-left));
+  transform:none;
+  max-width:min(36vw,calc(100vw - 325px));
+ }
+}
+@media (pointer:coarse) and (orientation:portrait) {
+ body[data-running=true]:has(#loading[hidden]) .flight-chart .chart-body {
+  position:fixed;
+  top:calc(max(8px,env(safe-area-inset-top)) + 192px);
+  right:max(9px,env(safe-area-inset-right));
+  max-height:max(110px,calc(100dvh - 460px));
+  overflow:auto;
+ }
+}
+
+/* Give the chart its own position so opening it cannot shift the radio
+   buttons. Reserve the lower corners for the stick, rudder and brakes. */
+body[data-running=true]:has(#loading[hidden]) .flight-chart .chart-body:not(.afis-panel) {
+ position:fixed;
+ top:60px;
+ right:max(10px,env(safe-area-inset-right));
+ width:clamp(196px,20vw,272px);
+ max-width:none;
+ max-height:calc(100dvh - 68px);
+ overflow:auto;
+ overscroll-behavior:contain;
+ background:#0d202cf5;
+ border-top:2px solid #e5c38c;
+}
+body[data-running=true]:has(#loading[hidden]) .chart-body:not(.afis-panel) button {
+ font:600 11px Tektur,system-ui,sans-serif;
+ border-radius:3px;
+}
+body[data-running=true]:has(#loading[hidden]) .chart-body .chart-scale {
+ font-size:10px;
+ line-height:1.2;
+}
+body[data-running=true]:has(#loading[hidden]) .chart-navigation {color:#f3d297;word-spacing:normal;letter-spacing:0}
+@media (orientation:portrait) {
+ body[data-running=true]:has(#loading[hidden]) .flight-chart .chart-body:not(.afis-panel) {
+  top:calc(max(8px,env(safe-area-inset-top)) + 192px);
+  max-height:max(110px,calc(100dvh - 460px));
+  width:clamp(148px,calc(100dvh - 564px),240px);
+ }
+}
+@media (orientation:landscape) and (max-height:620px) {
+ body[data-running=true]:has(#loading[hidden]) .flight-chart .chart-body:not(.afis-panel) {
+  top:134px;
+  right:calc(max(10px,env(safe-area-inset-right)) + 60px + clamp(120px,20vw,166px));
+  max-height:calc(100dvh - 140px);
+  width:clamp(110px,min(100vw - 360px,100dvh - 116px),310px);
+  grid-template-columns:minmax(0,1fr) 60px;
+  grid-template-rows:repeat(2,minmax(44px,auto)) auto auto;
+  row-gap:3px;
+  padding:5px;
+ }
+ .chart-body:not(.afis-panel) canvas {grid-column:1;grid-row:1/3;align-self:center}
+ .chart-body:not(.afis-panel)>button {grid-column:2}
+}
+@media (orientation:landscape) and (max-height:620px) and (max-width:539px) {
+ body[data-running=true]:has(#loading[hidden]) .flight-chart .chart-body:not(.afis-panel) {
+  grid-template-columns:repeat(2,minmax(44px,1fr));
+  grid-template-rows:auto;
+  width:114px;
+  row-gap:2px;
+  padding:3px;
+ }
+ .chart-body:not(.afis-panel) canvas {grid-column:1/-1;grid-row:auto}
+ body[data-running=true]:has(#loading[hidden]) .chart-body:not(.afis-panel)>button {grid-column:auto;font-size:9px}
+ body[data-running=true]:has(#loading[hidden]) .chart-body .chart-scale {font-size:9px}
+}
