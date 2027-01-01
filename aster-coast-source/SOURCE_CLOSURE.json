@@ -2071,8 +2071,8 @@
   },
   {
     "path": "src/ui/story-ui.css",
-    "bytes": 4327,
-    "sha256": "363018ae87499f439a80a3d87e12ea4fda2fa68ef00aee75adb640da75986a49"
+    "bytes": 5764,
+    "sha256": "f07bec633b7083e2c8cccb8046ed97fd91325ccadaf628d60853320e84fceb68"
   },
   {
     "path": "src/ui/story-ui.js",
