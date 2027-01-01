@@ -2031,8 +2031,8 @@
   },
   {
     "path": "src/ui/flight-chart.css",
-    "bytes": 3301,
-    "sha256": "e57310578cf094ebd7ae8001e7c004ac22430f541d626e8e14e96bb244773796"
+    "bytes": 5645,
+    "sha256": "5b6b84b70e4464afb001a1ff9b7a9f4cadbebd472f30c5acbd397776d27aa924"
   },
   {
     "path": "src/ui/flight-chart.js",
