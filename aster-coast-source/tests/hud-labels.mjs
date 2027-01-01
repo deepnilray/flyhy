@@ -61,3 +61,18 @@ assert.equal(nodes.get('keyboard-gear').textContent,'FIXED');
 assert.equal(nodes.get('keyboard-flap').textContent,'AUTO');
 assert.equal(nodes.get('keyboard-brake').textContent,'OFF');
 console.log('PASS keyboard and touch configuration readouts agree');
+
+const rotation=(bankDeg,fields={})=>{
+ metrics.bankDeg=bankDeg;
+ return prompt({aircraft:'prop',physicsMode:'full',fdmModel:'ac07-jsbsim',iasKnots:70,wow:false,...fields});
+};
+assert.equal(rotation(1),'KEEP WINGS LEVEL');
+assert.equal(rotation(6),'LEVEL WINGS · ROLL RIGHT');
+assert.equal(rotation(4),'LEVEL WINGS · ROLL RIGHT');
+assert.equal(rotation(2),'KEEP WINGS LEVEL');
+assert.equal(rotation(-6),'LEVEL WINGS · ROLL LEFT');
+assert.equal(rotation(-6,{warning:'PULL UP'}),'');
+assert.equal(rotation(6,{phase:'taxi'}),'RUDDER TO STEER');
+assert.equal(rotation(4,{wow:true}),'ROTATE GENTLY');
+assert.equal(rotation(8,{brake:true}),'HOLD RUNWAY HEADING');
+console.log('PASS AC-07 bank cue direction, deadband, wheel unloading and warning priority');

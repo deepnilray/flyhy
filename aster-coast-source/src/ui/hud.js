@@ -5,6 +5,7 @@ const attr=(node,key,value)=>{if(node.getAttribute(key)!==value)node.setAttribut
 const whole=value=>{const rounded=Math.round(value);return rounded===0?'0':rounded.toLocaleString('en-US')};
 export function createHUD(root=document){
  const nodes=new Map();
+ let correctingBank=false;
  const f=name=>{if(!nodes.has(name))nodes.set(name,root.getElementById(name));return nodes.get(name)};
  const lever=root.querySelector('[data-throttle]'),gearButton=root.querySelector('[data-control="gear"]'),flapButton=root.querySelector('[data-control="flaps"]'),brakeButton=root.querySelector('[data-control="brake"]');
  const text=(id,value)=>assign(f(id),'textContent',String(value));
@@ -38,6 +39,10 @@ export function createHUD(root=document){
    const cue=f('pilot-cue');
    if(cue){
     let prompt='';
+    // JSBSim can unload the wheels before the phase changes to airborne.
+    // Keep the bank cue steady through small excursions around five degrees.
+    correctingBank=native&&state.phase==='takeoff'&&state.iasKnots>=55&&
+     Number.isFinite(bank)&&Math.abs(bank)>=(correctingBank?2.5:5);
     if(state.phase==='parked')prompt='SET TAKEOFF POWER 100%';
     else if(state.phase==='landed')prompt='APPLY BRAKES UNTIL STOPPED';
     else if(state.phase==='taxi')prompt='RUDDER TO STEER';
@@ -47,7 +52,10 @@ export function createHUD(root=document){
      const rotation=state.aircraft==='jet'?53:46;
      const airspeed=state.physicsMode==='full'?state.tas??state.speed:state.speed;
      const ready=native?state.iasKnots>=55:airspeed>=rotation*.82;
-     prompt=ready&&!state.brake&&!(state.brakePressure>.005)?'ROTATE GENTLY':'HOLD RUNWAY HEADING';
+     if(!ready||state.brake||state.brakePressure>.005)prompt='HOLD RUNWAY HEADING';
+     else if(correctingBank)prompt=bank>0?'LEVEL WINGS · ROLL RIGHT':'LEVEL WINGS · ROLL LEFT';
+     else if(native&&state.wow===false)prompt='KEEP WINGS LEVEL';
+     else prompt='ROTATE GENTLY';
     }
     else if(state.phase==='airborne'&&state.departed&&state.near<110&&state.vertical>=0)prompt='CLIMB GENTLY · KEEP AIRSPEED';
     assign(cue,'hidden',!prompt||!!state.warning);text('pilot-cue',prompt);
