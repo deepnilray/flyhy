@@ -332,3 +332,6 @@ body[data-running=true]:has(#loading[hidden]) .story-cue strong{font-size:12px;w
   position:absolute;right:158px;top:60px;margin:0;width:clamp(120px,20vw,152px)
  }
 }
+
+/* Crop the suspended preflight frame to the new aspect until flight resumes. */
+body[data-running=false] #scene {object-fit:cover}

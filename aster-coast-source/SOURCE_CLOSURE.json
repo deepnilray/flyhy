@@ -1746,8 +1746,8 @@
   },
   {
     "path": "src/adapters/renderer-v19.js",
-    "bytes": 5502,
-    "sha256": "bd1344d6400eb3e0ba5ae722327da9b3a6ab4ae6399562ef868079784499f1d8"
+    "bytes": 5752,
+    "sha256": "c7a1c990154578671722b040eaed54ea6c3616b8838e73de1539b17fb64c97ae"
   },
   {
     "path": "src/core/accessible-command.js",
@@ -2011,8 +2011,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 32731,
-    "sha256": "5840f2c1d921848162045bec316c6839aea434565f24b379bea0fdd77351a02f"
+    "bytes": 32864,
+    "sha256": "f74805661e83121fb591f49ec6ab0c1763567bfccbca40d1619ca3b510c880d9"
   },
   {
     "path": "src/ui/afis-voice.js",
