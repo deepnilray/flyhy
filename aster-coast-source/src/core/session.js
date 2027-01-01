@@ -3,11 +3,11 @@ import {pilotCommand} from './pilot-command.js';
 import {createAccessibleController} from './accessible-command.js';
 import {departureAdvisory} from './departure-advisory.js';
 // A session owns authoritative motion; view renders a sampled read-only pose.
-export function createSession({flight,view,input,hud,initialState,onError=()=>{},onStep=()=>{},audio=null,chart=null,flightAssist=null,onFlightAssistChange=()=>{}}){
+export function createSession({flight,view,input,hud,initialState,onError=()=>{},onStep=()=>{},audio=null,chart=null,flightAssist=null,onFlightAssistChange=()=>{},manualCommand=(_state,cmd)=>cmd}){
  let focusLost=!!document.hidden||document.hasFocus?.()===false;
  let groundScene=null,groundUpdate=null,groundChanged=false,presentationSuspended=false,presentationFrames=0,frameCallbacks=0;
  const reduceGroundMotion=view.groundAnimated===false||(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
- let menuOpen=false;
+ let menuOpen=false,pauseHandler=null;
  let state=initialState,running=false,paused=true,raf=0,lastFrame=0,lastDraw=-Infinity,nextDraw=-Infinity,lastCadence=30,dirty=true,failed=false,hudDirty=true;
  const views=['wide','clear','panel'];let cockpitView='wide';
  try{const saved=globalThis.localStorage?.getItem('aster-coast-cockpit-view');if(views.includes(saved))cockpitView=saved}catch{}
@@ -23,7 +23,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
  const cancelAssist=()=>{flightAssist?.cancel();reportAssist()};
  const allowAssist=value=>{flightAssistAllowed=!!flightAssist&&value===true;if(!flightAssistAllowed)cancelAssist();else reportAssist()};
  const resetAssist=()=>{flightAssistAllowed=false;flightAssist?.cancel();flightAssist?.reset();reportAssist()};
- const readFlightCommand=()=>{const cmd=pilotCommand(input.read());if(!flightAssistAllowed||!flightAssist?.enabled)return cmd;const next=flightAssist.command(state,cmd);reportAssist();return next};
+ const readFlightCommand=()=>{const cmd=pilotCommand(input.read());if(!flightAssistAllowed||!flightAssist?.enabled)return manualCommand(state,cmd);const next=flightAssist.command(state,cmd);reportAssist();return flightAssist.enabled?next:manualCommand(state,next)};
  const clock=new SimulationClock({
   state,
   canInterpolate:(p,c)=>departurePoseInterpolation(p,c,campaignWorld?.onRunway,departedAt!==null&&c.phase==='airborne'&&c.time-departedAt<=40),
@@ -97,13 +97,15 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
   value=Boolean(value);if(value)cancelAssist();if(!value&&(document.hidden||focusLost||menuOpen))return false;if(value===paused)return true;paused=value;dirty=true;clock.setPaused(value,now);input.releaseAll();if(value){audio?.pause();chart?.pause?.()}reportAssist();
  }
  // Visibility pauses simulation without catching up elapsed hidden wall time.
- const blur=()=>{cancelAssist();focusLost=true;input.releaseAll();if(running)setPaused(true)};
- const focus=()=>{if(!document.hidden)focusLost=false};
+ const notifyInvoluntaryPause=()=>{if(running&&paused&&!menuOpen&&!failed&&!presentationSuspended)pauseHandler?.()};
+ const blur=()=>{cancelAssist();focusLost=true;input.releaseAll();if(running){setPaused(true);notifyInvoluntaryPause()}};
+ const focus=()=>{if(!document.hidden){const wasLost=focusLost;focusLost=false;if(wasLost)notifyInvoluntaryPause()}};
  const hidden=()=>{if(document.hidden)blur();else if(document.hasFocus?.()!==false)focus()};
  document.addEventListener('visibilitychange',hidden);window.addEventListener('blur',blur);window.addEventListener('focus',focus);
  const resize=()=>{dirty=true};window.addEventListener('resize',resize);
  clock.setPaused(true,performance.now());raf=requestAnimationFrame(frame);
  return Object.freeze({
+  setInvoluntaryPauseHandler(fn){pauseHandler=typeof fn==='function'?fn:null},
   setFreeFlightAssistAllowed:allowAssist,
   flightAssistStatus:assistStatus,
   cancelFlightAssist:cancelAssist,
@@ -122,7 +124,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
    else{lastFrame=performance.now();clock.setPaused(true,lastFrame);dirty=true;hudDirty=true;raf=requestAnimationFrame(frame);}
    return true;
   },
-  start(){if(running||failed||presentationSuspended)return;running=true;hud.setRunning(true);if(setPaused(false)===false){dirty=hudDirty=true;input.releaseAll()}reportAssist()},
+  start(){if(running||failed||presentationSuspended)return;running=true;hud.setRunning(true);if(setPaused(false)===false){dirty=hudDirty=true;input.releaseAll();notifyInvoluntaryPause()}reportAssist()},
   togglePause(){if(running&&!menuOpen)setPaused(!paused)},
   openPauseMenu(){if(failed||!running||presentationSuspended)return false;menuOpen=true;setPaused(true);input.releaseAll();return true},
   resumePauseMenu(){if(failed||!running||!menuOpen||document.hidden||focusLost)return false;menuOpen=false;input.releaseAll();return setPaused(false)!==false},

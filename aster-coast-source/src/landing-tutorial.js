@@ -6,6 +6,7 @@ import {createHUD} from './ui/hud.js';
 import {createInput} from './core/input.js';
 import {createSession} from './core/session.js';
 import {createLandingPracticeAssist} from './core/landing-practice-assist.js';
+import {landingPracticeBrake,landingPracticeCue} from './core/landing-practice-brake.js';
 import {createFlightAudio} from '../source-v19/flight-audio.js';
 import {createFlightChart} from './ui/flight-chart.js';
 import {createLandscapePresentation} from './ui/landscape-presentation.js';
@@ -15,6 +16,7 @@ document.body.dataset.playMode='free';
 const lessonState={mode:null,result:null,busy:false};
 let session=null,finishing=false,confirmation=null;
 const label=(el,text)=>{if(el.textContent!==text)el.textContent=text};
+const focusFlight=()=>{const scene=$('scene');scene.tabIndex=-1;scene.focus({preventScroll:true})};
 function closeMenu(){const d=$('tutorial-pause-menu');if(d?.open)d.close();confirmation=null;session?.closePauseMenu?.()}
 function setMenu(action=null){confirmation=action;label($('tutorial-pause-info'),action==='restart'?'Restart the approach? Current practice progress will be lost.':action==='exit'?'Exit practice and return to Free Flight?':'Practice paused. Resuming returns control to the pilot.');label($('tutorial-restart'),action==='restart'?'CONFIRM RESTART':'RESTART PRACTICE');label($('tutorial-exit'),action==='exit'?'CONFIRM EXIT':'BACK TO FREE FLIGHT');if(!$('tutorial-pause-menu').open)$('tutorial-pause-menu').showModal();$('tutorial-resume').focus()}
 function finish(message){
@@ -24,9 +26,7 @@ function finish(message){
 function updateLesson(state,tick,cmd,ap){
  if(tick%6!==0&&state.phase!=='crashed'&&state.phase!=='landed')return;
  const demo=ap.enabled;$('tutorial-takeover').disabled=!demo;label($('tutorial-phase'),demo?ap.phase==='rollout'?'DEMO · RUNWAY ROLLOUT':'DEMO · FINAL APPROACH':lessonState.mode==='demo'?'MANUAL CONTROL':'MANUAL PRACTICE');
- const signed=(v,left,right)=>Math.abs(v??0)<.05?'CENTRE':(v<0?left:right)+' '+Math.round(Math.abs(v)*100)+'%';
- label($('tutorial-pitch'),signed(cmd.pitch,'W / ↑','S / ↓'));label($('tutorial-bank'),signed(-(cmd.roll??0),'A / ←','D / →'));label($('tutorial-rudder'),signed(cmd.rudder,'Q','E'));
- label($('tutorial-power'),Math.round((Number.isFinite(cmd.throttleSet)?cmd.throttleSet:state.throttle)*100)+'%');label($('tutorial-flap'),Math.round((state.flaps??0)*100)+'%');label($('tutorial-brake'),cmd.brake?'BRK '+Math.round(cmd.brake*100)+'%':'OFF');
+ label($('tutorial-cue'),landingPracticeCue(state,demo));
  if(state.phase==='crashed')finish('Landing unsuccessful. Select Watch Demonstration or Practice Landing.');
  else if(state.phase==='landed'&&state.groundSpeed<.2)finish(demo?'Demonstration complete. Select Practice Landing to fly the approach.':'Landing complete. Select Practice Landing to repeat the approach.');
 }
@@ -37,7 +37,7 @@ async function boot(){
  let view;try{view=await createRenderer({canvas:$('scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:['auto','low','medium','high'].includes(query.get('quality'))?query.get('quality'):'auto',...env}})}finally{flight.disposeState(initial)}
  flight.setCampaignSurface(view.surfaceHeight);
  const map=createFlightChart({view,flight,route:()=>null}),chart={update(s,ms){map.update(s,ms)},reset(){map.reset()},dispose(){map.dispose()}},input=createInput(document,{onAction:action=>{session?.cancelFlightAssist();audio.cue(action)}});
- session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:(s,t,c)=>updateLesson(s,t,c,ap),audio,chart,flightAssist:ap});session.suspendPresentation(true);
+ session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:(s,t,c)=>updateLesson(s,t,c,ap),audio,chart,flightAssist:ap,manualCommand:landingPracticeBrake});session.suspendPresentation(true);
  window.engineRebuildStatus=()=>({...session.snapshot(),tutorial:{...lessonState,autopilot:ap.enabled,phase:ap.phase,used:ap.used},runtime:flight.runtimeInfo(),presentation:presentation.info()});
  async function begin(mode){
   if(lessonState.busy||session.snapshot().running)return;
@@ -51,15 +51,16 @@ async function boot(){
   }catch(e){console.error(e);if(prepared)session.cancelPreparedSortie();hud.fail(e)}
   finally{if(next)flight.disposeState(next);lessonState.busy=false;$('start').disabled=$('tutorial-manual').disabled=false}
  }
- $('start').addEventListener('click',()=>void begin('demo'));$('tutorial-manual').addEventListener('click',()=>void begin('manual'));$('pause').addEventListener('click',()=>session.togglePause());
+ $('start').addEventListener('click',()=>void begin('demo'));$('tutorial-manual').addEventListener('click',()=>void begin('manual'));$('pause').addEventListener('click',()=>openMenu());
  function openMenu(action=null){if(lessonState.busy||!session.snapshot().running)return;if(!session.snapshot().menuOpen&&!session.openPauseMenu())return;session.cancelFlightAssist();setMenu(action)}
- function resumeMenu(){if(session.resumePauseMenu())closeMenu()}
+ session.setInvoluntaryPauseHandler(()=>queueMicrotask(()=>{if(!lessonState.busy&&session.snapshot().paused&&!session.snapshot().menuOpen)openMenu()}));
+ function resumeMenu(){if(session.resumePauseMenu()){closeMenu();focusFlight()}}
  function restart(){const m=lessonState.mode;closeMenu();session.cancelFlightAssist();session.stop();session.suspendPresentation(true);$('tutorial-live').hidden=true;$('tutorial-manual').hidden=false;void begin(m)}
  $('tutorial-menu').addEventListener('click',()=>openMenu());$('reset').addEventListener('click',()=>openMenu('restart'));
  $('tutorial-resume').addEventListener('click',resumeMenu);$('tutorial-pause-menu').addEventListener('cancel',e=>{e.preventDefault();resumeMenu()});
  $('tutorial-restart').addEventListener('click',()=>{if(confirmation==='restart')restart();else setMenu('restart')});
  $('tutorial-exit').addEventListener('click',()=>{if(confirmation!=='exit'){setMenu('exit');return}closeMenu();session.cancelFlightAssist();session.stop();location.assign('./index.html?play=free')});
- $('tutorial-takeover').addEventListener('click',()=>{session.cancelFlightAssist();if(lessonState.mode==='demo')label($('tutorial-phase'),'MANUAL CONTROL')});
+ $('tutorial-takeover').addEventListener('click',()=>{session.cancelFlightAssist();if(lessonState.mode==='demo')label($('tutorial-phase'),'MANUAL CONTROL');focusFlight()});
  $('look-view').addEventListener('click',()=>label($('look-view'),session.cycleCockpitView().toUpperCase()));$('camera').addEventListener('click',()=>session.toggleCamera());
  const presentation=createLandscapePresentation({launchButtons:[$('start'),$('tutorial-manual')]});
  $('retry').addEventListener('click',()=>location.reload());hud.setRunning(false);hud.ready();$('tutorial-manual').disabled=false;

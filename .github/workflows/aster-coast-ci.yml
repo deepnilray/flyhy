@@ -33,6 +33,9 @@ jobs:
       - name: Flight regression tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run test:flight
+      - name: Landing regression tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run test:landing
       - name: Production build
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build

@@ -70,7 +70,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   if(!active||busy||!menuOpen||pageHiding)return;
   if(ui.story&&(!store.owned||!store.check())){stop();store.relinquish();ui.updateMenu();void preview();return}
   if(!session.resumePauseMenu())return;
-  menuOpen=false;ui.setPauseMenu(false);
+  menuOpen=false;ui.setPauseMenu(false);const scene=$('scene');if(scene?.focus){scene.tabIndex=-1;scene.focus({preventScroll:true})}
  }
  function closeFlightMenu(){
   if(!menuOpen)return;menuOpen=false;ui.setPauseMenu(false);session.closePauseMenu();
@@ -243,10 +243,10 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   async initialState(){limitFdm();current=await makeState(choice());return current},
   initialEnvironment(){return env(choice())},
   attachSession(next){
-   session=next;freeze(); // No world animation or NPC loading on title/story screens.
+   session=next;session.setInvoluntaryPauseHandler?.(()=>queueMicrotask(()=>{if(active&&!busy&&!pageHiding&&!menuOpen&&session.snapshot().paused)showFlightMenu()}));freeze(); // No world animation or NPC loading on title/story screens.
    $('start').addEventListener('click',()=>void start());
    $('reset').addEventListener('click',()=>showFlightMenu('restart'));
-   $('pause').addEventListener('click',()=>session.togglePause());
+   $('pause').addEventListener('click',()=>showFlightMenu());
    $('camera').addEventListener('click',()=>{if(!ui.story)session.toggleCamera()});
    for(const id of ['departure','aircraft','flight-mode','fdm-engine','weather-select','light-select'])$(id)?.addEventListener('change',preview);
    ui.updateMenu();

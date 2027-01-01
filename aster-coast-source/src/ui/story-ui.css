@@ -39,3 +39,5 @@ body[data-running=true][data-play-mode=free] .flight-actions{grid-template-colum
 @media(max-height:430px) and (orientation:landscape){.story-cue strong{font-size:12px;white-space:nowrap}.story-cue{max-width:144px}}
 
 .flight-pause-menu{color:#e7f6fa;background:#112633;max-width:min(340px,calc(100vw - 30px));max-height:calc(100dvh - 30px);border:1px solid #8fbcc4;border-radius:10px;padding:20px;box-shadow:0 14px 42px #0009;overflow:auto}.flight-pause-menu::backdrop{background:#071019b0}.flight-pause-menu h2{font-size:18px;letter-spacing:.08em;margin:0 0 10px}.flight-pause-menu p{font-size:13px;line-height:1.4;margin:0 0 14px}.flight-pause-menu button{display:block;width:100%;min-height:44px;margin:8px 0 0}.flight-pause-menu #resume-flight{background:#c5edf4;color:#102a36;border-color:#c5edf4}.flight-pause-menu:not([open]){display:none}
+
+.flight-pause-menu{position:fixed;inset:0;margin:auto;width:min(340px,calc(100vw - 30px));box-sizing:border-box}

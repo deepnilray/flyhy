@@ -11,8 +11,8 @@
   },
   {
     "path": "landing-tutorial.html",
-    "bytes": 11470,
-    "sha256": "3e55dfd386d2ece70293fafe746d43bdaf36e1cc222695eeaae8b3936a4541e7"
+    "bytes": 11217,
+    "sha256": "5e5b111a9d4b74836d9d5678161add185e00d14dd744d98629e657d411745965"
   },
   {
     "path": "package-lock.json",
@@ -21,8 +21,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 2793,
-    "sha256": "e0e867fff44d9a9908064d56cf304def592380fa580b0a4ffa13f7a34e949ef4"
+    "bytes": 2841,
+    "sha256": "cc98ef65d759e61af37b1dad9efcffc1afd41df9f03d528f20b09a6c3708de7e"
   },
   {
     "path": "public/assets/README.md",
@@ -1071,8 +1071,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 7408,
-    "sha256": "0b0b54a515415120900c7c8a8b37101ed7c8299542c3b90c4b7a4c19a72f10c2"
+    "bytes": 7450,
+    "sha256": "92c559fbb34741a4f10663fd4d5638ec2782bc4d5dc530c35073c0a239eb2868"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1905,6 +1905,11 @@
     "sha256": "a61b321b5c0f20129f2b9d93149e1b031bebfac0a52164d11e7ae7342d7ef988"
   },
   {
+    "path": "src/core/landing-practice-brake.js",
+    "bytes": 1240,
+    "sha256": "97fecf8462c920f9ff2fcdbc9520beee74a4a3c7b7001eb33811774132dc3d72"
+  },
+  {
     "path": "src/core/launch-readiness.js",
     "bytes": 1883,
     "sha256": "6876ca7590ccaf736345e2e6ed7491f1f743ec501785694ef201f0035f4ee127"
@@ -1921,8 +1926,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 13367,
-    "sha256": "ac3c48b08a666b5b745d675b35b70ffd5160b32e5efda41f64fb38ccffaeb0a1"
+    "bytes": 13795,
+    "sha256": "151e7a3033e9370e161788f7d5e44429ae5c0fc81ab79dd96803bf5943c8616e"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -2051,8 +2056,8 @@
   },
   {
     "path": "src/landing-tutorial.js",
-    "bytes": 7667,
-    "sha256": "34488ad85d8467f79abcff8e0b5d1f0148a0e3ff4d3ac746d01500834ace3e00"
+    "bytes": 7561,
+    "sha256": "010634f30797add5b303dacc36fac6ea74d2e8cbe83993641e10df632429fd75"
   },
   {
     "path": "src/main.js",
@@ -2106,8 +2111,8 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 17512,
-    "sha256": "ac8fc7e8b15d1de866a00930db1cf3adc757f59f6757e5bf30e6cfe0b1ee8d18"
+    "bytes": 17748,
+    "sha256": "c857244e8ded02f3b21fe599574c297d312f6ba62d1c1e098cfd47b0dec24def"
   },
   {
     "path": "src/style.css",
@@ -2151,8 +2156,8 @@
   },
   {
     "path": "src/ui/landing-tutorial.css",
-    "bytes": 2776,
-    "sha256": "4161bfe4780d6144993e7c93b1f297a61164c5ec6d4643d028ddf7ed5303a622"
+    "bytes": 2975,
+    "sha256": "aff00a8e403aef1e143a0277d8065d32088321bb9223d8844dd1babe3bbc90b5"
   },
   {
     "path": "src/ui/landscape-presentation.css",
@@ -2176,8 +2181,8 @@
   },
   {
     "path": "src/ui/story-ui.css",
-    "bytes": 4327,
-    "sha256": "363018ae87499f439a80a3d87e12ea4fda2fa68ef00aee75adb640da75986a49"
+    "bytes": 4441,
+    "sha256": "19dad68eb25d4fe5d1d0fb40906b75cb5a9f8b3da21e2ca15d95a1a08520daa3"
   },
   {
     "path": "src/ui/story-ui.js",
@@ -2326,8 +2331,8 @@
   },
   {
     "path": "tests/flight-pause-menu.mjs",
-    "bytes": 6186,
-    "sha256": "2676f51b0cd205516de8113c55b78916bd2d95e4b7a52509d7118085729f910e"
+    "bytes": 6714,
+    "sha256": "e69238758f27a54e1b6709d63c08fd34eed4f7d54d98a649a21a8f5374bd0a98"
   },
   {
     "path": "tests/forward-terrain-cull.mjs",
@@ -2393,6 +2398,11 @@
     "path": "tests/intro-departure-neutral.mjs",
     "bytes": 5357,
     "sha256": "6762cfff21d6708232791ccba419f6abfd12707d5e99c1457ca23028658136dd"
+  },
+  {
+    "path": "tests/landing-practice-binary-brake.mjs",
+    "bytes": 3045,
+    "sha256": "3088c1ae3a1fd55a678f902e943024a0e8c1f9ad10f2632f098b70342c522cbc"
   },
   {
     "path": "tests/landing-practice-session.mjs",
