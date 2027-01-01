@@ -335,3 +335,16 @@ body[data-running=true]:has(#loading[hidden]) .story-cue strong{font-size:12px;w
 
 /* Crop the suspended preflight frame to the new aspect until flight resumes. */
 body[data-running=false] #scene {object-fit:cover}
+
+/* A vertical popup covers trim and the stick. Use the gap between the
+   advisory and the lower control banks on short landscape screens. */
+@media (orientation:landscape) and (max-height:520px) {
+ body[data-running=true] .flight-secondary .flight-extra {
+  position:fixed;
+  top:138px;
+  left:50%;
+  transform:translateX(-50%);
+  flex-direction:row;
+ }
+ body[data-running=true] .flight-extra button {padding-inline:4px}
+}

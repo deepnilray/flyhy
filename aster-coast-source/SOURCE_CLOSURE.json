@@ -2011,8 +2011,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 32864,
-    "sha256": "f74805661e83121fb591f49ec6ab0c1763567bfccbca40d1619ca3b510c880d9"
+    "bytes": 33289,
+    "sha256": "3eac81ab900714d560d1d95cc2dcace2f2a9b5a2773efe2e2e6934e2133b71ef"
   },
   {
     "path": "src/ui/afis-voice.js",
@@ -2046,8 +2046,8 @@
   },
   {
     "path": "src/ui/landing-tutorial.css",
-    "bytes": 3897,
-    "sha256": "e1beeab19df25a19149094e2c75f5748a42b8974619b1c2a738b6194fdc30125"
+    "bytes": 4154,
+    "sha256": "b9dc8c19eda05699192d7816f2fe9a1a4ab46246faf191a67daa2671bba67150"
   },
   {
     "path": "src/ui/landscape-presentation.css",

@@ -44,3 +44,9 @@ body[data-running=false] .launch :is(#start,#tutorial-manual,.tutorial-return,#f
  .stick-settings summary {min-height:44px;line-height:30px}
  .tutorial-return:has(+ #fullscreen[hidden]) {grid-column:1/-1}
 }
+
+/* Inherit the lesson card scale instead of the large instrument heading. */
+#tutorial-live #tutorial-phase {font:700 11px/1.3 "Aster Flight",system-ui,sans-serif}
+@media (orientation:landscape) and (max-height:520px) {
+ #tutorial-live {min-width:188px}
+}
