@@ -305,7 +305,7 @@ export function createCampaignEngine(world) {
             "airport",
             "Replacement supplies and regional support team",
             "jet",
-            "clear",
+            "storm",
             "golden",
             [1],
             !1,

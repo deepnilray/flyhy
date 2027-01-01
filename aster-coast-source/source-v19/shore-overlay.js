@@ -4,9 +4,9 @@ import{N50_SHORE}from './n50-shore.js';
 export function makeN50ShoreQuery({theta=.223133453}={}){
  const c=Math.cos(theta),s=Math.sin(theta),oE=N50_SHORE.originE,oN=N50_SHORE.originN,cell=60,index=new Map();
  for(const sector of N50_SHORE.sectors)for(const p of sector){let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;for(let i=0;i<p[0].length;i+=2){const x=p[0][i]+oE,y=p[0][i+1]+oN;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)}
-  for(let i=Math.floor(minX/cell);i<=Math.floor(maxX/cell);i++)for(let j=Math.floor(minY/cell);j<=Math.floor(maxY/cell);j++){const k=i+','+j;if(!index.has(k))index.set(k,[]);index.get(k).push(p);}}
+  for(let i=Math.floor(minX/cell);i<=Math.floor(maxX/cell);i++)for(let j=Math.floor(minY/cell);j<=Math.floor(maxY/cell);j++){let row=index.get(i);if(!row)index.set(i,row=new Map());let bucket=row.get(j);if(!bucket)row.set(j,bucket=[]);bucket.push(p);}}
  const inside=(r,x,y)=>{let hit=false;for(let i=0,j=r.length-2;i<r.length;j=i,i+=2){const xi=r[i],yi=r[i+1],xj=r[j],yj=r[j+1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)hit=!hit}return hit};
- const isExactLand=(x,z)=>{const e=c*x-s*z,n=-s*x-c*z,b=index.get(Math.floor((e+oE)/cell)+','+Math.floor((n+oN)/cell));return !!b&&b.some(p=>inside(p[0],e,n)&&!p.slice(1).some(r=>inside(r,e,n)))};
+ const isExactLand=(x,z)=>{const e=c*x-s*z,n=-s*x-c*z,b=index.get(Math.floor((e+oE)/cell))?.get(Math.floor((n+oN)/cell));if(!b)return false;for(const p of b){if(!inside(p[0],e,n))continue;let hole=false;for(let k=1;k<p.length;k++)if(inside(p[k],e,n)){hole=true;break}if(!hole)return true}return false};
  return {isExactLand,shoreGroundHeight:(x,z,height)=>isExactLand(x,z)?Math.max(.18,height(x,z)):height(x,z)};
 }
 // Conservative low-elevation visual shoreline repair only, not new relief or bathymetry.

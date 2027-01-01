@@ -1,7 +1,7 @@
 import {FRAME} from '../data/world-frame.js';
 import './afis.css';
 import {createAFISVoice} from './afis-voice.js';
-import {afisNavigation,readAFISMode,saveAFISMode,routeGuidance} from './afis-guidance.js';
+import {afisNavigation,readAFISMode,saveAFISMode,routeGuidance,routeTerrainLevel} from './afis-guidance.js';
 const GROUND=new Set(['parked','taxi','takeoff','landed']);
 const WEATHER={clear:'Clear',overcast:'Overcast',rain:'Rain',snow:'Snow',maritime:'Maritime conditions',storm:'Storm conditions'};
 const angular=(v)=>((v%360)+360)%360;
@@ -49,7 +49,7 @@ export function createAFIS({flight,missionRoute,navigationTarget,onVoiceStatus=(
  title.textContent='ATC · INFORMATION';info.textContent='Request aerodrome conditions.';info.setAttribute('aria-live','polite');request.type='button';request.textContent='REQUEST';request.setAttribute('aria-label','Request updated aerodrome information');request.title='Update interval: five seconds';notice.textContent='Air Traffic';notice.hidden=true;navigation.className='afis-navigation';navigation.hidden=true;
  voiceSelect.setAttribute('aria-label','ATC radio voice');voiceSelect.title='SCOTTISH: local recorded radio. DEVICE: installed local voice. OFF: text only.';for(const [key,label]of [['radio','SCOTTISH'],['device','DEVICE'],['off','VOICE OFF']]){const option=document.createElement('option');option.value=key;option.textContent=label;voiceSelect.append(option)}voiceStatus.hidden=true;voiceStatus.setAttribute('role','status');
  actions.className='afis-actions';actions.append(request,voiceSelect);panel.append(title,actions,voiceStatus,info,navigation);chartPanel.insertBefore(toggle,mapToggle);chartPanel.append(panel);const cue=document.createElement('p');cue.className='afis-auto-cue';cue.hidden=true;cue.setAttribute('role','status');chartPanel.append(cue);let cueUntil=0;
- let state=null,environment=null,opened=false,last=-Infinity,currentReport=null,automaticArmed=false,autoLast=-Infinity,autoCheck=-Infinity,lastActivityMs=null;const heard=new Set();
+ let state=null,environment=null,opened=false,last=-Infinity,currentReport=null,automaticArmed=false,autoLast=-Infinity,autoCheck=-Infinity,lastActivityMs=null;const heard=new Set(),routeLevels=new Map();
  const voice=createAFISVoice({onStatus:status=>{lastActivityMs=performance.now();onVoiceStatus(status==='speaking');voiceStatus.hidden=status!=='unavailable';voiceStatus.textContent=status==='unavailable'?'Voice unavailable. Read the report below.':''}});
  function applyVoiceMode(mode){voiceSelect.value=mode;if(mode==='off')voice.setEnabled(false);else{voice.setMode(mode);voice.setEnabled(true)}}
  applyVoiceMode(readAFISMode());
@@ -57,7 +57,18 @@ export function createAFIS({flight,missionRoute,navigationTarget,onVoiceStatus=(
  function close(){opened=false;voice.cancel();panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.textContent='ATC';toggle.setAttribute('aria-label','Open ATC aerodrome information')}
  function report(){
  const mission=missionRoute?.();const r=informationReport(state,flight.airfields,mission,environment,flight.maritimeWeather?sample=>flight.maritimeWeather(sample,environment):undefined);
- if(r&&mission?.id!=='harbour-2')r.guidance=routeGuidance(state,mission,navigationTarget?.());return r;
+ if(r&&mission?.id!=='harbour-2'){
+  const target=navigationTarget?.();let routeLevel=null;
+  if(mission?.id&&target?.type==='airport'){
+   const key=mission.id+':'+mission.departure+':'+target.x+':'+target.z;
+   if(!routeLevels.has(key)){
+    const origin=flight.airfields.find(a=>a.id===mission.departure),sample=flight.campaignWorld?.()?.terrainHeight;
+    routeLevels.set(key,routeTerrainLevel(origin,target,sample));
+   }
+   routeLevel=routeLevels.get(key);
+  }
+  r.guidance=routeGuidance(state,mission,target,{routeLevel,runwayAxis:r.navigation?.runway});
+ }return r;
  }
  function present(r){title.textContent=r.service;pilot.textContent='PILOT: '+r.pilot;info.textContent=r.response.replace('Aster Coast, '+r.service+'. ','');navigation.hidden=!r.navigation&&!r.guidance;navigation.textContent=[r.navigation?.text,r.guidance?.text].filter(Boolean).join('\n');currentReport=r;}
  function automatic(ms){
@@ -75,5 +86,5 @@ export function createAFIS({flight,missionRoute,navigationTarget,onVoiceStatus=(
  function clicked(event){if(opened){close();return}if(mapToggle.getAttribute('aria-expanded')==='true')mapToggle.click();opened=true;panel.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.textContent='CLOSE';toggle.setAttribute('aria-label','Close ATC aerodrome information');transmit(event)}
  function mapClicked(){if(mapToggle.getAttribute('aria-expanded')==='true')close()}
  toggle.addEventListener('click',clicked);request.addEventListener('click',transmit);voiceSelect.addEventListener('change',toggleVoice);mapToggle.addEventListener('click',mapClicked);
- return{armAutomatic(){automaticArmed=true},update(next,ms,env,{active=true}={}){state=next;environment=env;voice.setActive(active);if(!active||ms>=cueUntil)cue.hidden=true;if(active)automatic(ms)},pause(){voice.setActive(false);cue.hidden=true},setSoundEnabled(enabled){voice.setAudible(enabled)},voiceInfo(){const current=voice.info();return {...current,preference:voiceSelect.value,radioBusy:current.speaking,lastActivityMs}},reset(){close();voice.setActive(false);heard.clear();autoLast=-Infinity;autoCheck=-Infinity;cue.hidden=true;cueUntil=0;state=null;environment=null;currentReport=null;last=-Infinity;title.textContent='ATC · INFORMATION';pilot.textContent='';info.textContent='Request aerodrome conditions.';navigation.hidden=true;navigation.textContent=''},dispose(){voice.dispose();mapToggle.removeEventListener('click',mapClicked);toggle.remove();panel.remove();cue.remove()}};
+ return{armAutomatic(){automaticArmed=true},update(next,ms,env,{active=true}={}){state=next;environment=env;voice.setActive(active);if(!active||ms>=cueUntil)cue.hidden=true;if(active)automatic(ms)},pause(){voice.setActive(false);cue.hidden=true},setSoundEnabled(enabled){voice.setAudible(enabled)},voiceInfo(){const current=voice.info();return {...current,preference:voiceSelect.value,radioBusy:current.speaking,lastActivityMs}},reset(){close();voice.setActive(false);heard.clear();routeLevels.clear();autoLast=-Infinity;autoCheck=-Infinity;cue.hidden=true;cueUntil=0;state=null;environment=null;currentReport=null;last=-Infinity;title.textContent='ATC · INFORMATION';pilot.textContent='';info.textContent='Request aerodrome conditions.';navigation.hidden=true;navigation.textContent=''},dispose(){voice.dispose();mapToggle.removeEventListener('click',mapClicked);toggle.remove();panel.remove();cue.remove()}};
 }

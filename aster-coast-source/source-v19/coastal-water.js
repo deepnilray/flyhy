@@ -32,18 +32,20 @@ float coastDistanceMeters(vec2 p){
  return mix(west,east,gate);
 }
 `;
-const TAU=2*Math.PI;
+// Directional broadband derivative spectrum; unchanged GPU atlas dimensions and sampling.
+const TAU=Math.PI*2,N=128,clamp=x=>Math.max(-1,Math.min(1,x));
+function rng(seed=2755605143){return()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967296;};}
+function spectrumWaves(){const random=rng(),waves=[];for(const [lo,hi,count,energy] of [[2,5.5,18,.72],[5.5,12,42,.22],[12,22,36,.06]]){const pool=[];for(let ky=-22;ky<=22;ky++)for(let kx=0;kx<=22;kx++){if(kx===0&&ky<=0)continue;const k=Math.hypot(kx,ky);if(k<lo||k>=hi)continue;const along=(.88*kx+.475*ky)/k,dir=.28+.72*along*along,shape=dir/Math.pow(k,1.8),rank=-Math.log(Math.max(random(),1e-9))/shape;pool.push({kx,ky,k,dir,rank});}pool.sort((a,b)=>a.rank-b.rank||a.kx-b.kx||a.ky-b.ky);const chosen=pool.slice(0,count);let wsum=0;for(const p of chosen){p.weight=p.dir*(.75+.5*random())/Math.pow(p.k,1.8);wsum+=p.weight;}for(const p of chosen)waves.push([p.kx,p.ky,Math.sqrt(energy*p.weight/wsum),TAU*random()]);}return waves;}
+function encode(sx,sz,sum,n,target=.59,peakCap=Infinity){const data=new Uint8Array(n*n*4),gain=target/Math.sqrt(sum/(n*n));let rms=0,peak=0;for(let i=0;i<sx.length;i++){let x=clamp(sx[i]*gain),z=clamp(sz[i]*gain);let mag=Math.hypot(x,z);if(mag>peakCap){x*=peakCap/mag;z*=peakCap/mag;}rms+=x*x+z*z;peak=Math.max(peak,Math.hypot(x,z));data[i*4]=Math.round(127.5+127.5*x);data[i*4+1]=Math.round(127.5+127.5*z);data[i*4+2]=Math.round(255*Math.max(0,Math.min(1,.45+.35*Math.hypot(x,z))));data[i*4+3]=255;}return{data,stats:{rmsSlope:Math.sqrt(rms/(n*n)),peakSlope:peak,gain}};}
+function broadband(){const n=N,sx=new Float32Array(n*n),sz=new Float32Array(n*n),cx=new Float64Array(n),tx=new Float64Array(n),cz=new Float64Array(n),tz=new Float64Array(n),waves=spectrumWaves();for(const[k,l,amp,ph]of waves){const d=Math.hypot(k,l),ax=amp*k/d,az=amp*l/d;for(let x=0;x<n;x++){const t=TAU*k*x/n+ph;cx[x]=Math.cos(t);tx[x]=Math.sin(t);}for(let z=0;z<n;z++){const t=TAU*l*z/n;cz[z]=Math.cos(t);tz[z]=Math.sin(t);}for(let z=0;z<n;z++){const c=cz[z],s=tz[z],off=z*n;for(let x=0;x<n;x++){const f=cx[x]*c-tx[x]*s,i=off+x;sx[i]+=ax*f;sz[i]+=az*f;}}}let sum=0;for(let i=0;i<sx.length;i++)sum+=sx[i]*sx[i]+sz[i]*sz[i];const out=encode(sx,sz,sum,n,.599,1.25);for(let channel=0;channel<2;channel++){let total=0;for(let i=0;i<n*n;i++)total+=out.data[4*i+channel];let delta=n*n*127.5-total;if(delta===0)continue;const sign=Math.sign(delta);for(let k=0;delta!==0&&k<n*n*2;k++){const i=(k*4051+7217+channel*997)%(n*n),j=i*4;const a=out.data[j]/127.5-1,b=out.data[j+1]/127.5-1;if(Math.hypot(a,b)>.98)continue;const v=out.data[j+channel]+sign;if(v<1||v>254)continue;out.data[j+channel]=v;delta-=sign;}if(delta!==0)throw Error('Ripple DC balance failed');}// Rotate the periodic atlas origin to a measured typical-gradient seam.
+ const stride=n*4,row=new Uint8Array(stride),shiftX=32,shiftZ=96;
+ for(let z=0;z<n;z++){const off=z*stride;row.set(out.data.subarray(off,off+stride));out.data.set(row.subarray(shiftX*4),off);out.data.set(row.subarray(0,shiftX*4),off+(n-shiftX)*4);}
+ for(let group=0;group<32;group++){let cur=group;row.set(out.data.subarray(cur*stride,(cur+1)*stride));for(let k=0;k<3;k++){const next=(cur+shiftZ)%n;out.data.copyWithin(cur*stride,next*stride,(next+1)*stride);cur=next;}out.data.set(row,cur*stride);}
+ return {...out,waves};}
 export function makeRippleNormal(){
- const n=128,data=new Uint8Array(n*n*4),sx=new Float32Array(n*n),sz=new Float32Array(n*n);let sum=0;
- // Periodic directional harmonic height field differentiated analytically. The
- // 2D texture contains signed slope components, not a painted repeating color.
- // Integer wave vectors tile perfectly; two/three independently rotated layers
- // are sampled at distinct spatial scales and directions in the water shader.
- const waves=[[2,1,.65,1.11],[1,3,.55,2.83],[4,-2,.48,5.17],[-2,5,.42,.64],[5,3,.36,3.59],[1,-6,.28,5.86],[7,-4,.22,2.48],[-5,8,.17,.9],[12,5,.10,4.12],[8,-11,.08,5.20]];
- for(let z=0;z<n;z++)for(let x=0;x<n;x++){let u=x/n,v=z/n,a=0,b=0;for(const[k,l,amp,ph]of waves){const d=Math.hypot(k,l),f=amp*Math.cos(TAU*(k*u+l*v)+ph);a+=f*k/d;b+=f*l/d;}let i=z*n+x;sx[i]=a;sz[i]=b;sum+=a*a+b*b;}
- const gain=.59/Math.sqrt(sum/(n*n));let rms=0,peak=0;for(let i=0;i<sx.length;i++){const x=Math.max(-1,Math.min(1,sx[i]*gain)),z=Math.max(-1,Math.min(1,sz[i]*gain));rms+=x*x+z*z;peak=Math.max(peak,Math.hypot(x,z));data[i*4]=Math.round(127.5+127.5*x);data[i*4+1]=Math.round(127.5+127.5*z);data[i*4+2]=Math.round(255*Math.max(0,Math.min(1,.45+.35*Math.hypot(x,z))));data[i*4+3]=255;}
+ const n=N,{data,stats:raw}=broadband();
  const tex=new T.DataTexture(data,n,n,T.RGBAFormat);tex.colorSpace=T.NoColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;tex.generateMipmaps=true;tex.anisotropy=2;tex.needsUpdate=true;
- return {texture:tex,stats:{size:n,layersLow:2,layersHigh:3,rmsSlope:Math.sqrt(rms/(n*n)),peakSlope:peak,mipmapped:true,periodic:true}};
+ return {texture:tex,stats:{size:n,layersLow:2,layersHigh:3,rmsSlope:raw.rmsSlope,peakSlope:raw.peakSlope,mipmapped:true,periodic:true}};
 }
 let shared=null;
 export function makeCoastalWaterUniforms(){

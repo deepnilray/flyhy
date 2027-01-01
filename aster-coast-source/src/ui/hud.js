@@ -1,6 +1,21 @@
 import {playerWarning} from './player-copy.js';
 const assign=(node,key,value)=>{if(node[key]!==value)node[key]=value};
 const attr=(node,key,value)=>{if(node.getAttribute(key)!==value)node.setAttribute(key,value)};
+// Native game cues follow the solver's indicated-airspeed gate, not
+// ground speed. No change to control commands, physics or warning priority.
+export function pilotCueText(state,metrics={}){
+ const ground=['parked','taxi','takeoff','landed'].includes(state.phase);
+ if(state.phase==='parked')return 'SET TAKEOFF POWER 100%';
+ if(state.phase==='landed')return 'APPLY BRAKES UNTIL STOPPED';
+ if(ground&&state.fdmModel==='ac07-jsbsim'){
+  const ias=state.iasKnots??metrics.iasKnots;
+  if(!Number.isFinite(ias)||ias<55)return state.physicsMode==='full'?'BUILD SPEED · RUDDER TO STEER':'BUILD SPEED · KEEP RUNWAY HEADING';
+  return 'ROTATE GENTLY · PULL STICK / S';
+ }
+ if(ground){const rot=state.aircraft==='jet'?53:46;return state.physicsMode==='full'?'RUDDER TO STEER · ROTATE GENTLY':state.speed<rot*.82?'BUILD SPEED · KEEP RUNWAY HEADING':'ROTATE GENTLY'}
+ if(state.phase==='airborne'&&state.departed&&state.near<110&&state.vertical>=0)return 'CLIMB GENTLY · KEEP AIRSPEED';
+ return '';
+}
 export function createHUD(root=document){
  const nodes=new Map();
  const f=name=>{if(!nodes.has(name))nodes.set(name,root.getElementById(name));return nodes.get(name)};
@@ -29,12 +44,7 @@ export function createHUD(root=document){
    // Brief pilot-facing cues derived from actual state. They never alter physics.
    const cue=f('pilot-cue');
    if(cue){
-    const ground=['parked','taxi','takeoff','landed'].includes(state.phase),rot=state.aircraft==='jet'?53:46;
-    let prompt='';
-    if(state.phase==='parked')prompt='SET TAKEOFF POWER 100%';
-    else if(state.phase==='landed')prompt='APPLY BRAKES UNTIL STOPPED';
-    else if(ground)prompt=state.physicsMode==='full'?'RUDDER TO STEER · ROTATE GENTLY':state.speed<rot*.82?'BUILD SPEED · KEEP RUNWAY HEADING':'ROTATE GENTLY';
-    else if(state.phase==='airborne'&&state.departed&&state.near<110&&state.vertical>=0)prompt='CLIMB GENTLY · KEEP AIRSPEED';
+    const prompt=pilotCueText(state,metrics);
     assign(cue,'hidden',!prompt||!!state.warning);text('pilot-cue',prompt);
    }
    const full=state.physicsMode==='full',fixed=state.aircraft==='prop',manualGear=full&&!fixed&&state.aircraft!=='concorde',manualFlaps=(full||native)&&state.aircraft!=='concorde';

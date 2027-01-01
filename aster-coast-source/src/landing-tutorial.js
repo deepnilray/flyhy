@@ -25,7 +25,7 @@ function finish(message){
 }
 function updateLesson(state,tick,cmd,ap){
  if(tick%6!==0&&state.phase!=='crashed'&&state.phase!=='landed')return;
- const demo=ap.enabled;$('tutorial-takeover').disabled=!demo;label($('tutorial-phase'),demo?ap.phase==='rollout'?'DEMO · RUNWAY ROLLOUT':'DEMO · FINAL APPROACH':lessonState.mode==='demo'?'MANUAL CONTROL':'MANUAL PRACTICE');
+ const demo=ap.enabled;$('tutorial-takeover').disabled=!demo;$('tutorial-takeover').hidden=!demo;label($('tutorial-phase'),demo?ap.phase==='rollout'?'DEMO · RUNWAY ROLLOUT':'DEMO · FINAL APPROACH':lessonState.mode==='demo'?'MANUAL CONTROL':'MANUAL PRACTICE');
  label($('tutorial-cue'),landingPracticeCue(state,demo));
  if(state.phase==='crashed')finish('Landing unsuccessful. Select Watch Demonstration or Practice Landing.');
  else if(state.phase==='landed'&&state.groundSpeed<.2)finish(demo?'Demonstration complete. Select Practice Landing to fly the approach.':'Landing complete. Select Practice Landing to repeat the approach.');
@@ -46,7 +46,7 @@ async function boot(){
   try{await session.prepareAircraft(opts.aircraft);next=await spawn();next.cam='cockpit';next.zoom=1;await session.prepareSortie(next,env);prepared=true;
    if(session.suspendPresentation(false)===false)throw Error('Cannot display practice');
    if(session.reset(next,{prepared})===false)throw Error('Practice reset failed');next=null;ap.reset();
-   session.setFreeFlightAssistAllowed(true);$('tutorial-live').hidden=false;$('tutorial-manual').hidden=true;session.start();
+   session.setFreeFlightAssistAllowed(true);$('tutorial-takeover').hidden=mode!=='demo';$('tutorial-takeover').disabled=mode!=='demo';$('tutorial-live').hidden=false;$('tutorial-manual').hidden=true;session.start();
    if(mode==='demo'&&!session.toggleFlightAssist()){session.stop();session.suspendPresentation(true);throw Error('Demo cannot start while game is unfocused')}
   }catch(e){console.error(e);if(prepared)session.cancelPreparedSortie();hud.fail(e)}
   finally{if(next)flight.disposeState(next);lessonState.busy=false;$('start').disabled=$('tutorial-manual').disabled=false}

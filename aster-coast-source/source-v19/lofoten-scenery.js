@@ -1,6 +1,7 @@
 import {exactStaticFloatAttribute} from './exact-static-float-attribute.js';
 import {prepareJetty,fitJetty} from './environment-assets.js';
 import {makeRoadFollowers,syncRoadFollowers} from './road-follow.js';
+import {safeRoadRibbonFrames,roadRibbonQuad} from './road-ribbon.js';
 // Original renderer for actual OSM-derived geometry. Data is separate ODbL-1.0.
 import * as T from './vendor/three.module.min.js';
 import {compactImmutableGeoBacking,makeGeoBackingStats} from './immutable-geo-backing.js';
@@ -209,19 +210,31 @@ function gable(b,r,h1,h2,k,wallColor,wallKind=0){
  for(const [p1,p2,pk]of [[o[0],aa,low],[o[1],aa,low],[o[3],cc,low],[o[2],cc,low]])b.quad(point(p1,pk-.10),point(p2,h2-.10),point(p2,h2),point(p1,pk),fascia,G_KIND.trim);
  return true
 }
-function drape(b,line,width,height,color,kind='',mark=false,maxStep=14){
+function drape(b,line,width,height,color,kind='',mark=false,maxStep=14,edges=null,roadLand=null){
+ let startRendered=false,endRendered=false;
  for(let i=0;i<line.length-1;i++){let a=line[i],q=line[i+1],dx=q[0]-a[0],dz=q[1]-a[1],l=Math.hypot(dx,dz);if(l<.25)continue;
- const n=Math.ceil(l/maxStep),nx=-dz/l,nz=dx/l,p=(t,s)=>[a[0]+dx*t+nx*width*s,a[1]+dz*t+nz*width*s];
- for(let j=0;j<n;j++){let t=j/n,u=(j+1)/n,pts=[p(t,-.5),p(u,-.5),p(u,.5),p(t,.5)];
- if(pts.some(p=>inAirfield(...p,-1)))continue;
- let hy=pts.map(p=>height(...p));const lo=Math.min(...hy),hi=Math.max(...hy);
- if(kind==='pier'||kind==='bridge'){hy=hy.map(y=>Math.max(1.8,y));if(hi>5)hy=hy.map(y=>Math.max(y,hi*.92))}
- else if(lo<-.15||hi-lo>Math.max(8,l*.75))continue;
+ const n=Math.ceil(l/maxStep),nx=-dz/l,nz=dx/l,p=(t,s)=>{if(!edges)return[a[0]+dx*t+nx*width*s,a[1]+dz*t+nz*width*s];const c=t===0?a:t===1?q:[a[0]+dx*t,a[1]+dz*t],v=t===0?edges[0]:t===1?edges[1]:[edges[0][0]+(edges[1][0]-edges[0][0])*t,edges[0][1]+(edges[1][1]-edges[0][1])*t];return[c[0]+2*s*v[0],c[1]+2*s*v[1]];};
+ for(let j=0;j<n;j++){let t=j/n,u=(j+1)/n,pts,hy,clipped=0;
+ if(edges&&kind===''){const v=roadRibbonQuad(a,q,width,t,u,edges,height,roadLand,inAirfield);if(v.reason)continue;pts=v.pts;hy=v.hy;clipped=v.clipped;}
+ else{pts=[p(t,-.5),p(u,-.5),p(u,.5),p(t,.5)];if(pts.some(p=>inAirfield(...p,-1)))continue;hy=pts.map(p=>height(...p));const lo=Math.min(...hy),hi=Math.max(...hy);if(kind==='pier'||kind==='bridge'){hy=hy.map(y=>Math.max(1.8,y));if(hi>5)hy=hy.map(y=>Math.max(y,hi*.92))}else if(lo<-.15||hi-lo>Math.max(8,l*.75))continue;}
  const yoff=kind==='pier'?1.3:.55;
  b.quad(...pts.map((p,k)=>point(p,hy[k]+yoff)),color,kind==='pier'?G_KIND.pier:G_KIND.road,kind==='pier'?null:[-1,-1,1,1],null,kind===''?yoff:null);
- if(mark&&j%2===0&&width>5){let v=(t+u)/2,ss=.023,r=[p(t,-ss),p(v,-ss),p(v,ss),p(t,ss)];b.quad(...r.map(q=>point(q,Math.max(kind==='bridge'?1.8:-.1,height(...q))+yoff+.05)),0xd1c9aa,G_KIND.paint,null,null,kind===''?yoff+.05:null)}
+ if(i===0&&j===0)startRendered=true;if(i===line.length-2&&j===n-1)endRendered=true;
+ if(mark&&j%2===0&&width>5){let v=(t+u)/2,ss=.023;if(clipped){const c0=p(t,0),c1=p(u,0),min=Math.min(Math.hypot(pts[0][0]-c0[0],pts[0][1]-c0[1]),Math.hypot(pts[3][0]-c0[0],pts[3][1]-c0[1]),Math.hypot(pts[1][0]-c1[0],pts[1][1]-c1[1]),Math.hypot(pts[2][0]-c1[0],pts[2][1]-c1[1]));ss*=Math.min(1,min/(width*.5));}let r=[p(t,-ss),p(v,-ss),p(v,ss),p(t,ss)];b.quad(...r.map(q=>point(q,Math.max(kind==='bridge'?1.8:-.1,height(...q))+yoff+.05)),0xd1c9aa,G_KIND.paint,null,null,kind===''?yoff+.05:null)}
  }
  }
+ return{startRendered,endRendered};
+}
+function roadBevelJoin(b,center,frame,height,land,color){
+ if(!frame.bevel||!frame.prev||!frame.next||Math.abs(frame.turn)<1e-7)return false;
+ const side=frame.turn>0?-1:1,p=[center[0]+frame.incoming[0]*side,center[1]+frame.incoming[1]*side],q=[center[0]+frame.outgoing[0]*side,center[1]+frame.outgoing[1]*side],pts=frame.turn>0?[center,p,q]:[center,q,p];
+ if(pts.some(p=>inAirfield(...p,-1)||!land(...p)))return false;const hy=pts.map(p=>height(...p));if(Math.min(...hy)<-.15||Math.max(...hy)-Math.min(...hy)>8)return false;
+ // Split the same outer bevel triangle at the external edge midpoint.
+ // Both indexed faces are real and every road-follow corner has a valid
+ // normal after LOD changes; no extra indices or new mapped footprint.
+ const mid=[(pts[1][0]+pts[2][0])*.5,(pts[1][1]+pts[2][1])*.5],hm=height(...mid);
+ if(inAirfield(...mid,-1)||!land(...mid)||hm<-.15||Math.max(...hy,hm)-Math.min(...hy,hm)>8)return false;
+ const v=pts.map((p,i)=>point(p,hy[i]+.55));b.quad(v[0],v[1],point(mid,hm+.55),v[2],color,G_KIND.road,[0,side,side,side],null,.55);return true;
 }
 // Sample surrounding ground, not just within a building's DSM roof footprint. 
 // 'land' may be supplied by the exact N50 shoreline owner.
@@ -361,7 +374,7 @@ function mappedCabinFit(ring,box,base,roof,id){
  orient.multiply(new T.Matrix4().makeScale(sx,sy,sz)).multiply(new T.Matrix4().makeTranslation(-center.x,-box.min.y,-center.z));
  return orient;
 }
-export function makeGeographicScenery({height=terrainHeight,land=defaultLand,registry=null,roadShoreFloor=()=>-Infinity}={}){
+export function makeGeographicScenery({height=terrainHeight,land=defaultLand,registry=null,roadShoreFloor=()=>-Infinity,roadRibbons=true}={}){
  const root=new T.Group();root.name='Lofoten real OpenStreetMap geometry';
  const mat=makeGeoMaterial(),aoMat=makeContactMaterial(),farMat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.91,metalness:0}),nightMat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
  const pruneAttributes=new URLSearchParams(globalThis.location?.search||'').get('geoAttributePrune')!=='off';
@@ -490,7 +503,9 @@ export function makeGeographicScenery({height=terrainHeight,land=defaultLand,reg
  if(kind==='pier'&&jettySource){const fit=fitJetty(jettySource,pts,height);if(fit){let b=bbox(pts),s=bucket(b.x,b.z);let list=jettyBuckets.get(s);if(!list)jettyBuckets.set(s,list=[]);if(list.length<3){list.push(fit.matrix);jettyPlacements.push({id:String(id),...fit,matrix:fit.matrix.toArray()});counts.jettyAsset.placed++;counts.piers++;counts.roadSegments++;drape(s.f,pts,width,height,color,kind,false,32);continue;}}}
  if(kind==='pier'){let b=bbox(pts);if(Math.hypot(b.x+16821.3,b.z-13890.1)<1900){let s=bucket(b.x,b.z);counts.mappedLandmarks.pierSupports+=pierSupports(s.b,pts,width,height);}}
 
- for(let j=0;j<pts.length-1;j++){let a=pts[j],b=pts[j+1],m=bucket((a[0]+b[0])/2,(a[1]+b[1])/2);drape(m.b,[a,b],width,height,color,kind,['motorway','trunk','primary'].includes(cls));if(cls!=='path'&&cls!=='track')drape(m.f,[a,b],width,height,color,kind,false,32)}
+ const includeFar=cls!=='path'&&cls!=='track',ribbon=roadRibbons&&kind===''?safeRoadRibbonFrames(pts,width,height,land,inAirfield,includeFar).frames:null,nearEnds=[],farEnds=[];
+ for(let j=0;j<pts.length-1;j++){let a=pts[j],b=pts[j+1],m=bucket((a[0]+b[0])/2,(a[1]+b[1])/2),edges=ribbon?[ribbon[j].outgoing,ribbon[j+1].incoming]:null;nearEnds.push(drape(m.b,[a,b],width,height,color,kind,['motorway','trunk','primary'].includes(cls),14,edges,land));if(includeFar)farEnds.push(drape(m.f,[a,b],width,height,color,kind,false,32,edges,land))}
+ if(ribbon)for(let j=1;j<pts.length-1;j++)if(ribbon[j].bevel){const p=pts[j],m=bucket(p[0],p[1]);if(nearEnds[j-1]?.endRendered&&nearEnds[j]?.startRendered)roadBevelJoin(m.b,p,ribbon[j],height,land,color);if(includeFar&&farEnds[j-1]?.endRendered&&farEnds[j]?.startRendered)roadBevelJoin(m.f,p,ribbon[j],height,land,color)}
  // Inferred fixtures on real urban roads only; do not label them surveyed.
  if(!kind&&['primary','secondary','tertiary','minor'].includes(cls)){
  for(let j=0;j<pts.length-1;j++){let a=pts[j],b=pts[j+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<7)continue;

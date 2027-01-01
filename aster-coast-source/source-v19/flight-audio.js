@@ -40,6 +40,13 @@ export function flightSoundFrame(state,f={},o={}){
  // intentionally stylised bounded gains; no claim these are actual engine recordings.
  const spool=clamp(state.jetSpool),power=Math.pow(spool,.88),prop=clamp(state.propRPM/3050),wind=clamp(speed/190),gust=clamp(Math.abs(num(f.rollRate))*.12+Math.abs(num(f.pitchRate))*.16+Math.max(0,num(f.load,1)-1)*.10+(f.stall?.20:0),0,.5);
  const weather=o.weather||'clear',storm=weather==='storm',rain=Number.isFinite(o.rainStrength)?clamp(o.rainStrength):storm?1:weather==='rain'?.82:weather==='snow'?.08:0;
+ // Distant thunder follows the atmosphere flash (47-second period).
+ // No wall-clock timer or queued catch-up after a pause/tab change.
+ if(storm&&active&&!initial&&!crashed&&!o.storyGround&&rawTime-state.prevTime<=1&&rawTime>=state.prevTime){
+  const cycle=Math.floor(rawTime/47),variant=(cycle%5+5)%5,cue=cycle*47+26.1+variant*.31;
+  if(state.prevTime<cue&&rawTime>=cue)events.push({type:'thunder',strength:.34+variant*.035,variant});
+ }
+
  const throttleGain=crashed?0:1,exterior=cockpit?.43:1,windInside=cockpit?.52:1;
  const brakePressure=Number.isFinite(f.brakePressure)?clamp(f.brakePressure):(f.brake?1:0);
  const braking=onGround?brakePressure*clamp(wheelSpeed/55):0,rollNoise=onGround?Math.pow(clamp(wheelSpeed/95),.65):0;
@@ -107,9 +114,9 @@ export function createFlightAudioGraph(ctx,{destination=ctx.destination,seed=170
   if(disposed||oneshots.size>=12)return;
   let o=ctx.createOscillator(),g=ctx.createGain();o.type=kind;o.frequency.setValueAtTime(freq,when);o.frequency.exponentialRampToValueAtTime(Math.max(10,endFreq),when+dur);g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(amp,when+.013);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(g);g.connect(control?controlBus:alert?alertBus:bus);let rec={o,g};oneshots.add(rec);peakOneShots=Math.max(peakOneShots,oneshots.size);o.onended=()=>{oneshots.delete(rec);try{o.disconnect();g.disconnect()}catch{}};o.start(when);o.stop(when+dur+.025);
  }
- function eventNoise(type,hz,dur,amp,when=ctx.currentTime,Q=.7){
+ function eventNoise(type,hz,dur,amp,when=ctx.currentTime,Q=.7,attack=.010,offset=.17){
   if(disposed||oneshots.size>=12)return;
-  let o=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.buffer=noiseBuf;f.type=type;f.frequency.value=hz;f.Q.value=Q;g.gain.setValueAtTime(.0001,when);g.gain.linearRampToValueAtTime(amp,when+.010);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(f);f.connect(g);g.connect(bus);let rec={o,g,f};oneshots.add(rec);peakOneShots=Math.max(peakOneShots,oneshots.size);o.onended=()=>{oneshots.delete(rec);try{o.disconnect();f.disconnect();g.disconnect()}catch{}};o.start(when,.17);o.stop(when+dur+.02);
+  let o=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.buffer=noiseBuf;f.type=type;f.frequency.value=hz;f.Q.value=Q;g.gain.setValueAtTime(.0001,when);g.gain.linearRampToValueAtTime(amp,when+attack);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(f);f.connect(g);g.connect(bus);let rec={o,g,f};oneshots.add(rec);peakOneShots=Math.max(peakOneShots,oneshots.size);o.onended=()=>{oneshots.delete(rec);try{o.disconnect();f.disconnect();g.disconnect()}catch{}};o.start(when,offset);o.stop(when+dur+.02);
  }
  function playEvent(e,when=ctx.currentTime){
   let k=clamp(num(e.strength,.5));
@@ -120,6 +127,7 @@ export function createFlightAudioGraph(ctx,{destination=ctx.destination,seed=170
    case 'terrain':eventTone(445,.16,.075*k,when,445);eventTone(445,.12,.058*k,when+.25,445);break;
    case 'footstep':eventNoise('lowpass',420,.12,.07*k,when);eventNoise('bandpass',1300,.062,.024*k,when+.025,1.2);break;
    case 'runwayTick':eventNoise('lowpass',225,.075,.037*k,when);break;
+   case 'thunder':{const variant=clamp(num(e.variant,0),0,4);eventNoise('lowpass',95+variant*8,2.55,.42*k,when,.67,.18,.16+variant*.1);eventNoise('bandpass',205+variant*11,1.55,.15*k,when+.14,.67,.25,.46+variant*.09);break;}
   }
  }
  function apply(v,t=ctx.currentTime){

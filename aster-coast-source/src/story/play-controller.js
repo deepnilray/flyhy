@@ -17,8 +17,8 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
  const history=createLastLightHistory(local,store.historyTransaction),scenes=createOfflineStory(root,history);
  // Film completion is scoped to this sortie-entry flow, never a saved global preference.
  const film=openingFilm?createOpeningFilm(root,{...openingFilm,recoverable:true}):null;
- let filmPlayed=false;
- const resetDay1Briefing=()=>{if(engine.currentMission(store.state)?.id==='letters-1'){filmPlayed=false;scenePlayed=null}};
+ let filmOutcome=null;
+ const resetDay1Briefing=()=>{if(engine.currentMission(store.state)?.id==='letters-1'){filmOutcome=null;scenePlayed=null}};
  const freeze=()=>session?.suspendPresentation(true),release=()=>session?.suspendPresentation(false);
 
  const journal=createJournal({placeCount:flight.points().length,storage:local,onNotice:notice});
@@ -89,7 +89,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   // title/story/film/next-day/epilogue clicks. Keep the gesture synchronous
   // before Web Locks; the approved film has its own native video audio.
   const audioMission=engine.currentMission(store.state),audioStatus=store.state.status;
-  const startsFlight=!ui.story||(['ready','failed','active'].includes(audioStatus)&&audioMission&&scenePlayed===audioMission.id&&(audioMission.id!=='letters-1'||!film||filmPlayed));
+  const startsFlight=!ui.story||(['ready','failed','active'].includes(audioStatus)&&audioMission&&scenePlayed===audioMission.id&&(audioMission.id!=='letters-1'||!film||filmOutcome));
   if(startsFlight)try{onStart()}catch{}
   busy=true;++previewSeq;$('start').disabled=true;let retryPreview=false;const initialKey=choiceKey();
   try{
@@ -125,18 +125,21 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
    }
    if(store.state.status==='finished'&&!restartArmed){restartArmed=true;store.relinquish();notice('Restart clears the saved story. Select RESTART STORY once more to confirm.');return}
    const pending=engine.currentMission(store.state);
-   if(pending?.id==='letters-1'&&film&&!filmPlayed&&['ready','failed','active'].includes(store.state.status)&&freeze()){
-    let opened=false;try{opened=film.show(result=>{if(result==='menu'){if(store.owned)store.relinquish();void preview();return}filmPlayed=true;void start()})}catch{filmPlayed=true;film.close();notice('Briefing video unavailable. Essential mission instructions follow.')}
+   if(pending?.id==='letters-1'&&film&&!filmOutcome&&['ready','failed','active'].includes(store.state.status)&&freeze()){
+    let opened=false;
+    try{opened=film.show(result=>{if(result==='menu'){if(store.owned)store.relinquish();void preview();return}filmOutcome=result==='finished'||result==='skip'?result:'error';void start()})}
+    catch{film.close()}
     if(opened)return;
+    filmOutcome='error';notice('Briefing video unavailable. Essential mission instructions follow.');
     if(!store.owned||!store.check()){retryPreview=true;return}
    }
    if(['ready','failed','active'].includes(store.state.status)&&pending&&scenePlayed!==pending.id){
     if(!freeze())throw Error('Unable to suspend live world presentation for story');
-    if(scenes.opening(pending,session,result=>{if(result==='menu'){scenePlayed=null;if(store.owned)store.relinquish();void preview();return}scenePlayed=pending.id;void start()},{brief:pending.id==='letters-1'&&!!film}))return;
+    if(scenes.opening(pending,session,result=>{if(result==='menu'){scenePlayed=null;if(store.owned)store.relinquish();void preview();return}scenePlayed=pending.id;void start()},{brief:pending.id==='letters-1'&&(filmOutcome==='finished'||filmOutcome==='skip')}))return;
    }
    if(store.state.status==='finished'){
     if(!store.restart()){store.relinquish();return}
-    restartArmed=false;scenePlayed=null;filmPlayed=false;store.relinquish();ui.updateMenu();retryPreview=true;return
+    restartArmed=false;scenePlayed=null;filmOutcome=null;store.relinquish();ui.updateMenu();retryPreview=true;return
    }
    const s=store.state;
    if(s.status==='day-complete'||s.status==='leg-complete'){

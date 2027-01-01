@@ -20,6 +20,7 @@ starts += ['tests/free-flight-assist.mjs','tests/jet-cruise-assist.mjs']
 starts += ['tests/intro-departure-neutral.mjs']
 starts += ['src/landing-tutorial.js','verification/native-fdm/landing-tutorial-audit.mjs','tests/landing-practice-session.mjs','tests/landing-practice-binary-brake.mjs','tests/player-copy.mjs','tests/afis-voice.mjs']
 starts += ['tests/landscape-presentation.mjs','tests/afis-default.mjs','tests/cockpit-rigid-eye.mjs','tests/preview-native-release.mjs','tests/renderer-inputs.mjs']
+starts += ['tests/shore-query-exact.mjs','tests/day1-briefing-fallback.mjs','tests/water-broadband-contract.mjs','tests/native-cue-guidance.mjs','tests/road-ribbon-continuity.mjs']
 pattern=re.compile(r'''(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)['"]([.][^'"]+)['"]''')
 seen=set();pending=[root/x for x in starts]
 while pending:

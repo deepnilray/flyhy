@@ -22,3 +22,8 @@ body[data-running=true] .tutorial-return{display:none!important}
 
 .tutorial-pause-menu{position:fixed;inset:0;margin:auto;width:min(340px,calc(100vw - 30px));box-sizing:border-box}
 #tutorial-cue{margin:0;font:600 12px/1.35 system-ui;color:#fff;white-space:normal}
+
+/* The active lesson already provides the one actionable instruction.
+   Avoid a duplicate generic flight cue; keep safety warnings visible. */
+body:has(#tutorial-live:not([hidden])) #pilot-cue{display:none}
+#tutorial-phase{font:700 11px/1.25 system-ui,sans-serif}

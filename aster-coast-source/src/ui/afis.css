@@ -29,3 +29,13 @@ body:has(#atc-info[aria-expanded=true]) .afis-auto-cue,body:has(.flight-chart bu
 /* Keep the latest automatic report readable without obscuring the cockpit
    controls; the full report remains in the ATC panel. */
 @media(max-width:480px) and (orientation:portrait){.afis-auto-cue{top:47px;width:150px;font-size:10px}}
+
+/* Keep the immediate flight instruction and the longer automatic radio cue
+   independently readable on compact displays. Warnings always take priority. */
+body:has(#warning:not([hidden])) .afis-auto-cue{display:none}
+@media(max-width:700px) and (orientation:landscape){
+ body[data-running=true]:has(.afis-auto-cue:not([hidden])) #pilot-cue{left:max(10px,env(safe-area-inset-left));top:110px;transform:none;max-width:min(200px,34vw)}
+}
+@media(max-width:480px) and (orientation:portrait){
+ body[data-running=true]:has(.afis-auto-cue:not([hidden])) #pilot-cue{left:max(10px,env(safe-area-inset-left));transform:none;max-width:min(200px,52vw)}
+}

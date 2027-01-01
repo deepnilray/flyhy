@@ -21,8 +21,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 2877,
-    "sha256": "2242110e61aa835dd63393e40da524b8d29b8a2271a3b9bde2166e480f2ccd72"
+    "bytes": 3076,
+    "sha256": "53b424447363a8b5a4edd302fddb6f63b9bbe55f000dc89f9194855af89f7e16"
   },
   {
     "path": "public/assets/README.md",
@@ -1071,8 +1071,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 7480,
-    "sha256": "de005d57b2efad66048446d247f484c33c13862b43c51a089f330db8d4f26929"
+    "bytes": 7661,
+    "sha256": "4d8b9662b53a2405ebed354d6becbc4de1391d93eff5cfefb02810a434d32af6"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1181,8 +1181,8 @@
   },
   {
     "path": "source-v19/atmosphere.js",
-    "bytes": 70471,
-    "sha256": "e099c118eb772bfc4c320296a2259ac443e90f220832c9411ab2092fac5d1068"
+    "bytes": 71174,
+    "sha256": "e5b17e4325d774ae3f5f7b659006f619658def6095ca4d192c5d7294962a5b22"
   },
   {
     "path": "source-v19/bathymetry-data.js",
@@ -1271,8 +1271,8 @@
   },
   {
     "path": "source-v19/coastal-water.js",
-    "bytes": 5301,
-    "sha256": "733e50b5679e965561c5e909d3310854c6f491b373acd168d7ed9d9dbaf3a0f1"
+    "bytes": 7462,
+    "sha256": "7a5285118d20cded638cbc531b57844043e5427fc7fd441398edb8cd60018a8e"
   },
   {
     "path": "source-v19/cockpit-camera-rig.js",
@@ -1351,8 +1351,8 @@
   },
   {
     "path": "source-v19/flight-audio.js",
-    "bytes": 18920,
-    "sha256": "a0d251c9263b90a2190a259f059761e68ff1e3632e0f6c7201cecbe4148306ac"
+    "bytes": 19616,
+    "sha256": "b65c9933b90f060ecc4340a76c73ebd7c6770f20b3fb23644480fa5b8732334b"
   },
   {
     "path": "source-v19/flight-lighting.js",
@@ -1501,8 +1501,8 @@
   },
   {
     "path": "source-v19/lofoten-scenery.js",
-    "bytes": 54662,
-    "sha256": "faeacb4d3af4e455958e6101199a0dafb1a6b05916d57a0846eff6b49e9f5931"
+    "bytes": 57254,
+    "sha256": "8509fcf3c26d0aa0aef78170cc5cbb27b1c0cb0732ac155393169d849d627e0a"
   },
   {
     "path": "source-v19/lofoten-terrain.js",
@@ -1565,6 +1565,11 @@
     "sha256": "ac298e303582145d3243f421d03970860cf6da47e3830013a856bf0c84b0fa78"
   },
   {
+    "path": "source-v19/road-ribbon.js",
+    "bytes": 5350,
+    "sha256": "93a17bc4d5429806c4e52df1ee19c3b8c1ea5f12e0e6b489b9bae4692a7488b9"
+  },
+  {
     "path": "source-v19/runtime-render-budget.js",
     "bytes": 6755,
     "sha256": "c9b10ce361c34e86d4b44f8fcb9ec0f85988fd2fb71db489723e819785f2fbf9"
@@ -1586,8 +1591,8 @@
   },
   {
     "path": "source-v19/shore-overlay.js",
-    "bytes": 4580,
-    "sha256": "995f75f6606c9494bc90243cd5f02812bf2d4cf9ae43e1c83ca49c36166d0be0"
+    "bytes": 4741,
+    "sha256": "b938e9c582c0f0e76928e2d26657e108056db88f293abeadbe5b725cf47aa2f2"
   },
   {
     "path": "source-v19/sky-radiance.js",
@@ -1916,8 +1921,8 @@
   },
   {
     "path": "src/core/landing-practice-brake.js",
-    "bytes": 1240,
-    "sha256": "97fecf8462c920f9ff2fcdbc9520beee74a4a3c7b7001eb33811774132dc3d72"
+    "bytes": 1692,
+    "sha256": "1edce16ef289f03626b3436247db5ca9a40b81ab8e10a1e6f20b81aaf06b9ca6"
   },
   {
     "path": "src/core/launch-readiness.js",
@@ -2066,8 +2071,8 @@
   },
   {
     "path": "src/landing-tutorial.js",
-    "bytes": 7561,
-    "sha256": "010634f30797add5b303dacc36fac6ea74d2e8cbe83993641e10df632429fd75"
+    "bytes": 7687,
+    "sha256": "44dff19bfc905a286930ac0762ba125a32eef76af330b930f3c9280661c85dce"
   },
   {
     "path": "src/main.js",
@@ -2077,7 +2082,7 @@
   {
     "path": "src/story/campaign-engine.js",
     "bytes": 35828,
-    "sha256": "82ea837b63aab9a6a33a8f49d7b98c4c9a3ab5ade15a93864c644dba1fcbcdd9"
+    "sha256": "21d303c3d564ca277687be0714f9cfca3acddd5b041ba48ca876637f7291bcd1"
   },
   {
     "path": "src/story/campaign-storage.js",
@@ -2121,8 +2126,8 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 17748,
-    "sha256": "c857244e8ded02f3b21fe599574c297d312f6ba62d1c1e098cfd47b0dec24def"
+    "bytes": 17859,
+    "sha256": "a172f55db92c1ab92def56752123a346717c409ecc9af0d2987b313409927ee5"
   },
   {
     "path": "src/style.css",
@@ -2131,8 +2136,8 @@
   },
   {
     "path": "src/ui/afis-guidance.js",
-    "bytes": 4117,
-    "sha256": "044f68d9d9364f05ff75c0c3e36637c817b465ca5bfffc6b2c637ebdccd1b025"
+    "bytes": 5399,
+    "sha256": "2f21d1008cacb800cd180d04cd0af0fad2028118e71d0eb7b29b3070c6063485"
   },
   {
     "path": "src/ui/afis-voice.js",
@@ -2141,13 +2146,13 @@
   },
   {
     "path": "src/ui/afis.css",
-    "bytes": 2584,
-    "sha256": "8ac85f72fb205fafdc9babfe2a1b1a60a70e7b3070033fc770849b1c58b44c46"
+    "bytes": 3229,
+    "sha256": "6f838a933b4c51c257aea1e84f22e7bb1391c4c76a86160eccfdfcd3427e69a8"
   },
   {
     "path": "src/ui/afis.js",
-    "bytes": 9690,
-    "sha256": "caa23ed84dd73736d33e392b6fe7df2195982d5e742b60681e1e8bc9d79459bd"
+    "bytes": 10220,
+    "sha256": "9ffc336bf0c19eef52663a2a85670753938359861460d61c3a2789ba5f6701e9"
   },
   {
     "path": "src/ui/flight-chart.css",
@@ -2171,13 +2176,13 @@
   },
   {
     "path": "src/ui/hud.js",
-    "bytes": 5907,
-    "sha256": "2ad2bbc7a10ae012cb2290ffb0146ad8b54bd8ebe0a90150990fa9b9c5856e26"
+    "bytes": 6397,
+    "sha256": "d36086fefe496952fd3c14acdd5bf8a7016f272c0edafebe389c1cdf71750bd0"
   },
   {
     "path": "src/ui/landing-tutorial.css",
-    "bytes": 2975,
-    "sha256": "aff00a8e403aef1e143a0277d8065d32088321bb9223d8844dd1babe3bbc90b5"
+    "bytes": 3241,
+    "sha256": "dc0fee17dabcbfaee460b5b7cbddc19315919114e9bbee9b1d862f3815e37469"
   },
   {
     "path": "src/ui/landscape-presentation.css",
@@ -2320,9 +2325,14 @@
     "sha256": "4c570c501053d795878df9c9c34b7b9aa9a5af6c303b09db8e4c74ebe30548da"
   },
   {
+    "path": "tests/day1-briefing-fallback.mjs",
+    "bytes": 5040,
+    "sha256": "083ae6fb0088845957082fe1f6e7d1823bbaf4126f9406745660b961ff1fac86"
+  },
+  {
     "path": "tests/day1-film-browser.cjs",
-    "bytes": 7870,
-    "sha256": "aae9ba76e5a035a6ec3046c8ac7a209c79ef08bdd8e4beb436a0cc89f43ee4b9"
+    "bytes": 8580,
+    "sha256": "44208d608d8cafe1ed78b349b76073919e587b2104a66c5e06b35b19c10477b8"
   },
   {
     "path": "tests/day1-legacy-skipped-browser.cjs",
@@ -2341,8 +2351,8 @@
   },
   {
     "path": "tests/exact-city-attributes.mjs",
-    "bytes": 2186,
-    "sha256": "2a11ef7871e02e2ef5a99a1c48cee13245d7d639a23df8f19d4e98c424f49004"
+    "bytes": 2620,
+    "sha256": "98b196bdd4943691ba0b52209437e8762fc7958303d935479c6f86d13da78d6f"
   },
   {
     "path": "tests/flight-pause-menu-browser.cjs",
@@ -2460,6 +2470,11 @@
     "sha256": "8481414fc777fe890e7f73b13fde1018ab4cadecd442c0d4b71ca7b238f93dfb"
   },
   {
+    "path": "tests/native-cue-guidance.mjs",
+    "bytes": 5853,
+    "sha256": "33725dde48b4802492168be9b1fda7f6b9a4da63040e2055b4fc031a16af5c3d"
+  },
+  {
     "path": "tests/native-landing-contact.mjs",
     "bytes": 3473,
     "sha256": "01d05cf4b6b3fff8cd5342f6d4e2f66ad0c24940cc7a3d8bb76603d327651d6a"
@@ -2486,8 +2501,8 @@
   },
   {
     "path": "tests/offline-story-ui-browser.cjs",
-    "bytes": 2377,
-    "sha256": "992f91e9e445d63fb85abc19b441c4a226023600ca5afee4584943d9ebf43cb0"
+    "bytes": 2409,
+    "sha256": "c3c172bde54d13eeb2a007f8571fcb4b3086a6fd6903b28cd7a8f42978439a2b"
   },
   {
     "path": "tests/offline-story-ui-fixture.html",
@@ -2545,6 +2560,11 @@
     "sha256": "5924af3eab993ad519902d6b4918965dd6c43cb2291428b32a235346800bbfc0"
   },
   {
+    "path": "tests/road-ribbon-continuity.mjs",
+    "bytes": 9736,
+    "sha256": "8b3ca113b3c0dadcc9928598b37738c9b3fd9f29256c26d017d543eeec658a8b"
+  },
+  {
     "path": "tests/runway-view-contract.mjs",
     "bytes": 6073,
     "sha256": "ddec0b680542c7561fb3f616f717eb130c6c4131953918210c0387b7a3130740"
@@ -2563,6 +2583,11 @@
     "path": "tests/shared-terrain-decode.mjs",
     "bytes": 4770,
     "sha256": "517405e41b1461432cd3a5550b7b9c443ce95e97be66b89705b001b95bca1c54"
+  },
+  {
+    "path": "tests/shore-query-exact.mjs",
+    "bytes": 2394,
+    "sha256": "36eb874b05e30a0c66e626d7589f9b0f2947dc7724ebdaa106afbf5f80fc300e"
   },
   {
     "path": "tests/solar-height-contracts.mjs",
@@ -2640,6 +2665,11 @@
     "sha256": "23c5ebda84e7f499bcacc0f69840b36b37efc1c12680155e99a5248df6cdff62"
   },
   {
+    "path": "tests/water-broadband-contract.mjs",
+    "bytes": 1413,
+    "sha256": "5078e9cbd29a7a6627d26a71025f9fb7316a967d25d4bf18c37116a0071f446c"
+  },
+  {
     "path": "tests/water-local-recenter.mjs",
     "bytes": 3155,
     "sha256": "c9b2c524859f88bf2e78214ce0089a17c22d42a1972e35f316797f9d3f1e3b46"
@@ -2676,7 +2706,7 @@
   },
   {
     "path": "vite.landing.config.js",
-    "bytes": 279,
-    "sha256": "93099d50dbfc98918e1b9888ebc77d69bc3e57223aea8e60d25e5fb540c50fb2"
+    "bytes": 282,
+    "sha256": "5904076784ce1dfe5c832283717b2c64337a8ecbda83f202516b69d5e9f25a3a"
   }
 ]
