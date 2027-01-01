@@ -92,3 +92,32 @@ body[data-running=false][data-play-mode=free] :is(.instruments,.phase) {display:
 @media (min-width:540px) and (max-width:620px) and (orientation:landscape) {
  body[data-play-mode=free] .launch .setup select {font-size:11px;padding-inline:4px}
 }
+
+/* Between the flight buttons and radio, stack pitch and bank on short screens. */
+@media (orientation:landscape) and (max-width:740px) {
+ body[data-running=true]:has(#loading[hidden]):has(#free-flight-assist:not([hidden])) .attitude-status {
+  left:calc(50% + 52px);
+  flex-direction:column;
+  gap:1px;
+  padding:4px 8px;
+ }
+ body[data-running=true]:has(#free-flight-assist:not([hidden])) .attitude-status span {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  width:100%;
+ }
+ body[data-running=true] .flight-actions > button {padding-inline:4px}
+}
+@media (orientation:landscape) and (max-width:539px) {
+ body[data-running=true] #free-flight-assist {
+  position:fixed;
+  top:max(4px,env(safe-area-inset-top));
+  right:max(9px,env(safe-area-inset-right));
+ }
+ body[data-running=true]:has(#loading[hidden]):has(#free-flight-assist:not([hidden])) .attitude-status {
+  left:calc(50% + 27px);
+  padding-inline:4px;
+ }
+}
