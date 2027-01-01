@@ -2011,8 +2011,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 33289,
-    "sha256": "3eac81ab900714d560d1d95cc2dcace2f2a9b5a2773efe2e2e6934e2133b71ef"
+    "bytes": 39770,
+    "sha256": "b4f6d330a4d67ca03caa3bb2ebb6aab70fe35911cfc28e3bdfa25620299cce2e"
   },
   {
     "path": "src/ui/afis-voice.js",
