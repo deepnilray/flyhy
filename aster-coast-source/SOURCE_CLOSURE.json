@@ -1951,13 +1951,13 @@
   },
   {
     "path": "src/landing-tutorial.js",
-    "bytes": 8722,
-    "sha256": "f7a6e0c5f1f1fba885fa51b61f49c6d6462b2f0363d9f503a23efedab22e9355"
+    "bytes": 9165,
+    "sha256": "fb7a1c992526d9977d60ed1d965651a5e6bcd6d0ad03867ba24e569bc4b894a5"
   },
   {
     "path": "src/main.js",
-    "bytes": 6273,
-    "sha256": "d5c50cfe6773995d5ee6b4a042f75bead69c2180a73afeee93819ec1b215834a"
+    "bytes": 7062,
+    "sha256": "fe6e29eb05d62ffca0fc9bd3eb7f1b9ed0b2b70a2d39a6a944e71e168b2534e1"
   },
   {
     "path": "src/story/campaign-engine.js",

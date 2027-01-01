@@ -10,11 +10,17 @@ async function verify(browser,lesson){
  page.on('pageerror',err=>errors.push(err.message));
  page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
  try {
-  await page.goto(new URL(lesson?'landing-tutorial.html?quality=low':'?quality=low',base).href,{waitUntil:'domcontentloaded'});
+  const lessonURL='landing-tutorial.html?quality=low&aircraft=prop&departure=approach-helle&fdm=jsbsim&mode=full&weather=rain&light=dusk&play=story&unexpected=value';
+  await page.goto(new URL(lesson?lessonURL:'?quality=low',base).href,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('#loading').hidden&&!document.querySelector('#start').disabled);
   await page.evaluate(()=>document.fonts.ready);
   const buffer=()=>page.evaluate(()=>{const c=document.querySelector('#scene');return [c.width,c.height]});
-  if(!lesson){
+  const setup={aircraft:'prop',departure:'approach-helle',mode:'full',fdm:'jsbsim',weather:'rain',light:'dusk',quality:'low'};
+  if(lesson){
+   const back=new URL(await page.locator('.tutorial-return').getAttribute('href'),page.url());
+   assert.equal(back.pathname,new URL('index.html',base).pathname);
+   assert.deepEqual(Object.fromEntries(back.searchParams),{play:'free',...setup});
+  }else{
    const set=(id,value)=>page.selectOption('#'+id,value);
    const read=id=>page.locator('#'+id).inputValue();
    const tab=id=>page.locator('#'+id+'-mode').tap();
@@ -42,6 +48,10 @@ async function verify(browser,lesson){
    await set('aircraft','prop');
    assert.equal(await read('departure'),'approach-helle');
    assert.equal(await read('flight-mode'),'full');
+   await set('weather-select','rain');await set('light-select','dusk');
+   const entry=new URL(await page.locator('#landing-practice-entry').getAttribute('href'),page.url());
+   assert.deepEqual(Object.fromEntries(entry.searchParams),setup);
+   await set('weather-select','clear');await set('light-select','day');
    await set('departure','airport');await set('fdm-engine','standard');
    await set('aircraft','jet');await set('flight-mode','accessible');
    await tab('story');

@@ -51,6 +51,18 @@ async function boot(){
  assistButton.addEventListener('click',()=>session.toggleFlightAssist());
  window.engineRebuildStatus=()=>({...session.snapshot(),...play.snapshot(),afisVoice:afis.voiceInfo(),presentation:presentation.info()});
  play.attachSession(session);
+ // Keep the Free Flight setup on the round trip to the separate lesson.
+ // No persistent storage or campaign state is involved.
+ const lessonLink=document.getElementById('landing-practice-entry');
+ function syncLessonLink(){
+  const params=new URLSearchParams({...selected(),fdm:document.getElementById('fdm-engine').value,
+   weather:document.getElementById('weather-select').value,light:document.getElementById('light-select').value});
+  if(query.has('quality'))params.set('quality',allowed(query.get('quality'),['auto','low','medium','high'],'auto'));
+  lessonLink.href='./landing-tutorial.html?'+params;
+ }
+ document.querySelector('.setup').addEventListener('change',syncLessonLink);
+ document.getElementById('free-mode').addEventListener('click',syncLessonLink);
+ syncLessonLink();
  const look=document.querySelector('#look-view');
  const setLook=current=>{look.textContent=({wide:'WIDE',clear:'CLEAR',panel:'PANEL'})[current];look.setAttribute('aria-label',({wide:'Wide cockpit view. Switch to clear view.',clear:'Clear forward view. Switch to instrument panel.',panel:'Instrument panel. Switch to wide cockpit.'})[current]);};
  setLook(session.snapshot().state.cockpitView);look.addEventListener('click',()=>setLook(session.cycleCockpitView()));

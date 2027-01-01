@@ -10,6 +10,14 @@ import {createFlightAudio} from '../source-v19/flight-audio.js';
 import {createFlightChart} from './ui/flight-chart.js';
 import {createLandscapePresentation} from './ui/landscape-presentation.js';
 const hud=createHUD(),flight=makeFlightRelease(),query=new URLSearchParams(location.search),$=id=>document.getElementById(id);
+// Both exits lead to the same local menu. The main page validates the
+// option values, and the lesson itself always uses the Leknes preset.
+const returnOptions=new URLSearchParams({play:'free'});
+for(const key of ['aircraft','departure','mode','fdm','weather','light','quality']){
+ if(query.has(key))returnOptions.set(key,query.get(key));
+}
+const returnToFree='./index.html?'+returnOptions;
+document.querySelector('.tutorial-return').href=returnToFree;
 const opts=Object.freeze({departure:'approach-leknes',aircraft:'prop',mode:'full',fdm:'jsbsim',weather:'clear',light:'day'}),env=Object.freeze({weather:'clear',light:'day'});
 document.body.dataset.playMode='free';
 const lessonState={mode:null,result:null,busy:false};
@@ -86,7 +94,7 @@ async function boot(){
  $('tutorial-resume').addEventListener('click',resumeMenu);$('tutorial-cancel').addEventListener('click',cancelConfirmation);
  $('tutorial-pause-menu').addEventListener('cancel',e=>{e.preventDefault();if(confirmation)cancelConfirmation();else resumeMenu()});
  $('tutorial-restart').addEventListener('click',()=>{if(confirmation==='restart')restart();else setMenu('restart')});
- $('tutorial-exit').addEventListener('click',()=>{if(confirmation!=='exit'){setMenu('exit');return}closeMenu();session.cancelFlightAssist();session.stop();location.assign('./index.html?play=free')});
+ $('tutorial-exit').addEventListener('click',()=>{if(confirmation!=='exit'){setMenu('exit');return}closeMenu();session.cancelFlightAssist();session.stop();location.assign(returnToFree)});
  $('tutorial-takeover').addEventListener('click',()=>{session.cancelFlightAssist();if(lessonState.mode==='demo')label($('tutorial-phase'),'MANUAL CONTROL')});
  $('look-view').addEventListener('click',()=>label($('look-view'),session.cycleCockpitView().toUpperCase()));$('camera').addEventListener('click',()=>session.toggleCamera());
  const presentation=createLandscapePresentation({launchButtons:[$('start'),$('tutorial-manual')]});
