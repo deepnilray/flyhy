@@ -253,7 +253,7 @@ export function createPlayController({flight,root=document,query=new URLSearchPa
   },
   observe,
   navigation:()=>ui.story&&current?engine.navigationTarget(store.state,current):null,
-  informationRoute(){const mission=ui.story&&active?engine.currentMission(store.state):null;return mission?Object.freeze({departure:mission.departure,destination:mission.destination}):null},
+  informationRoute(){const mission=ui.story&&active?engine.currentMission(store.state):null;return mission?Object.freeze({id:mission.id,departure:mission.departure,destination:mission.destination}):null},
   snapshot:()=>({menuOpen,playMode:ui.story?'story':'free',active,mission:engine.currentMission(store.state),campaign:structuredClone(store.state),journal:journal.snapshot(),storyLock:store.owned,pendingHandover:store.pendingArrival?.()??null,storyScene:scenes.snapshot(),storyHistory:history.snapshot(),openingFilm:film?.snapshot()??null,storyPresentation:'offline'})
  });
 }

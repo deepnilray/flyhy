@@ -1,4 +1,4 @@
-// Local, opt-in playback of the existing simulated AFIS report. No remote speech service.
+// Local, explicitly requested playback of the existing simulated AFIS report. No remote speech service.
 export function offlineVoicePlan(report){
  if(!report||!['airport','leknes'].includes(report.airport))return [];
  const keys=['squelch-open','station-'+report.airport];
@@ -10,6 +10,7 @@ export function offlineVoicePlan(report){
   else keys.push('wind-display');
  }
  if(Number.isFinite(report.runwayLength))keys.push([949,1071].includes(report.runwayLength)?'runway-'+report.runwayLength:'runway-display');
+ if(Array.isArray(report.guidance?.voiceKeys))keys.push(...report.guidance.voiceKeys);
  keys.push('squelch-close');return keys;
 }
 export function createAFISVoice({baseURL=globalThis.document?.baseURI,AudioClass=globalThis.Audio,speech=globalThis.speechSynthesis,UtteranceClass=globalThis.SpeechSynthesisUtterance,onStatus=()=>{}}={}){
@@ -35,7 +36,7 @@ export function createAFISVoice({baseURL=globalThis.document?.baseURI,AudioClass
  function localVoice(){try{return speech?.getVoices?.().find(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang))??null}catch{return null}}
  function speakReport(report){
   if(!allowed()||typeof report?.response!=='string'||!report.response.trim())return false;stop();const id=token;if(voiceMode==='radio')return recorded(report,id);const voice=localVoice();
-  if(voice&&UtteranceClass){try{const text=report.response.replaceAll('Helle Information','Hell-eh Information').replaceAll('Leknes Information','Lekness Information'),u=new UtteranceClass(text);u.voice=voice;u.lang=voice.lang;u.rate=.92;u.volume=.72;utterance=u;medium='speech';speaking=true;notify('speaking');u.onend=()=>finish(id);u.onerror=()=>{if(id===token){utterance=null;medium=null;finish(id,'unavailable')}};speech.speak(u);return true}catch{utterance=null;medium=null}}
+  if(voice&&UtteranceClass){try{const text=(report.response+(report.guidance?.text?' '+report.guidance.text:'')).replaceAll('Helle Information','Hell-eh Information').replaceAll('Leknes Information','Lekness Information'),u=new UtteranceClass(text);u.voice=voice;u.lang=voice.lang;u.rate=.92;u.volume=.72;utterance=u;medium='speech';speaking=true;notify('speaking');u.onend=()=>finish(id);u.onerror=()=>{if(id===token){utterance=null;medium=null;finish(id,'unavailable')}};speech.speak(u);return true}catch{utterance=null;medium=null}}
   finish(id,'unavailable');return false;
  }
  return Object.freeze({speak:speakReport,cancel:stop,setMode(v){if(!['radio','device'].includes(v))return false;if(voiceMode!==v){stop();voiceMode=v}return true},setEnabled(v){enabled=!!v;if(!enabled)stop();return enabled},setAudible(v){audible=!!v;if(!audible)stop()},setActive(v){v=!!v;if(active===v)return;active=v;if(!active)stop()},dispose(){if(disposed)return;disposed=true;stop();player=null},info:()=>({enabled,voiceMode,audible,active,speaking,medium,status})});

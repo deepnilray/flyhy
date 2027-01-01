@@ -1,0 +1,132 @@
+{
+  "source": "Original game route information; same local Alba Scottish radio model and processing as manifest.json.",
+  "model_sha256": "1f9da809b6da1ef4190bb5dd6cce4f4af803274539e9cf9e0693085150bac3d7",
+  "phrases": [
+    {
+      "file": "guide-departure.mp3",
+      "text": "Departure information. When airborne, check the route and terrain.",
+      "bytes": 14348,
+      "sha256": "42b6ac4f42420303cd2407d255a110f90c48f0ed4930e2c00e69947feaf194fa",
+      "seconds": 4.704
+    },
+    {
+      "file": "guide-cruise.mp3",
+      "text": "En route. Check the chart and terrain clearance.",
+      "bytes": 12332,
+      "sha256": "2b4a592bca05fa1d5be8d47953999fe1dcbb00508300979cccfdc2dc7d65055b",
+      "seconds": 4.032
+    },
+    {
+      "file": "guide-approach.mp3",
+      "text": "Arrival information. Check the runway axis and approach terrain.",
+      "bytes": 14708,
+      "sha256": "c4b70759ccdab1fa8e7a00df34472930e4b7e1e6fe73b3ae459fe3582e78179f",
+      "seconds": 4.824
+    },
+    {
+      "file": "guide-bearing.mp3",
+      "text": "Route bearing approximately",
+      "bytes": 6068,
+      "sha256": "264fade3eb46c4ad16900b1c988e978ef1b31bc989556fe3191db88cd353e3d8",
+      "seconds": 1.944
+    },
+    {
+      "file": "guide-degrees.mp3",
+      "text": "degrees true.",
+      "bytes": 4052,
+      "sha256": "1062fd65a69a5645cd1179c19a9ba0e5e8728ba935f6b9e56f20c710881a66ba",
+      "seconds": 1.272
+    },
+    {
+      "file": "guide-altitude.mp3",
+      "text": "Target checkpoint altitude",
+      "bytes": 6284,
+      "sha256": "0bde05f77fe0e16547fdbadbbca8f5875e791616d44342788436bd8858b77ef4",
+      "seconds": 2.016
+    },
+    {
+      "file": "guide-feet.mp3",
+      "text": "feet.",
+      "bytes": 3044,
+      "sha256": "e66593be2acbcf515eb32e97f7878402b7a3fa65e56fa15fb0a7874855a152c3",
+      "seconds": 0.936
+    },
+    {
+      "file": "guide-level.mp3",
+      "text": "Maintain a safe level once clear of terrain.",
+      "bytes": 9452,
+      "sha256": "9b567aab3a0f559a210759b9830bce4040dfc026095d10cc75e3994302a45867",
+      "seconds": 3.072
+    },
+    {
+      "file": "guide-digit-0.mp3",
+      "text": "zero",
+      "bytes": 2756,
+      "sha256": "a8d84c4d7c6be914ab4e2a958c557d9568ed087fab2a6744ef0779086b54066f",
+      "seconds": 0.84
+    },
+    {
+      "file": "guide-digit-1.mp3",
+      "text": "one",
+      "bytes": 2540,
+      "sha256": "76d6659e27a9b5cca9de9871e2331ca6f0c3424659b9158d261d613595bbd5e2",
+      "seconds": 0.768
+    },
+    {
+      "file": "guide-digit-2.mp3",
+      "text": "two",
+      "bytes": 2612,
+      "sha256": "ec4eb2742067df2b3862e33b9ace65576da55901d77ed3dac65c34b3ef031261",
+      "seconds": 0.792
+    },
+    {
+      "file": "guide-digit-3.mp3",
+      "text": "three",
+      "bytes": 2612,
+      "sha256": "17c5e11f11762a8c17a19c0347cff6b2458c751297c61a794e515db42418fd0b",
+      "seconds": 0.792
+    },
+    {
+      "file": "guide-digit-4.mp3",
+      "text": "four",
+      "bytes": 2540,
+      "sha256": "b297353f54267dd71f107e2a4422544e7c072806344bd4002c90428b0f167622",
+      "seconds": 0.768
+    },
+    {
+      "file": "guide-digit-5.mp3",
+      "text": "five",
+      "bytes": 2828,
+      "sha256": "6e287190f5628000ebab153649fde5f0f423d7a39ab761af23310a82b3bf55b5",
+      "seconds": 0.864
+    },
+    {
+      "file": "guide-digit-6.mp3",
+      "text": "six",
+      "bytes": 2972,
+      "sha256": "6b1e3544c94009a90ddaaeb78324716bd8edfbc4c721b652ac6deec2d65d3f9b",
+      "seconds": 0.912
+    },
+    {
+      "file": "guide-digit-7.mp3",
+      "text": "seven",
+      "bytes": 3116,
+      "sha256": "91262686a1f48343fd1e8ae9a78d86cbc259156f9dae21090cfa4c053c5172cb",
+      "seconds": 0.96
+    },
+    {
+      "file": "guide-digit-8.mp3",
+      "text": "eight",
+      "bytes": 2540,
+      "sha256": "868ecf2645bc28d44d29adfdf1f22742ed4b3f5d1708fc09fee7cab3336dc7e1",
+      "seconds": 0.768
+    },
+    {
+      "file": "guide-digit-9.mp3",
+      "text": "nine",
+      "bytes": 2756,
+      "sha256": "f122dea44b00d7359aa3627d31654f936ff8b25ab60b2177fbdbf3cee8bf9ed0",
+      "seconds": 0.84
+    }
+  ]
+}

@@ -6,8 +6,8 @@
   },
   {
     "path": "index.html",
-    "bytes": 10389,
-    "sha256": "3cc47d13e19d4d9cfa49a4f3b44735b8a1856a4c3b0dd50df529551ea568a270"
+    "bytes": 11048,
+    "sha256": "a9b437302d087b38f5906d9ce88dde70c8ee06a804cdf8b321fc52e1016a42a4"
   },
   {
     "path": "landing-tutorial.html",
@@ -21,8 +21,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 2762,
-    "sha256": "a3960268690fbe22239bd682ccec4fe5a41b83284b25e4b600fe10b56df790bc"
+    "bytes": 2793,
+    "sha256": "e0e867fff44d9a9908064d56cf304def592380fa580b0a4ffa13f7a34e949ef4"
   },
   {
     "path": "public/assets/README.md",
@@ -38,6 +38,101 @@
     "path": "public/assets/afis-voice/PROVENANCE.txt",
     "bytes": 1544,
     "sha256": "9592ef555332c76ec4fae9bd0bc1a39bb0a62749717dd53a9aea1d48d8c8a5a1"
+  },
+  {
+    "path": "public/assets/afis-voice/guidance-manifest.json",
+    "bytes": 4049,
+    "sha256": "bb33cc5b7815f52f2cdd099798fe76fa27cc16e48ce96d38cc0b3ee3b145b6ef"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-altitude.mp3",
+    "bytes": 6284,
+    "sha256": "0bde05f77fe0e16547fdbadbbca8f5875e791616d44342788436bd8858b77ef4"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-approach.mp3",
+    "bytes": 14708,
+    "sha256": "c4b70759ccdab1fa8e7a00df34472930e4b7e1e6fe73b3ae459fe3582e78179f"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-bearing.mp3",
+    "bytes": 6068,
+    "sha256": "264fade3eb46c4ad16900b1c988e978ef1b31bc989556fe3191db88cd353e3d8"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-cruise.mp3",
+    "bytes": 12332,
+    "sha256": "2b4a592bca05fa1d5be8d47953999fe1dcbb00508300979cccfdc2dc7d65055b"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-degrees.mp3",
+    "bytes": 4052,
+    "sha256": "1062fd65a69a5645cd1179c19a9ba0e5e8728ba935f6b9e56f20c710881a66ba"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-departure.mp3",
+    "bytes": 14348,
+    "sha256": "42b6ac4f42420303cd2407d255a110f90c48f0ed4930e2c00e69947feaf194fa"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-digit-0.mp3",
+    "bytes": 2756,
+    "sha256": "a8d84c4d7c6be914ab4e2a958c557d9568ed087fab2a6744ef0779086b54066f"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-digit-1.mp3",
+    "bytes": 2540,
+    "sha256": "76d6659e27a9b5cca9de9871e2331ca6f0c3424659b9158d261d613595bbd5e2"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-digit-2.mp3",
+    "bytes": 2612,
+    "sha256": "ec4eb2742067df2b3862e33b9ace65576da55901d77ed3dac65c34b3ef031261"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-digit-3.mp3",
+    "bytes": 2612,
+    "sha256": "17c5e11f11762a8c17a19c0347cff6b2458c751297c61a794e515db42418fd0b"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-digit-4.mp3",
+    "bytes": 2540,
+    "sha256": "b297353f54267dd71f107e2a4422544e7c072806344bd4002c90428b0f167622"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-digit-5.mp3",
+    "bytes": 2828,
+    "sha256": "6e287190f5628000ebab153649fde5f0f423d7a39ab761af23310a82b3bf55b5"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-digit-6.mp3",
+    "bytes": 2972,
+    "sha256": "6b1e3544c94009a90ddaaeb78324716bd8edfbc4c721b652ac6deec2d65d3f9b"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-digit-7.mp3",
+    "bytes": 3116,
+    "sha256": "91262686a1f48343fd1e8ae9a78d86cbc259156f9dae21090cfa4c053c5172cb"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-digit-8.mp3",
+    "bytes": 2540,
+    "sha256": "868ecf2645bc28d44d29adfdf1f22742ed4b3f5d1708fc09fee7cab3336dc7e1"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-digit-9.mp3",
+    "bytes": 2756,
+    "sha256": "f122dea44b00d7359aa3627d31654f936ff8b25ab60b2177fbdbf3cee8bf9ed0"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-feet.mp3",
+    "bytes": 3044,
+    "sha256": "e66593be2acbcf515eb32e97f7878402b7a3fa65e56fa15fb0a7874855a152c3"
+  },
+  {
+    "path": "public/assets/afis-voice/guide-level.mp3",
+    "bytes": 9452,
+    "sha256": "9b567aab3a0f559a210759b9830bce4040dfc026095d10cc75e3994302a45867"
   },
   {
     "path": "public/assets/afis-voice/manifest.json",
@@ -945,6 +1040,11 @@
     "sha256": "fd249ba4eceb7ee0d9f5e9e1f73a819bc1c79b8bcc9b13db01aaa214a1148ce0"
   },
   {
+    "path": "scripts/build-afis-guidance.py",
+    "bytes": 3169,
+    "sha256": "b377561547e4f84bf2fabb01b6b60e80f641244101c68abcf2ce77a2a28988e4"
+  },
+  {
     "path": "scripts/build-afis-voice.py",
     "bytes": 5732,
     "sha256": "e551ef159f3a43c2fdebc517c39d19e61e96fa6bec340f55a3d44971ac06d7e0"
@@ -971,8 +1071,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 7257,
-    "sha256": "79ac2b7a3e5cf65b757d524f52c60da494af7d96d5f53c4f4b00ced5b7e4f22f"
+    "bytes": 7408,
+    "sha256": "0b0b54a515415120900c7c8a8b37101ed7c8299542c3b90c4b7a4c19a72f10c2"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1956,8 +2056,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 6264,
-    "sha256": "b8f717b764d453a6c2343d6e4ca8b4f0f0d0301196ff2b92c88c350fc98c04f1"
+    "bytes": 6014,
+    "sha256": "8f68dbdde84999b0b772d1a11c923b25b11f5e42f646ff6ca559b346abb8ae0e"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -2006,8 +2106,8 @@
   },
   {
     "path": "src/story/play-controller.js",
-    "bytes": 17498,
-    "sha256": "1927df085fcb40bed6ad30bcf527e204f34e978045f12963c1c1f9a7d0aea101"
+    "bytes": 17512,
+    "sha256": "ac8fc7e8b15d1de866a00930db1cf3adc757f59f6757e5bf30e6cfe0b1ee8d18"
   },
   {
     "path": "src/style.css",
@@ -2015,19 +2115,24 @@
     "sha256": "5840f2c1d921848162045bec316c6839aea434565f24b379bea0fdd77351a02f"
   },
   {
+    "path": "src/ui/afis-guidance.js",
+    "bytes": 4117,
+    "sha256": "044f68d9d9364f05ff75c0c3e36637c817b465ca5bfffc6b2c637ebdccd1b025"
+  },
+  {
     "path": "src/ui/afis-voice.js",
-    "bytes": 4296,
-    "sha256": "adf4043c048de961703c606670b96f37ec11f09dfaafbda6eb764c7bcb89b9a9"
+    "bytes": 4451,
+    "sha256": "c238bc3e2f7a7c95a5a91b5cd6a315ec212e78425eada20aa8afa2343d03a22d"
   },
   {
     "path": "src/ui/afis.css",
-    "bytes": 1078,
-    "sha256": "a153c17df91d159ed872bc8d57fa4852556bb77ec6af4539a678b20f3a86f121"
+    "bytes": 2584,
+    "sha256": "8ac85f72fb205fafdc9babfe2a1b1a60a70e7b3070033fc770849b1c58b44c46"
   },
   {
     "path": "src/ui/afis.js",
-    "bytes": 7310,
-    "sha256": "0b801b4c9225bf07498e5c1784c82146581ec8591c4e70b2e59bf86ff66ccb53"
+    "bytes": 9690,
+    "sha256": "caa23ed84dd73736d33e392b6fe7df2195982d5e742b60681e1e8bc9d79459bd"
   },
   {
     "path": "src/ui/flight-chart.css",
@@ -2093,6 +2198,11 @@
     "path": "tests/adaptive-render-quality.mjs",
     "bytes": 1178,
     "sha256": "6acfbbedb6fe4868860943c8bf1e94c1a9821a398bac7ceae56e76a8bbb74b5a"
+  },
+  {
+    "path": "tests/afis-default.mjs",
+    "bytes": 3814,
+    "sha256": "27588985210f938c3404ff0efce58156fbc335693241a60104a5b6b60fbff9f9"
   },
   {
     "path": "tests/afis-voice.mjs",
@@ -2168,6 +2278,11 @@
     "path": "tests/chart-orientation.mjs",
     "bytes": 6749,
     "sha256": "42b77ff465b103611f90e1eafd1bd58c134f532df89db4c3ceb06e502c902401"
+  },
+  {
+    "path": "tests/cockpit-rigid-eye.mjs",
+    "bytes": 9470,
+    "sha256": "8aa571fd89bbe6791a9647c8e43459af949435cd31a9e001892065feb1e1e5bb"
   },
   {
     "path": "tests/control-cancellation-focus.mjs",
@@ -2373,6 +2488,16 @@
     "path": "tests/player-copy.mjs",
     "bytes": 1756,
     "sha256": "a37a457c1e3bd3c113dcaff5045991b9cb1fca6802c193cf3877b14fb90737ce"
+  },
+  {
+    "path": "tests/preview-native-release.mjs",
+    "bytes": 4395,
+    "sha256": "5e80808020c8bcd60ff004c74dda0b6ecbf4d690010d1e715e6308abeef29957"
+  },
+  {
+    "path": "tests/renderer-inputs.mjs",
+    "bytes": 1522,
+    "sha256": "5d646ecf8880e02cc5664a00ef2d375bba3f3f8414a970600eb09845e12ae85b"
   },
   {
     "path": "tests/reunion-film-browser.cjs",
