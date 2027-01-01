@@ -2021,8 +2021,8 @@
   },
   {
     "path": "src/ui/afis.css",
-    "bytes": 1078,
-    "sha256": "a153c17df91d159ed872bc8d57fa4852556bb77ec6af4539a678b20f3a86f121"
+    "bytes": 3179,
+    "sha256": "af72c358b3a4f90dcb41dccd77dcf212618e3d56dc75908b04d386cd77fd12cf"
   },
   {
     "path": "src/ui/afis.js",
