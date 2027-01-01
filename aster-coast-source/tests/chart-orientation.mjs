@@ -65,3 +65,44 @@ assert(marks.includes('TRK +30s'));assert(marks.includes('WP2'));
 click(scale);target=null;map.update({...state},2300);assert.match(caption.textContent,/REGION/);
 map.reset();assert.equal(open.attrs.get('aria-expanded'),'false');
 console.log('PASS route framing both directions, 360 headings, range cycle, active and optional fixes, drift, reset, continuous centre across cache refresh');
+
+// Exercise the real session and chart together at 60 display callbacks/s.
+// The simulation freezes but the map remains interactive while paused.
+{
+ const {createSession}=await import('../src/core/session.js');
+ const scope=new EventTarget(),timers=new Map();
+ globalThis.window=scope;
+ Object.assign(document,{addEventListener(){},removeEventListener(){},hidden:false});
+ let now=0,scheduled=0,updates=0;
+ Object.defineProperty(globalThis,'performance',{configurable:true,value:{now:()=>now}});
+ globalThis.requestAnimationFrame=cb=>{timers.set(++scheduled,cb);return scheduled};
+ globalThis.cancelAnimationFrame=id=>timers.delete(id);
+ const idx=all.length;
+ const chart=createFlightChart({view:{coastCode:()=>0},flight:{airfields:[]}});
+ const [toggle,range,orientation]=all.slice(idx).filter(n=>n.tag==='button');
+ const session=createSession({
+  initialState:{...state,phase:'airborne',aircraft:'jet',physicsMode:'full',time:0,y:500},
+  input:{read:()=>({}),releaseAll(){},dispose(){}},
+  flight:{step(s,c,dt){s.time+=dt;s.x+=dt*50},instruments(){return{}},terrainInfo(){}},
+  view:{draw(){},info(){},dispose(){}},hud:{update(){},setRunning(){}},
+  chart:{update(s,ms,env,activity){updates++;chart.update(s,ms,activity)},dispose(){chart.dispose()}}
+ });
+ const advance=n=>{while(n--){now+=1000/60;const queued=[...timers.values()];timers.clear();for(const fn of queued)fn(now)}};
+ session.start();advance(1);click(toggle);advance(120);
+ session.togglePause();advance(1);
+ const counts={draws,updates},tick=session.snapshot().clock.tick;
+ advance(3600);
+ const idle={updates:updates-counts.updates,draws:draws-counts.draws};
+ const before=draws;click(range);click(orientation);
+ const manual=draws-before;
+ const resizeBefore=draws;scope.dispatchEvent(new Event('resize'));advance(1);
+ const resizeDraws=draws-resizeBefore;
+ assert.equal(session.snapshot().clock.tick,tick);
+ session.togglePause();const resumed=draws;advance(120);
+ assert.deepEqual(idle,{updates:0,draws:0});
+ assert.equal(manual,2);
+ assert.equal(resizeDraws,1);
+ assert(draws>resumed);
+ console.log(JSON.stringify({idle,manual,resizeDraws,resumeDraws:draws-resumed}));
+ session.dispose();
+}

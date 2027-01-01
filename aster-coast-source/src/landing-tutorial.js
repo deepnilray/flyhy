@@ -55,7 +55,7 @@ async function boot(){
  hud.status('Preparing the flight deck…');
  let view;try{view=await createRenderer({canvas:$('scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:['auto','low','medium','high'].includes(query.get('quality'))?query.get('quality'):'auto',...env}})}finally{flight.disposeState(initial)}
  flight.setCampaignSurface(view.surfaceHeight);
- const map=createFlightChart({view,flight,route:()=>null}),chart={update(s,ms){map.update(s,ms)},reset(){map.reset()},dispose(){map.dispose()}},input=createInput(document,{onAction:action=>{session?.cancelFlightAssist();audio.cue(action)}});
+ const map=createFlightChart({view,flight,route:()=>null}),chart={update(s,ms,env,activity){map.update(s,ms,activity)},reset(){map.reset()},dispose(){map.dispose()}},input=createInput(document,{onAction:action=>{session?.cancelFlightAssist();audio.cue(action)}});
  session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:(s,t,c)=>updateLesson(s,t,c,ap),audio,chart,flightAssist:ap,
   onFlightAssistChange({used,enabled}){
    // Paused simulation ticks cannot refresh the lesson overlay.

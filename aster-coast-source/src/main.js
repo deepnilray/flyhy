@@ -42,7 +42,7 @@ async function boot(){
  flight.setCampaignSurface(view.surfaceHeight);
  const map=createFlightChart({view,flight,route:()=>play.navigation()});
  const afis=createAFIS({flight,missionRoute:()=>play.informationRoute(),onVoiceStatus:createRadioDucker(audio)});
- const chart={update(state,ms,environment,activity){map.update(state,ms);afis.update(state,ms,environment,activity)},pause(){afis.pause()},reset(){afis.reset();map.reset()},dispose(){afis.dispose();map.dispose()}};
+ const chart={update(state,ms,environment,activity){map.update(state,ms,activity);afis.update(state,ms,environment,activity)},pause(){afis.pause()},reset(){afis.reset();map.reset()},dispose(){afis.dispose();map.dispose()}};
  const assistButton=document.createElement('button');assistButton.type='button';assistButton.id='free-flight-assist';assistButton.hidden=true;assistButton.disabled=true;assistButton.textContent='AP';assistButton.setAttribute('aria-label','AC-07 demonstration autopilot');
  document.querySelector('.flight-actions').append(assistButton);
  const showAssist=info=>{assistButton.hidden=!info.allowed;assistButton.disabled=!info.enabled&&!info.available;assistButton.textContent=info.enabled?'AP ON':info.phase==='complete'?'AP DONE':info.available?'AP DEMO':'AP N/A';assistButton.setAttribute('aria-pressed',String(info.enabled));assistButton.title=info.enabled?'Disengage autopilot. Manual flight input also disengages it.':'Demonstration available in Free Flight only: AC-07, Full physics, clear weather, before departure at Helle. Restart the flight if unavailable.';assistButton.setAttribute('aria-label',assistButton.title)};

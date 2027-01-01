@@ -1821,8 +1821,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 13367,
-    "sha256": "ac3c48b08a666b5b745d675b35b70ffd5160b32e5efda41f64fb38ccffaeb0a1"
+    "bytes": 13541,
+    "sha256": "1f21f258df92422bb32a42bf54fd7281cbad45fec3f98b88936c56bbac8bf7bb"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -1951,13 +1951,13 @@
   },
   {
     "path": "src/landing-tutorial.js",
-    "bytes": 8700,
-    "sha256": "c2da347d97bc814bfed31eb241ea242135031faebc3eeb10d18ccfb63dbe12dd"
+    "bytes": 8722,
+    "sha256": "f7a6e0c5f1f1fba885fa51b61f49c6d6462b2f0363d9f503a23efedab22e9355"
   },
   {
     "path": "src/main.js",
-    "bytes": 6264,
-    "sha256": "b8f717b764d453a6c2343d6e4ca8b4f0f0d0301196ff2b92c88c350fc98c04f1"
+    "bytes": 6273,
+    "sha256": "d5c50cfe6773995d5ee6b4a042f75bead69c2180a73afeee93819ec1b215834a"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -2036,8 +2036,8 @@
   },
   {
     "path": "src/ui/flight-chart.js",
-    "bytes": 14955,
-    "sha256": "95448b214d9b9d5201a54b8c73f4951f7f8645a81ffb9bbd5e889ec64c7914d8"
+    "bytes": 14983,
+    "sha256": "12bc5f027c7a9bcd7ea43fa212ccaa1521adff6089d92574eb080be7a0a3c795"
   },
   {
     "path": "src/ui/hud.js",
@@ -2166,8 +2166,8 @@
   },
   {
     "path": "tests/chart-orientation.mjs",
-    "bytes": 6749,
-    "sha256": "42b77ff465b103611f90e1eafd1bd58c134f532df89db4c3ceb06e502c902401"
+    "bytes": 8916,
+    "sha256": "0953381c13ce4b58811721d9c952b517c47cb83a506427965b4287bbe2e34981"
   },
   {
     "path": "tests/control-cancellation-focus.mjs",
