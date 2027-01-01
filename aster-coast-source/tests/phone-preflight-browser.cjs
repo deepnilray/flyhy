@@ -38,6 +38,23 @@ async function verify(browser,lesson){
   await page.waitForFunction(()=>document.body.dataset.running==='true');
   await page.evaluate(()=>document.querySelector('#pause').click());
   await page.waitForFunction(()=>{const c=document.querySelector('#scene');return c.width>c.height});
+  const more=page.locator('.flight-secondary summary');
+  const map=page.locator('.flight-chart > button[aria-label="Open flight chart"]');
+  const tray=page.locator('.flight-extra');
+  const chart=page.locator('.chart-body:not(.afis-panel)');
+  await map.click();
+  await chart.waitFor({state:'visible'});
+  await more.click();
+  await tray.waitFor({state:'visible'});
+  assert(await chart.isHidden());
+  await map.click();
+  assert(await tray.isHidden());
+  if(!lesson){
+   await page.locator('.flight-chart button[aria-label^="Contact"]').click();
+   assert(await chart.isHidden());
+   await more.click();
+   assert(await page.locator('.afis-panel').isHidden());
+  }
   assert.deepEqual(errors,[]);
   console.log('PASS',lesson?'Landing Practice':'Story and Free Flight','rotation, tap targets, resumed drawing buffer');
  }finally{await page.close()}

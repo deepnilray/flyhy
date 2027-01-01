@@ -2031,13 +2031,13 @@
   },
   {
     "path": "src/ui/flight-chart.css",
-    "bytes": 2367,
-    "sha256": "18aa5c950297bd1af2ebcbf087f26ef27cc898aa5f5f5debd9297204d5c9112f"
+    "bytes": 3301,
+    "sha256": "e57310578cf094ebd7ae8001e7c004ac22430f541d626e8e14e96bb244773796"
   },
   {
     "path": "src/ui/flight-chart.js",
-    "bytes": 14338,
-    "sha256": "fdcf8c86b09548e3d9b67ce2ffeb80c3a72b27f497b8a7365acd41ea989cb348"
+    "bytes": 14955,
+    "sha256": "95448b214d9b9d5201a54b8c73f4951f7f8645a81ffb9bbd5e889ec64c7914d8"
   },
   {
     "path": "src/ui/hud.js",

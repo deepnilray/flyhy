@@ -31,3 +31,29 @@ body[data-running=true] .flight-chart .chart-body button{padding-inline:1px;font
  body[data-running=true] .flight-chart .chart-body:not(.afis-panel){row-gap:2px;padding-block:3px}
  .chart-navigation{word-spacing:-2px;letter-spacing:-.3px}
 }
+
+/* Keep the chart below the attitude strip and clear of the rudder and brake. */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:430px) {
+ body[data-running=true]:has(#loading[hidden]) .flight-chart .chart-body {
+  position:fixed;
+  top:103px;
+  right:calc(max(10px,env(safe-area-inset-right)) + 60px + clamp(120px,20vw,166px));
+  max-height:calc(100dvh - 108px);
+  overflow:auto;
+ }
+ body[data-running=true]:has(.flight-chart [aria-expanded=true]) :is(.pilot-cue,.warning) {
+  top:103px;
+  left:max(10px,env(safe-area-inset-left));
+  transform:none;
+  max-width:min(36vw,calc(100vw - 325px));
+ }
+}
+@media (pointer:coarse) and (orientation:portrait) {
+ body[data-running=true]:has(#loading[hidden]) .flight-chart .chart-body {
+  position:fixed;
+  top:calc(max(8px,env(safe-area-inset-top)) + 192px);
+  right:max(9px,env(safe-area-inset-right));
+  max-height:max(110px,calc(100dvh - 460px));
+  overflow:auto;
+ }
+}
