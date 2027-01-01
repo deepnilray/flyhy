@@ -50,3 +50,32 @@ body[data-running=false] .launch :is(#start,#tutorial-manual,.tutorial-return,#f
 @media (orientation:landscape) and (max-height:520px) {
  #tutorial-live {min-width:188px}
 }
+
+/* Keep the lesson panel between the stick and rudder, including 480px phones. */
+@media (orientation:landscape) and (max-width:555px) {
+ body[data-running=true]:has(#loading[hidden]) .attitude-status {
+  left:calc(50% + 45px);
+  flex-direction:column;
+  gap:1px;
+  padding:4px;
+ }
+ body[data-running=true] .flight-actions > button {padding-inline:4px}
+ body[data-running=true] .flight-secondary .flight-extra {left:calc(50% + 19px)}
+ #tutorial-live #tutorial-phase {font-size:9px;letter-spacing:0}
+ #tutorial-live {
+  left:calc(50% - 22px);
+  min-width:0;
+  width:min(188px,calc(100vw - 324px));
+  padding-inline:4px;
+ }
+}
+@media (pointer:coarse) and (orientation:portrait) {
+ body[data-running=true] .flight-secondary .flight-extra {
+  position:fixed;
+  top:calc(max(8px,env(safe-area-inset-top)) + 192px);
+  left:50%;
+  transform:translateX(-50%);
+  flex-direction:row;
+ }
+ #tutorial-live {bottom:max(34vh,270px)}
+}

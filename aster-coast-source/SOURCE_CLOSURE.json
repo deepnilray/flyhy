@@ -2046,8 +2046,8 @@
   },
   {
     "path": "src/ui/landing-tutorial.css",
-    "bytes": 4154,
-    "sha256": "b9dc8c19eda05699192d7816f2fe9a1a4ab46246faf191a67daa2671bba67150"
+    "bytes": 5074,
+    "sha256": "e05a4a82c54f99777b78d70a6ed214b3a7111e8de89e7f315a1ad085560e84ec"
   },
   {
     "path": "src/ui/landscape-presentation.css",
