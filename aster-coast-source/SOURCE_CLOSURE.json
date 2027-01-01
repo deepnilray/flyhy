@@ -2041,8 +2041,8 @@
   },
   {
     "path": "src/ui/hud.js",
-    "bytes": 5907,
-    "sha256": "2ad2bbc7a10ae012cb2290ffb0146ad8b54bd8ebe0a90150990fa9b9c5856e26"
+    "bytes": 6032,
+    "sha256": "8692f74250d97da9bef7929022cef58c9592675181e4d2cd3489969c620a09a2"
   },
   {
     "path": "src/ui/landing-tutorial.css",
@@ -2261,8 +2261,8 @@
   },
   {
     "path": "tests/hud-labels.mjs",
-    "bytes": 2654,
-    "sha256": "061c2eb97a9fd222bd6deaa8431685e022f27f27f3ff4a16d930f54b6a40b8a4"
+    "bytes": 3037,
+    "sha256": "4a55cf2ff191ad5ac1f2e28d4168e04a7801cd78675230fa97af196a3891a6a8"
   },
   {
     "path": "tests/immutable-geo-backing.mjs",

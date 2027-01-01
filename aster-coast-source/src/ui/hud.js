@@ -1,6 +1,8 @@
 import {playerWarning} from './player-copy.js';
 const assign=(node,key,value)=>{if(node[key]!==value)node[key]=value};
 const attr=(node,key,value)=>{if(node.getAttribute(key)!==value)node.setAttribute(key,value)};
+// Intl retains the sign of negative zero after rounding a small descent.
+const whole=value=>{const rounded=Math.round(value);return rounded===0?'0':rounded.toLocaleString('en-US')};
 export function createHUD(root=document){
  const nodes=new Map();
  const f=name=>{if(!nodes.has(name))nodes.set(name,root.getElementById(name));return nodes.get(name)};
@@ -12,7 +14,7 @@ export function createHUD(root=document){
   ready(){f('loading').hidden=true;f('start').disabled=false;},
   fail(err){console.error('Flight presentation failed:',err);f('loading').hidden=false;text('loading-text','Flight preparation failed. Select Reload to retry.');f('retry').hidden=false;f('start').disabled=true;},
   update(state,metrics,clock,{departureAdvisory=false}={}){
-   text('speed-kind',metrics.speedKind+' · KT');assign(f('speed-kind'),'title',metrics.speedKind==='GS'?'Ground speed':metrics.speedKind==='IAS'?(metrics.indicatedApproximate?'Approximate indicated airspeed':'Indicated airspeed'):'True airspeed');text('ias',Math.round(metrics.speedKnots));text('alt',Math.round(metrics.altitudeFeet).toLocaleString('en-US'));text('hdg',String(Math.round(metrics.headingDeg)%360).padStart(3,'0'));text('vs',Math.round(metrics.verticalFpm).toLocaleString('en-US'));
+   text('speed-kind',metrics.speedKind+' · KT');assign(f('speed-kind'),'title',metrics.speedKind==='GS'?'Ground speed':metrics.speedKind==='IAS'?(metrics.indicatedApproximate?'Approximate indicated airspeed':'Indicated airspeed'):'True airspeed');text('ias',Math.round(metrics.speedKnots));text('alt',whole(metrics.altitudeFeet));text('hdg',String(Math.round(metrics.headingDeg)%360).padStart(3,'0'));text('vs',whole(metrics.verticalFpm));
    const trk=Math.round(metrics.trackDeg??metrics.headingDeg)%360,hdg=Math.round(metrics.headingDeg)%360,drift=Math.atan2(Math.sin((trk-hdg)*Math.PI/180),Math.cos((trk-hdg)*Math.PI/180))*180/Math.PI;
    text('heading-kind',Number.isFinite(metrics.groundSpeedKnots)&&metrics.groundSpeedKnots>=3&&Math.abs(drift)>=3?'HDG · TRK '+String(trk).padStart(3,'0'):'HDG · °');
    const bank=Number.isFinite(metrics.bankDeg)?metrics.bankDeg:Number.isFinite(state.roll)?state.roll*180/Math.PI:null,pitch=Number.isFinite(metrics.pitchDeg)?metrics.pitchDeg:Number.isFinite(state.pitch)?state.pitch*180/Math.PI:null;

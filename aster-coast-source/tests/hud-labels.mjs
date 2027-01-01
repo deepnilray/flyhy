@@ -17,3 +17,11 @@ hud.status('Preparing Lofoten terrain…',{done:417,total:419});
 const load=nodes.get('loading-text');assert.equal(load.textContent,'Preparing Lofoten terrain…');assert.equal(load.getAttribute('data-progress-now'),'417');assert.equal(load.getAttribute('data-progress-total'),'419');
 hud.status('Preparing the flight deck…');assert.equal(load.getAttribute('data-progress-now'),null);assert.equal(load.getAttribute('data-progress-total'),null);
 console.log('PASS redundant airborne hidden, grounded phase and terrain safety warning retained; actual terrain progress data separated from visible copy');
+
+update({verticalFpm:-0.01,altitudeFeet:-0.1});
+assert.equal(nodes.get('vs').textContent,'0');
+assert.equal(nodes.get('alt').textContent,'0');
+update({verticalFpm:-1234.25,altitudeFeet:1650.6});
+assert.equal(nodes.get('vs').textContent,'-1,234');
+assert.equal(nodes.get('alt').textContent,'1,651');
+console.log('PASS rounded instrument zero, descent sign and thousands separators');
