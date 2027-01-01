@@ -59,13 +59,16 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
  const cue=el('aside',{class:'story-cue',id:'story-cue','aria-label':'Mission navigation'});
  const cueLine=el('strong',{id:'story-cue-route'}),cueInfo=el('span',{id:'story-cue-info'});
  cue.append(cueLine,cueInfo);root.body.append(cue);cue.hidden=true;
- let story=defaultStory,running=false,lastMission='',preferredFree={departure:departure.value,aircraft:aircraft.value};
+ let story=defaultStory,running=false,lastMission='';
  // Concorde is an airborne-only arcade profile. Keep the preflight controls
  // truthful before preview/spawn instead of silently overriding the selection.
  const simulation=root.getElementById('flight-mode');
  const accessibleOption=simulation.querySelector('[value=accessible]');
  const accessibleLabel=accessibleOption.textContent;
- let concordeConfigured=false,conventionalChoice=null;
+ // Each tab owns its choices for the current menu session. When Concorde
+ // forces Arcade and a coastal start, retain the underlying prop/jet setup.
+ const choices=()=>({aircraft:aircraft.value,departure:departure.value,mode:simulation.value});
+ let preferredFree=choices(),preferredStory=null,concordeConfigured=false,conventionalChoice=null;
  function syncAircraftChoices(){
   const concorde=!story&&aircraft.value==='concorde';
   if(concorde&&!concordeConfigured){
@@ -84,8 +87,19 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
  function notice(message){put(saveStatus,playerNotice(message));saveStatus.hidden=!message}
  function setMode(next,notify=true){
   if(running)return;
-  if(next&&!story)preferredFree={departure:departure.value,aircraft:aircraft.value};
-  if(!next&&story){departure.value=preferredFree.departure;aircraft.value=preferredFree.aircraft}
+  if(next!==story){
+   if(story)preferredStory=choices();
+   else preferredFree=concordeConfigured?{...conventionalChoice,aircraft:'concorde'}:choices();
+   const selected=next?preferredStory:preferredFree;
+   concordeConfigured=false;
+   conventionalChoice=null;
+   if(selected){
+    aircraft.value=selected.aircraft;
+    departure.value=selected.departure;
+    simulation.value=selected.mode;
+   }else if(next)simulation.value=preferredFree.mode;
+   aircraft.disabled=false;
+  }
   story=next;
   root.body.dataset.playMode=story?'story':'free';
   storyButton.setAttribute('aria-pressed',String(story));freeButton.setAttribute('aria-pressed',String(!story));

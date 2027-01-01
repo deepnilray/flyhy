@@ -14,6 +14,39 @@ async function verify(browser,lesson){
   await page.waitForFunction(()=>document.querySelector('#loading').hidden&&!document.querySelector('#start').disabled);
   await page.evaluate(()=>document.fonts.ready);
   const buffer=()=>page.evaluate(()=>{const c=document.querySelector('#scene');return [c.width,c.height]});
+  if(!lesson){
+   const set=(id,value)=>page.selectOption('#'+id,value);
+   const read=id=>page.locator('#'+id).inputValue();
+   const tab=id=>page.locator('#'+id+'-mode').tap();
+   const original=await read('aircraft'),originalMode=await read('flight-mode');
+   await tab('free');
+   const freeAircraft=original==='prop'?'jet':'prop';
+   await set('aircraft',freeAircraft);
+   await set('flight-mode','full');
+   await set('departure','leknes');
+   await tab('story');
+   assert.equal(await read('aircraft'),original);
+   assert.equal(await read('flight-mode'),originalMode);
+   await tab('free');
+   assert.equal(await read('flight-mode'),'full');
+   assert.equal(await read('departure'),'leknes');
+   assert.equal(await read('aircraft'),freeAircraft);
+   await set('aircraft','prop');
+   await set('fdm-engine','jsbsim');
+   await set('departure','approach-helle');
+   await set('aircraft','concorde');
+   await tab('story');await tab('free');
+   assert.equal(await read('aircraft'),'concorde');
+   assert.equal(await read('departure'),'coast');
+   assert.equal(await read('flight-mode'),'accessible');
+   await set('aircraft','prop');
+   assert.equal(await read('departure'),'approach-helle');
+   assert.equal(await read('flight-mode'),'full');
+   await set('departure','airport');await set('fdm-engine','standard');
+   await set('aircraft','jet');await set('flight-mode','accessible');
+   await tab('story');
+   console.log('PASS independent Story and Free Flight choices and AC-07 approach restoration');
+  }
   const initial=await buffer();
   assert(initial[0]>0&&initial[1]>initial[0]);
   for(const [width,height] of [[844,390],[568,320]]){

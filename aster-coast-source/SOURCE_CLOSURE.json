@@ -2076,8 +2076,8 @@
   },
   {
     "path": "src/ui/story-ui.js",
-    "bytes": 9934,
-    "sha256": "c9afb1ee9fae6c76aa7d0c84eefd58c87f03b6abf8a6484c686a1dfdc260f640"
+    "bytes": 10457,
+    "sha256": "63f4efa50bace34a5c06c31672bbd55206123c77d3af169b15844ca9d1efcaf5"
   },
   {
     "path": "tests/absolute-throttle-contract.mjs",
