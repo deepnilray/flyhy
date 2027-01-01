@@ -31,11 +31,18 @@ export function createHUD(root=document){
    // Brief pilot-facing cues derived from actual state. They never alter physics.
    const cue=f('pilot-cue');
    if(cue){
-    const ground=['parked','taxi','takeoff','landed'].includes(state.phase),rot=state.aircraft==='jet'?53:46;
     let prompt='';
     if(state.phase==='parked')prompt='SET TAKEOFF POWER 100%';
     else if(state.phase==='landed')prompt='APPLY BRAKES UNTIL STOPPED';
-    else if(ground)prompt=state.physicsMode==='full'?'RUDDER TO STEER · ROTATE GENTLY':state.speed<rot*.82?'BUILD SPEED · KEEP RUNWAY HEADING':'ROTATE GENTLY';
+    else if(state.phase==='taxi')prompt='RUDDER TO STEER';
+    else if(state.phase==='takeoff'){
+     // Native AC-07 uses the demo's indicated speed cue. Standard aircraft
+     // keep the existing 82% profile cue in m/s, using airspeed in Full.
+     const rotation=state.aircraft==='jet'?53:46;
+     const airspeed=state.physicsMode==='full'?state.tas??state.speed:state.speed;
+     const ready=native?state.iasKnots>=55:airspeed>=rotation*.82;
+     prompt=ready&&!state.brake&&!(state.brakePressure>.005)?'ROTATE GENTLY':'HOLD RUNWAY HEADING';
+    }
     else if(state.phase==='airborne'&&state.departed&&state.near<110&&state.vertical>=0)prompt='CLIMB GENTLY · KEEP AIRSPEED';
     assign(cue,'hidden',!prompt||!!state.warning);text('pilot-cue',prompt);
    }
