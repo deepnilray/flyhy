@@ -38,53 +38,6 @@ body[data-running=true][data-play-mode=free] .flight-actions{grid-template-colum
 @media(max-height:430px) and (orientation:landscape){.story-cue{right:120px}}
 @media(max-height:430px) and (orientation:landscape){.story-cue strong{font-size:12px;white-space:nowrap}.story-cue{max-width:144px}}
 
-/* Keep Resume prominent and separate irreversible choices from their
-   confirmation targets, including on a short landscape phone. */
-.flight-pause-menu {
- overflow:auto;
- max-height:calc(100dvh - 20px);
- box-shadow:0 14px 42px #0009;
- width:min(402px,calc(100vw - 28px));
- max-width:none;
- padding:20px;
- border:1px solid #617b89;
- border-top:2px solid #e5c38c;
- border-radius:3px;
- color:#f4f0e6;
- background:linear-gradient(115deg,#0b1a25fa,#102531f7);
-}
-.flight-pause-menu::backdrop {background:#071019b0}
-.flight-pause-menu[open] {
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:8px;
-}
-.flight-pause-menu :is(h2,p,#resume-flight) {grid-column:1/-1}
-.flight-pause-menu h2 {font:650 24px/1.1 Tektur,sans-serif;letter-spacing:-.035em;margin:0}
-.flight-pause-menu p {min-height:2.7em;font:13px/1.35 "Aster Flight",system-ui,sans-serif;color:#c5d8df;margin:0 0 6px}
-.flight-pause-menu button {min-height:44px;font:600 12px Tektur,sans-serif;margin:0;padding:6px;border-radius:3px;cursor:pointer}
-.flight-pause-menu button[hidden] {display:none}
-.flight-pause-menu #resume-flight {background:#e5c38c;border-color:#e5c38c;color:#0c1b25}
-.flight-pause-menu button:focus-visible {outline-color:#f4f0e6}
-.flight-pause-menu[data-confirm] :is(#restart-flight,#abandon-flight) {
- grid-column:1/-1;
- grid-row:3;
- background:#572a25;
- border-color:#f39880;
- color:#fff1e9;
-}
-/* The second tap at either original position should cancel, never confirm. */
-.flight-pause-menu[data-confirm] :is(#resume-flight,#cancel-flight-action) {grid-column:auto;grid-row:4}
-.flight-pause-menu[data-confirm=restart] #cancel-flight-action {grid-column:1}
-.flight-pause-menu[data-confirm=abandon] #cancel-flight-action {grid-column:2}
-.flight-pause-menu[data-confirm] #resume-flight {background:#12232f;border-color:#617a88;color:#e9f1f5}
-.flight-pause-menu #cancel-flight-action {background:#e5c38c;border-color:#e5c38c;color:#0c1b25}
-@media(max-height:350px),(max-width:380px){
- .flight-pause-menu {padding:14px}
- .flight-pause-menu button {font-size:11px}
-}
-
-
 /* Let pilots read the dispatch and launch without scrolling two nested cards. */
 @media (orientation:landscape) and (min-width:540px) and (max-height:520px) {
  body[data-running=false][data-play-mode=story] .launch {

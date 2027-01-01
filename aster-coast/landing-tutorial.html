@@ -6,12 +6,12 @@
 <title>Aster Coast · Landing practice</title>
 <link rel="stylesheet" href="./loading-v38.css">
 <script defer src="./loading-cinema-bridge.js"></script>
-  <script type="module" crossorigin src="./assets/landing-tutorial-B-ykTLgT.js"></script>
+  <script type="module" crossorigin src="./assets/landing-tutorial-i45Y_fgU.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/instruments-prh1S9gs.js">
   <link rel="modulepreload" crossorigin href="./assets/immutable-texel-backing-BKg3Guyl.js">
   <link rel="modulepreload" crossorigin href="./assets/world-frame-DKuUpC38.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module.min-jUVdebAi.js">
-  <link rel="stylesheet" crossorigin href="./assets/landing-tutorial-BfiFYRsH.css">
+  <link rel="stylesheet" crossorigin href="./assets/landing-tutorial-BVaXDXTv.css">
 </head>
 <body>
 <canvas id="scene" aria-label="Flight cockpit"></canvas>
@@ -77,11 +77,12 @@
  <button id="fullscreen" type="button" hidden>FULLSCREEN</button>
  <div class="flight-actions"><button id="pause" disabled>PAUSE</button><button id="look-view" aria-label="Wide cockpit. Switch to clear forward view">WIDE</button><button type="button" id="tutorial-menu">MENU</button><details class="flight-secondary"><summary aria-label="More flight controls">•••</summary><div class="flight-extra"><button id="reset" disabled>RESET</button><button id="camera">VIEW</button></div></details></div>
 </section>
-<dialog id="tutorial-pause-menu" class="tutorial-pause-menu" aria-labelledby="tutorial-pause-title">
+<dialog id="tutorial-pause-menu" class="tutorial-pause-menu flight-pause-menu" aria-labelledby="tutorial-pause-title" aria-describedby="tutorial-pause-info">
  <h2 id="tutorial-pause-title">PRACTICE PAUSED</h2><p id="tutorial-pause-info">Practice progress is retained.</p>
  <button type="button" id="tutorial-resume">RESUME MANUAL FLIGHT</button>
  <button type="button" id="tutorial-restart">RESTART PRACTICE</button>
  <button type="button" id="tutorial-exit">BACK TO FREE FLIGHT</button>
+ <button type="button" id="tutorial-cancel" hidden>CANCEL</button>
 </dialog>
 <aside id="tutorial-live" hidden aria-label="Current game-control demonstration">
  <strong id="tutorial-phase">DEMO · FINAL APPROACH</strong><div class="tutorial-values">

@@ -71,6 +71,10 @@ async function verify(browser,lesson){
   await page.waitForFunction(()=>document.body.dataset.running==='true');
   await page.evaluate(()=>document.querySelector('#pause').click());
   await page.waitForFunction(()=>{const c=document.querySelector('#scene');return c.width>c.height});
+  if(lesson){
+   assert.equal(await page.locator('#tutorial-phase').textContent(),'MANUAL CONTROL');
+   assert(await page.locator('#tutorial-takeover').isDisabled());
+  }
   const more=page.locator('.flight-secondary summary');
   const map=page.locator('.flight-chart > button[aria-label="Open flight chart"]');
   const tray=page.locator('.flight-extra');
@@ -88,12 +92,16 @@ async function verify(browser,lesson){
    await more.click();
    assert(await page.locator('.afis-panel').isHidden());
    await more.click();
-   await page.locator('#story-return').tap();
-   const menu=page.locator('#flight-pause-menu');
-   const cancel=menu.locator('#cancel-flight-action');
+  }else{
+   await map.click();
+  }
+  {
+   await page.locator(lesson?'#tutorial-menu':'#story-return').tap();
+   const menu=page.locator(lesson?'#tutorial-pause-menu':'#flight-pause-menu');
+   const cancel=menu.locator(lesson?'#tutorial-cancel':'#cancel-flight-action');
    const tick=()=>page.evaluate(()=>engineRebuildStatus().clock.tick);
    const pausedTick=await tick();
-   for(const id of ['#restart-flight','#abandon-flight']){
+   for(const id of lesson?['#tutorial-restart','#tutorial-exit']:['#restart-flight','#abandon-flight']){
     const action=menu.locator(id),box=await action.boundingBox();
     await action.tap();
     assert(await cancel.isVisible());
@@ -107,7 +115,7 @@ async function verify(browser,lesson){
     assert(await menu.isVisible()&&await cancel.isHidden());
     assert(await action.evaluate(n=>document.activeElement===n));
    }
-   await menu.locator('#resume-flight').tap();
+   await menu.locator(lesson?'#tutorial-resume':'#resume-flight').tap();
    await page.waitForFunction(t=>engineRebuildStatus().clock.tick>t,pausedTick);
    console.log('PASS restart and exit double-tap protection, Escape, focus and resume');
   }

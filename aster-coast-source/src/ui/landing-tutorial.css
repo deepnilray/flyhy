@@ -17,9 +17,6 @@ body[data-running=true] .tutorial-title,body[data-running=true] .tutorial-intro,
 body[data-running=true] .tutorial-return{display:none!important}
 .tutorial-values b{font-family:inherit}
 
-.tutorial-pause-menu{color:#e7f6fa;background:#112633;max-width:min(340px,calc(100vw - 30px));max-height:calc(100dvh - 30px);border:1px solid #8fbcc4;border-radius:10px;padding:20px;box-shadow:0 14px 42px #0009;overflow:auto}
-.tutorial-pause-menu::backdrop{background:#071019b0}.tutorial-pause-menu h2{font-size:18px;letter-spacing:.08em;margin:0 0 10px}.tutorial-pause-menu p{font-size:13px;line-height:1.4;margin:0 0 14px}.tutorial-pause-menu button{display:block;width:100%;min-height:44px;margin:8px 0 0}.tutorial-pause-menu #tutorial-resume{background:#c5edf4;color:#102a36;border-color:#c5edf4}.tutorial-pause-menu:not([open]){display:none}
-
 /* Keep lesson choices together and don't put empty gauges behind the title. */
 body[data-running=false] :is(.instruments,.phase) {display:none}
 body[data-running=false] .launch :is(#start,#tutorial-manual,.tutorial-return,#fullscreen) {

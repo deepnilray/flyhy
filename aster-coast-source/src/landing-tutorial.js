@@ -16,7 +16,26 @@ const lessonState={mode:null,result:null,busy:false};
 let session=null,finishing=false,confirmation=null;
 const label=(el,text)=>{if(el.textContent!==text)el.textContent=text};
 function closeMenu(){const d=$('tutorial-pause-menu');if(d?.open)d.close();confirmation=null;session?.closePauseMenu?.()}
-function setMenu(action=null){confirmation=action;label($('tutorial-pause-info'),action==='restart'?'Restart the approach? Current practice progress will be lost.':action==='exit'?'Exit practice and return to Free Flight?':'Practice paused. Resuming returns control to the pilot.');label($('tutorial-restart'),action==='restart'?'CONFIRM RESTART':'RESTART PRACTICE');label($('tutorial-exit'),action==='exit'?'CONFIRM EXIT':'BACK TO FREE FLIGHT');if(!$('tutorial-pause-menu').open)$('tutorial-pause-menu').showModal();$('tutorial-resume').focus()}
+function setMenu(action=null){
+ const dialog=$('tutorial-pause-menu'),cancel=$('tutorial-cancel');
+ confirmation=action;
+ if(action)dialog.dataset.confirm=action==='exit'?'abandon':'restart';
+ else delete dialog.dataset.confirm;
+ $('tutorial-restart').hidden=action==='exit';
+ $('tutorial-exit').hidden=action==='restart';
+ cancel.hidden=!action;
+ label($('tutorial-pause-title'),action==='restart'?'Restart approach?':action==='exit'?'Exit practice?':'Practice paused');
+ label($('tutorial-pause-info'),action==='restart'?'You’ll lose this attempt and start the approach again.':action==='exit'?'You’ll leave this approach and return to Free Flight.':lessonState.mode==='demo'?'The demonstration has stopped. You’ll fly the approach when you resume.':'You’ll resume this approach at the same point.');
+ label($('tutorial-restart'),action==='restart'?'CONFIRM RESTART':'RESTART PRACTICE');
+ label($('tutorial-exit'),action==='exit'?'CONFIRM EXIT':'BACK TO FREE FLIGHT');
+ if(!dialog.open)dialog.showModal();
+ (action?cancel:$('tutorial-resume')).focus();
+}
+function cancelConfirmation(){
+ const previous=confirmation==='restart'?$('tutorial-restart'):$('tutorial-exit');
+ setMenu();
+ previous.focus();
+}
 function finish(message){
  if(finishing)return;finishing=true;lessonState.result=message;closeMenu();
  queueMicrotask(()=>{session.stop();session.suspendPresentation(true);$('tutorial-live').hidden=true;label($('tutorial-result'),message);$('tutorial-result').hidden=false;$('tutorial-manual').hidden=false;$('start').disabled=false;finishing=false});
@@ -37,7 +56,15 @@ async function boot(){
  let view;try{view=await createRenderer({canvas:$('scene'),state:initial,terrain:flight,onLost:e=>{if(session)session.abort(e);else hud.fail(e)},settings:{quality:['auto','low','medium','high'].includes(query.get('quality'))?query.get('quality'):'auto',...env}})}finally{flight.disposeState(initial)}
  flight.setCampaignSurface(view.surfaceHeight);
  const map=createFlightChart({view,flight,route:()=>null}),chart={update(s,ms){map.update(s,ms)},reset(){map.reset()},dispose(){map.dispose()}},input=createInput(document,{onAction:action=>{session?.cancelFlightAssist();audio.cue(action)}});
- session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:(s,t,c)=>updateLesson(s,t,c,ap),audio,chart,flightAssist:ap});session.suspendPresentation(true);
+ session=createSession({flight,view,input,hud,initialState:initial,onError:e=>hud.fail(e),onStep:(s,t,c)=>updateLesson(s,t,c,ap),audio,chart,flightAssist:ap,
+  onFlightAssistChange({used,enabled}){
+   // Paused simulation ticks cannot refresh the lesson overlay.
+   if(used&&!enabled&&lessonState.mode==='demo'){
+    label($('tutorial-phase'),'MANUAL CONTROL');
+    $('tutorial-takeover').disabled=true;
+   }
+  }
+ });session.suspendPresentation(true);
  window.engineRebuildStatus=()=>({...session.snapshot(),tutorial:{...lessonState,autopilot:ap.enabled,phase:ap.phase,used:ap.used},runtime:flight.runtimeInfo(),presentation:presentation.info()});
  async function begin(mode){
   if(lessonState.busy||session.snapshot().running)return;
@@ -56,7 +83,8 @@ async function boot(){
  function resumeMenu(){if(session.resumePauseMenu())closeMenu()}
  function restart(){const m=lessonState.mode;closeMenu();session.cancelFlightAssist();session.stop();session.suspendPresentation(true);$('tutorial-live').hidden=true;$('tutorial-manual').hidden=false;void begin(m)}
  $('tutorial-menu').addEventListener('click',()=>openMenu());$('reset').addEventListener('click',()=>openMenu('restart'));
- $('tutorial-resume').addEventListener('click',resumeMenu);$('tutorial-pause-menu').addEventListener('cancel',e=>{e.preventDefault();resumeMenu()});
+ $('tutorial-resume').addEventListener('click',resumeMenu);$('tutorial-cancel').addEventListener('click',cancelConfirmation);
+ $('tutorial-pause-menu').addEventListener('cancel',e=>{e.preventDefault();if(confirmation)cancelConfirmation();else resumeMenu()});
  $('tutorial-restart').addEventListener('click',()=>{if(confirmation==='restart')restart();else setMenu('restart')});
  $('tutorial-exit').addEventListener('click',()=>{if(confirmation!=='exit'){setMenu('exit');return}closeMenu();session.cancelFlightAssist();session.stop();location.assign('./index.html?play=free')});
  $('tutorial-takeover').addEventListener('click',()=>{session.cancelFlightAssist();if(lessonState.mode==='demo')label($('tutorial-phase'),'MANUAL CONTROL')});

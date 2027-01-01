@@ -11,8 +11,8 @@
   },
   {
     "path": "landing-tutorial.html",
-    "bytes": 11470,
-    "sha256": "3e55dfd386d2ece70293fafe746d43bdaf36e1cc222695eeaae8b3936a4541e7"
+    "bytes": 11594,
+    "sha256": "4da4a9b03188466d35e7905b62614183227d5ca6bd0850130e504fddbaa6f270"
   },
   {
     "path": "package-lock.json",
@@ -1951,8 +1951,8 @@
   },
   {
     "path": "src/landing-tutorial.js",
-    "bytes": 7667,
-    "sha256": "34488ad85d8467f79abcff8e0b5d1f0148a0e3ff4d3ac746d01500834ace3e00"
+    "bytes": 8700,
+    "sha256": "c2da347d97bc814bfed31eb241ea242135031faebc3eeb10d18ccfb63dbe12dd"
   },
   {
     "path": "src/main.js",
@@ -2011,8 +2011,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 39770,
-    "sha256": "b4f6d330a4d67ca03caa3bb2ebb6aab70fe35911cfc28e3bdfa25620299cce2e"
+    "bytes": 42021,
+    "sha256": "4fcc3e60f285c5b63b2823ad7a9f75e00c34c002c841f94b2e3323b3b66f874c"
   },
   {
     "path": "src/ui/afis-voice.js",
@@ -2046,8 +2046,8 @@
   },
   {
     "path": "src/ui/landing-tutorial.css",
-    "bytes": 5074,
-    "sha256": "e05a4a82c54f99777b78d70a6ed214b3a7111e8de89e7f315a1ad085560e84ec"
+    "bytes": 4426,
+    "sha256": "723d2fa1cb9ee580f65bd521cca70a72f0bd199e2ba078e690f6f35006f2c7a1"
   },
   {
     "path": "src/ui/landscape-presentation.css",
@@ -2071,8 +2071,8 @@
   },
   {
     "path": "src/ui/story-ui.css",
-    "bytes": 9612,
-    "sha256": "c9aad2c91878f8cb510e3a5d01743c6c1f1a705b54e01a3f01a1a1486afd60fa"
+    "bytes": 7554,
+    "sha256": "d9be14eb431d0a763a29f92bef9bb55633760753e185f8d07d098deb98ce4aba"
   },
   {
     "path": "src/ui/story-ui.js",
