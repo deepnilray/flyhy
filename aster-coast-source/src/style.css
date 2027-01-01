@@ -274,9 +274,29 @@ body[data-ground-story=true] .attitude-status{display:none!important}
 /* The compact keyboard cockpit hides touch banks, not flight instruments. */
 .keyboard-power-status{display:none}
 @media(pointer:fine){
- body[data-running=true] #cockpit-controls-visible:not(:checked)~.keyboard-power-status{display:flex;position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));align-items:center;gap:8px;padding:8px 12px;min-width:88px;border:1px solid #c0d5df55;border-radius:7px;background:#0a1b238c;color:#e2f1f4;pointer-events:none;z-index:6}
- .keyboard-power-status small{display:inline;font-size:10px;letter-spacing:.08em}
- .keyboard-power-status output{font:600 15px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#f0f6fa}
+ body[data-running=true] #cockpit-controls-visible:not(:checked)~.keyboard-power-status {
+  display:grid;
+  grid-template-columns:repeat(4,66px);
+  position:fixed;
+  right:max(10px,env(safe-area-inset-right));
+  bottom:max(10px,env(safe-area-inset-bottom));
+  padding:6px 0;
+  border:1px solid #c0d5df55;
+  border-radius:7px;
+  background:#0a1b23c2;
+  color:#edf4f7;
+  pointer-events:none;
+  z-index:6;
+  text-align:center;
+ }
+ .keyboard-power-status span+span {border-left:1px solid #c0d5df33}
+ .keyboard-power-status small {font-size:9px;letter-spacing:.06em;color:#c0d5df}
+ .keyboard-power-status output {font:600 14px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+ #keyboard-brake[data-engaged=true] {color:#ffca75}
+}
+@media(pointer:fine) and (max-height:480px),(pointer:fine) and (max-width:425px){
+ body[data-running=true] #cockpit-controls-visible:not(:checked)~.keyboard-power-status {grid-template-columns:repeat(2,66px);row-gap:5px}
+ .keyboard-power-status span:nth-child(3) {border-left:none}
 }
 
 /* Portrait phones: telemetry and flight actions must clear Sound / Info / Map.

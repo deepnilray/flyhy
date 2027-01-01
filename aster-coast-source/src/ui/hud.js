@@ -8,6 +8,12 @@ export function createHUD(root=document){
  const f=name=>{if(!nodes.has(name))nodes.set(name,root.getElementById(name));return nodes.get(name)};
  const lever=root.querySelector('[data-throttle]'),gearButton=root.querySelector('[data-control="gear"]'),flapButton=root.querySelector('[data-control="flaps"]'),brakeButton=root.querySelector('[data-control="brake"]');
  const text=(id,value)=>assign(f(id),'textContent',String(value));
+ // One source for touch and keyboard readouts, including transitional values.
+ const configuration=(name,value)=>{
+  text(name+'-state',value);
+  const readout=f('keyboard-'+name);
+  if(readout)assign(readout,'textContent',value);
+ };
  const hidden=(id,value)=>assign(f(id),'hidden',value);
  return Object.freeze({
   status(message,progress=null){const n=f('loading-text');if(progress&&Number.isFinite(progress.done)&&Number.isFinite(progress.total)&&progress.total>0){attr(n,'data-progress-now',String(progress.done));attr(n,'data-progress-total',String(progress.total))}else{n.removeAttribute('data-progress-now');n.removeAttribute('data-progress-total')}text('loading-text',message)},
@@ -25,7 +31,7 @@ export function createHUD(root=document){
    text('trim-state',trimLabel);assign(f('trim-state'),'title',native?'Elevator trim · percent':'Elevator trim · degrees');
    const powerText=Math.round(state.throttle*100)+'%';text('power',powerText);
    if(f('keyboard-power'))text('keyboard-power',powerText);
-   if(brakeButton&&f('brake-state')){const brake=Math.max(0,Math.min(1,Number(state.brakePressure??(state.brake?1:0))||0));text('brake-state',brake>.005?Math.round(brake*100)+'%':'OFF');attr(brakeButton,'data-engaged',String(brake>.005));}
+   if(brakeButton&&f('brake-state')){const brake=Math.max(0,Math.min(1,Number(state.brakePressure??(state.brake?1:0))||0));configuration('brake',brake>.005?Math.round(brake*100)+'%':'OFF');if(f('keyboard-brake'))attr(f('keyboard-brake'),'data-engaged',String(brake>.005));attr(brakeButton,'data-engaged',String(brake>.005));}
    if(lever){const value=Math.max(0,Math.min(1,state.throttle||0)),power=String(Math.round(value*100));if(lever.style.getPropertyValue('--lever-power')!==String(value))lever.style.setProperty('--lever-power',String(value));attr(lever,'aria-valuenow',power);attr(lever,'aria-valuetext',power+' percent')}
    assign(root.body.dataset,'manualConfig',String(state.physicsMode==='full'||native));text('phase',state.phase.toUpperCase().replace('-',' '));hidden('phase',state.phase==='airborne');
    // Brief pilot-facing cues derived from actual state. They never alter physics.
@@ -50,8 +56,8 @@ export function createHUD(root=document){
    assign(gearButton,'disabled',!manualGear);assign(flapButton,'disabled',!manualFlaps);
    assign(gearButton,'title',manualGear?'Landing gear':fixed?'Fixed landing gear':'Automatic gear (accessible mode)');
    assign(flapButton,'title',manualFlaps?'Select flap position; indicator shows current extension':'Automatic flap configuration');
-   text('gear-state',fixed?'FIXED':!manualGear?'AUTO':state.gear>=.98?'DN':state.gear<=.02?'UP':state.gearTarget===1?'↓ MOV':'↑ MOV');
-   text('flap-state',manualFlaps?Math.round((state.flaps??0)*100)+'%':'AUTO');
+   configuration('gear',fixed?'FIXED':!manualGear?'AUTO':state.gear>=.98?'DN':state.gear<=.02?'UP':state.gearTarget===1?'↓ MOV':'↑ MOV');
+   configuration('flap',manualFlaps?Math.round((state.flaps??0)*100)+'%':'AUTO');
    text('warning',departureAdvisory?'LOW CLEARANCE · CONTINUE CLIMB':playerWarning(state.warning));hidden('warning',!state.warning);
    text('pause',clock.paused?'RESUME':'PAUSE');
   },

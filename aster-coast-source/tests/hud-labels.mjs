@@ -46,3 +46,18 @@ for(const [aircraft,rotation] of [['jet',53],['prop',46]]){
  assert.equal(prompt({brake:true}),'HOLD RUNWAY HEADING');
 }
 console.log('PASS taxi, acceleration and rotation cues for standard and native aircraft');
+
+for(const [gear,gearTarget,expected] of [[1,1,'DN'],[.5,0,'↑ MOV'],[0,0,'UP'],[.4,1,'↓ MOV']]){
+ Object.assign(state,{physicsMode:'full',aircraft:'jet',gear,gearTarget,flaps:.45,brakePressure:.7});
+ update({});
+ assert.equal(nodes.get('keyboard-gear').textContent,expected);
+ assert.equal(nodes.get('keyboard-flap').textContent,'45%');
+ assert.equal(nodes.get('keyboard-brake').textContent,'70%');
+ for(const name of ['gear','flap','brake'])assert.equal(nodes.get('keyboard-'+name).textContent,nodes.get(name+'-state').textContent);
+}
+Object.assign(state,{aircraft:'prop',physicsMode:'accessible',brakePressure:0});
+update({});
+assert.equal(nodes.get('keyboard-gear').textContent,'FIXED');
+assert.equal(nodes.get('keyboard-flap').textContent,'AUTO');
+assert.equal(nodes.get('keyboard-brake').textContent,'OFF');
+console.log('PASS keyboard and touch configuration readouts agree');

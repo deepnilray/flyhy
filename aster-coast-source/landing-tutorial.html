@@ -21,7 +21,12 @@
 <div id="warning" class="warning" role="status" hidden></div>
 <div id="pilot-cue" class="pilot-cue" hidden></div>
 <input type="checkbox" id="cockpit-controls-visible" class="control-toggle" aria-label="Show touch flight controls"><label for="cockpit-controls-visible" class="control-visibility" aria-hidden="true"></label>
-<div class="keyboard-power-status" aria-label="Throttle power"><small>POWER</small><output id="keyboard-power" aria-live="off">0%</output></div>
+<div class="keyboard-power-status" role="group" aria-label="Aircraft configuration and power">
+ <span><small>GEAR</small><output id="keyboard-gear" aria-live="off">—</output></span>
+ <span><small>FLAPS</small><output id="keyboard-flap" aria-live="off">—</output></span>
+ <span><small>BRAKE</small><output id="keyboard-brake" aria-live="off">OFF</output></span>
+ <span><small>POWER</small><output id="keyboard-power" aria-live="off">0%</output></span>
+</div>
 <section class="input-bank left" aria-label="Primary flight controls">
  <div class="stick" data-joystick aria-label="Flight stick: pitch and bank. Keyboard: W, S, A, D or arrow keys." role="group"><i></i></div>
  <div class="digital-flight" aria-label="Alternative flight controls">

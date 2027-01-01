@@ -6,13 +6,13 @@
   },
   {
     "path": "index.html",
-    "bytes": 10389,
-    "sha256": "3cc47d13e19d4d9cfa49a4f3b44735b8a1856a4c3b0dd50df529551ea568a270"
+    "bytes": 10706,
+    "sha256": "00612ba64f753ea4205eabc87c7e88d7136fcb61fd78530858db5d0d6af81d60"
   },
   {
     "path": "landing-tutorial.html",
-    "bytes": 11594,
-    "sha256": "4da4a9b03188466d35e7905b62614183227d5ca6bd0850130e504fddbaa6f270"
+    "bytes": 11911,
+    "sha256": "153983a1100aa8cb0d23b9e4f47cc79d4735f24e948ed64306b7f8632c2791d8"
   },
   {
     "path": "package-lock.json",
@@ -2011,8 +2011,8 @@
   },
   {
     "path": "src/style.css",
-    "bytes": 42021,
-    "sha256": "4fcc3e60f285c5b63b2823ad7a9f75e00c34c002c841f94b2e3323b3b66f874c"
+    "bytes": 42464,
+    "sha256": "65f66e21d203f32a310781ecc963b912ba28874a3b56e7639659fea7c2228a4f"
   },
   {
     "path": "src/ui/afis-voice.js",
@@ -2041,8 +2041,8 @@
   },
   {
     "path": "src/ui/hud.js",
-    "bytes": 6313,
-    "sha256": "569723bd4b44507a5505cf57fdd572250d371bc684443b369b6c92d9719e0fe8"
+    "bytes": 6641,
+    "sha256": "73bc46219c5a6390e5f720c525d8c16140ab8309e23eaa1afcd99d2af79d4f3c"
   },
   {
     "path": "src/ui/landing-tutorial.css",
@@ -2261,8 +2261,8 @@
   },
   {
     "path": "tests/hud-labels.mjs",
-    "bytes": 4118,
-    "sha256": "1b444d1e683faa4598ddb881c84287028275f98fcfcdb2e0349468e3b59115f3"
+    "bytes": 5004,
+    "sha256": "d4023bf145005ce59f9a4b8a8e5c4994dea25d600a55a324e82500a9ac03251c"
   },
   {
     "path": "tests/immutable-geo-backing.mjs",
