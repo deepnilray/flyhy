@@ -54,6 +54,29 @@ async function verify(browser,lesson){
    assert(await chart.isHidden());
    await more.click();
    assert(await page.locator('.afis-panel').isHidden());
+   await more.click();
+   await page.locator('#story-return').tap();
+   const menu=page.locator('#flight-pause-menu');
+   const cancel=menu.locator('#cancel-flight-action');
+   const tick=()=>page.evaluate(()=>engineRebuildStatus().clock.tick);
+   const pausedTick=await tick();
+   for(const id of ['#restart-flight','#abandon-flight']){
+    const action=menu.locator(id),box=await action.boundingBox();
+    await action.tap();
+    assert(await cancel.isVisible());
+    assert(await cancel.evaluate(n=>document.activeElement===n));
+    // Replay the second tap at the original coordinates, not on the moved button.
+    await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
+    assert(await menu.isVisible()&&await cancel.isHidden());
+    assert.equal(await tick(),pausedTick);
+    await action.tap();
+    await page.keyboard.press('Escape');
+    assert(await menu.isVisible()&&await cancel.isHidden());
+    assert(await action.evaluate(n=>document.activeElement===n));
+   }
+   await menu.locator('#resume-flight').tap();
+   await page.waitForFunction(t=>engineRebuildStatus().clock.tick>t,pausedTick);
+   console.log('PASS restart and exit double-tap protection, Escape, focus and resume');
   }
   assert.deepEqual(errors,[]);
   console.log('PASS',lesson?'Landing Practice':'Story and Free Flight','rotation, tap targets, resumed drawing buffer');

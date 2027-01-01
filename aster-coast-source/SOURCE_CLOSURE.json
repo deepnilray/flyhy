@@ -2071,13 +2071,13 @@
   },
   {
     "path": "src/ui/story-ui.css",
-    "bytes": 8185,
-    "sha256": "f499c43d5a8e92b4e9dda18134795d846111d8d41abe7822448fb317b31c35a7"
+    "bytes": 9612,
+    "sha256": "c9aad2c91878f8cb510e3a5d01743c6c1f1a705b54e01a3f01a1a1486afd60fa"
   },
   {
     "path": "src/ui/story-ui.js",
-    "bytes": 9183,
-    "sha256": "7b9e2238fa9fd10fc0c100f3cd84d2be2bb3d6446f1ccf64fc1b12dbf1163e52"
+    "bytes": 9934,
+    "sha256": "c9afb1ee9fae6c76aa7d0c84eefd58c87f03b6abf8a6484c686a1dfdc260f640"
   },
   {
     "path": "tests/absolute-throttle-contract.mjs",

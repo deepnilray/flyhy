@@ -23,21 +23,38 @@ export function createStoryUI({engine,store,flight,root=document,defaultStory=tr
  launch.insertBefore(mode,setup);launch.insertBefore(briefing,setup);launch.insertBefore(saveStatus,setup);
  const returnButton=el('button',{type:'button',id:'story-return'},'MENU');
  root.querySelector('.flight-actions').append(returnButton);
- const pauseMenu=el('dialog',{class:'flight-pause-menu',id:'flight-pause-menu','aria-labelledby':'flight-pause-title'});
- const pauseTitle=el('h2',{id:'flight-pause-title'},'FLIGHT PAUSED'),pauseInfo=el('p',{},'Flight progress is retained.');
+ const pauseMenu=el('dialog',{class:'flight-pause-menu',id:'flight-pause-menu','aria-labelledby':'flight-pause-title','aria-describedby':'flight-pause-info'});
+ const pauseTitle=el('h2',{id:'flight-pause-title'},'FLIGHT PAUSED'),pauseInfo=el('p',{id:'flight-pause-info'},'Flight progress is retained.');
  const resume=el('button',{type:'button',id:'resume-flight'},'RESUME FLIGHT'),restart=el('button',{type:'button',id:'restart-flight'},'RESTART FLIGHT'),abandon=el('button',{type:'button',id:'abandon-flight'},'RETURN TO TITLE');
- pauseMenu.append(pauseTitle,pauseInfo,resume,restart,abandon);root.body.append(pauseMenu);
+ const cancelAction=el('button',{type:'button',id:'cancel-flight-action'},'CANCEL');
+ pauseMenu.append(pauseTitle,pauseInfo,resume,restart,abandon,cancelAction);root.body.append(pauseMenu);
  let confirmAction=null;
  function setPauseMenu(on,action=null){
   confirmAction=action;
-  put(pauseInfo,action==='restart'?'Restart from departure? Current flight progress will be lost.':action==='abandon'?'Return to title? Current flight progress will be lost.':'Flight progress is retained.');
-  put(resume,'RESUME FLIGHT');put(restart,action==='restart'?'CONFIRM RESTART':'RESTART FLIGHT');put(abandon,action==='abandon'?'CONFIRM RETURN':'RETURN TO TITLE');
-  if(on){if(!pauseMenu.open)pauseMenu.showModal();resume.focus()}else if(pauseMenu.open)pauseMenu.close();
+  if(action)pauseMenu.dataset.confirm=action;
+  else delete pauseMenu.dataset.confirm;
+  restart.hidden=action==='abandon';
+  abandon.hidden=action==='restart';
+  cancelAction.hidden=!action;
+  put(pauseTitle,action==='restart'?'Restart flight?':action==='abandon'?'Return to title?':'Flight paused');
+  put(pauseInfo,action==='restart'?'You’ll lose this flight’s progress and start again at departure.':action==='abandon'?'You’ll lose this flight’s progress and return to the title screen.':'Your flight will resume from this exact point.');
+  put(restart,action==='restart'?'CONFIRM RESTART':'RESTART FLIGHT');
+  put(abandon,action==='abandon'?'CONFIRM RETURN':'RETURN TO TITLE');
+  if(on){
+   if(!pauseMenu.open)pauseMenu.showModal();
+   (action?cancelAction:resume).focus();
+  }else if(pauseMenu.open)pauseMenu.close();
  }
+ function cancelConfirmation(){
+  const previous=confirmAction==='restart'?restart:abandon;
+  setPauseMenu(true);
+  previous.focus();
+ }
+ cancelAction.addEventListener('click',cancelConfirmation);
  resume.addEventListener('click',()=>onResume());
  restart.addEventListener('click',()=>{if(confirmAction==='restart')onRestart();else setPauseMenu(true,'restart')});
  abandon.addEventListener('click',()=>{if(confirmAction==='abandon')onAbandon();else setPauseMenu(true,'abandon')});
- pauseMenu.addEventListener('cancel',e=>{e.preventDefault();onResume()});
+ pauseMenu.addEventListener('cancel',e=>{e.preventDefault();if(confirmAction)cancelConfirmation();else onResume()});
 
  const cue=el('aside',{class:'story-cue',id:'story-cue','aria-label':'Mission navigation'});
  const cueLine=el('strong',{id:'story-cue-route'}),cueInfo=el('span',{id:'story-cue-info'});
