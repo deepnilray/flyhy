@@ -18,7 +18,7 @@ export function createSession({flight,view,input,hud,initialState,onError=()=>{}
  // An optional game assist must be explicitly authorized for the current
  // non-story session. Nothing is engaged by a launch, reset or resume.
  let flightAssistAllowed=false,lastAssistStatus='';
- const assistStatus=()=>{const allowed=!!flightAssist&&flightAssistAllowed;return {allowed,available:allowed&&running&&!paused&&!failed&&!menuOpen&&!presentationSuspended&&!groundScene&&!flightAssist.used&&(flightAssist.available?.(state,environment)??true),enabled:allowed&&!!flightAssist.enabled,used:allowed&&!!flightAssist.used,phase:allowed?flightAssist.phase:null}};
+ const assistStatus=()=>{const allowed=!!flightAssist&&flightAssistAllowed,kind=flightAssist?.kind?.(state)??null;return {allowed,kind:allowed?kind:null,target:allowed&&flightAssist.enabled?flightAssist.target??null:null,available:allowed&&running&&!paused&&!failed&&!menuOpen&&!presentationSuspended&&!groundScene&&!flightAssist.used&&(flightAssist.available?.(state,environment)??true),enabled:allowed&&!!flightAssist.enabled,used:allowed&&!!flightAssist.used,phase:allowed?flightAssist.phase:null}};
  const reportAssist=()=>{if(!flightAssist)return;const info=assistStatus(),key=JSON.stringify(info);if(key!==lastAssistStatus){lastAssistStatus=key;onFlightAssistChange(info)}};
  const cancelAssist=()=>{flightAssist?.cancel();reportAssist()};
  const allowAssist=value=>{flightAssistAllowed=!!flightAssist&&value===true;if(!flightAssistAllowed)cancelAssist();else reportAssist()};

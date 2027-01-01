@@ -1,0 +1,12 @@
+/* At small landscape widths the five-action row reaches the attitude strip.
+   Place only the cruise hold next to the configuration bank instead. */
+@media(max-width:640px) and (orientation:landscape){
+ body[data-running=true][data-play-mode=free] #free-flight-assist[data-kind="cruise"]{
+  position:fixed;
+  left:max(210px,calc(env(safe-area-inset-left) + 200px));
+  bottom:calc(max(10px,env(safe-area-inset-bottom)) + 132px);
+ }
+}
+#free-flight-assist[aria-pressed="true"]{
+ background:#91c5d6;color:#11232d;border-color:#bfe8ef;
+}

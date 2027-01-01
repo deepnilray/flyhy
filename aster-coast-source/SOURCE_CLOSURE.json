@@ -21,8 +21,8 @@
   },
   {
     "path": "package.json",
-    "bytes": 2841,
-    "sha256": "cc98ef65d759e61af37b1dad9efcffc1afd41df9f03d528f20b09a6c3708de7e"
+    "bytes": 2877,
+    "sha256": "2242110e61aa835dd63393e40da524b8d29b8a2271a3b9bde2166e480f2ccd72"
   },
   {
     "path": "public/assets/README.md",
@@ -1071,8 +1071,8 @@
   },
   {
     "path": "scripts/source-closure.py",
-    "bytes": 7450,
-    "sha256": "92c559fbb34741a4f10663fd4d5638ec2782bc4d5dc530c35073c0a239eb2868"
+    "bytes": 7480,
+    "sha256": "de005d57b2efad66048446d247f484c33c13862b43c51a089f330db8d4f26929"
   },
   {
     "path": "source-v19/ASSET_REGISTRY.md",
@@ -1880,6 +1880,11 @@
     "sha256": "37806c837c4fd9a5781237618a9249c2294e805abc88eaf3c571b9e10592275d"
   },
   {
+    "path": "src/core/free-flight-autopilot.js",
+    "bytes": 1171,
+    "sha256": "2c57e3a3965eb457a6122294cecbe3b13cb5de6ca039aab08287f9d4ed098a20"
+  },
+  {
     "path": "src/core/full-flight-dynamics.js",
     "bytes": 49515,
     "sha256": "817d8bc9a2b1a9e556a1d5da1dfc264edb65935523ad1732fd6c29c19cab5b9d"
@@ -1898,6 +1903,11 @@
     "path": "src/core/intro-departure-wind.js",
     "bytes": 1417,
     "sha256": "33c60901130fdad8a89d4f27f190c7bd7a3317a05a8c416c1c58593b0120a26e"
+  },
+  {
+    "path": "src/core/jet-cruise-assist.js",
+    "bytes": 3006,
+    "sha256": "121fa3233c5b000b7f57238f70123fb60ba9c1a4dfdd644ad4905b9601631fe1"
   },
   {
     "path": "src/core/landing-practice-assist.js",
@@ -1926,8 +1936,8 @@
   },
   {
     "path": "src/core/session.js",
-    "bytes": 13795,
-    "sha256": "151e7a3033e9370e161788f7d5e44429ae5c0fc81ab79dd96803bf5943c8616e"
+    "bytes": 13925,
+    "sha256": "4f90b94819d30f6b5716d7f715a1d655e7f0a8d815a1120eb45bfd64adbfe250"
   },
   {
     "path": "src/data/coast-assets/PROVENANCE.md",
@@ -2061,8 +2071,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 6014,
-    "sha256": "8f68dbdde84999b0b772d1a11c923b25b11f5e42f646ff6ca559b346abb8ae0e"
+    "bytes": 5687,
+    "sha256": "a663c3a542ce4496c6c0ca2bca98b3338dbf91d749cb93d4230f4b3bf11afaac"
   },
   {
     "path": "src/story/campaign-engine.js",
@@ -2148,6 +2158,16 @@
     "path": "src/ui/flight-chart.js",
     "bytes": 14338,
     "sha256": "fdcf8c86b09548e3d9b67ce2ffeb80c3a72b27f497b8a7365acd41ea989cb348"
+  },
+  {
+    "path": "src/ui/free-flight-autopilot.css",
+    "bytes": 534,
+    "sha256": "73064ea7abd00ad7b4c99a34bbe89d981fe7f878353cd2a36b94ca9b995966f4"
+  },
+  {
+    "path": "src/ui/free-flight-autopilot.js",
+    "bytes": 1297,
+    "sha256": "050f89ac9a64cb927075160c535e750ca9030668475db32691165f0c70e73cbc"
   },
   {
     "path": "src/ui/hud.js",
@@ -2398,6 +2418,11 @@
     "path": "tests/intro-departure-neutral.mjs",
     "bytes": 5357,
     "sha256": "6762cfff21d6708232791ccba419f6abfd12707d5e99c1457ca23028658136dd"
+  },
+  {
+    "path": "tests/jet-cruise-assist.mjs",
+    "bytes": 8673,
+    "sha256": "d005ed9bfd894ddae36d591c5f679a40f0cd160040c1914768ca1dc7062911d5"
   },
   {
     "path": "tests/landing-practice-binary-brake.mjs",
