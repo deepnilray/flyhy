@@ -65,15 +65,14 @@ function cylinder(radius){
 }
 export function installSkylineImpostor(scene,terrain,atmo){
  const group=new T.Group();group.name='Optional measured far terrain panorama cards';group.visible=false;scene.add(group);
- const keep={value:1},fade={value:0},sunPower={value:1},skyPower={value:1};
- // Separate far material keeps near mesh shading and all authoritative height
- // samples unchanged. Dither transition reveals stored panorama at the same
- // pixels while the real distant sectors fade out. Mirror pass restores them.
- const farMat=terrain.mat.clone(),oldCompile=terrain.mat.onBeforeCompile,oldKey=terrain.mat.customProgramCacheKey?.bind(terrain.mat);
- farMat.onBeforeCompile=s=>{oldCompile?.(s);s.uniforms.uSkylineKeep=keep;s.fragmentShader=s.fragmentShader.replace('uniform float uSatelliteReady;','uniform float uSatelliteReady;\nuniform float uSkylineKeep;').replace('#include <color_fragment>','#include <color_fragment>\nfloat skylineNoise=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(skylineNoise>uSkylineKeep)discard;');};
- farMat.customProgramCacheKey=()=> (oldKey?oldKey():'terrain')+'|skyline-dither-v12';farMat.needsUpdate=true;
- let job=null,pending=null,current=null,alpha=0,eligible=[],built=0,reason='off',workMs=0,lastElapsed=0;const query=new URLSearchParams(globalThis.location?.search||'');
- function disposeCurrent(){if(!current)return;for(const m of [...group.children]){group.remove(m);m.material.uniforms.uPicture.value.dispose();m.material.uniforms.uDepth.value.dispose();m.geometry.dispose();m.material.dispose()}current=null;}
+ // Fixed full-card fade preserves the original steady fragment program byte-for-byte.
+ const fade={value:1},sunPower={value:1},skyPower={value:1};
+ // Never crossfade two independently rasterized terrain surfaces with pixel
+ // holes. Keep real terrain while preparing the complete panorama; replace
+ // only eligible distant sectors in the same render submission as the cards.
+ let job=null,pending=null,current=null,active=false,eligible=[],hidden=[],built=0,reason='off',workMs=0,lastElapsed=0;const query=new URLSearchParams(globalThis.location?.search||'');
+ function disposeMeshes(meshes){for(const m of meshes){group.remove(m);m.material.uniforms.uPicture.value.dispose();m.material.uniforms.uDepth.value.dispose();m.geometry.dispose();m.material.dispose()}}
+ function disposeCurrent(){if(!current)return;disposeMeshes([...group.children]);current=null;}
  function cleanEdges(ring){
   // RGB and depth bleed into adjacent transparent texels (alpha stays zero).
   // Prevent dark/short-depth halos from linear filtering on a distant silhouette.
@@ -83,12 +82,20 @@ export function installSkylineImpostor(scene,terrain,atmo){
    if(best>=0)for(let c=0;c<3;c++){ring.pixels[k+c]=a[best+c];ring.depth[k+c]=b[best+c];}
   }
  }
- function swap(set){disposeCurrent();current=set;group.position.copy(set.anchor);eligible=[];
-  for(const ring of set.records){if(!ring.count)continue;cleanEdges(ring);const radius=ring.b-25,mat=new T.ShaderMaterial({uniforms:{uPicture:{value:texture(ring.pixels)},uDepth:{value:texture(ring.depth)},uFade:fade,uFar:{value:ring.b},uSunPower:sunPower,uSkyPower:skyPower,uScatter:atmo.u.uScatter,uHazeDensity:atmo.u.uHazeDensity,uRainbowAmount:atmo.u.uRainbowAmount,uSun:atmo.u.uSun,uHorizon:atmo.u.uHorizon,uZenith:atmo.u.uZenith},vertexShader:vertex,fragmentShader:fragment,side:T.DoubleSide,depthWrite:true,transparent:false});const mesh=new T.Mesh(cylinder(radius),mat);mesh.frustumCulled=false;mesh.name='DEM panorama '+ring.a+'-'+ring.b;group.add(mesh)}
-  for(const s of terrain.baseSectors){const b=s.mesh.geometry.boundingSphere,dist=Math.hypot(b.center.x-set.anchor.x,b.center.z-set.anchor.z);if(dist-b.radius>LAYERS[0][0]+350&&dist+b.radius<LAYERS.at(-1)[1]-100)eligible.push(s);}
-  built++;lastElapsed=Math.round(performance.now()-set.started);
+ function swap(set){
+  if(!set.complete||!set.pixels)return false;
+  // Assemble everything before removing old cards. If construction fails, keep
+  // the native geometry and release any uncommitted resources.
+  const meshes=[],sectors=[];
+  try{
+   for(const ring of set.records){if(!ring.count)continue;cleanEdges(ring);const radius=ring.b-25,mat=new T.ShaderMaterial({uniforms:{uPicture:{value:texture(ring.pixels)},uDepth:{value:texture(ring.depth)},uFade:fade,uFar:{value:ring.b},uSunPower:sunPower,uSkyPower:skyPower,uScatter:atmo.u.uScatter,uHazeDensity:atmo.u.uHazeDensity,uRainbowAmount:atmo.u.uRainbowAmount,uSun:atmo.u.uSun,uHorizon:atmo.u.uHorizon,uZenith:atmo.u.uZenith},vertexShader:vertex,fragmentShader:fragment,side:T.DoubleSide,depthWrite:true,transparent:false});const mesh=new T.Mesh(cylinder(radius),mat);mesh.frustumCulled=false;mesh.name='DEM panorama '+ring.a+'-'+ring.b;meshes.push(mesh)}
+   for(const sector of terrain.baseSectors){const b=sector.mesh.geometry.boundingSphere,dist=Math.hypot(b.center.x-set.anchor.x,b.center.z-set.anchor.z);if(dist-b.radius>LAYERS[0][0]+350&&dist+b.radius<LAYERS.at(-1)[1]-100)sectors.push(sector);}
+  }catch(e){disposeMeshes(meshes);return false;}
+  if(!meshes.length||!sectors.length){disposeMeshes(meshes);return false;}
+  disposeCurrent();current=set;group.position.copy(set.anchor);eligible=sectors;for(const mesh of meshes)group.add(mesh);
+  built++;lastElapsed=Math.round(performance.now()-set.started);return true;
  }
- function restore(){group.visible=false;for(const s of eligible){s.mesh.material=terrain.mat;s.mesh.visible=s.count>0;}keep.value=1;}
+ function restore(){group.visible=false;for(let i=0;i<hidden.length;i+=2)hidden[i].visible=hidden[i+1];hidden.length=0;}
  function update(camera,{mode='auto',curvature=true,dt=0,flight=null,quality='high'}={}){
   restore();workMs=0;const choice=query.get('skyline')||mode,curv=query.get('skylineCurvature')==='off'?false:curvature!==false;
   // Only low-angle distant silhouettes. At very high altitude the player sees
@@ -104,16 +111,18 @@ export function installSkylineImpostor(scene,terrain,atmo){
     workMs=performance.now()-started;job.cpuMs+=workMs;
     if(job.complete){pending=job;job=null;}
    }
-   if(pending&&alpha<.012){swap(pending);pending=null;}
+   if(pending){swap(pending);pending=null;}
    reason=current?'ready':job?'baking':'switching';
   }
-  let target=0;if(allowed&&current&&current.pixels>0&&eligible.length&&Math.hypot(p.x-current.anchor.x,p.z-current.anchor.z)<330&&Math.abs(p.y-current.anchor.y)<130&&!pending&&current.curvature===curv)target=1;
-  const step=Math.max(.004,Math.min(.12,dt||.016))*1.65;alpha=target?Math.min(1,alpha+step):Math.max(0,alpha-step);fade.value=alpha;keep.value=1-alpha;
+  // Retain complete current cards while their replacement bakes, with the
+  // existing pose validity window. Fall back in one frame if invalid.
+  active=!!(allowed&&current&&current.pixels>0&&eligible.length&&Math.hypot(p.x-current.anchor.x,p.z-current.anchor.z)<330&&Math.abs(p.y-current.anchor.y)<130&&current.curvature===curv);
   sunPower.value=atmo.sun?.intensity??1;skyPower.value=atmo.hemi?.intensity??1;
  }
  function prepareMain(){
-  if(alpha<.004||!current)return;group.visible=true;keep.value=1-alpha;
-  for(const s of eligible){s.mesh.material=farMat;s.mesh.visible=s.count>0&&alpha<.998;}
+  if(!active||!current||!group.children.length)return;
+  group.visible=true;
+  for(const s of eligible){hidden.push(s.mesh,s.mesh.visible);s.mesh.visible=false;}
  }
- return{group,update,prepareMain,restore,info:()=>({active:alpha>.004,reason,alpha:Math.round(alpha*1000)/1000,panoramas:current?.records.filter(r=>r.count).length||0,storedPixels:current?.pixels||0,terrainSamples:current?.landSamples||0,resolution:[W,H],distances:LAYERS,eligibleSectors:eligible.length,built,progress:job?Math.round(job.col/W*100):pending?100:0,bakeMs:current?.cpuMs||0,elapsedMs:lastElapsed,workMs:Math.round(workMs*100)/100,curvature:current?.curvature??false,curvatureDrop40km:skylineCurvatureDrop(40000),collisionUnchanged:true}),dispose(){restore();disposeCurrent();farMat.dispose();scene.remove(group)}};
+ return{group,update,prepareMain,restore,info:()=>({active,reason,alpha:active?1:0,panoramas:current?.records.filter(r=>r.count).length||0,storedPixels:current?.pixels||0,terrainSamples:current?.landSamples||0,resolution:[W,H],distances:LAYERS,eligibleSectors:eligible.length,built,progress:job?Math.round(job.col/W*100):pending?100:0,bakeMs:current?.cpuMs||0,elapsedMs:lastElapsed,workMs:Math.round(workMs*100)/100,curvature:current?.curvature??false,curvatureDrop40km:skylineCurvatureDrop(40000),collisionUnchanged:true}),dispose(){restore();disposeCurrent();scene.remove(group)}};
 }

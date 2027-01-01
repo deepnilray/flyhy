@@ -1596,8 +1596,8 @@
   },
   {
     "path": "source-v19/skyline-impostor.js",
-    "bytes": 10734,
-    "sha256": "f3e18767c3b5961ab3c27f1821759ee21e69c2f0495a34c20f055ef40dfee8dc"
+    "bytes": 10551,
+    "sha256": "2e477e83c20533650993f83af22965de206154ee08c376a0e63cdd919010e7cc"
   },
   {
     "path": "source-v19/smaa-alternative.js",
